@@ -43,7 +43,7 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
   const playbackCues=playingVideo?videoAsset!.cues:pack.cues
   const playbackDuration=playingVideo?videoAsset!.duration:pack.duration
   const downloadAsset=playingVideo?videoAsset:narration??library?.[spoken]
-  const voiceName=courseCoachCopy[locale].names[(playingVideo?videoAsset?.coach:undefined)??narration?.coach??'original']
+  const voiceName=courseCoachCopy[locale].names[(playingVideo?videoAsset?.coach:undefined)??narration?.coach??'noah']
   const mediaSrc=playingVideo?videoAsset!.src:pack.src
   const translated=courseId!=='story-method'?libraryCaptions(courseId,spoken,language):undefined
   const subtitleLanguage=library?(translated?language:spoken):language
@@ -123,7 +123,7 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
           setSaving(true);void platform.settings.write(MEDIA_SETTINGS_KEY,{...preferences,speed}).catch(()=>setError(t.saveFailed)).finally(()=>setSaving(false))
         }}>{MEDIA_SPEEDS.map(speed=><option key={speed} value={speed}>{speed}×</option>)}</select>
       </fieldset>
-      <p className="hint">{locale==='de'?'Kursstimme':locale==='fr'?'Voix du cours':'Course voice'}: {voiceName}. {coach&&coach!=='original'&&!narration&&(locale==='de'?`Die Aufnahme mit ${courseCoachCopy.de.names[coach]} ist für diesen Kurs und diese Sprache noch in Arbeit.`:locale==='fr'?`L’enregistrement avec ${courseCoachCopy.fr.names[coach]} pour ce cours et cette langue est en préparation.`:`The recording with ${courseCoachCopy.en.names[coach]} for this course and language is in preparation.`)}</p>
+      <p className="hint">{locale==='de'?'Kursstimme':locale==='fr'?'Voix du cours':'Course voice'}: {voiceName}. {coach&&coach!=='noah'&&!narration&&(locale==='de'?`Die Aufnahme mit ${courseCoachCopy.de.names[coach]} ist für diesen Kurs und diese Sprache noch in Arbeit.`:locale==='fr'?`L’enregistrement avec ${courseCoachCopy.fr.names[coach]} pour ce cours et cette langue est en préparation.`:`The recording with ${courseCoachCopy.en.names[coach]} for this course and language is in preparation.`)}</p>
       <p className="hint">{t.captions}: {subtitleLanguage.toUpperCase()} · {t.draft}</p>
       {videoAsset && <><label htmlFor="course-format">{vt.format}</label><select id="course-format" disabled={saving} value={playingVideo?'video':'audio'} onChange={e=>void save({...preferences,video:e.target.value==='video'})}><option value="audio">{vt.audio}</option><option value="video">{vt.video}</option></select></>}
       {downloadAsset && <CourseDownload key={`download-${downloadAsset.src}`} asset={downloadAsset} locale={locale} />}
@@ -141,8 +141,8 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
       </div>
       </div><div className="course-visuals">
       {!playingVideo && !library && ((safeCue>=0&&safeCue<=2) || (solution&&safeCue>=19)) && <figure className="course-coach-presence" style={{margin:'0 auto 16px',textAlign:'center'}}>
-        <img src={`/coaches/${coach??'rafael'}.webp`} width="200" height="240" style={{maxWidth:'100%',objectFit:'contain',borderRadius:16}} alt={`${courseCoachCopy[locale].names[coach??'rafael']} · ${courseCoachCopy[locale].portrait}`} />
-        <figcaption>{courseCoachCopy[locale].names[coach??'rafael']} · {courseCoachCopy[locale].portrait}</figcaption>
+        <img src={`/coaches/${coach??'atta'}.webp`} width="200" height="240" style={{maxWidth:'100%',objectFit:'contain',borderRadius:16}} alt={`${courseCoachCopy[locale].names[coach??'atta']} · ${courseCoachCopy[locale].portrait}`} />
+        <figcaption>{courseCoachCopy[locale].names[coach??'atta']} · {courseCoachCopy[locale].portrait}</figcaption>
       </figure>}
       {!playingVideo && !library && safeCue>=8 && safeCue<=13 && <svg className={`story-illustration story-step-${safeCue}`} viewBox="0 0 330 115" aria-hidden="true">
         <g className="story-key" fill="none" stroke="currentColor" strokeWidth="6"><circle cx="35" cy="48" r="18"/><path d="M53 48h40v13m-14-13v13"/></g>

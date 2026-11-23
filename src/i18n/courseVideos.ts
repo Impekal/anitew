@@ -18,7 +18,7 @@ export interface CourseVideo extends DownloadAsset {
 export const courseVideos:CourseVideo[]=[
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "mime": "video/mp4",
     "src": "/course-media/video/atta-story-en-922ac048065b.mp4",
@@ -136,7 +136,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -371,7 +371,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -621,7 +621,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -871,7 +871,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -1121,7 +1121,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -1371,7 +1371,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -1621,7 +1621,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -1871,7 +1871,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -2121,7 +2121,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -2376,7 +2376,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -2626,7 +2626,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -2866,7 +2866,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -3101,7 +3101,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -3341,7 +3341,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -3576,7 +3576,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -3831,7 +3831,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -4081,7 +4081,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -4336,7 +4336,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -4586,7 +4586,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -4826,7 +4826,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -5061,7 +5061,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -5301,7 +5301,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -5536,7 +5536,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -5791,7 +5791,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -6041,7 +6041,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -6291,7 +6291,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -6541,7 +6541,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -6796,7 +6796,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -7046,7 +7046,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -7301,7 +7301,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "presentation": "illustrated",
     "mime": "video/mp4",
@@ -7551,7 +7551,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "mime": "video/mp4",
     "presentation": "illustrated",
@@ -7786,7 +7786,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "mime": "video/mp4",
     "presentation": "illustrated",
@@ -8021,7 +8021,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "mime": "video/mp4",
     "presentation": "illustrated",
@@ -8256,7 +8256,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "mime": "video/mp4",
     "presentation": "illustrated",
@@ -8631,7 +8631,7 @@ export const courseVideos:CourseVideo[]=[
   },
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "mime": "video/mp4",
     "presentation": "illustrated",

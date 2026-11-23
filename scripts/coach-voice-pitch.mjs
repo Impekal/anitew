@@ -79,8 +79,9 @@ const messungen = manifest.map((eintrag, i) => {
   const { medianF0Hz, voicedFrames } = medianF0(pcm(datei.pathname))
   process.stderr.write(`[${i + 1}/${manifest.length}] ${eintrag.src.split('/').pop()} ${medianF0Hz} Hz\n`)
   return {
-    // Die Stimme gehört zur Person, nicht zur Coach-Kennung: atta und rafael
-    // zeigen im Manifest auf dieselben atta-*-Dateien.
+    // Seit der Vereinheitlichung der Kennungen stimmt die Stimme im Dateinamen
+    // mit `coach` überein. Gelesen wird sie trotzdem aus dem Dateinamen: Das
+    // Feld sagt, welche Aufnahme tatsächlich klingt, nicht welche gemeint war.
     voice: eintrag.src.split('/').pop().split('-')[0],
     coach: eintrag.coach,
     course: eintrag.course,

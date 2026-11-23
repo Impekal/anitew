@@ -19,7 +19,7 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   const external:string[]=[]
   const origin=new URL(test.info().project.use.baseURL!).origin
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())})
-  const asset=courseVideo('story-method',spoken,'rafael')!
+  const asset=courseVideo('story-method',spoken,'atta')!
   await visit(page)
   await openPage(page,'Lernkurse')
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
@@ -79,7 +79,7 @@ for(const spoken of ['de','fr'] as const)test(`${spoken}: first audio course sho
  await page.locator('#course-audio-language').selectOption(spoken)
  const portrait=page.locator('.course-coach-presence img')
  await expect(portrait).toBeVisible()
- await expect(portrait).toHaveAttribute('src','/coaches/rafael.webp')
+ await expect(portrait).toHaveAttribute('src','/coaches/atta.webp')
  await expect.poll(()=>portrait.evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0)
  await page.locator('.course-media-chapters button').nth(1).click()
  await expect(portrait).toHaveCount(0)

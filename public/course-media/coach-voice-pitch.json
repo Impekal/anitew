@@ -96,7 +96,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "spaced-practice",
       "language": "de",
       "src": "/course-media/library/atta-spaced-practice-de-0d0191ab4c30.m4a",
@@ -106,7 +106,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "story-method",
       "language": "de",
       "src": "/course-media/library/atta-story-de-74d05d37735a.m4a",
@@ -256,7 +256,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "story-method",
       "language": "en",
       "src": "/course-media/library/atta-story-en-cdcb90e36055.m4a",
@@ -266,7 +266,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "story-method",
       "language": "en",
       "src": "/course-media/library/noah-story-en-557998b9fa71.m4a",
@@ -276,7 +276,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "story-method",
       "language": "fr",
       "src": "/course-media/library/atta-story-method-fr-48a63ed3842b.m4a",
@@ -286,7 +286,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "active-recall",
       "language": "en",
       "src": "/course-media/library/atta-active-recall-en-40e068d14139.m4a",
@@ -296,7 +296,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "interleaved-practice",
       "language": "en",
       "src": "/course-media/library/atta-interleaved-practice-en-59cda2e395b3.m4a",
@@ -306,7 +306,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "keyword-method",
       "language": "en",
       "src": "/course-media/library/atta-keyword-method-en-92226bc3950c.m4a",
@@ -316,7 +316,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "long-words",
       "language": "en",
       "src": "/course-media/library/atta-long-words-en-9da6ab5e71fe.m4a",
@@ -326,7 +326,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "meaningful-groups",
       "language": "en",
       "src": "/course-media/library/atta-meaningful-groups-en-7297b86ca75a.m4a",
@@ -336,7 +336,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "method-of-loci",
       "language": "en",
       "src": "/course-media/library/atta-method-of-loci-en-ffb92e2c77c5.m4a",
@@ -346,7 +346,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "number-images",
       "language": "en",
       "src": "/course-media/library/atta-number-images-en-8dab2d766116.m4a",
@@ -356,7 +356,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "self-explanation",
       "language": "en",
       "src": "/course-media/library/atta-self-explanation-en-7394e28b3ecb.m4a",
@@ -366,7 +366,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "spaced-practice",
       "language": "en",
       "src": "/course-media/library/atta-spaced-practice-en-9746d25a3ac9.m4a",
@@ -376,7 +376,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "text-meaning",
       "language": "en",
       "src": "/course-media/library/atta-text-meaning-en-1ac4b24baefd.m4a",
@@ -386,7 +386,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "text-verbatim",
       "language": "en",
       "src": "/course-media/library/atta-text-verbatim-en-c8f7054d2dae.m4a",
@@ -396,7 +396,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "active-recall",
       "language": "en",
       "src": "/course-media/library/noah-active-recall-en-bcde9144226d.m4a",
@@ -406,7 +406,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "interleaved-practice",
       "language": "en",
       "src": "/course-media/library/noah-interleaved-practice-en-c7dabb1ec36c.m4a",
@@ -416,7 +416,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "keyword-method",
       "language": "en",
       "src": "/course-media/library/noah-keyword-method-en-db1d76286a1e.m4a",
@@ -426,7 +426,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "long-words",
       "language": "en",
       "src": "/course-media/library/noah-long-words-en-1dc187f56f48.m4a",
@@ -436,7 +436,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "meaningful-groups",
       "language": "en",
       "src": "/course-media/library/noah-meaningful-groups-en-1f8ba5a369a1.m4a",
@@ -446,7 +446,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "method-of-loci",
       "language": "en",
       "src": "/course-media/library/noah-method-of-loci-en-0a9b0022651c.m4a",
@@ -456,7 +456,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "number-images",
       "language": "en",
       "src": "/course-media/library/noah-number-images-en-4d160fcbb313.m4a",
@@ -466,7 +466,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "self-explanation",
       "language": "en",
       "src": "/course-media/library/noah-self-explanation-en-6f3e59e4024c.m4a",
@@ -476,7 +476,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "spaced-practice",
       "language": "en",
       "src": "/course-media/library/noah-spaced-practice-en-e6e1ef4bf579.m4a",
@@ -486,7 +486,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "text-meaning",
       "language": "en",
       "src": "/course-media/library/noah-text-meaning-en-815db06251b2.m4a",
@@ -496,7 +496,7 @@
     },
     {
       "voice": "noah",
-      "coach": "original",
+      "coach": "noah",
       "course": "text-verbatim",
       "language": "en",
       "src": "/course-media/library/noah-text-verbatim-en-8a2682b857e6.m4a",
@@ -506,7 +506,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "active-recall",
       "language": "fr",
       "src": "/course-media/library/atta-active-recall-fr-e73eec56fd96.m4a",
@@ -516,7 +516,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "interleaved-practice",
       "language": "fr",
       "src": "/course-media/library/atta-interleaved-practice-fr-5c634a9bf6b2.m4a",
@@ -526,7 +526,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "keyword-method",
       "language": "fr",
       "src": "/course-media/library/atta-keyword-method-fr-1ed58d9a5500.m4a",
@@ -536,7 +536,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "long-words",
       "language": "fr",
       "src": "/course-media/library/atta-long-words-fr-f27c24821f53.m4a",
@@ -546,7 +546,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "meaningful-groups",
       "language": "fr",
       "src": "/course-media/library/atta-meaningful-groups-fr-8404b25946f6.m4a",
@@ -556,7 +556,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "method-of-loci",
       "language": "fr",
       "src": "/course-media/library/atta-method-of-loci-fr-5f76f5202f9b.m4a",
@@ -566,7 +566,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "number-images",
       "language": "fr",
       "src": "/course-media/library/atta-number-images-fr-b01cec5a71ec.m4a",
@@ -576,7 +576,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "self-explanation",
       "language": "fr",
       "src": "/course-media/library/atta-self-explanation-fr-ec325f9c0ad6.m4a",
@@ -586,7 +586,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "spaced-practice",
       "language": "fr",
       "src": "/course-media/library/atta-spaced-practice-fr-be9f9c798a9f.m4a",
@@ -596,7 +596,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "text-meaning",
       "language": "fr",
       "src": "/course-media/library/atta-text-meaning-fr-dc0f21357295.m4a",
@@ -606,7 +606,7 @@
     },
     {
       "voice": "atta",
-      "coach": "rafael",
+      "coach": "atta",
       "course": "text-verbatim",
       "language": "fr",
       "src": "/course-media/library/atta-text-verbatim-fr-88efecd7e3f8.m4a",

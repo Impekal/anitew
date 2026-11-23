@@ -16,7 +16,7 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
  await page.locator('#course-audio-language').selectOption(language)
  const audio=page.locator('.course-media audio')
  await expect(page.locator('.course-caption')).toHaveAttribute('lang','de')
- const atta=courseNarration('story-method',language,'rafael')!,lin=courseNarration('story-method',language,'lin')!
+ const atta=courseNarration('story-method',language,'atta')!,lin=courseNarration('story-method',language,'lin')!
  await expect(audio).toHaveAttribute('src',atta.src)
  await expect(page.getByText('Kursstimme: Atta.',{exact:true})).toBeVisible()
  await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
@@ -36,16 +36,16 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.currentTime)).toBeGreaterThan(.2)
  const previousPlayer=await audio.elementHandle()
  await page.locator('.course-coaches summary').click()
- await page.locator('#course-coach-all').selectOption('rafael')
+ await page.locator('#course-coach-all').selectOption('atta')
  await expect(audio).toHaveAttribute('src',atta.src)
  await expect.poll(()=>previousPlayer!.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true)
  await previousPlayer!.dispose()
  await audio.evaluate((el:HTMLAudioElement)=>el.load())
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.readyState)).toBeGreaterThan(0)
  expect(await audio.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true)
- await page.locator('#course-coach-all').selectOption('original')
+ await page.locator('#course-coach-all').selectOption('noah')
  await expect(audio).toHaveAttribute('src',`/course-media/story/${language}.m4a`)
- await page.locator('#course-coach-all').selectOption('rafael')
+ await page.locator('#course-coach-all').selectOption('atta')
  await audio.evaluate((el:HTMLAudioElement)=>el.load())
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.readyState)).toBeGreaterThan(0)
  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=el.duration-1})
@@ -63,7 +63,7 @@ for(const language of ['en','fr'] as const) test(`${language}: approved story vo
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption(language)
  const audio=page.locator('.course-media audio')
- const atta=courseNarration('story-method',language,'rafael')!
+ const atta=courseNarration('story-method',language,'atta')!
  await expect(audio).toHaveAttribute('src',atta.src)
  await expect(page.locator('.course-caption')).toHaveAttribute('lang','de')
  await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
@@ -86,8 +86,8 @@ for(const language of ['en','fr'] as const) test(`${language}: approved story vo
   await page.locator('.course-coaches summary').click()
   await page.locator('#course-coach-mode').selectOption('global')
   const old=await audio.elementHandle()
-  await page.locator('#course-coach-all').selectOption('original')
-  await expect(audio).toHaveAttribute('src',courseNarration('story-method','en','original')!.src)
+  await page.locator('#course-coach-all').selectOption('noah')
+  await expect(audio).toHaveAttribute('src',courseNarration('story-method','en','noah')!.src)
   await expect.poll(()=>old!.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true)
   await old!.dispose()
   await expect(page.getByText('Kursstimme: Noah.',{exact:true})).toBeVisible()
@@ -105,7 +105,7 @@ test('French library keeps the shared recording offline across all coach choices
  await open()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption('fr')
- const shared=courseNarration('interleaved-practice','fr','rafael')!
+ const shared=courseNarration('interleaved-practice','fr','atta')!
  const audio=page.locator('.course-media audio')
  await expect(audio).toHaveAttribute('src',shared.src)
  await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
@@ -116,7 +116,7 @@ test('French library keeps the shared recording offline across all coach choices
  await open()
  await page.locator('.course-coaches summary').click()
  await page.locator('#course-coach-mode').selectOption('global')
- for(const coach of ['lin','original','rafael']){
+ for(const coach of ['lin','noah','atta']){
   await page.locator('#course-coach-all').selectOption(coach)
   await expect(audio).toHaveAttribute('src',shared.src)
   await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()

@@ -7,19 +7,19 @@ import {videoCaptions} from '../../src/core/courses/captions.ts'
 import {storyMedia} from '../../src/i18n/storyMedia.ts'
 it('retains the complete Atta English video alongside approved French illustrations',()=>{
  expect(courseVideos).toHaveLength(36)
- const video=courseVideo('story-method','en','rafael')!
+ const video=courseVideo('story-method','en','atta')!
  expect(video).toBeDefined()
  expect(video.src).toMatch(/^\/course-media\/video\/atta-story-en-[a-f0-9]+\.mp4$/)
  const bytes=readFileSync(`public${video.src}`)
  expect(bytes.length).toBe(video.bytes)
  expect(createHash('sha256').update(bytes).digest('hex')).toBe(video.sha256)
  expect(video.credits.some(c=>c.name==='Created with WanGP')).toBe(true)
- for(const coach of ['original','lin','rafael'] as const)expect(courseVideo('story-method','de',coach)?.presentation).toBe('illustrated')
+ for(const coach of ['noah','lin','atta'] as const)expect(courseVideo('story-method','de',coach)?.presentation).toBe('illustrated')
  expect(courseVideo('story-method','en','lin')).toBeUndefined()
 })
 it('uses the edited timeline for all 21 captions and keeps answers after the exercise',()=>{
- const video=courseVideo('story-method','en','rafael')!
- const narration=courseNarration('story-method','en','rafael')!
+ const video=courseVideo('story-method','en','atta')!
+ const narration=courseNarration('story-method','en','atta')!
  expect(video.cues).toHaveLength(narration.cues.length)
  expect(video.duration).toBeGreaterThan(narration.duration)
  expect(video.cues[16].start).toBeGreaterThan(narration.cues[16].start)
@@ -43,8 +43,8 @@ it('bundles eleven French visual courses for every coach with complete subtitles
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
   expect(bytes.length).toBe(v.bytes)
   expect(v.src).toMatch(/^\/course-media\/video\/.*\.mp4$/)
-  for(const coach of ['original','lin','rafael',null] as const)expect(courseVideo(v.course,'fr',coach)).toBe(v)
-  const n=courseNarration(v.course,'fr','rafael')!
+  for(const coach of ['noah','lin','atta',null] as const)expect(courseVideo(v.course,'fr',coach)).toBe(v)
+  const n=courseNarration(v.course,'fr','atta')!
   expect(v.cues).toHaveLength(n.cues.length)
   expect(Object.keys(v.captions!)).toHaveLength(11)
   for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(v.cues.length)
@@ -62,7 +62,7 @@ it('bundles eleven French visual courses for every coach with complete subtitles
   expect(bytes.length).toBe(v.bytes)
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
   expect(v.course).not.toBe('story-method')
-  for(const coach of ['original','lin','rafael',null] as const)expect(courseVideo(v.course,v.language,coach)).toBe(v)
+  for(const coach of ['noah','lin','atta',null] as const)expect(courseVideo(v.course,v.language,coach)).toBe(v)
   expect(Object.keys(v.captions!)).toHaveLength(11)
   for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(v.cues.length)
   expect(v.recallBoundary).toBeLessThan(v.cues.at(-1)!.start)
@@ -72,7 +72,7 @@ it('bundles eleven French visual courses for every coach with complete subtitles
 
 it('keeps DE/FR first courses local with complete captions and a gate before answers',()=>{
  for(const lang of ['de','fr'] as const){
-  const v=courseVideo('story-method',lang,'rafael')!
+  const v=courseVideo('story-method',lang,'atta')!
   expect(v.cues).toHaveLength(21)
   expect(Object.keys(v.captions!)).toHaveLength(11)
   for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(21)

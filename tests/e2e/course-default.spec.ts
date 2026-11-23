@@ -18,7 +18,7 @@ for(const language of ['de','en','fr'] as const)test(`${language}: fresh course 
  await openLongWords(page,language)
  await expect(page.locator('#course-format')).toHaveValue('video')
  const video=page.locator('.course-media video:not([data-lesson-intro])')
- await expect(video).toHaveAttribute('src',courseVideo('long-words',language,'rafael')!.src)
+ await expect(video).toHaveAttribute('src',courseVideo('long-words',language,'atta')!.src)
  await expect(video).toHaveAttribute('preload','none')
  expect(await video.evaluate((el:HTMLVideoElement)=>({paused:el.paused,autoplay:el.autoplay,currentTime:el.currentTime}))).toEqual({paused:true,autoplay:false,currentTime:0})
  await expect(page.locator('.course-lesson > blockquote')).toHaveCount(0)
@@ -31,7 +31,7 @@ test('all twelve default German lessons offer their video immediately',async({pa
  for(const course of readingCourses.de){
   await page.locator('.course-list article').filter({has:page.getByRole('heading',{name:course.title,exact:true})}).getByRole('button').click()
   await expect(page.locator('#course-format')).toHaveValue('video')
-  await expect(page.locator('.course-media video:not([data-lesson-intro])')).toHaveAttribute('src',courseVideo(course.id,'de','rafael')!.src)
+  await expect(page.locator('.course-media video:not([data-lesson-intro])')).toHaveAttribute('src',courseVideo(course.id,'de','atta')!.src)
   await page.getByRole('button',{name:'Zur Kursübersicht',exact:true}).click()
  }
 })
@@ -75,5 +75,5 @@ test('old implicit audio setting migrates to video without changing narration or
  await expect(page.locator('#course-format')).toHaveValue('video')
  await expect(page.locator('#course-audio-language')).toHaveValue('fr')
  await expect(page.locator('#course-speed')).toHaveValue('1.25')
- await expect(page.locator('.course-media video')).toHaveAttribute('src',courseVideo('long-words','fr','rafael')!.src)
+ await expect(page.locator('.course-media video')).toHaveAttribute('src',courseVideo('long-words','fr','atta')!.src)
 })

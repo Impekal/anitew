@@ -8,7 +8,7 @@ for(const spoken of ['fr','de','en'] as const)test.describe(`${spoken} illustrat
   const external:string[]=[]
   const origin=new URL(test.info().project.use.baseURL!).origin
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())})
-  const asset=courseVideo('long-words',spoken,'rafael')!
+  const asset=courseVideo('long-words',spoken,'atta')!
   await visit(page)
   await openPage(page,'Lernkurse')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()

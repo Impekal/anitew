@@ -192,7 +192,7 @@ test('coach choices persist and changing assignment preserves a recall answer', 
   await visit(page)
   await openPage(page, 'Lernkurse')
   await page.getByRole('button', {name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
-  await expect(page.locator('.course-coach-current img')).toHaveAttribute('src','/coaches/rafael.webp')
+  await expect(page.locator('.course-coach-current img')).toHaveAttribute('src','/coaches/atta.webp')
   await page.getByRole('button', {name:'Vorlage ausblenden und üben',exact:true}).click()
   await page.getByLabel('Deine Antwort', {exact:true}).fill('Meine Antwort bleibt bestehen')
   await page.locator('.course-coaches summary').click()
@@ -210,14 +210,14 @@ test('coach choices persist and changing assignment preserves a recall answer', 
   await expect(page.locator('#course-coach-all')).toHaveValue('lin')
   await page.locator('#course-coach-mode').selectOption('custom')
   await expect(page.getByText('Choix du coach enregistré.',{exact:true})).toBeVisible()
-  await page.locator('#course-coach-long-words').selectOption('rafael')
+  await page.locator('#course-coach-long-words').selectOption('atta')
   await expect(page.getByText('Choix du coach enregistré.',{exact:true})).toBeVisible()
   await expect(page.locator('#course-coach-story-method')).toHaveValue('default')
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.reload()
   await openPage(page, 'Cours d’apprentissage')
   await page.locator('.course-coaches summary').click()
-  await expect(page.locator('#course-coach-long-words')).toHaveValue('rafael')
+  await expect(page.locator('#course-coach-long-words')).toHaveValue('atta')
 })
 
 test('all coach portraits load offline without external image requests', async ({page,context}) => {
@@ -253,10 +253,10 @@ test('story narration has independent language, persistent speed and the same re
   await page.getByRole('button',{name:'Open course : Connect items through stories',exact:true}).click()
   await page.getByRole('button',{name:'Listen and watch',exact:true}).click()
   const audio=page.locator('.course-media audio')
-  await expect(audio).toHaveAttribute('src',courseNarration('story-method','en','rafael')?.src??'/course-media/story/en.m4a')
+  await expect(audio).toHaveAttribute('src',courseNarration('story-method','en','atta')?.src??'/course-media/story/en.m4a')
   await expect(page.locator('.course-caption')).toHaveAttribute('lang','es')
   await page.locator('#course-audio-language').selectOption('fr')
-  await expect(audio).toHaveAttribute('src',courseNarration('story-method','fr','rafael')?.src??'/course-media/story/fr.m4a')
+  await expect(audio).toHaveAttribute('src',courseNarration('story-method','fr','atta')?.src??'/course-media/story/fr.m4a')
   await expect(page.locator('.course-caption')).toHaveAttribute('lang','es')
   await page.locator('#course-speed').selectOption('1.5')
   await expect(page.locator('#course-speed')).toBeEnabled()
@@ -302,11 +302,11 @@ test('original story tracks remain cached and selected Noah recordings play offl
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
   await page.locator('.course-coaches summary').click()
   await page.locator('#course-coach-mode').selectOption('global')
-  await page.locator('#course-coach-all').selectOption('original')
+  await page.locator('#course-coach-all').selectOption('noah')
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   for(const language of ['de','en','fr'] as const){
     await page.locator('#course-audio-language').selectOption(language)
-    if(courseNarration('story-method',language,'original')){
+    if(courseNarration('story-method',language,'noah')){
       await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
       await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
     }
@@ -385,7 +385,7 @@ test('additional narration downloads deliberately and works after an offline res
  const audio=page.locator('.course-media audio')
  const source=await audio.getAttribute('src')
  await expect(page.locator('.course-download')).toHaveCount(1)
- expect(source).toBe(courseNarration('long-words','de','rafael')!.src)
+ expect(source).toBe(courseNarration('long-words','de','atta')!.src)
  expect(await page.evaluate(async(src)=>!!await (await caches.open('anitew-course-audio-v1')).match(src!),source)).toBe(false)
  await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
  await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
@@ -507,7 +507,7 @@ for(const language of ['de','en','fr'] as const){
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)
-  const pack=courseNarration('long-words',language,'rafael')!
+  const pack=courseNarration('long-words',language,'atta')!
   const audio=page.locator('.course-media audio')
   await expect(audio).toHaveAttribute('src',pack.src)
   await audio.evaluate((element:HTMLAudioElement)=>element.load())
@@ -585,7 +585,7 @@ for(const language of ['de','en','fr'] as const){
    await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
    await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
    await page.locator('#course-audio-language').selectOption(language)
-   const pack=courseNarration(id as 'long-words'|'number-images',language,'rafael')!
+   const pack=courseNarration(id as 'long-words'|'number-images',language,'atta')!
    const audio=page.locator('.course-media audio')
    await audio.evaluate((element:HTMLAudioElement)=>element.load())
    await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
@@ -617,7 +617,7 @@ for(const [language,foreign,bridge,meaning,target,scene] of [
   await page.getByRole('button',{name:'Kurs öffnen : Neue Vokabeln mit Schlüsselwörtern verbinden',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)
-  const pack=courseNarration('keyword-method',language,'rafael')!
+  const pack=courseNarration('keyword-method',language,'atta')!
   const audio=page.locator('.course-media audio')
   await audio.evaluate((element:HTMLAudioElement)=>element.load())
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
@@ -645,7 +645,7 @@ for(const language of ['de','en','fr'] as const){
    await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
    await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
    await page.locator('#course-audio-language').selectOption(language)
-   const pack=courseNarration(id,language,'rafael')!
+   const pack=courseNarration(id,language,'atta')!
    const audio=page.locator('.course-media audio')
    await audio.evaluate((element:HTMLAudioElement)=>element.load())
    await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
@@ -685,7 +685,7 @@ for(const [language,shorter,longer,noCards] of [
    await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
    await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
    await page.locator('#course-audio-language').selectOption(language)
-   const pack=courseNarration(id,language,'rafael')!
+   const pack=courseNarration(id,language,'atta')!
    const audio=page.locator('.course-media audio')
    await audio.evaluate((element:HTMLAudioElement)=>element.load())
    await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
@@ -721,7 +721,7 @@ for(const language of ['de','en','fr'] as const){
   await page.getByRole('button',{name:'Kurs öffnen : Passende Vorgehensweisen unterscheiden',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)
-  const pack=courseNarration('interleaved-practice',language,'rafael')!
+  const pack=courseNarration('interleaved-practice',language,'atta')!
   const audio=page.locator('.course-media audio')
   await audio.evaluate((element:HTMLAudioElement)=>element.load())
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)

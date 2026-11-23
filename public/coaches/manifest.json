@@ -1,7 +1,7 @@
 [
   {
-    "id": "original",
-    "file": "original.webp",
+    "id": "noah",
+    "file": "noah.webp",
     "sourceFile": "ki-coach-entwurf.png",
     "sourceSha256": "898b00e3b1513420bf5b5ac9ffab43a83df26ba589de88af259bbecf4f638f3d",
     "sha256": "151f99570532c0129ef698d858336b85bcd5ccc29f64d678b294bf349d845f8f",
@@ -20,8 +20,8 @@
     "conversion": "Lossless WebP; decoded RGBA pixels verified identical to source. No resizing or visual changes."
   },
   {
-    "id": "rafael",
-    "file": "rafael.webp",
+    "id": "atta",
+    "file": "atta.webp",
     "sourceFile": "coach-rafael-v1.png",
     "sourceSha256": "5b21d0faebf86072460ab26ef82c27018fb016c11df3ca9fbbb6a74cdb156ef6",
     "sha256": "0506bda8f5bb89eca92b668c3115713d26d1d0cd428baf00029aabcb4f18f151",

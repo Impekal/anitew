@@ -11,7 +11,7 @@ export interface CourseNarration extends DownloadAsset {
 export const courseNarrations:CourseNarration[]=[
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 101.17999999999998,
     "cues": [
@@ -100,7 +100,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 104.12,
     "cues": [
@@ -183,7 +183,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 86.67999999999999,
     "cues": [
@@ -266,7 +266,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 85.02008333333332,
     "cues": [
@@ -355,7 +355,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 103.0500833333333,
     "cues": [
@@ -444,7 +444,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 86.74000000000001,
     "cues": [
@@ -527,7 +527,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 86.75999999999999,
     "cues": [
@@ -610,7 +610,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 112.80000000000001,
     "cues": [
@@ -699,7 +699,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 115.42,
     "cues": [
@@ -789,7 +789,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 94.38008333333333,
     "cues": [
@@ -906,7 +906,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 100.5400833333333,
     "cues": [
@@ -995,7 +995,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "de",
     "duration": 85.25999999999998,
     "cues": [
@@ -2158,7 +2158,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 91.28004166666666,
     "cues": [
@@ -2275,7 +2275,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "story-method",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 90.83746031746028,
     "cues": [
@@ -2392,7 +2392,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "story-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 85.18983333333334,
     "cues": [
@@ -2530,7 +2530,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 90.51,
     "cues": [
@@ -2620,7 +2620,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 94.96008333333332,
     "cues": [
@@ -2704,7 +2704,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 84.96,
     "cues": [
@@ -2788,7 +2788,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 82.63,
     "cues": [
@@ -2878,7 +2878,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 93.86999999999999,
     "cues": [
@@ -2968,7 +2968,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 79.92,
     "cues": [
@@ -3052,7 +3052,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 78.07999999999998,
     "cues": [
@@ -3136,7 +3136,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 96.67004166666666,
     "cues": [
@@ -3226,7 +3226,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 106.58999999999999,
     "cues": [
@@ -3316,7 +3316,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 88.11004166666666,
     "cues": [
@@ -3406,7 +3406,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "en",
     "duration": 76.99004166666667,
     "cues": [
@@ -3496,7 +3496,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "active-recall",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 90.43138321995463,
     "cues": [
@@ -3586,7 +3586,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 94.89954648526076,
     "cues": [
@@ -3670,7 +3670,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 84.91496598639453,
     "cues": [
@@ -3754,7 +3754,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "long-words",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 82.54820861678003,
     "cues": [
@@ -3844,7 +3844,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 93.77505668934238,
     "cues": [
@@ -3934,7 +3934,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 79.86462585034012,
     "cues": [
@@ -4018,7 +4018,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "number-images",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 78.0186394557823,
     "cues": [
@@ -4102,7 +4102,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 96.58467120181405,
     "cues": [
@@ -4192,7 +4192,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 106.49959183673468,
     "cues": [
@@ -4282,7 +4282,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 88.03972789115645,
     "cues": [
@@ -4372,7 +4372,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "original",
+    "coach": "noah",
     "language": "en",
     "duration": 76.88253968253966,
     "cues": [
@@ -4462,7 +4462,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "active-recall",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 96.75791666666667,
     "cues": [
@@ -4565,7 +4565,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "interleaved-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 108.267875,
     "cues": [
@@ -4661,7 +4661,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "keyword-method",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 83.937875,
     "cues": [
@@ -4757,7 +4757,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "long-words",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 93.70916666666666,
     "cues": [
@@ -4860,7 +4860,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "meaningful-groups",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 95.75291666666666,
     "cues": [
@@ -4963,7 +4963,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "method-of-loci",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 82.77541666666667,
     "cues": [
@@ -5059,7 +5059,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "number-images",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 93.10458333333334,
     "cues": [
@@ -5155,7 +5155,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "self-explanation",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 103.40579166666667,
     "cues": [
@@ -5258,7 +5258,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "spaced-practice",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 118.97170833333334,
     "cues": [
@@ -5361,7 +5361,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-meaning",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 107.799125,
     "cues": [
@@ -5464,7 +5464,7 @@ export const courseNarrations:CourseNarration[]=[
   },
   {
     "course": "text-verbatim",
-    "coach": "rafael",
+    "coach": "atta",
     "language": "fr",
     "duration": 86.639,
     "cues": [

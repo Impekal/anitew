@@ -1,23 +1,23 @@
 import { COURSE_IDS, type CourseId } from './progress.ts'
-export const COACH_IDS = ['original', 'lin', 'rafael'] as const
+export const COACH_IDS = ['noah', 'lin', 'atta'] as const
 export type CoachId = typeof COACH_IDS[number]
 export type CoachMode = 'default' | 'global' | 'custom'
 export interface CoachPreferences { mode: CoachMode; global: CoachId; courses: Partial<Record<CourseId, CoachId>> }
 export const COACH_SETTINGS_KEY = 'courses.coaches.v1'
 // Atta is the default; explicit global and per-course choices still take priority.
-export const DEFAULT_COACHES = Object.fromEntries(COURSE_IDS.map(id => [id, 'rafael'])) as Record<CourseId, CoachId>
+export const DEFAULT_COACHES = Object.fromEntries(COURSE_IDS.map(id => [id, 'atta'])) as Record<CourseId, CoachId>
 
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 function coach(value: unknown): CoachId | undefined {
-  if (value === 'elena') return 'original'
-  if (value === 'ama') return 'rafael'
+  if (value === 'elena' || value === 'original') return 'noah'
+  if (value === 'ama' || value === 'rafael') return 'atta'
   return COACH_IDS.find(id => id === value)
 }
 export function coachPreferences(value: unknown): CoachPreferences {
-  const result: CoachPreferences = { mode: 'default', global: 'rafael', courses: {} }
+  const result: CoachPreferences = { mode: 'default', global: 'atta', courses: {} }
   if (!record(value)) return result
   if (value.mode === 'global' || value.mode === 'custom') result.mode = value.mode
-  result.global = coach(value.global) ?? 'rafael'
+  result.global = coach(value.global) ?? 'atta'
   if (record(value.courses)) {
     const aliases: Partial<Record<CourseId, string>> = { 'story-method': 'stories', 'method-of-loci': 'loci', 'active-recall': 'retrieval', 'spaced-practice': 'spaced' }
     for (const id of COURSE_IDS) {

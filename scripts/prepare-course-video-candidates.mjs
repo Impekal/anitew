@@ -15,8 +15,8 @@ for(const name of await readdir(root)){
  const folder=join(root,name,'coach-candidate');let files
  try{files=await readdir(folder)}catch(e){if(e.code==='ENOENT')continue;throw e}
  const t=await json(join(folder,'timeline.json')),p=await json(join(folder,'provenance.json'))
- const n=courseNarration(p.course,p.language,'rafael');assert(n)
- assert.equal(courseVideo(p.course,p.language,'rafael'),undefined)
+ const n=courseNarration(p.course,p.language,'atta');assert(n)
+ assert.equal(courseVideo(p.course,p.language,'atta'),undefined)
  assert.equal(n.sha256,p.audioSHA256)
  const page=await readFile(join(folder,'index.html'),'utf8')
  const filename=/<video[^>]* src="([^"]+)"/.exec(page)?.[1];assert(filename&&files.includes(filename))
@@ -40,7 +40,7 @@ for(const name of await readdir(root)){
   await writeFile(join(dir,before),gated);await writeFile(join(dir,after),full)
   tracks.push({language:locale,beforeExercise:before,withSolution:after})
  }
- const proposedCatalogEntry={course:p.course,coach:'rafael',language:p.language,mime:'video/mp4',src:`/course-media/video/atta-${p.course}-${p.language}-${sha256.slice(0,12)}.mp4`,bytes:bytes.length,sha256,duration:t.duration,cues:t.cues.map(({start,end})=>({start,end})),credits:p.credits,captions:data.captions}
+ const proposedCatalogEntry={course:p.course,coach:'atta',language:p.language,mime:'video/mp4',src:`/course-media/video/atta-${p.course}-${p.language}-${sha256.slice(0,12)}.mp4`,bytes:bytes.length,sha256,duration:t.duration,cues:t.cues.map(({start,end})=>({start,end})),credits:p.credits,captions:data.captions}
  const packet={status:'prepared-for-review',userApproved:false,catalogChanged:false,sourceVideo:relative(dest,join(folder,filename)),proposedCatalogEntry,tracks,captions:data.captions,recallBoundary:gate,remainingIntegrationWork:['Review complete montage','Copy approved media and register catalog entry','Run offline app playback checks']}
  await writeFile(join(dir,'packet.json'),JSON.stringify(packet,null,2)+'\n')
  entries.push({course:p.course,language:p.language,packet:relative(dest,join(dir,'packet.json')),sha256})

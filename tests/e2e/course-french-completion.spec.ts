@@ -10,7 +10,7 @@ for(const [id,title] of [['method-of-loci','Orte als Gedächtnisstützen nutzen'
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption('fr')
   await page.locator('#course-format').selectOption('video')
-  const asset=courseVideo(id,'fr','rafael')!
+  const asset=courseVideo(id,'fr','atta')!
   const video=page.locator('.course-media video:not([data-lesson-intro])')
   await expect(video).toHaveAttribute('src',asset.src)
   await expect(page.locator('.course-coach-presence')).toHaveCount(0)
