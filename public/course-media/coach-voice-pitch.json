@@ -1,0 +1,858 @@
+{
+  "description": "Median fundamental frequency per coach narration, measured by autocorrelation on voiced frames. A number is a measurement, not a judgement of how natural a voice sounds.",
+  "method": {
+    "sampleRate": 16000,
+    "window": 1024,
+    "hop": 256,
+    "range": [
+      60,
+      350
+    ],
+    "rmsGate": 0.015,
+    "voicedGate": 0.35,
+    "decoder": "ffmpeg -ac 1 -ar 16000 -f f32le"
+  },
+  "toleranceSemitones": 2,
+  "measurements": [
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "active-recall",
+      "language": "de",
+      "src": "/course-media/library/atta-active-recall-de-42e68f21072f.m4a",
+      "sha256": "42e68f21072fb239cd92c3ada1863ca5514acf9d8c0239f18ca3322bfb369b07",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3638
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "interleaved-practice",
+      "language": "de",
+      "src": "/course-media/library/atta-interleaved-practice-de-a66b2602747e.m4a",
+      "sha256": "a66b2602747e167999c9e46783d69ee82c72f8063bf3793b049bade02aa72745",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3767
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "keyword-method",
+      "language": "de",
+      "src": "/course-media/library/atta-keyword-method-de-ebff2f1cf0cb.m4a",
+      "sha256": "ebff2f1cf0cb96745bace30bbd7deef75fef8b02a0ee01b0c97d0cb8d94a00af",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 2996
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "long-words",
+      "language": "de",
+      "src": "/course-media/library/atta-long-words-de-9da9ce38ab74.m4a",
+      "sha256": "9da9ce38ab74d2146bbafadc4d0894692c44c02aaccaf79b9a9906a3e08b3b2d",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 2969
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "meaningful-groups",
+      "language": "de",
+      "src": "/course-media/library/atta-meaningful-groups-de-840fee9d9b5d.m4a",
+      "sha256": "840fee9d9b5d6b9dbe599250ca4b1b8a64f3d553c896f920e135272fc7bfa235",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3771
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "method-of-loci",
+      "language": "de",
+      "src": "/course-media/library/atta-method-of-loci-de-df564534b58e.m4a",
+      "sha256": "df564534b58ebafe5dab30d2a1dea62c1c44507cb91b19d6a3f3a5ff1a528cfc",
+      "medianF0Hz": 90.4,
+      "voicedFrames": 3124
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "number-images",
+      "language": "de",
+      "src": "/course-media/library/atta-number-images-de-f8b1ae79c1b1.m4a",
+      "sha256": "f8b1ae79c1b1691ed874aec4659734b6faa7f2b66f31ef0dddba0fb6938dd0a6",
+      "medianF0Hz": 87,
+      "voicedFrames": 3110
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "self-explanation",
+      "language": "de",
+      "src": "/course-media/library/atta-self-explanation-de-b213bacf4acc.m4a",
+      "sha256": "b213bacf4accb648b413cb2411a2d23dc44719bca12c13d87653f7670d9563cc",
+      "medianF0Hz": 90.4,
+      "voicedFrames": 4104
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "spaced-practice",
+      "language": "de",
+      "src": "/course-media/library/atta-spaced-practice-de-0d0191ab4c30.m4a",
+      "sha256": "0d0191ab4c304d7e714e6492a165a7d61123baea3fd9d381f3fa78b8c88d927c",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 4186
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "story-method",
+      "language": "de",
+      "src": "/course-media/library/atta-story-de-74d05d37735a.m4a",
+      "sha256": "74d05d37735aa85c9721a8c05cd36e5d94d2d0578ed41190e186690c91409021",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3267
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "text-meaning",
+      "language": "de",
+      "src": "/course-media/library/atta-text-meaning-de-6288fe833bcd.m4a",
+      "sha256": "6288fe833bcdc0b12cf167819a1bb7cc64156cab7d11034b7496ca1545f142b1",
+      "medianF0Hz": 87.4,
+      "voicedFrames": 3454
+    },
+    {
+      "voice": "atta",
+      "coach": "atta",
+      "course": "text-verbatim",
+      "language": "de",
+      "src": "/course-media/library/atta-text-verbatim-de-6154e31da6ce.m4a",
+      "sha256": "6154e31da6ce7892f5bd10151365d0db6dbfd7a7bbe7cf17867f51caa2ca2d3a",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 2982
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "active-recall",
+      "language": "de",
+      "src": "/course-media/library/lin-active-recall-de-a3afe0988269.m4a",
+      "sha256": "a3afe0988269b390bd584e44fe3e49c351fe6878baf83763bac50c3b3f1bb30e",
+      "medianF0Hz": 95.2,
+      "voicedFrames": 3488
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "interleaved-practice",
+      "language": "de",
+      "src": "/course-media/library/lin-interleaved-practice-de-382dbed3f15c.m4a",
+      "sha256": "382dbed3f15ccc426b6591cfbfe138eae3fe4efbf1a5936da9333e0cec4dd30e",
+      "medianF0Hz": 94.1,
+      "voicedFrames": 3588
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "keyword-method",
+      "language": "de",
+      "src": "/course-media/library/lin-keyword-method-de-c72cc72e50dc.m4a",
+      "sha256": "c72cc72e50dc1b05beb57084d7f369c7ebb01e9ed75a68765cf0770d36e896dd",
+      "medianF0Hz": 94.1,
+      "voicedFrames": 2888
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "long-words",
+      "language": "de",
+      "src": "/course-media/library/lin-long-words-de-c14ecd0b2828.m4a",
+      "sha256": "c14ecd0b28281309c049eb5f5162ee70ae19a410f8001278352df2cf630c3a77",
+      "medianF0Hz": 94.1,
+      "voicedFrames": 2864
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "meaningful-groups",
+      "language": "de",
+      "src": "/course-media/library/lin-meaningful-groups-de-682236911faf.m4a",
+      "sha256": "682236911faf7aa5f2e60c9557fac80c8e0cbf558c3325e29449c0fb07eec5cb",
+      "medianF0Hz": 95.2,
+      "voicedFrames": 3540
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "method-of-loci",
+      "language": "de",
+      "src": "/course-media/library/lin-method-of-loci-de-4221a71f6ff3.m4a",
+      "sha256": "4221a71f6ff350659cb7a3e1c27f77655aa40736bee2166e915876036f3e5462",
+      "medianF0Hz": 94.1,
+      "voicedFrames": 2995
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "number-images",
+      "language": "de",
+      "src": "/course-media/library/lin-number-images-de-0284ec4074b6.m4a",
+      "sha256": "0284ec4074b619d06da67a57578531a545926b67a90f77ce502980227a883269",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 2982
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "self-explanation",
+      "language": "de",
+      "src": "/course-media/library/lin-self-explanation-de-db02b5c93fc7.m4a",
+      "sha256": "db02b5c93fc7865133829805a555ea6a4e420a0f6aa9aca71f2108dee9a1c93d",
+      "medianF0Hz": 96.4,
+      "voicedFrames": 3889
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "spaced-practice",
+      "language": "de",
+      "src": "/course-media/library/lin-spaced-practice-de-d8faeb783870.m4a",
+      "sha256": "d8faeb783870fa97b20776270fb9aefe064350ed6d66076fcaf148798282a11c",
+      "medianF0Hz": 94.7,
+      "voicedFrames": 3937
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "story-method",
+      "language": "de",
+      "src": "/course-media/library/lin-story-de-eaa90981dea4.m4a",
+      "sha256": "eaa90981dea48721fb5faa573031e99c7c229ce29c89772624bff3d0a2994705",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 3072
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-meaning",
+      "language": "de",
+      "src": "/course-media/library/lin-text-meaning-de-265be4f1312c.m4a",
+      "sha256": "265be4f1312cbc18ffc30255e7383c61fe8eb78b03dc7ec839c61275e7511af1",
+      "medianF0Hz": 94.7,
+      "voicedFrames": 3281
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-verbatim",
+      "language": "de",
+      "src": "/course-media/library/lin-text-verbatim-de-a3c20bd63dd7.m4a",
+      "sha256": "a3c20bd63dd70b220ce0a3d87e1b9319851da0a5633f1860309abd0a8df98eb2",
+      "medianF0Hz": 94.7,
+      "voicedFrames": 2879
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "story-method",
+      "language": "en",
+      "src": "/course-media/library/atta-story-en-cdcb90e36055.m4a",
+      "sha256": "cdcb90e36055c25ffcbb4ec1fa077ab615880bd12f2024d524e419ac8d4d7324",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3002
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "story-method",
+      "language": "en",
+      "src": "/course-media/library/noah-story-en-557998b9fa71.m4a",
+      "sha256": "557998b9fa7176b694cad727b3890d8d6717bcd59f3e26508842c9e872af071f",
+      "medianF0Hz": 103.2,
+      "voicedFrames": 2673
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "story-method",
+      "language": "fr",
+      "src": "/course-media/library/atta-story-method-fr-48a63ed3842b.m4a",
+      "sha256": "48a63ed3842b08a99ca48366e13cc1aa507737d881468aa64a62f0d3f071900f",
+      "medianF0Hz": 87,
+      "voicedFrames": 2673
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "active-recall",
+      "language": "en",
+      "src": "/course-media/library/atta-active-recall-en-40e068d14139.m4a",
+      "sha256": "40e068d14139a166b72699303ebdf446598b5c264f980ad963f070323015e616",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 3077
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "interleaved-practice",
+      "language": "en",
+      "src": "/course-media/library/atta-interleaved-practice-en-59cda2e395b3.m4a",
+      "sha256": "59cda2e395b39f1c431a1c8895fee2c7db5e91023baa86ce32c54bc444894d41",
+      "medianF0Hz": 87.4,
+      "voicedFrames": 3210
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "keyword-method",
+      "language": "en",
+      "src": "/course-media/library/atta-keyword-method-en-92226bc3950c.m4a",
+      "sha256": "92226bc3950ca0125267c80bff903ab30594f89e37792dc9e015eba346adc198",
+      "medianF0Hz": 87.9,
+      "voicedFrames": 2941
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "long-words",
+      "language": "en",
+      "src": "/course-media/library/atta-long-words-en-9da6ab5e71fe.m4a",
+      "sha256": "9da6ab5e71fe9233ec57eb54e6627a4958c1aed81229afce5388a3bb67905f1b",
+      "medianF0Hz": 87.4,
+      "voicedFrames": 2850
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "meaningful-groups",
+      "language": "en",
+      "src": "/course-media/library/atta-meaningful-groups-en-7297b86ca75a.m4a",
+      "sha256": "7297b86ca75aa49eab1d867b315614cbc5cc9176679a043111b3fe596fbe99ff",
+      "medianF0Hz": 90.4,
+      "voicedFrames": 3040
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "method-of-loci",
+      "language": "en",
+      "src": "/course-media/library/atta-method-of-loci-en-ffb92e2c77c5.m4a",
+      "sha256": "ffb92e2c77c5fa30f5579452e92d08934f5b15e537103532559eb6815165750f",
+      "medianF0Hz": 88.9,
+      "voicedFrames": 2789
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "number-images",
+      "language": "en",
+      "src": "/course-media/library/atta-number-images-en-8dab2d766116.m4a",
+      "sha256": "8dab2d766116b8a8ee3266fe5d3a8064008127d6cc3568457853fc893b2bec1a",
+      "medianF0Hz": 86,
+      "voicedFrames": 2698
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "self-explanation",
+      "language": "en",
+      "src": "/course-media/library/atta-self-explanation-en-7394e28b3ecb.m4a",
+      "sha256": "7394e28b3ecb26ce6163c892e6ad996701e254f19cc97f066458d51105dbea3f",
+      "medianF0Hz": 87.9,
+      "voicedFrames": 3361
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "spaced-practice",
+      "language": "en",
+      "src": "/course-media/library/atta-spaced-practice-en-9746d25a3ac9.m4a",
+      "sha256": "9746d25a3ac917786a4ff0d9b7bd24eb8c7089696de4a9ee3ddd679d509b1ed8",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 3791
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "text-meaning",
+      "language": "en",
+      "src": "/course-media/library/atta-text-meaning-en-1ac4b24baefd.m4a",
+      "sha256": "1ac4b24baefd031bd3b1879037920fa97fa0e4c750ac151eb6bbdef6e8ca5db8",
+      "medianF0Hz": 87.9,
+      "voicedFrames": 3002
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "text-verbatim",
+      "language": "en",
+      "src": "/course-media/library/atta-text-verbatim-en-c8f7054d2dae.m4a",
+      "sha256": "c8f7054d2dae91b0bf7b19cdc2aaa38672924b4660dad3fa59b5b2b4b0c12501",
+      "medianF0Hz": 87.9,
+      "voicedFrames": 2572
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "active-recall",
+      "language": "en",
+      "src": "/course-media/library/noah-active-recall-en-bcde9144226d.m4a",
+      "sha256": "bcde9144226ddfb4109dc799101c7104aa37f052f562fa001d04b5636f5569e9",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2796
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "interleaved-practice",
+      "language": "en",
+      "src": "/course-media/library/noah-interleaved-practice-en-c7dabb1ec36c.m4a",
+      "sha256": "c7dabb1ec36c0e3280d4e7d0b7797cfbc624b8173e3cc78fd2fe8188f1c287ac",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2835
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "keyword-method",
+      "language": "en",
+      "src": "/course-media/library/noah-keyword-method-en-db1d76286a1e.m4a",
+      "sha256": "db1d76286a1eb89723c38fdfe235ec95ae71bdba04b1438dd483edada630fe98",
+      "medianF0Hz": 101.3,
+      "voicedFrames": 2652
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "long-words",
+      "language": "en",
+      "src": "/course-media/library/noah-long-words-en-1dc187f56f48.m4a",
+      "sha256": "1dc187f56f489d115bddc3bb6a6d15051d69a1ecc9b832fc26ab3309bc592398",
+      "medianF0Hz": 101.3,
+      "voicedFrames": 2579
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "meaningful-groups",
+      "language": "en",
+      "src": "/course-media/library/noah-meaningful-groups-en-1f8ba5a369a1.m4a",
+      "sha256": "1f8ba5a369a1c609848e399362de9e97856897337a71128baa559756f40dfdf5",
+      "medianF0Hz": 102.6,
+      "voicedFrames": 2737
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "method-of-loci",
+      "language": "en",
+      "src": "/course-media/library/noah-method-of-loci-en-0a9b0022651c.m4a",
+      "sha256": "0a9b0022651c25b2bcb581264ee532fe09fec41fe8996a8e473b30b0ee9a0306",
+      "medianF0Hz": 101.3,
+      "voicedFrames": 2533
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "number-images",
+      "language": "en",
+      "src": "/course-media/library/noah-number-images-en-4d160fcbb313.m4a",
+      "sha256": "4d160fcbb31367742ab6bf62b2cc5a17c2257d36c17d689dce3d45f94161e193",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 2454
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "self-explanation",
+      "language": "en",
+      "src": "/course-media/library/noah-self-explanation-en-6f3e59e4024c.m4a",
+      "sha256": "6f3e59e4024c7ea78e85f87ca6ca9be8b83681cc7728b8f7f42313e2eaddd08b",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2950
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "spaced-practice",
+      "language": "en",
+      "src": "/course-media/library/noah-spaced-practice-en-e6e1ef4bf579.m4a",
+      "sha256": "e6e1ef4bf57931154528792acbd82b6dd3eda06bd66119667a0320f859189256",
+      "medianF0Hz": 101.3,
+      "voicedFrames": 3447
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "text-meaning",
+      "language": "en",
+      "src": "/course-media/library/noah-text-meaning-en-815db06251b2.m4a",
+      "sha256": "815db06251b2b8a3537ba60af4ece76afc4ed77405860c5e7875b49ac0e9da4f",
+      "medianF0Hz": 101.3,
+      "voicedFrames": 2683
+    },
+    {
+      "voice": "noah",
+      "coach": "original",
+      "course": "text-verbatim",
+      "language": "en",
+      "src": "/course-media/library/noah-text-verbatim-en-8a2682b857e6.m4a",
+      "sha256": "8a2682b857e6f5c08cb054f106330f8ba230b7828b0c0b163d6cbf7a4e2437e0",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2321
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "active-recall",
+      "language": "fr",
+      "src": "/course-media/library/atta-active-recall-fr-e73eec56fd96.m4a",
+      "sha256": "e73eec56fd967da04cde0755bf6c3f2dee108551d137737ecd517eeddff6c398",
+      "medianF0Hz": 88.9,
+      "voicedFrames": 2853
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "interleaved-practice",
+      "language": "fr",
+      "src": "/course-media/library/atta-interleaved-practice-fr-5c634a9bf6b2.m4a",
+      "sha256": "5c634a9bf6b235f4bda49c422c46d0db6d757da3411c93b9090b97a0c519bc80",
+      "medianF0Hz": 89.4,
+      "voicedFrames": 3519
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "keyword-method",
+      "language": "fr",
+      "src": "/course-media/library/atta-keyword-method-fr-1ed58d9a5500.m4a",
+      "sha256": "1ed58d9a55008216d8da4deb29bc026cf90183539b4a1191316f775c7cfc2227",
+      "medianF0Hz": 86.5,
+      "voicedFrames": 2532
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "long-words",
+      "language": "fr",
+      "src": "/course-media/library/atta-long-words-fr-f27c24821f53.m4a",
+      "sha256": "f27c24821f53f1e96bfffd796a44dd86d857e805ec897985a151756ee80259f3",
+      "medianF0Hz": 86.5,
+      "voicedFrames": 2884
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "meaningful-groups",
+      "language": "fr",
+      "src": "/course-media/library/atta-meaningful-groups-fr-8404b25946f6.m4a",
+      "sha256": "8404b25946f6d6415f6ec7dad5aa5e7df0127f6dec171b547fb675c34b6c8041",
+      "medianF0Hz": 85.1,
+      "voicedFrames": 2589
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "method-of-loci",
+      "language": "fr",
+      "src": "/course-media/library/atta-method-of-loci-fr-5f76f5202f9b.m4a",
+      "sha256": "5f76f5202f9bc3c8fca4d70a7b5f145a2cdcd7f8c2973fbb8956121a54b846a7",
+      "medianF0Hz": 84.2,
+      "voicedFrames": 2724
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "number-images",
+      "language": "fr",
+      "src": "/course-media/library/atta-number-images-fr-b01cec5a71ec.m4a",
+      "sha256": "b01cec5a71eca4af108192400c0139120ee937443b5f82578b53aafe123324d2",
+      "medianF0Hz": 87.9,
+      "voicedFrames": 2866
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "self-explanation",
+      "language": "fr",
+      "src": "/course-media/library/atta-self-explanation-fr-ec325f9c0ad6.m4a",
+      "sha256": "ec325f9c0ad61dc28dd501e3dbcfeb7382fe44d64018fce6853dd1c6bb7ccb1b",
+      "medianF0Hz": 86,
+      "voicedFrames": 3123
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "spaced-practice",
+      "language": "fr",
+      "src": "/course-media/library/atta-spaced-practice-fr-be9f9c798a9f.m4a",
+      "sha256": "be9f9c798a9f58185d90922c195d878ffeea45cb1b9148f82375d2fd5d3965da",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 3843
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "text-meaning",
+      "language": "fr",
+      "src": "/course-media/library/atta-text-meaning-fr-dc0f21357295.m4a",
+      "sha256": "dc0f21357295b40afc2256395b47c00415aa55ca798a36861a4eb74f6a416d2a",
+      "medianF0Hz": 88.4,
+      "voicedFrames": 3201
+    },
+    {
+      "voice": "atta",
+      "coach": "rafael",
+      "course": "text-verbatim",
+      "language": "fr",
+      "src": "/course-media/library/atta-text-verbatim-fr-88efecd7e3f8.m4a",
+      "sha256": "88efecd7e3f881efb42dff4a0baea14d695d53f0c7c7f5ba9dc9df527c504e24",
+      "medianF0Hz": 85.6,
+      "voicedFrames": 2445
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "story-method",
+      "language": "en",
+      "src": "/course-media/library/lin-story-method-en-69ad7b51b243.m4a",
+      "sha256": "69ad7b51b2432d299c1358f09366342c59e32505486fd4816ba23487004b8171",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2892
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "active-recall",
+      "language": "en",
+      "src": "/course-media/library/lin-active-recall-en-554a9b4a17fd.m4a",
+      "sha256": "554a9b4a17fd1700197e41ce0e56651098494a8aa35d2d496d9bd926fb13aa84",
+      "medianF0Hz": 100,
+      "voicedFrames": 2988
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "interleaved-practice",
+      "language": "en",
+      "src": "/course-media/library/lin-interleaved-practice-en-7e1de0edb027.m4a",
+      "sha256": "7e1de0edb02780fa660b3d5f79cb7b28c6de63b3fcd2fdadbd84c4b3792d6033",
+      "medianF0Hz": 98.8,
+      "voicedFrames": 3110
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "keyword-method",
+      "language": "en",
+      "src": "/course-media/library/lin-keyword-method-en-2a77dfa2609c.m4a",
+      "sha256": "2a77dfa2609c39a197a97475f0af20857c60752b204f50338dedffde24920cca",
+      "medianF0Hz": 100,
+      "voicedFrames": 2859
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "long-words",
+      "language": "en",
+      "src": "/course-media/library/lin-long-words-en-b29a91de354e.m4a",
+      "sha256": "b29a91de354e0cb2f3e7c02e28746ed4bf8f24a92fa55a1b624a9702d55133c6",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 2720
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "meaningful-groups",
+      "language": "en",
+      "src": "/course-media/library/lin-meaningful-groups-en-88d951948653.m4a",
+      "sha256": "88d951948653bdb887adca5a08f2797ae4100f0a8ea63763f53f9f2c6688e9ff",
+      "medianF0Hz": 101.9,
+      "voicedFrames": 2980
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "method-of-loci",
+      "language": "en",
+      "src": "/course-media/library/lin-method-of-loci-en-6cf01f4b09fc.m4a",
+      "sha256": "6cf01f4b09fc31899b386ce2018033b89537b3ba6c4a0962b0bb72ae6bbad9e0",
+      "medianF0Hz": 100.6,
+      "voicedFrames": 2662
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "number-images",
+      "language": "en",
+      "src": "/course-media/library/lin-number-images-en-d3c8d1eae084.m4a",
+      "sha256": "d3c8d1eae08490dcd5efbe3d67c0ffb4b283b8b2c4ccd27284a64deb521bdec5",
+      "medianF0Hz": 97.6,
+      "voicedFrames": 2579
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "self-explanation",
+      "language": "en",
+      "src": "/course-media/library/lin-self-explanation-en-66cb885a457a.m4a",
+      "sha256": "66cb885a457ad81c3f1149767fe15956b6591cde9e82f0973cd00c1edc0935b3",
+      "medianF0Hz": 100,
+      "voicedFrames": 3267
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "spaced-practice",
+      "language": "en",
+      "src": "/course-media/library/lin-spaced-practice-en-6dedd16106ad.m4a",
+      "sha256": "6dedd16106ad075aa2ebe219b88e695a3f853eccd6d7af7bcd1f488496267331",
+      "medianF0Hz": 100.6,
+      "voicedFrames": 3671
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-meaning",
+      "language": "en",
+      "src": "/course-media/library/lin-text-meaning-en-6f28a8684ba5.m4a",
+      "sha256": "6f28a8684ba5984f337c09211c419c3941e79c1691d04245a64c552a01c38b3d",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 2888
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-verbatim",
+      "language": "en",
+      "src": "/course-media/library/lin-text-verbatim-en-ca60f82e8c04.m4a",
+      "sha256": "ca60f82e8c04175a033d9852c0f8d3f02df1edb5cfc18306de93e8302ddcfcb5",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 2513
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "story-method",
+      "language": "fr",
+      "src": "/course-media/library/lin-story-method-fr-0265553f6e57.m4a",
+      "sha256": "0265553f6e572169fba5dc5f1fff49c0424bb482bce0400d7605a4f1536b0dd0",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 2960
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "active-recall",
+      "language": "fr",
+      "src": "/course-media/library/lin-active-recall-fr-057cf3da4f11.m4a",
+      "sha256": "057cf3da4f11364523e26c855e68c7c1dbebecdde15df39a0d09dc74b61fd2ce",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 3337
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "interleaved-practice",
+      "language": "fr",
+      "src": "/course-media/library/lin-interleaved-practice-fr-ec628c836179.m4a",
+      "sha256": "ec628c8361793f5305d002b0e3b0c95a4ef6d8fc23f4500d691176cdd44d4d68",
+      "medianF0Hz": 90.9,
+      "voicedFrames": 3672
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "keyword-method",
+      "language": "fr",
+      "src": "/course-media/library/lin-keyword-method-fr-3d5406bca3ef.m4a",
+      "sha256": "3d5406bca3efd52768f8e25e20cb0ae77eb883d91c54850bdb3ce569ef07ccc1",
+      "medianF0Hz": 90.9,
+      "voicedFrames": 2716
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "long-words",
+      "language": "fr",
+      "src": "/course-media/library/lin-long-words-fr-4333d1632092.m4a",
+      "sha256": "4333d1632092e79e0ff1f0e49f2178a3c937523a2da788ef5432fb31ca19873d",
+      "medianF0Hz": 95.8,
+      "voicedFrames": 2758
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "meaningful-groups",
+      "language": "fr",
+      "src": "/course-media/library/lin-meaningful-groups-fr-490a1d285440.m4a",
+      "sha256": "490a1d2854406d5c00566c7c70f2e0a1d64f6a7284ef339be15f82e8e0effd47",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 3016
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "method-of-loci",
+      "language": "fr",
+      "src": "/course-media/library/lin-method-of-loci-fr-f958a4570af4.m4a",
+      "sha256": "f958a4570af48dbc48aa9f2496550ca48f582cbe523f7fe20f081afef95f1f08",
+      "medianF0Hz": 92,
+      "voicedFrames": 3074
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "number-images",
+      "language": "fr",
+      "src": "/course-media/library/lin-number-images-fr-38faeb852356.m4a",
+      "sha256": "38faeb8523568a04a5e79da485da1e1ddcb9f205a36a7884691525d5b9cfc75f",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 3232
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "self-explanation",
+      "language": "fr",
+      "src": "/course-media/library/lin-self-explanation-fr-1969dacfaa28.m4a",
+      "sha256": "1969dacfaa2833e8f00059d13fe4a30848862cb60418cf70a1e844f16fa11b2b",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 3541
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "spaced-practice",
+      "language": "fr",
+      "src": "/course-media/library/lin-spaced-practice-fr-bcbd79b8a6cb.m4a",
+      "sha256": "bcbd79b8a6cb1df13cc0cb7f6e7670c74fba48bd62c8eba0f94b6bd6cc5acad3",
+      "medianF0Hz": 93,
+      "voicedFrames": 4251
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-meaning",
+      "language": "fr",
+      "src": "/course-media/library/lin-text-meaning-fr-da6c2a657e65.m4a",
+      "sha256": "da6c2a657e656d36be6f89b7eb2782827a1af9f7302008598fe9a08dde826417",
+      "medianF0Hz": 95.8,
+      "voicedFrames": 3587
+    },
+    {
+      "voice": "lin",
+      "coach": "lin",
+      "course": "text-verbatim",
+      "language": "fr",
+      "src": "/course-media/library/lin-text-verbatim-fr-95ada954b409.m4a",
+      "sha256": "95ada954b40945213786927671892fbb6638835936dfe478267d3ccd242e5e5e",
+      "medianF0Hz": 91.7,
+      "voicedFrames": 2940
+    }
+  ]
+}
