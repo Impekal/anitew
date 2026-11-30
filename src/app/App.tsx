@@ -112,6 +112,8 @@ import { BrainCarePanel } from './BrainCarePanel.tsx'
  * also im Kaltstart. Die Texte selbst liegen im verzoegerten Chunk (P4).
  */
 import { brainCareHeading } from './brainCareHeading.ts'
+import { HabitsPanel } from './HabitsPanel.tsx'
+import { habitsHeading } from './habitsHeading.ts'
 import { HelpPanel } from './HelpPanel.tsx'
 import { faqHeading, helpHeading, understandLabel } from './helpHeadings.ts'
 import { DailyTipMount } from './DailyTipMount.tsx'
@@ -876,6 +878,18 @@ export function App() {
   }, [daily, dictionary, platform, trainingDays])
 
   /*
+   * Gewohnheits-Erinnerungen (Nutzerwunsch 30.11.2026) nach dem Start einmal
+   * neu planen — verzögert geladen, damit Texte und Kernlogik nicht im
+   * Kaltstart hängen (P4). Der Push-Worker wiederholt sie selbst; das hier
+   * hält das „solange offen“-Gerät und eine verlorene Planung am Laufen.
+   */
+  useEffect(() => {
+    void import('./habitReminders.ts')
+      .then((module) => module.rescheduleHabitReminders(platform, language))
+      .catch(() => undefined)
+  }, [platform, language])
+
+  /*
    * Die Wiedersehen — gerechnet, nicht fortgeschrieben (D-019). Nach jeder
    * Einheit neu gelesen: Was dort passiert ist, steht in den Terminen.
    */
@@ -1287,10 +1301,22 @@ export function App() {
         title: faqHeading(language),
         body: <HelpPanel language={language} view="faq" />,
       },
+      habits: {
+        title: habitsHeading(language),
+        body: (
+          <HabitsPanel
+            platform={platform}
+            today={today}
+            onOpenBrainCare={() => openPage('brainCare')}
+            onOpenLearn={() => openPage('learn')}
+          />
+        ),
+      },
       brainCare: {
         title: brainCareHeading(language),
         body: (
           <BrainCarePanel
+            onOpenHabits={() => openPage('habits')}
             onDemanding={() => {
               /*
                * Der Knopf heißt „Fordernde Einheit starten" — also startet er
@@ -1841,6 +1867,16 @@ export function App() {
               <button type="button" className="drawer-item" onClick={() => openPage('brainCare')}>
                 <MenuIcon kind="brainCare" />
                 <span>{brainCareHeading(language)}</span>
+              </button>
+              {/*
+                Gewohnheiten fürs Gedächtnis (Nutzerwunsch 30.11.2026) direkt
+                darunter und als eigener Punkt, nicht als Reiter: Die Werkzeuge
+                braucht man täglich, die Wissensseite liest man selten. Beide
+                Seiten verlinken sich gegenseitig.
+              */}
+              <button type="button" className="drawer-item" onClick={() => openPage('habits')}>
+                <MenuIcon kind="habits" />
+                <span>{habitsHeading(language)}</span>
               </button>
             </section>
             {/*

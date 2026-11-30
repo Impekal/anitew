@@ -42,6 +42,7 @@ En el almacenamiento del navegador (sobre todo IndexedDB; junto a él localStora
 | Mediciones | Comparación dentro de tu propia serie de mediciones |
 | Tus propios recuerdos, tarjetas y palacio de la memoria | Entrenamiento personal |
 | Ajustes como idioma, sonido y hora de recordatorio | Próximo inicio |
+| Registros opcionales de hábitos (sueño, movimiento, tiempo de pantalla, ejercicio de respiración) | «Tu comparación» en «Hábitos para la memoria» |
 
 Estos contenidos **no** se copian a un servidor de ANITEW para el Web Push.
 
@@ -119,13 +120,14 @@ Push, el navegador crea una **dirección push técnica** para ese dispositivo.
 Para la entrega, ANITEW guarda en el servidor únicamente:
 
 - esa dirección push técnica,
-- el identificador del recordatorio (`daily` o `benchmark`),
+- el identificador del recordatorio (`daily`, `benchmark` o, si activas uno en
+  «Hábitos para la memoria», `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - el momento de vencimiento,
-- en el recordatorio diario, la hora y la zona horaria IANA,
+- en los recordatorios recurrentes (diarios; `habit-social` semanal), la hora, la
+  zona horaria IANA y, en el semanal, el día de la semana,
 - el texto genérico de notificación —también como una nota breve de entrega que
   queda disponible en el servidor tras el disparo hasta que tu dispositivo la
-  recoge, pero como máximo 24 horas **desde el momento de vencimiento** (60
-  minutos en el recordatorio de medición); después se borra en lugar de
+  recoge, pero como máximo 24 horas **desde el momento de vencimiento** (60 minutos en el recordatorio de medición, 3 horas en los recordatorios de hábitos); después se borra en lugar de
   entregarse con retraso. El plazo cuenta desde el vencimiento y no vuelve a
   empezar con un nuevo intento de entrega. Este plazo se aplica con
   independencia de que haya más recordatorios previstos o de que el servicio
@@ -238,7 +240,7 @@ transitoria de la sección 9, a más tardar 30 días después del primer uso con
 nueva versión. Las entradas push del lado del servidor existen hasta que la cita
 se haya entregado y recogido, hasta que finalices el recordatorio o hasta que
 termine la suscripción push —las notas de entrega no recogidas, como máximo 24
-horas (recordatorio de medición: 60 minutos)—. Los registros técnicos de
+horas (recordatorio de medición: 60 minutos; recordatorios de hábitos: 3 horas)—. Los registros técnicos de
 infraestructura y los datos en proveedores externos están sujetos además a sus
 reglas de conservación legales y contractuales.
 

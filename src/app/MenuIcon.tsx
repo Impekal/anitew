@@ -20,6 +20,7 @@ export type MenuIconKind =
   | 'courses'
   | 'science'
   | 'brainCare'
+  | 'habits'
   | 'help'
   | 'faq'
   | 'install'
@@ -100,6 +101,18 @@ function Glyph({ kind }: { kind: MenuIconKind }) {
         <>
           <path d="M15.6 20.6v-2.4c2.2-1 3.7-3.3 3.7-5.9 0-3.9-3.2-7-7.1-7-3.4 0-6.2 2.3-6.9 5.4l-1.6 3.2a.8.8 0 0 0 .7 1.2h1.4v2.2c0 1.3 1 2.3 2.3 2.3h1.6v1z" />
           <circle cx="13.4" cy="11.6" r="1.6" />
+        </>
+      )
+    case 'habits':
+      /*
+        Ein Kreis, der sich schließt, mit einem Häkchen-freien Punkt darin:
+        eine Wiederkehr, kein Abhaken. Gewohnheiten ohne Serien (D-015).
+      */
+      return (
+        <>
+          <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+          <path d="M19.6 4.6v3.6H16" />
+          <circle cx="12" cy="12" r="1.9" />
         </>
       )
     case 'install':

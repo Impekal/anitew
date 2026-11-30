@@ -39,6 +39,7 @@ Im Browserspeicher (vor allem IndexedDB; daneben localStorage/sessionStorage fü
 | Messungen | Vergleich deiner eigenen Messreihe |
 | Eigene Erinnerungen, Karten und Gedächtnispalast | Persönliches Training |
 | Einstellungen wie Sprache, Ton und Erinnerungszeit | Nächster Start |
+| Freiwillige Gewohnheits-Einträge (Schlaf, Bewegung, Bildschirmzeit, Atemübung) | „Dein Vergleich“ unter „Gewohnheiten fürs Gedächtnis“ |
 
 Diese Inhalte werden **nicht** für Web Push auf einen ANITEW-Server kopiert.
 
@@ -117,13 +118,14 @@ Push unterstützt, erzeugt der Browser eine **technische Push-Adresse** für
 dieses Gerät. Für die Zustellung speichert ANITEW serverseitig nur:
 
 - diese technische Push-Adresse,
-- die Kennung der Erinnerung (`daily` oder `benchmark`),
+- die Kennung der Erinnerung (`daily`, `benchmark` oder, wenn du unter „Gewohnheiten fürs Gedächtnis“
+  eine einschaltest, `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - den fälligen Zeitpunkt,
-- bei der täglichen Erinnerung Uhrzeit und IANA-Zeitzone,
+- bei wiederkehrenden Erinnerungen (täglich; `habit-social` wöchentlich) Uhrzeit,
+  IANA-Zeitzone und bei der wöchentlichen den Wochentag,
 - den generischen Benachrichtigungstext — auch als kurze Zustell-Notiz, die
   nach dem Auslösen beim Server bereitliegt, bis dein Gerät sie abholt,
-  längstens aber 24 Stunden **ab dem fälligen Zeitpunkt** (bei der
-  Messerinnerung 60 Minuten); danach wird sie gelöscht statt verspätet
+  längstens aber 24 Stunden **ab dem fälligen Zeitpunkt** (bei der Messerinnerung 60 Minuten, bei Gewohnheits-Erinnerungen 3 Stunden); danach wird sie gelöscht statt verspätet
   zugestellt. Die Frist zählt ab der Fälligkeit und beginnt durch einen
   erneuten Zustellversuch nicht neu. Diese Frist gilt unabhängig davon,
   ob noch spätere Erinnerungen geplant sind oder ob der Pushdienst gerade
@@ -257,7 +259,7 @@ laufen nach der Übergangsregel in Abschnitt 9 spätestens 30 Tage nach der
 ersten Nutzung mit der neuen Fassung ab. Serverseitige Push-Einträge bestehen,
 bis der Termin zugestellt und abgeholt ist, du die Erinnerung beendest oder das
 Push-Abonnement endet — nicht abgeholte Zustell-Notizen längstens 24 Stunden
-(Messerinnerung: 60 Minuten). Technische Infrastrukturprotokolle und Daten bei
+(Messerinnerung: 60 Minuten, Gewohnheits-Erinnerungen: 3 Stunden). Technische Infrastrukturprotokolle und Daten bei
 externen Anbietern unterliegen zusätzlich deren gesetzlichen und vertraglichen
 Aufbewahrungsregeln.
 

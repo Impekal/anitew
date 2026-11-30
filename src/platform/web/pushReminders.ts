@@ -63,12 +63,21 @@ export async function ensureWebPushSubscription(): Promise<PushSubscription> {
   })
 }
 
-function recurrenceOf(reminder: Reminder): { localTime: string; timeZone: string } | undefined {
-  if (reminder.id !== 'daily') return undefined
+/*
+ * Wiederkehrend sind die Tageserinnerung und die Gewohnheits-Erinnerungen
+ * (30.11.2026); `habit-social` wöchentlich, am Wochentag ihres Termins. Die
+ * Messerinnerung bleibt einmalig.
+ */
+function recurrenceOf(
+  reminder: Reminder,
+): { localTime: string; timeZone: string; weekday?: number } | undefined {
+  if (reminder.id !== 'daily' && !reminder.id.startsWith('habit-')) return undefined
   const date = new Date(reminder.at)
   const localTime = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-  return { localTime, timeZone }
+  return reminder.id === 'habit-social'
+    ? { localTime, timeZone, weekday: date.getDay() }
+    : { localTime, timeZone }
 }
 
 export async function scheduleWebPush(reminder: Reminder): Promise<void> {

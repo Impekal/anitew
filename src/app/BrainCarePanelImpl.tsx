@@ -12,6 +12,7 @@ import { brainCareCopyFor } from '../i18n/brainCareCopy.ts'
 import { scienceCopyFor } from '../i18n/scienceCopy.ts'
 
 import { Emphasis } from './Emphasis.tsx'
+import { habitsHeading } from './habitsHeading.ts'
 
 /**
  * Geistig aktiv bleiben (Gerätewunsch 31.08.).
@@ -28,9 +29,12 @@ import { Emphasis } from './Emphasis.tsx'
  */
 export function BrainCarePanelImpl({
   onDemanding,
+  onOpenHabits,
 }: {
   /** Startet eine lange Einheit und schliesst die Seite. */
   onDemanding?: () => void
+  /** Öffnet „Gewohnheiten fürs Gedächtnis“ — das Tun zu diesem Wissen. */
+  onOpenHabits?: () => void
 }) {
   /*
    * Die Standes-Wörter („Gut belegt“, „Belegt, aber nur dafür“ …) kommen aus
@@ -62,6 +66,12 @@ export function BrainCarePanelImpl({
           </button>
           <p className="hint">{t.demandingNote}</p>
         </section>
+      )}
+
+      {onOpenHabits !== undefined && (
+        <button type="button" className="quiet habits-link" onClick={onOpenHabits}>
+          {habitsHeading(document.documentElement.lang)}
+        </button>
       )}
 
       {STANDING_ORDER.map((standing) => {

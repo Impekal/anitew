@@ -41,6 +41,7 @@ Browser storage (mainly IndexedDB; alongside it localStorage/sessionStorage for 
 | Measurements | Comparison within your own series of measurements |
 | Your own memories, cards and memory palace | Personal training |
 | Settings such as language, sound and reminder time | Next start |
+| Optional habit entries (sleep, exercise, screen time, breathing exercise) | “Your comparison” under “Habits for memory” |
 
 These contents are **not** copied to an ANITEW server for Web Push.
 
@@ -115,12 +116,14 @@ the browser creates a **technical push address** for this device. For delivery,
 ANITEW stores on the server only:
 
 - this technical push address,
-- the identifier of the reminder (`daily` or `benchmark`),
+- the identifier of the reminder (`daily`, `benchmark` or, if you turn one on under
+  “Habits for memory”, `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - the due time,
-- for the daily reminder the time of day and the IANA time zone,
+- for recurring reminders (daily; `habit-social` weekly) the time of day, the
+  IANA time zone and, for the weekly one, the day of the week,
 - the generic notification text — also as a short delivery note that waits at
   the server after triggering until your device picks it up, but at most
-  24 hours **from the due time** (60 minutes for the measurement reminder);
+  24 hours **from the due time** (60 minutes for the measurement reminder, 3 hours for habit reminders);
   after that it is deleted instead of delivered late. The period counts from
   the due time and does not restart with another delivery attempt. This period
   applies regardless of whether later reminders are still scheduled or whether
@@ -225,8 +228,7 @@ is retried at the next online start. Sessions from before the 180-day rule
 expire, under the transitional rule in section 9, at the latest 30 days after
 first use with the new version. Server-side push entries exist until the
 appointment has been delivered and picked up, you end the reminder or the push
-subscription ends — unfetched delivery notes for at most 24 hours (measurement
-reminder: 60 minutes). Technical infrastructure logs and data at external
+subscription ends — unfetched delivery notes for at most 24 hours (measurement reminder: 60 minutes, habit reminders: 3 hours). Technical infrastructure logs and data at external
 providers are additionally subject to their statutory and contractual retention
 rules.
 

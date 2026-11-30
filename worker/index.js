@@ -88,6 +88,33 @@ const SCHEDULE_HORIZON_MS = 60 * 86_400_000
  * veraltet zugestellt — und PRIVACY kann eine echte Höchstfrist nennen.
  */
 const PENDING_TTL_MS = { daily: 24 * 3_600_000, benchmark: 60 * 60_000 }
+/*
+ * Gewohnheits-Erinnerungen (30.11.2026): täglich wiederkehrend, `habit-social`
+ * wöchentlich. Eine Gewohnheits-Notiz, die drei Stunden nicht abgeholt wurde,
+ * ist veraltet („Zeit zum Runterfahren“ am nächsten Morgen) und verfällt.
+ */
+const HABIT_REMINDER_IDS = [
+  'habit-evening',
+  'habit-winddown',
+  'habit-move',
+  'habit-breathe',
+  'habit-screen',
+  'habit-social',
+]
+const HABIT_PENDING_TTL_MS = 3 * 3_600_000
+const WEEKLY_REMINDER_IDS = ['habit-social']
+
+function knownReminderId(id) {
+  return id === 'daily' || id === 'benchmark' || HABIT_REMINDER_IDS.includes(id)
+}
+
+function recurringReminderId(id) {
+  return id === 'daily' || HABIT_REMINDER_IDS.includes(id)
+}
+
+function pendingTtl(id) {
+  return PENDING_TTL_MS[id] ?? (HABIT_REMINDER_IDS.includes(id) ? HABIT_PENDING_TTL_MS : 3_600_000)
+}
 const PENDING_MAX = 8
 
 /**
@@ -412,14 +439,18 @@ function validEndpoint(value) {
 }
 
 function validReminder(value) {
-  if (!value || (value.id !== 'daily' && value.id !== 'benchmark')) return false
+  if (!value || !knownReminderId(value.id)) return false
   if (!Number.isFinite(value.at) || value.at <= 0) return false
   if (value.at > Date.now() + SCHEDULE_HORIZON_MS) return false
   if (typeof value.title !== 'string' || value.title.length < 1 || value.title.length > 100) return false
   if (typeof value.body !== 'string' || value.body.length > 300) return false
-  if (value.recurrence === undefined) return value.id !== 'daily'
-  if (value.id !== 'daily') return false
+  if (value.recurrence === undefined) return !recurringReminderId(value.id)
+  if (!recurringReminderId(value.id)) return false
   if (!/^([01]\d|2[0-3]):[0-5]\d$/u.test(value.recurrence.localTime ?? '')) return false
+  const weekly = WEEKLY_REMINDER_IDS.includes(value.id)
+  const weekday = value.recurrence.weekday
+  if (weekly !== (weekday !== undefined)) return false
+  if (weekly && !(Number.isInteger(weekday) && weekday >= 0 && weekday <= 6)) return false
   if (typeof value.recurrence.timeZone !== 'string' || value.recurrence.timeZone.length > 100) return false
   try {
     new Intl.DateTimeFormat('en-US', { timeZone: value.recurrence.timeZone }).format(0)
@@ -451,6 +482,9 @@ function normalizeReminder(reminder) {
       localTime: reminder.recurrence.localTime,
       timeZone: reminder.recurrence.timeZone,
     }
+    if (reminder.recurrence.weekday !== undefined) {
+      normalized.recurrence.weekday = reminder.recurrence.weekday
+    }
   }
   return normalized
 }
@@ -477,7 +511,7 @@ async function relayPush(request, env, action) {
     return json({ error: 'invalid_reminder' }, 400)
   }
   if (action === 'schedule' && !pushConfigured(env)) return json({ error: 'push_not_configured' }, 503)
-  if (action === 'cancel' && body?.id !== 'daily' && body?.id !== 'benchmark') {
+  if (action === 'cancel' && !knownReminderId(body?.id)) {
     return json({ error: 'invalid_reminder_id' }, 400)
   }
 
@@ -601,12 +635,14 @@ function firstInstantAfterGap(wanted, timeZone) {
   return undefined
 }
 
-function nextLocalOccurrence(localTime, timeZone, after) {
+function nextLocalOccurrence(localTime, timeZone, after, weekday) {
   const [hour, minute] = localTime.split(':').map(Number)
   const here = zonedParts(after, timeZone)
   const base = Date.UTC(here.year, here.month - 1, here.day)
-  for (let add = 0; add < 4; add++) {
+  // Wöchentlich braucht bis zu acht Kalendertage Suchraum, täglich vier.
+  for (let add = 0; add < (weekday === undefined ? 4 : 10); add++) {
     const date = new Date(base + add * 86_400_000)
+    if (weekday !== undefined && date.getUTCDay() !== weekday) continue
     const wanted = {
       year: date.getUTCFullYear(),
       month: date.getUTCMonth() + 1,
@@ -691,9 +727,14 @@ export class PushReminder {
     const attempts = { ...(value.attempts ?? {}) }
     delete attempts[due.id]
     value.attempts = attempts
-    if (due.id === 'daily' && due.recurrence) {
-      due.at = nextLocalOccurrence(due.recurrence.localTime, due.recurrence.timeZone, now + 1_000)
-      value.reminders.daily = due
+    if (recurringReminderId(due.id) && due.recurrence) {
+      due.at = nextLocalOccurrence(
+        due.recurrence.localTime,
+        due.recurrence.timeZone,
+        now + 1_000,
+        due.recurrence.weekday,
+      )
+      value.reminders[due.id] = due
     } else {
       delete value.reminders[due.id]
     }
@@ -808,7 +849,7 @@ export class PushReminder {
      * schon da; er bleibt über alle Wiederholungen hinweg gleich.
      */
     const deliveryId = `${due.id}:${due.at}`
-    const expiresAt = due.at + (PENDING_TTL_MS[due.id] ?? 3_600_000)
+    const expiresAt = due.at + pendingTtl(due.id)
 
     if (expiresAt <= now) {
       /*

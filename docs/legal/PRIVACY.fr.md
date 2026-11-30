@@ -42,6 +42,7 @@ La mémoire du navigateur (surtout IndexedDB ; à côté, localStorage/sessionSt
 | Mesures | Comparaison au sein de ta propre série de mesures |
 | Tes propres souvenirs, cartes et palais de mémoire | Entraînement personnel |
 | Réglages comme la langue, le son et l'heure de rappel | Prochain démarrage |
+| Saisies facultatives d'habitudes (sommeil, mouvement, temps d'écran, exercice de respiration) | « Ta comparaison » sous « Habitudes pour la mémoire » |
 
 Ces contenus ne sont **pas** copiés vers un serveur ANITEW pour le Web Push.
 
@@ -119,13 +120,15 @@ prend en charge le Web Push, le navigateur crée une **adresse push technique**
 pour cet appareil. Pour la distribution, ANITEW n'enregistre côté serveur que :
 
 - cette adresse push technique,
-- l'identifiant du rappel (`daily` ou `benchmark`),
+- l'identifiant du rappel (`daily`, `benchmark` ou, si tu en actives un sous
+  « Habitudes pour la mémoire », `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - l'échéance,
-- pour le rappel quotidien, l'heure et le fuseau horaire IANA,
+- pour les rappels récurrents (quotidiens ; `habit-social` hebdomadaire),
+  l'heure, le fuseau horaire IANA et, pour le rappel hebdomadaire, le jour de la semaine,
 - le texte générique de notification — également sous forme d'une courte note de
   distribution qui attend chez le serveur après le déclenchement jusqu'à ce que
   ton appareil la récupère, mais au maximum 24 heures **à compter de
-  l'échéance** (60 minutes pour le rappel de mesure) ; ensuite elle est
+  l'échéance** (60 minutes pour le rappel de mesure, 3 heures pour les rappels d'habitudes) ; ensuite elle est
   supprimée au lieu d'être distribuée en retard. Le délai court à partir de
   l'échéance et ne repart pas avec une nouvelle tentative de distribution. Ce
   délai s'applique que d'autres rappels soient encore prévus ou non, et que le
@@ -239,7 +242,7 @@ transitoire de la section 9, au plus tard 30 jours après la première utilisati
 avec la nouvelle version. Les entrées push côté serveur existent jusqu'à ce que
 l'échéance soit distribuée et récupérée, que tu mettes fin au rappel ou que
 l'abonnement push prenne fin — les notes de distribution non récupérées au
-maximum 24 heures (rappel de mesure : 60 minutes). Les journaux techniques
+maximum 24 heures (rappel de mesure : 60 minutes, rappels d'habitudes : 3 heures). Les journaux techniques
 d'infrastructure et les données chez des fournisseurs externes relèvent en outre
 de leurs règles de conservation légales et contractuelles.
 

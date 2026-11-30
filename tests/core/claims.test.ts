@@ -44,6 +44,8 @@ const SURFACES = [
    * Auslagern ein Weg an der Regel vorbei.
    */
   'src/i18n/brainCareCopy.ts',
+  // Dasselbe für „Gewohnheiten fürs Gedächtnis“ (30.11.2026).
+  'src/i18n/habitsCopy.ts',
 ]
 
 /**

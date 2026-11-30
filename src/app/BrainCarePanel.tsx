@@ -13,12 +13,14 @@ const BrainCarePanelImpl = lazy(async () => {
 
 export function BrainCarePanel({
   onDemanding,
+  onOpenHabits,
 }: {
   onDemanding?: () => void
+  onOpenHabits?: () => void
 }) {
   return (
     <Suspense fallback={null}>
-      <BrainCarePanelImpl onDemanding={onDemanding} />
+      <BrainCarePanelImpl onDemanding={onDemanding} onOpenHabits={onOpenHabits} />
     </Suspense>
   )
 }

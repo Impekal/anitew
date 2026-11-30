@@ -42,6 +42,7 @@ Nella memoria del browser (soprattutto IndexedDB; accanto a essa localStorage/se
 | Misurazioni | Confronto all'interno della tua serie di misurazioni |
 | I tuoi ricordi, le tue carte e il tuo palazzo della memoria | Allenamento personale |
 | Impostazioni come lingua, suono e ora del promemoria | Prossimo avvio |
+| Annotazioni facoltative sulle abitudini (sonno, movimento, tempo davanti allo schermo, esercizio di respirazione) | «Il tuo confronto» in «Abitudini per la memoria» |
 
 Questi contenuti **non** vengono copiati su un server ANITEW per il Web Push.
 
@@ -119,13 +120,14 @@ Push, il browser crea un **indirizzo push tecnico** per questo dispositivo. Per
 la consegna, ANITEW salva sul server soltanto:
 
 - questo indirizzo push tecnico,
-- l'identificativo del promemoria (`daily` o `benchmark`),
+- l'identificativo del promemoria (`daily`, `benchmark` o, se ne attivi uno in
+  «Abitudini per la memoria», `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - il momento di scadenza,
-- per il promemoria quotidiano l'ora e il fuso orario IANA,
+- per i promemoria ricorrenti (quotidiani; `habit-social` settimanale) l'ora, il
+  fuso orario IANA e, per quello settimanale, il giorno della settimana,
 - il testo generico della notifica — anche come breve nota di consegna che dopo
   l'attivazione resta disponibile presso il server finché il tuo dispositivo non
-  la ritira, ma al massimo 24 ore **a partire dalla scadenza** (60 minuti per il
-  promemoria di misurazione); dopo viene cancellata anziché consegnata in
+  la ritira, ma al massimo 24 ore **a partire dalla scadenza** (60 minuti per il promemoria di misurazione, 3 ore per i promemoria delle abitudini); dopo viene cancellata anziché consegnata in
   ritardo. Il termine decorre dalla scadenza e non riparte con un nuovo
   tentativo di consegna. Questo termine vale indipendentemente dal fatto che
   siano previsti altri promemoria o che il servizio push sia al momento
@@ -236,8 +238,7 @@ precedenti alla regola dei 180 giorni scadono, secondo la regola transitoria
 della sezione 9, al più tardi 30 giorni dopo il primo uso con la nuova versione.
 Le voci push lato server esistono finché l'appuntamento non è consegnato e
 ritirato, finché non termini il promemoria o finché non finisce l'abbonamento
-push — le note di consegna non ritirate al massimo 24 ore (promemoria di
-misurazione: 60 minuti). I registri tecnici di infrastruttura e i dati presso
+push — le note di consegna non ritirate al massimo 24 ore (promemoria di misurazione: 60 minuti, promemoria delle abitudini: 3 ore). I registri tecnici di infrastruttura e i dati presso
 fornitori esterni sottostanno inoltre alle loro regole di conservazione legali e
 contrattuali.
 

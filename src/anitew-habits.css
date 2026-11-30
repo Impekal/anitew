@@ -1,0 +1,217 @@
+/* Gewohnheiten fürs Gedächtnis (Nutzerwunsch 30.11.2026).
+   Baut auf `.science` und `.standing-*` auf: dieselbe Randfarbe je Belegstand
+   wie auf „Was belegt ist“ und „Geistig aktiv bleiben“, damit die Skala
+   überall gleich aussieht. Eigene Regeln nur für die Werkzeuge. */
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-left: 2px solid var(--line);
+  padding-left: 0.9rem;
+}
+
+.habit-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.habit-card > p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.habit-card > p.habit-standing {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.habit-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--line);
+}
+
+.habit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.habit-row > .hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.habit-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.habit-inline input,
+.habit-inline select {
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.habit-inline input[type='number'] {
+  width: 4.2em;
+}
+
+.habit-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.habit-choices .quiet[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.habit-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.habit-switch input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+}
+
+.habit-reminder > .hint {
+  margin: 0.3rem 0 0;
+}
+
+.habit-steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.habit-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.habit-screen > .hint {
+  margin: 0;
+}
+
+/* Atem-Timer: ein Kreis, der sich in 4 s weitet und in 6 s zusammenzieht.
+   Wer weniger Bewegung wünscht, bekommt nur den Wortwechsel „ein/aus“. */
+.habit-breath {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.habit-breath .hint {
+  margin: 0;
+}
+
+.habit-circle {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: radial-gradient(circle, var(--accent-soft), transparent 72%);
+  transform: scale(0.72);
+  transition: transform 4s ease-in-out;
+}
+
+.habit-circle-inhale {
+  transform: scale(1);
+}
+
+.habit-circle-exhale {
+  transition-duration: 6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-circle {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Dein Vergleich */
+.habit-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.3rem 0;
+}
+
+.habit-bar {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.habit-bar-track {
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.habit-bar-track i {
+  display: block;
+  height: 100%;
+  background: var(--calm);
+}
+
+.habit-bar-no .habit-bar-track i {
+  background: var(--accent);
+}
+
+.habit-compare .hint {
+  margin: 0;
+}
+
+.habits-link {
+  align-self: flex-start;
+}

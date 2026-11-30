@@ -42,6 +42,7 @@ No armazenamento do navegador (sobretudo IndexedDB; a par dele localStorage/sess
 | Medições | Comparação dentro da tua própria série de medições |
 | As tuas memórias, cartões e palácio da memória | Treino pessoal |
 | Definições como idioma, som e hora do lembrete | Próximo arranque |
+| Registos opcionais de hábitos (sono, movimento, tempo de ecrã, exercício de respiração) | «A tua comparação» em «Hábitos para a memória» |
 
 Estes conteúdos **não** são copiados para um servidor da ANITEW para o Web Push.
 
@@ -119,13 +120,14 @@ Push, o navegador cria um **endereço push técnico** para este aparelho. Para a
 entrega, a ANITEW guarda no servidor apenas:
 
 - este endereço push técnico,
-- o identificador do lembrete (`daily` ou `benchmark`),
+- o identificador do lembrete (`daily`, `benchmark` ou, se ativares um em
+  «Hábitos para a memória», `habit-evening`, `habit-winddown`, `habit-move`, `habit-breathe`, `habit-screen`, `habit-social`),
 - o momento de vencimento,
-- no lembrete diário, a hora e o fuso horário IANA,
+- nos lembretes recorrentes (diários; `habit-social` semanal), a hora, o fuso
+  horário IANA e, no semanal, o dia da semana,
 - o texto genérico da notificação — também como uma nota curta de entrega que,
   após o disparo, fica disponível no servidor até o teu aparelho a ir buscar, mas
-  no máximo 24 horas **a contar do vencimento** (60 minutos no lembrete de
-  medição); depois é apagada em vez de entregue com atraso. O prazo conta a
+  no máximo 24 horas **a contar do vencimento** (60 minutos no lembrete de medição, 3 horas nos lembretes de hábitos); depois é apagada em vez de entregue com atraso. O prazo conta a
   partir do vencimento e não recomeça com uma nova tentativa de entrega. Este
   prazo aplica-se independentemente de estarem previstos outros lembretes ou de
   o serviço push estar de momento inacessível. Se não restar nem uma marcação
@@ -235,7 +237,7 @@ volta a ser tentado no arranque online seguinte. As sessões anteriores à regra
 após a primeira utilização com a nova versão. As entradas push do lado do servidor
 existem até a marcação ser entregue e recolhida, até terminares o lembrete ou até
 terminar a subscrição push — as notas de entrega não recolhidas, no máximo 24
-horas (lembrete de medição: 60 minutos). Os registos técnicos de infraestrutura e
+horas (lembrete de medição: 60 minutos, lembretes de hábitos: 3 horas). Os registos técnicos de infraestrutura e
 os dados junto de fornecedores externos estão além disso sujeitos às regras de
 conservação legais e contratuais destes.
 

@@ -698,6 +698,62 @@ describe('das PushReminder-Durable-Object', () => {
     expect(empty.status).toBe(404)
   })
 
+  it('nimmt Gewohnheits-Erinnerungen nur wiederkehrend und mit bekannter Kennung an (30.11.2026)', async () => {
+    const harness = durableHarness()
+    const target = new PushReminder(harness.state, env)
+    const at = Date.now() + 60 * 60 * 1000
+    const recurrence = { localTime: '12:30', timeZone: 'Europe/Berlin' }
+    const schedule = (reminder: unknown) => call(target, '/schedule', { endpoint: ENDPOINT, reminder })
+
+    expect((await schedule({ id: 'habit-move', at, title: 'T', body: 'B', recurrence })).status).toBe(200)
+    // Ohne Wiederkehr, mit fremder Kennung oder mit Wochentag am Tagestermin: abgewiesen.
+    expect((await schedule({ id: 'habit-move', at, title: 'T', body: 'B' })).status).toBe(400)
+    expect((await schedule({ id: 'habit-x', at, title: 'T', body: 'B', recurrence })).status).toBe(400)
+    expect(
+      (await schedule({ id: 'habit-move', at, title: 'T', body: 'B', recurrence: { ...recurrence, weekday: 2 } })).status,
+    ).toBe(400)
+    // Die Wochen-Erinnerung braucht genau einen gültigen Wochentag.
+    expect((await schedule({ id: 'habit-social', at, title: 'T', body: 'B', recurrence })).status).toBe(400)
+    expect(
+      (await schedule({ id: 'habit-social', at, title: 'T', body: 'B', recurrence: { ...recurrence, weekday: 9 } })).status,
+    ).toBe(400)
+
+    // Ausschalten löscht sie, statt sie weiterzurollen.
+    await call(target, '/cancel', { endpoint: ENDPOINT, id: 'habit-move' })
+    expect(harness.stored()).toBeUndefined()
+  })
+
+  it('rollt die Wochen-Erinnerung auf denselben Wochentag eine Woche später', async () => {
+    const harness = durableHarness()
+    const target = new PushReminder(harness.state, env)
+    await call(target, '/schedule', {
+      endpoint: ENDPOINT,
+      reminder: {
+        id: 'habit-social',
+        at: Date.now() - 1000,
+        title: 'Wen könntest du anrufen?',
+        body: 'B',
+        recurrence: { localTime: '17:00', timeZone: 'Europe/Berlin', weekday: 0 },
+      },
+    })
+    globalThis.fetch = (async () => new Response('', { status: 201 })) as typeof fetch
+
+    await target.alarm()
+
+    const stored = harness.stored() as StoredState
+    const next = stored.reminders['habit-social']?.at as number
+    expect(next).toBeGreaterThan(Date.now())
+    expect(next - Date.now()).toBeLessThanOrEqual(8 * 86_400_000)
+    const local = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Europe/Berlin',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).format(next)
+    expect(local).toBe('Sun 17:00')
+  })
+
   it('räumt sich selbst auf, wenn der Pushdienst die Adresse für tot erklärt (410)', async () => {
     const harness = durableHarness()
     const target = new PushReminder(harness.state, env)
