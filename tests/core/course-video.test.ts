@@ -5,8 +5,9 @@ import {courseVideos,courseVideo} from '../../src/i18n/courseVideos.ts'
 import {courseNarration} from '../../src/i18n/courseNarrations.ts'
 import {videoCaptions} from '../../src/core/courses/captions.ts'
 import {storyMedia} from '../../src/i18n/storyMedia.ts'
+import {libraryCaptions} from '../../src/i18n/courseCaptions.ts'
 it('retains the complete Atta English video alongside approved French illustrations',()=>{
- expect(courseVideos).toHaveLength(36)
+ expect(courseVideos).toHaveLength(120) // 3 story-method videos + 117 lesson videos (88 on 2026-11-26, Lin fr 11 on 2026-11-27, 2 new courses × 9 on 2026-11-30)
  const video=courseVideo('story-method','en','atta')!
  expect(video).toBeDefined()
  expect(video.src).toMatch(/^\/course-media\/video\/atta-story-en-[a-f0-9]+\.mp4$/)
@@ -35,39 +36,34 @@ it('uses the edited timeline for all 21 captions and keeps answers after the exe
  }
 })
 
-it('bundles eleven French visual courses for every coach with complete subtitles and a safe practice boundary',()=>{
- const videos=courseVideos.filter(v=>v.presentation==='illustrated'&&v.language==='fr'&&v.course!=='story-method')
- expect(videos).toHaveLength(11)
- for(const v of videos){
-  const bytes=readFileSync(`public${v.src}`)
-  expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
-  expect(bytes.length).toBe(v.bytes)
-  expect(v.src).toMatch(/^\/course-media\/video\/.*\.mp4$/)
-  for(const coach of ['noah','lin','atta',null] as const)expect(courseVideo(v.course,'fr',coach)).toBe(v)
-  const n=courseNarration(v.course,'fr','atta')!
-  expect(v.cues).toHaveLength(n.cues.length)
-  expect(Object.keys(v.captions!)).toHaveLength(11)
-  for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(v.cues.length)
-  expect(v.recallBoundary).toBeGreaterThan(v.cues.at(-2)!.start)
-  expect(v.recallBoundary).toBeLessThan(v.cues.at(-1)!.start)
-  expect(v.credits.some(c=>c.name.includes('MultiTalk'))).toBe(false)
+// Since 2026-11-26 every method course has its own lesson video per coach (presentation
+// 'lehrvideo'): the chosen coach greets on camera, then the content is animated. Since 2026-11-27
+// Lin has an own French voice, so every course/language/coach combination has its own video.
+const KURSE=['active-recall','interleaved-practice','keyword-method','long-words','major-digits','meaningful-groups','method-of-loci','names-faces','number-images','self-explanation','spaced-practice','text-meaning','text-verbatim'] as const
+it('ships one lesson video per course, language and coach – each built from that coach’s own narration',()=>{
+ const videos=courseVideos.filter(v=>v.presentation==='lehrvideo')
+ expect(videos).toHaveLength(117)
+ for(const course of KURSE)for(const language of ['de','en','fr'] as const)for(const coach of ['atta','lin','noah'] as const){
+  const v=courseVideo(course,language,coach)
+  expect(v,`${course}/${language}/${coach}`).toBeDefined()
+  expect([v!.coach,v!.presentation]).toEqual([coach,'lehrvideo'])
+  const n=courseNarration(course,language,coach)!
+  expect(v!.narrationSHA256).toBe(n.sha256)
+  const bytes=readFileSync(`public${v!.src}`)
+  expect(bytes.length).toBe(v!.bytes)
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(v!.sha256)
+  expect(v!.cues).toHaveLength(n.cues.length)
+  // No copied captions: the player derives them exactly as in audio mode (coach's spoken text in
+  // the spoken language, course translations otherwise) – the cue timeline is the narration's.
+  expect(v!.captions).toBeUndefined()
+  expect(v!.cues.map(c=>[c.start,c.end])).toEqual(n.cues.map(c=>[Math.round(c.start*1e6)/1e6,Math.round(c.end*1e6)/1e6]))
+  for(const sub of ['de','en','fr','es','it','pt','nl','tr','ar','zh','ja'] as const)
+   expect(libraryCaptions(course,language,sub),`${course}/${language}→${sub}`).toHaveLength(v!.cues.length)
+  expect(v!.recallBoundary).toBeGreaterThan(v!.cues.at(-2)!.start)
+  expect(v!.recallBoundary).toBeLessThan(v!.cues.at(-1)!.start)
+  expect(v!.credits.some(c=>c.name.includes('SoulX-FlashHead'))).toBe(true)
  }
-})
-
- it('bundles 22 DE/EN visual lessons with complete local captions and matching assets',()=>{
- const videos=courseVideos.filter(v=>v.presentation==='illustrated'&&v.language!=='fr'&&v.course!=='story-method')
- expect(videos).toHaveLength(22)
- for(const v of videos){
-  const bytes=readFileSync(`public${v.src}`)
-  expect(bytes.length).toBe(v.bytes)
-  expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
-  expect(v.course).not.toBe('story-method')
-  for(const coach of ['noah','lin','atta',null] as const)expect(courseVideo(v.course,v.language,coach)).toBe(v)
-  expect(Object.keys(v.captions!)).toHaveLength(11)
-  for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(v.cues.length)
-  expect(v.recallBoundary).toBeLessThan(v.cues.at(-1)!.start)
-  expect(v.recallBoundary).toBeGreaterThan(v.cues.at(-2)!.start)
- }
+ expect(courseVideo('active-recall','de',null)).toBeUndefined()
 })
 
 it('keeps DE/FR first courses local with complete captions and a gate before answers',()=>{
@@ -81,4 +77,19 @@ it('keeps DE/FR first courses local with complete captions and a gate before ans
   expect(bytes.length).toBe(v.bytes)
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
  }
+})
+
+// Videos bake their narration in, so a re-rendered track leaves them stale in
+// silence: the app never touches the narration package while a video plays.
+// Duration is no guard — French videos are exactly as long as their track.
+// Only the recorded source hash makes it visible.
+it('builds every video from the narration it ships with',()=>{
+ // Alle Abweichungen sammeln statt beim ersten zu halten: wie viele Videos
+ // veraltet sind, ist die eigentliche Auskunft.
+ const stale=courseVideos.filter(v=>{
+  const narration=courseNarration(v.course,v.language,v.coach)
+  expect(narration).toBeDefined()
+  return v.narrationSHA256!==narration!.sha256
+ }).map(v=>`${v.course}/${v.language}/${v.coach}`)
+ expect(stale).toEqual([])
 })

@@ -9,7 +9,7 @@ test.use({channel:'chromium',launchOptions:{args:['--disable-gpu',...(process.pl
 test('story narration advances continuously and pauses itself before the spoken answer',async({page})=>{
  test.setTimeout(90_000)
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-speed').selectOption('2')

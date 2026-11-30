@@ -54,7 +54,9 @@ it('retains the narrated recall actions when English examples have German or Fre
   for(const course of ['long-words','keyword-method','number-images'] as const){
    const i=courseLibraryMedia[course].en.cues.findIndex(c=>c.section==='recall')
    const audio=libraryCaptions(course,'en',target)![i]!
-   const video=courseVideo(course,'en','atta')!.captions![target]![i]!
+   // Lesson videos (2026-11-26) carry no copied captions; the player then shows exactly these course captions
+   const v=courseVideo(course,'en','atta')!
+   const video=(v.captions?.[target]??libraryCaptions(course,'en',target))![i]!
    for(const word of expectations[target][course]){
     expect(audio).toContain(word)
     expect(video).toContain(word)

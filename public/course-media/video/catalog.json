@@ -34,947 +34,6 @@
       ]
     },
     {
-      "course": "keyword-method",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-keyword-method-fr-visual-8a03f3bc58ad.mp4",
-      "bytes": 1240547,
-      "sha256": "8a03f3bc58ad55437827a58988968767ef2f72f2fe8269ad6b7eb65c30348d74",
-      "duration": 76.88,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "long-words",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-long-words-fr-visual-09a2b0abf7a4.mp4",
-      "bytes": 1328478,
-      "sha256": "09a2b0abf7a460fd38f2dc3e478cf52b742dc6e8e42768fbe63ef0dbd3ae8cb6",
-      "duration": 90.68,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "text-meaning",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-meaning-fr-visual-0f5574f84420.mp4",
-      "bytes": 1541823,
-      "sha256": "0f5574f84420ccae89c31f1b7cc83a3b70e9d2af76185c88174e600fc90b1df1",
-      "duration": 104.96,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "text-verbatim",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-verbatim-fr-visual-d4c94c3c8515.mp4",
-      "bytes": 1175192,
-      "sha256": "d4c94c3c851597654b8db094696e6ca08446d5c3d1a71444894ddb8b85ef6ce7",
-      "duration": 84.2,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "active-recall",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-active-recall-fr-visual-9612e89c9536.mp4",
-      "bytes": 1328986,
-      "sha256": "9612e89c9536fbc8f75725d17ac66fcc7d87ebd5ebe1dde12edcad5340a95df0",
-      "duration": 94.68,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "spaced-practice",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-spaced-practice-fr-visual-324a10797779.mp4",
-      "bytes": 1568565,
-      "sha256": "324a10797779d1ba5bcc586b8a423f696eed6cde2cc42e32bda2c18ecdb1f074",
-      "duration": 106.56,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "meaningful-groups",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-meaningful-groups-fr-visual-7a9163ed083b.mp4",
-      "bytes": 1338019,
-      "sha256": "7a9163ed083b0541ca8f4e1874eec30c52862a347dac5e59604bcfeade033be9",
-      "duration": 93.28,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "self-explanation",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-self-explanation-fr-visual-920ff20b787b.mp4",
-      "bytes": 1500365,
-      "sha256": "920ff20b787bb2862735b05a535f02e05ed7c02cde231552a63f688fa3bb9c79",
-      "duration": 101.24,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "active-recall",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-active-recall-de-visual-07da7b18b29d.mp4",
-      "bytes": 1595023,
-      "sha256": "07da7b18b29df8d203ab4bd3f67a7b7263970f1e3624d0e810fa15d8c8056256",
-      "duration": 111.48,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "active-recall",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-active-recall-en-visual-64b9e309f3ef.mp4",
-      "bytes": 1390559,
-      "sha256": "64b9e309f3efb2fedea6781a69778f1b2ca0ace9c95c0e149e8fa0409442b950",
-      "duration": 99.84,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "interleaved-practice",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-interleaved-practice-de-visual-8e8ac9a3af55.mp4",
-      "bytes": 1665271,
-      "sha256": "8e8ac9a3af557f627dfe09f209a0088f5e865e285bc6924f9748ebb2d3da026a",
-      "duration": 112.36,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "interleaved-practice",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-interleaved-practice-en-visual-00c6edb5af66.mp4",
-      "bytes": 1522670,
-      "sha256": "00c6edb5af6685aa933b998f6afa3ad45eb31228f6dcd8d574ab9ab04ba4d769",
-      "duration": 103.04,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "keyword-method",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-keyword-method-de-visual-c47b85aeb765.mp4",
-      "bytes": 1372054,
-      "sha256": "c47b85aeb765dd84438e4bf777db5068ff25d5a1ec62f787a52c511161d3cece",
-      "duration": 96.04,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "keyword-method",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-keyword-method-en-visual-55ac557297fd.mp4",
-      "bytes": 1300366,
-      "sha256": "55ac557297fdf8e5f48b45f91008c210a0c4e37aa2826c2eede14a6da1206aa8",
-      "duration": 92.68,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "long-words",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-long-words-de-visual-1dc3178c6cf5.mp4",
-      "bytes": 1403236,
-      "sha256": "1dc3178c6cf56b1a9b0fec29547ff34fd093e8700a6ff7dbd29e631102bc965e",
-      "duration": 93.8,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "long-words",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-long-words-en-visual-5e38f84558b9.mp4",
-      "bytes": 1257098,
-      "sha256": "5e38f84558b905f4a932cb383d071b913ffe6bd1d820e76e54315064722f4692",
-      "duration": 90.44,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "meaningful-groups",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-meaningful-groups-de-visual-1d66e5cd233c.mp4",
-      "bytes": 1650261,
-      "sha256": "1d66e5cd233cf08720e5083fc134258230fcd668bfbce89454eac0449a7f0701",
-      "duration": 112.84,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "meaningful-groups",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-meaningful-groups-en-visual-7c65fcea1329.mp4",
-      "bytes": 1472227,
-      "sha256": "7c65fcea13296104f8fef31145003d6d91773b99041ea6db35b5c6c605ebca88",
-      "duration": 103.48,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "method-of-loci",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-method-of-loci-de-visual-71a1aa109f03.mp4",
-      "bytes": 1417030,
-      "sha256": "71a1aa109f033031199f152ade71fee4e4a19bab2e36fb940515352ef35d1253",
-      "duration": 96.04,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "method-of-loci",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-method-of-loci-en-visual-12b469b8c5fa.mp4",
-      "bytes": 1273971,
-      "sha256": "12b469b8c5facf21f6e37b11a5cdccc6255478eb7fbd364c835b55576b631c09",
-      "duration": 88,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "number-images",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-number-images-de-visual-48bfc64cabfe.mp4",
-      "bytes": 1388495,
-      "sha256": "48bfc64cabfe093da11536b9284dda071e3e5a81bc86fd1de4baa37623a79eb0",
-      "duration": 95.24,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "number-images",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-number-images-en-visual-effcc8342215.mp4",
-      "bytes": 1226686,
-      "sha256": "effcc834221597749ad4eb0f4dbb2fddd3cb871c00ca19f89c2081294b900705",
-      "duration": 86.32,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "self-explanation",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-self-explanation-de-visual-5995d5e1f69c.mp4",
-      "bytes": 1778132,
-      "sha256": "5995d5e1f69c0bced0a0cde903c17715566d91f5e326f14b84f6b92d40a13a65",
-      "duration": 122.08,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "self-explanation",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-self-explanation-en-visual-a2f6b2ed1351.mp4",
-      "bytes": 1547851,
-      "sha256": "a2f6b2ed1351926199d5cd5b14145ff483a654eeda49b272fa65cf069a0d9cf6",
-      "duration": 105.44,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "spaced-practice",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-spaced-practice-de-visual-bae129d38128.mp4",
-      "bytes": 1894976,
-      "sha256": "bae129d3812855a3c469bb9be287753e91528e4530e6d68df63f69a6d376aa3e",
-      "duration": 125.96,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "spaced-practice",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-spaced-practice-en-visual-85297877288e.mp4",
-      "bytes": 1713919,
-      "sha256": "85297877288ebf8484090634ac9bb1a3604ea6a54fc3a94a9786da80a71dbec0",
-      "duration": 116.2,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "text-meaning",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-meaning-de-visual-16d8dfa7966c.mp4",
-      "bytes": 1612544,
-      "sha256": "16d8dfa7966ceed959a7a4881734feae94b6552e989702e4b5941fabd6313266",
-      "duration": 111.2,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "text-meaning",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-meaning-en-visual-1dec9323d795.mp4",
-      "bytes": 1409333,
-      "sha256": "1dec9323d795873934da7ee93790f2c09b072069a53fe03153a183543d011223",
-      "duration": 97.08,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "text-verbatim",
-      "coach": "atta",
-      "language": "de",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-verbatim-de-visual-17acd8f748eb.mp4",
-      "bytes": 1356902,
-      "sha256": "17acd8f748eba30b8b45511da71e2f19f6b6f3427c5e0e0c5f7f64ef24b6ea87",
-      "duration": 95.76,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW name reference · Thorsten · CC0",
-          "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-          "license": "CC0"
-        }
-      ]
-    },
-    {
-      "course": "text-verbatim",
-      "coach": "atta",
-      "language": "en",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-text-verbatim-en-visual-4ccbcf977a86.mp4",
-      "bytes": 1206768,
-      "sha256": "4ccbcf977a86e60d6dd7a167dc23850ce01046a61ff12663a07ae4081483bd88",
-      "duration": 86.4,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Qwen3-TTS · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "method-of-loci",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-method-of-loci-fr-visual-ca703efe15ce.mp4",
-      "bytes": 1161366,
-      "sha256": "ca703efe15ce244b4dafecb2ace759a8c7caaf202c947f1744fae91466cc5b77",
-      "duration": 78.52,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "number-images",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-number-images-fr-visual-75fb3807cd47.mp4",
-      "bytes": 1273876,
-      "sha256": "75fb3807cd47e3fcc7a19cf4eb7a863e23e4d8dbec49d4fde0dc0d836ab9fa54",
-      "duration": 88.84,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
-      "course": "interleaved-practice",
-      "coach": "atta",
-      "language": "fr",
-      "presentation": "illustrated",
-      "src": "/course-media/video/atta-interleaved-practice-fr-visual-8153ae5b2f24.mp4",
-      "bytes": 1429455,
-      "sha256": "8153ae5b2f24ae8597fe46161f63f63c6c3fa8110326c57b97e7883b16df333e",
-      "duration": 95.92,
-      "credits": [
-        {
-          "name": "ANITEW original illustrations",
-          "url": "https://github.com/Impekal/anitew",
-          "license": "Original ANITEW graphics"
-        },
-        {
-          "name": "Atta voice · Qwen3-TTS",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-          "license": "Apache-2.0"
-        },
-        {
-          "name": "ANITEW synthetic reference · Qwen VoiceDesign",
-          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-          "license": "Apache-2.0"
-        }
-      ]
-    },
-    {
       "course": "story-method",
       "coach": "atta",
       "language": "de",
@@ -1011,10 +70,10 @@
       "coach": "atta",
       "language": "fr",
       "presentation": "illustrated",
-      "src": "/course-media/video/atta-story-fr-visual-017409c07a09.mp4",
-      "bytes": 1310725,
-      "sha256": "017409c07a09a69f0143e67ee95cbd420075684e07077a2093b3f41cb67fd3c0",
-      "duration": 83.88,
+      "src": "/course-media/video/atta-story-fr-visual-fbec7ed69ddf.mp4",
+      "bytes": 1347751,
+      "sha256": "fbec7ed69ddf53b32a8634014500968f3cff651a51fa42d27d88e2fd24373273",
+      "duration": 85.18983333333334,
       "credits": [
         {
           "name": "ANITEW original illustrations",
@@ -1035,6 +94,3815 @@
           "name": "ANITEW AI coach portrait and logo animation",
           "url": "https://github.com/Impekal/anitew",
           "license": "Original ANITEW assets"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-active-recall-de-lehrvideo-0e60648b2609.mp4",
+      "bytes": 2128709,
+      "sha256": "0e60648b2609e2f2ede7c7dbb5e511d7dc22f0cb590a70425a247ab4e75c980a",
+      "duration": 107.52,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-active-recall-de-lehrvideo-3af9ff4447ee.mp4",
+      "bytes": 2143469,
+      "sha256": "3af9ff4447ee41f1e5b6239e1ff3b203b356b5d9aa719c538cd4443500050143",
+      "duration": 108.04,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-active-recall-de-lehrvideo-b5d336bf04ef.mp4",
+      "bytes": 2176986,
+      "sha256": "b5d336bf04efad783467fac4da783cff55ea28aa8f61837977062e95f1b650f3",
+      "duration": 109.044,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-active-recall-en-lehrvideo-8879885d2da0.mp4",
+      "bytes": 1928246,
+      "sha256": "8879885d2da0e162e5aa31f2af5a2b874625c658470e3f4884d76867547547c3",
+      "duration": 97.08,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-active-recall-en-lehrvideo-80bb8c2c67f4.mp4",
+      "bytes": 1938846,
+      "sha256": "80bb8c2c67f49ec777b9ec8b18b187cb7f03be1b390fd24db577b966dbf6d603",
+      "duration": 97.0,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-active-recall-en-lehrvideo-bbb7b77b18ed.mp4",
+      "bytes": 1893407,
+      "sha256": "bbb7b77b18ed37be9608fa7b89b302d2246fb0125644dfa7413581b330f487d8",
+      "duration": 93.56,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-active-recall-fr-lehrvideo-d4f4ac8ab2bc.mp4",
+      "bytes": 2000815,
+      "sha256": "d4f4ac8ab2bcaa1d050b54b40896663e5aeebe5db63b8ea83ea2396a124f607b",
+      "duration": 104.893,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-active-recall-fr-lehrvideo-505b9e7ff8d7.mp4",
+      "bytes": 2090712,
+      "sha256": "505b9e7ff8d7298997a877c748b80467be7c9250a101c772803e3593633217a8",
+      "duration": 117.253,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-interleaved-practice-de-lehrvideo-550a2b100499.mp4",
+      "bytes": 2295747,
+      "sha256": "550a2b1004994bea7278cb62d39af857fc4ceb9b9c41454dc5d06508bf23477b",
+      "duration": 111.01,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-interleaved-practice-de-lehrvideo-bf17498ff344.mp4",
+      "bytes": 2287449,
+      "sha256": "bf17498ff3449ca650b9021257b608583fda4445ac50563d6e28627e63fc4b9a",
+      "duration": 111.4,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-interleaved-practice-de-lehrvideo-4941b3747ef9.mp4",
+      "bytes": 2314689,
+      "sha256": "4941b3747ef9caff0c095d60eae2ca0f562c017fb500a890c0dc0e24f6769e01",
+      "duration": 111.16,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-interleaved-practice-en-lehrvideo-5a4a934d137d.mp4",
+      "bytes": 2123906,
+      "sha256": "5a4a934d137d692d11f3dc57664da92e05435f9f3ea45c908853305f546fa2df",
+      "duration": 101.76,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-interleaved-practice-en-lehrvideo-42db23977e5a.mp4",
+      "bytes": 2145853,
+      "sha256": "42db23977e5a0ee308176da4763e8d3af04aaa9cdf2404065b364811243b35b9",
+      "duration": 101.682,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-interleaved-practice-en-lehrvideo-b887c1efa903.mp4",
+      "bytes": 2101813,
+      "sha256": "b887c1efa903493e6d6ad2568c8f014214721575482003fda8741ae465e36863",
+      "duration": 99.28,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-interleaved-practice-fr-lehrvideo-ee4cfd0f0207.mp4",
+      "bytes": 2264553,
+      "sha256": "ee4cfd0f0207954503bc981b2fa6a1a5dd709329f16c9df5223870db578f9b43",
+      "duration": 115.8,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-interleaved-practice-fr-lehrvideo-eedf5b4fcc01.mp4",
+      "bytes": 2251495,
+      "sha256": "eedf5b4fcc017417ab83f23112a044b693c02a513b3d72c9e97295105f3f7e12",
+      "duration": 120.08,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-keyword-method-de-lehrvideo-ca740a8efdf2.mp4",
+      "bytes": 1905500,
+      "sha256": "ca740a8efdf26aedd701ed3c2069800c7f3f1da3cff480448cfa8cbf2c68e714",
+      "duration": 93.49,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-keyword-method-de-lehrvideo-4660c3116a57.mp4",
+      "bytes": 1943838,
+      "sha256": "4660c3116a579b5713e6c7144d484ca1e9c9a9ae0d0f5c84c45585c020752487",
+      "duration": 97.8,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-keyword-method-de-lehrvideo-71ef099b8e50.mp4",
+      "bytes": 1939031,
+      "sha256": "71ef099b8e50877e6b2800010708d1eb28c7e7f9ea1200b2cccefc2003eee85f",
+      "duration": 95.579,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-keyword-method-en-lehrvideo-a72aeb2c17f4.mp4",
+      "bytes": 1819299,
+      "sha256": "a72aeb2c17f4bdc3df0f5debb6c4ebc408abb4f074764ddf06bd6a2fd85ff597",
+      "duration": 91.36,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-keyword-method-en-lehrvideo-22ad98ee8bdb.mp4",
+      "bytes": 1837028,
+      "sha256": "22ad98ee8bdbd0c01e0ce35e5ed5c9ec3a255f0bb14b76ed2f2a3c3fc1641758",
+      "duration": 91.32,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-keyword-method-en-lehrvideo-5000a3add390.mp4",
+      "bytes": 1771219,
+      "sha256": "5000a3add390a1901a8a968516a82fe8eced7a4c3e4f9e67cec56374bf21cb59",
+      "duration": 87.6,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-keyword-method-fr-lehrvideo-66e7bd28df36.mp4",
+      "bytes": 1824559,
+      "sha256": "66e7bd28df36c657f4951d4b6738ff89a662140039aa7b6aed1cf2011536ce71",
+      "duration": 92.44,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-keyword-method-fr-lehrvideo-d1e6f6e9e47f.mp4",
+      "bytes": 1879453,
+      "sha256": "d1e6f6e9e47f5b4ddf84f6790237243668ca841430a310cbf94b1d79f3fe3ade",
+      "duration": 101.405,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-long-words-de-lehrvideo-308830fcd29e.mp4",
+      "bytes": 2079395,
+      "sha256": "308830fcd29eedc148685c96a0aeb889d58175ea9c600a32a8d8f3d6354fdfa3",
+      "duration": 91.52,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-long-words-de-lehrvideo-7ad53f132959.mp4",
+      "bytes": 2105621,
+      "sha256": "7ad53f132959ffa9188a01421676f6da1d2bf4a994fe1c296e6fbc1bba51c818",
+      "duration": 94.92,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-long-words-de-lehrvideo-71ec8fbe882c.mp4",
+      "bytes": 2171923,
+      "sha256": "71ec8fbe882cc06027c1aaa0e778f7f9f26d75120d2b775981b379795d151053",
+      "duration": 95.24,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-long-words-en-lehrvideo-35ed7438e80b.mp4",
+      "bytes": 1834492,
+      "sha256": "35ed7438e80b3bf2f8269feb6ead5846751f2bcd18db7dfea90efc497b01b215",
+      "duration": 89.6,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-long-words-en-lehrvideo-28237e87cc50.mp4",
+      "bytes": 1845266,
+      "sha256": "28237e87cc5089f100afb74eb1c29337c2620423cf3e09d7309d894403998575",
+      "duration": 89.52,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-long-words-en-lehrvideo-c85e91837bc8.mp4",
+      "bytes": 1752624,
+      "sha256": "c85e91837bc8adbbe66071d44286fbe9f71e92bc4fc4846b3cae0ad4ccb77ccc",
+      "duration": 82.84,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-long-words-fr-lehrvideo-9618f470600c.mp4",
+      "bytes": 2020853,
+      "sha256": "9618f470600cdf5e4de4237c245114fb99dc192dd742df7ac4b2d87df970a517",
+      "duration": 99.163,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-long-words-fr-lehrvideo-82746604ff35.mp4",
+      "bytes": 2073422,
+      "sha256": "82746604ff355e0aee4e8f394275cb7ce4bfe8a631eaf35e263c20c4916f7be6",
+      "duration": 107.733,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-meaningful-groups-de-lehrvideo-74c21ce861a0.mp4",
+      "bytes": 2283606,
+      "sha256": "74c21ce861a0af5abb9ca0253e57ecd039919d52b7cb6a52311d8cfad44ced2f",
+      "duration": 110.12,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-meaningful-groups-de-lehrvideo-5db028e188f9.mp4",
+      "bytes": 2270594,
+      "sha256": "5db028e188f9beb57a532383fe5f6b65b4e4e4022f98dc70448c471b5bf784b6",
+      "duration": 111.4,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-meaningful-groups-de-lehrvideo-d1d1709e04a2.mp4",
+      "bytes": 2269194,
+      "sha256": "d1d1709e04a29ef72e74703e95b8478ce64b09cb259759c459e6f5fb049e2b2c",
+      "duration": 107.684,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-meaningful-groups-en-lehrvideo-c3706679c0a9.mp4",
+      "bytes": 2083692,
+      "sha256": "c3706679c0a9ab076ad9b20a9dd5d5c482186c8e64d382cbb3c3201c4986a26b",
+      "duration": 100.76,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-meaningful-groups-en-lehrvideo-ac21244eb6d4.mp4",
+      "bytes": 2095146,
+      "sha256": "ac21244eb6d4b6ecd2493bf5e0c8909557f5bfc313dd07d1ceeac3396585c247",
+      "duration": 100.65,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-meaningful-groups-en-lehrvideo-e19bba1de8fb.mp4",
+      "bytes": 1996805,
+      "sha256": "e19bba1de8fbc1b154bc28640d1a50bfe93984af9c08fc7702c0e64396c556d3",
+      "duration": 96.12,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-meaningful-groups-fr-lehrvideo-6f72753b4e4c.mp4",
+      "bytes": 2061247,
+      "sha256": "6f72753b4e4c983cd56a2a0f5d023c9cb3a80f311aaf94b87369808c9f710da7",
+      "duration": 103.526,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-meaningful-groups-fr-lehrvideo-c1cbc3a4affb.mp4",
+      "bytes": 2111086,
+      "sha256": "c1cbc3a4affbc99a7614fbd2f31eae0105a2a925d478ac8205d30de7e1e516d0",
+      "duration": 112.975,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-method-of-loci-de-lehrvideo-76ad2c8a345f.mp4",
+      "bytes": 2147509,
+      "sha256": "76ad2c8a345fcb66b74fcf1377b377fd59764235f34eec7140f4cf1855f766d5",
+      "duration": 93.88,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-method-of-loci-de-lehrvideo-aa65b13a75fa.mp4",
+      "bytes": 2156179,
+      "sha256": "aa65b13a75fa92373d56c68199868c8791c9df4a9659cb924e4df3d29042be5e",
+      "duration": 96.48,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-method-of-loci-de-lehrvideo-132235ee8894.mp4",
+      "bytes": 2195019,
+      "sha256": "132235ee8894c1bca7bbf24522e29fca86e53221760043e31d272d5063badd63",
+      "duration": 95.738,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-method-of-loci-en-lehrvideo-2488f59e0525.mp4",
+      "bytes": 1977119,
+      "sha256": "2488f59e0525408da3d06b3047ac1a655d95ad47f5a87e3035fcfffa1f573e3b",
+      "duration": 86.96,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-method-of-loci-en-lehrvideo-9dfc6999a528.mp4",
+      "bytes": 1991988,
+      "sha256": "9dfc6999a5285db69d789df97280596b6387ef9dca5f09a784d60e089c754035",
+      "duration": 86.891,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-method-of-loci-en-lehrvideo-b7067c41ef78.mp4",
+      "bytes": 1873131,
+      "sha256": "b7067c41ef7865b01996c5f257850bb7be7d6bab5b44b46d741f52982099d4f7",
+      "duration": 82.72,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-method-of-loci-fr-lehrvideo-59f5b1bb2ff7.mp4",
+      "bytes": 2022057,
+      "sha256": "59f5b1bb2ff75dd5d4e17eeecc481ad3d11818d57005de5eb2fff938b10cec81",
+      "duration": 91.44,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-method-of-loci-fr-lehrvideo-b287a9bb1063.mp4",
+      "bytes": 2156248,
+      "sha256": "b287a9bb1063cc937540ffb371629119802db36b343ad38ec3c638060e2132a1",
+      "duration": 105.649,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-number-images-de-lehrvideo-915b24c256db.mp4",
+      "bytes": 1863587,
+      "sha256": "915b24c256dbbbf1dd40dab3d04a5eef9dc6b26743257d20599860e0374a7020",
+      "duration": 93.81,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-number-images-de-lehrvideo-8c1a634f580d.mp4",
+      "bytes": 1831345,
+      "sha256": "8c1a634f580df075203ce0b72acc58dbe06df746db07a3c9f5103fa1e7210d0e",
+      "duration": 94.82,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-number-images-de-lehrvideo-186d7ba987c6.mp4",
+      "bytes": 1787415,
+      "sha256": "186d7ba987c6190a3560dd858bea673ceb276327d02a8df9d950424aacbb4149",
+      "duration": 88.406,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-number-images-en-lehrvideo-3bbdb62d6778.mp4",
+      "bytes": 1644473,
+      "sha256": "3bbdb62d677898ba6c17fb8a9f5ba2c054b7725ff32a4c4f6a427cda0a22ae6e",
+      "duration": 84.88,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-number-images-en-lehrvideo-78721aec2f62.mp4",
+      "bytes": 1664818,
+      "sha256": "78721aec2f62242255e8a5be02e9b9b42a2fc07933b4e22662eb34a4e3a4f1d4",
+      "duration": 84.813,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-number-images-en-lehrvideo-8cd65a770bc2.mp4",
+      "bytes": 1619764,
+      "sha256": "8cd65a770bc2af0d3c8160cca4e424f2de160b55bb1531a96d67b7c658a6a603",
+      "duration": 82.64,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-number-images-fr-lehrvideo-3f3b337a69da.mp4",
+      "bytes": 1861307,
+      "sha256": "3f3b337a69da74051a56721110b1d63fb7c9d8f309fca6a2cafc30b195a2c7f5",
+      "duration": 100.84,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-number-images-fr-lehrvideo-a0498fae9c88.mp4",
+      "bytes": 1971517,
+      "sha256": "a0498fae9c882ca8915d4268bf83acbcb3e3dfa7581b2610831edbd3442dc77f",
+      "duration": 113.961,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-self-explanation-de-lehrvideo-59f069d2c088.mp4",
+      "bytes": 2241161,
+      "sha256": "59f069d2c08858e264309868c39f26b4857c86d31a003e002be85610dbf997d1",
+      "duration": 119.77,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-self-explanation-de-lehrvideo-a2b55bb854e8.mp4",
+      "bytes": 2206625,
+      "sha256": "a2b55bb854e8fa366023f7a32a0034088438a0e50900137fee50f5dd4f06bc1e",
+      "duration": 120.7,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-self-explanation-de-lehrvideo-67ebe396578d.mp4",
+      "bytes": 2265206,
+      "sha256": "67ebe396578d61f80d5df6883647113cfb53a896a05be3c7f663ed6dd8354163",
+      "duration": 119.28,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-self-explanation-en-lehrvideo-e15f4312d214.mp4",
+      "bytes": 1964957,
+      "sha256": "e15f4312d214ebdd9265c7d8f2d9c089e7ca20eb6af808551eef5cc86af20050",
+      "duration": 103.56,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-self-explanation-en-lehrvideo-9ecf52b0cf64.mp4",
+      "bytes": 1990466,
+      "sha256": "9ecf52b0cf64a1b2515b7ce471e4bdc2fcbcb0460e01b0f2c7586a2a82f9b658",
+      "duration": 103.46,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-self-explanation-en-lehrvideo-6c8f13af8801.mp4",
+      "bytes": 1992129,
+      "sha256": "6c8f13af880163efcab24cba6fb28812490ac12b2aa722b8a373072d36f50b6f",
+      "duration": 104.36,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-self-explanation-fr-lehrvideo-7905cd7ad0bd.mp4",
+      "bytes": 2042579,
+      "sha256": "7905cd7ad0bd18d3e8f1a429141dd992f7c0d92ab85495661e6c8bafc115d04f",
+      "duration": 111.34,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-self-explanation-fr-lehrvideo-f5b215edc059.mp4",
+      "bytes": 2141110,
+      "sha256": "f5b215edc059369bf6dead95407fec97ec3c331fa4a0a36a4bfe827f2e07bfe1",
+      "duration": 123.76,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-spaced-practice-de-lehrvideo-b7000f41f630.mp4",
+      "bytes": 2514497,
+      "sha256": "b7000f41f63094655035374c120e2770810e777fa762b0e0ef62256beb6e020c",
+      "duration": 121.2,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-spaced-practice-de-lehrvideo-0f6fa7895665.mp4",
+      "bytes": 2464053,
+      "sha256": "0f6fa78956658f63d0f35fe019806f9d493f51865711ccb66151384119d07132",
+      "duration": 121.4,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-spaced-practice-de-lehrvideo-67253493be9b.mp4",
+      "bytes": 2538474,
+      "sha256": "67253493be9b04fdeb9a91671a9390d80b929fbbb9259538cf2c83a18705bfe7",
+      "duration": 122.132,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-spaced-practice-en-lehrvideo-f01e82054657.mp4",
+      "bytes": 2321310,
+      "sha256": "f01e82054657786d3fb92c684c8469ee3ee343bebff0d87e71324b18d841dd32",
+      "duration": 113.24,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-spaced-practice-en-lehrvideo-a813e680849b.mp4",
+      "bytes": 2351360,
+      "sha256": "a813e680849b54be687a5a124a298759753cca255fb1954f4e39eefe2bcf7e73",
+      "duration": 113.16,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-spaced-practice-en-lehrvideo-5182fcb24a19.mp4",
+      "bytes": 2276735,
+      "sha256": "5182fcb24a192cb94735ada79bf989e01f5a5d7f1df9e35a2380a17396bb1439",
+      "duration": 110.6,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-spaced-practice-fr-lehrvideo-41ab8280f75f.mp4",
+      "bytes": 2557670,
+      "sha256": "41ab8280f75f826f5330382efba12279ef41c2a5ac3be45e43156fa8c4b1d68a",
+      "duration": 127.168,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-spaced-practice-fr-lehrvideo-a9ae218f7c30.mp4",
+      "bytes": 2599739,
+      "sha256": "a9ae218f7c30d681657b0e1392b478567861dd411b5b6f34afb98bfe880400fd",
+      "duration": 138.08,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-meaning-de-lehrvideo-2e09e9513ca2.mp4",
+      "bytes": 2291217,
+      "sha256": "2e09e9513ca2cc87f2efe1d1d1c85b0f22d2d68847008a26d90b34dde2da6884",
+      "duration": 106.96,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-meaning-de-lehrvideo-e9c362c41d1e.mp4",
+      "bytes": 2260980,
+      "sha256": "e9c362c41d1e34d201facb1bb8e28b600cc4cdb48082698d052066dee656892c",
+      "duration": 108.88,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-meaning-de-lehrvideo-e0865c1ed4dd.mp4",
+      "bytes": 2336892,
+      "sha256": "e0865c1ed4dd232b4da7d1fdd80d8f3d17273a162232e1ee92fe41865cdb7d12",
+      "duration": 108.88,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-meaning-en-lehrvideo-26830bed978d.mp4",
+      "bytes": 2046614,
+      "sha256": "26830bed978d7b90bc8b11d953daf68f74488b494cfb3d87cc08b973c9d5dc1b",
+      "duration": 95.08,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-meaning-en-lehrvideo-7cd80f6e8891.mp4",
+      "bytes": 2061323,
+      "sha256": "7cd80f6e8891084db90f363fd6bd5a970cd060d7e775ac4f3d4963ad57cdfa2a",
+      "duration": 95.0,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-meaning-en-lehrvideo-4626b238061f.mp4",
+      "bytes": 1994449,
+      "sha256": "4626b238061f9875ef2e52f96a8f7c4b8784ef224bd59fe1e12e1f9dca7ac720",
+      "duration": 92.36,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-meaning-fr-lehrvideo-5d263cb5b3f7.mp4",
+      "bytes": 2370704,
+      "sha256": "5d263cb5b3f75283149cd488169e0703a7e9137668ff887a345cbb513298f801",
+      "duration": 116.0,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-meaning-fr-lehrvideo-6e1761acd58c.mp4",
+      "bytes": 2451786,
+      "sha256": "6e1761acd58ce0adff5e99065f19d0e1b4c20f14de19a84dcf2295401c638e5f",
+      "duration": 124.898,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-verbatim-de-lehrvideo-abf0c19e0036.mp4",
+      "bytes": 2180221,
+      "sha256": "abf0c19e003617bc4f8d1425edd3896a8d1d60e55947d03aef7332d0b89bb113",
+      "duration": 91.92,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-verbatim-de-lehrvideo-d276c2781a6a.mp4",
+      "bytes": 2189255,
+      "sha256": "d276c2781a6a04e4ea773d8e114c277847ac66fdecb6e6e2f12ddedb37ba8f52",
+      "duration": 93.96,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-verbatim-de-lehrvideo-eb4220fe5f41.mp4",
+      "bytes": 2236508,
+      "sha256": "eb4220fe5f410ada2dbf77991637c5c36e585e9dce3b87452866f1d9bdbbaae9",
+      "duration": 95.32,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-verbatim-en-lehrvideo-3132ec3951b8.mp4",
+      "bytes": 1912125,
+      "sha256": "3132ec3951b8041db106d251fc37e0c8ea5c97e154637250103c94ea56a4e06b",
+      "duration": 83.56,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-verbatim-en-lehrvideo-9308ea80d77a.mp4",
+      "bytes": 1931182,
+      "sha256": "9308ea80d77a2cccbdd4ab5c577001eb8757c8314699d8d4883b44d62635c9a1",
+      "duration": 83.44,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-verbatim-en-lehrvideo-34bff0644ab0.mp4",
+      "bytes": 1882007,
+      "sha256": "34bff0644ab0804949c9e6e1c113c8c811eca71308754521d42e683b1e84c9f8",
+      "duration": 81.88,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-text-verbatim-fr-lehrvideo-17258dbf0397.mp4",
+      "bytes": 2090034,
+      "sha256": "17258dbf0397d125aad218fa23820bcd7a39c61f84c7de22b76a9375d57e032c",
+      "duration": 94.684,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-text-verbatim-fr-lehrvideo-e27126f70bb7.mp4",
+      "bytes": 2200517,
+      "sha256": "e27126f70bb70dd943a2873309131c1a806194763976b7e2346ab0e775d201bd",
+      "duration": 105.24,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "active-recall",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-active-recall-fr-lehrvideo-3e7301da9c2c.mp4",
+      "bytes": 2036887,
+      "sha256": "3e7301da9c2c94f4ecd4a676c0d0d783f1898032f757ddb6df503aa7ee408957",
+      "duration": 109.762,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "interleaved-practice",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-interleaved-practice-fr-lehrvideo-1805854ebe90.mp4",
+      "bytes": 2171337,
+      "sha256": "1805854ebe90022f906925c8d0dd9dbb9e13a2cbc5963ab911d3185346df934c",
+      "duration": 112.24,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "keyword-method",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-keyword-method-fr-lehrvideo-4fe5558b43fa.mp4",
+      "bytes": 1758872,
+      "sha256": "4fe5558b43fa6e88ba52a2919770e689539a74d928e2338691ef513a64ea0f38",
+      "duration": 91.72,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "long-words",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-long-words-fr-lehrvideo-82ace9701f7f.mp4",
+      "bytes": 2043694,
+      "sha256": "82ace9701f7fa09edd257e03a83dfbd8fd8f1756676a6c44436b1aa615d47cc7",
+      "duration": 103.2,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "meaningful-groups",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-meaningful-groups-fr-lehrvideo-840018e5886d.mp4",
+      "bytes": 2104391,
+      "sha256": "840018e5886d341a053461e58b60e9fd44823df19b8a8828ef5b5dd1f99956d5",
+      "duration": 109.56,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "method-of-loci",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-method-of-loci-fr-lehrvideo-187e5e9e0188.mp4",
+      "bytes": 2058527,
+      "sha256": "187e5e9e0188790d13539066563cce69714eb74eb6d146bcced3e16d19c6b34a",
+      "duration": 96.96,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "number-images",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-number-images-fr-lehrvideo-f851fd475e6a.mp4",
+      "bytes": 1866412,
+      "sha256": "f851fd475e6a60a83563bf7cafa8aa9bdae8a28647f8924cbd37973749c48b10",
+      "duration": 104.494,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "self-explanation",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-self-explanation-fr-lehrvideo-1df98a070e15.mp4",
+      "bytes": 2088404,
+      "sha256": "1df98a070e1564cb1f350cc03bf383663ed33ece49a293c04fc1131a2c135893",
+      "duration": 116.8,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "spaced-practice",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-spaced-practice-fr-lehrvideo-3ca162fcaf61.mp4",
+      "bytes": 2532525,
+      "sha256": "3ca162fcaf616ffd28131a457d17880f11854d996c59b06a76e7404b8594f4df",
+      "duration": 129.8,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-meaning",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-meaning-fr-lehrvideo-4413a3908f85.mp4",
+      "bytes": 2421800,
+      "sha256": "4413a3908f854354a72480bc161b25cfd4301d7129c4c81b0b170cee9faacfa7",
+      "duration": 122.088,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "text-verbatim",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-text-verbatim-fr-lehrvideo-7fa761f0bfd2.mp4",
+      "bytes": 2061554,
+      "sha256": "7fa761f0bfd2dbadc91bd1c9a9bcc3becccb339a7eb785e0dd2e5ce8117e109b",
+      "duration": 97.8,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-major-digits-de-lehrvideo-00338bc1f88c.mp4",
+      "bytes": 2174351,
+      "sha256": "00338bc1f88cd1c8e4278adc38cd0639dd469a5f4426bb99ffb7696deb67337a",
+      "duration": 100.85,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-major-digits-en-lehrvideo-77af5bdba013.mp4",
+      "bytes": 2149659,
+      "sha256": "77af5bdba0137fd043aea01a566edf1240f942c0686b4f0e84cf11ebc312a465",
+      "duration": 101.69,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-major-digits-fr-lehrvideo-43f9c444fd87.mp4",
+      "bytes": 2260717,
+      "sha256": "43f9c444fd87db466ae9b05f491bde400ef3f7123b5193b84d8e1be2cc4f4773",
+      "duration": 111.0,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-major-digits-de-lehrvideo-cbefe2eef841.mp4",
+      "bytes": 2172966,
+      "sha256": "cbefe2eef8418cd1914727227a132009d8fd4432a3b701cdb92caaf4f84f59c9",
+      "duration": 103.56,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-major-digits-en-lehrvideo-1af4882c8a22.mp4",
+      "bytes": 2157377,
+      "sha256": "1af4882c8a22fc1f4c90f178017206c4707a1dc604564bbcbaceea7e9a76e9da",
+      "duration": 101.618,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-major-digits-fr-lehrvideo-ad3192575596.mp4",
+      "bytes": 2054539,
+      "sha256": "ad31925755961e8170ce2d41e0c9ca664f3f0382c4592728e0ec3d3f9f979828",
+      "duration": 96.14,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-major-digits-de-lehrvideo-2b153fc3d5f2.mp4",
+      "bytes": 2234446,
+      "sha256": "2b153fc3d5f2b1e923cf2477dd17c84288888f67589ffa94ed7bfa0cc08d46f5",
+      "duration": 104.241,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-major-digits-en-lehrvideo-86bb80b0f158.mp4",
+      "bytes": 2038869,
+      "sha256": "86bb80b0f158927cce219fc6e6bac494e235c5822f8a28a68455d897a5fd9934",
+      "duration": 95.05,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "major-digits",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-major-digits-fr-lehrvideo-3fd272cc226e.mp4",
+      "bytes": 2067217,
+      "sha256": "3fd272cc226e4ca3c680ff5e68781a6dfb234bd4a4874c2bd8d0ff7050d1b7ff",
+      "duration": 99.043,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "atta",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-names-faces-de-lehrvideo-2b0bb7df1fb3.mp4",
+      "bytes": 1980643,
+      "sha256": "2b0bb7df1fb3f00bc990bb72a617f3495c97561279ef385471d3b7e58c8526a1",
+      "duration": 82.37,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "atta",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-names-faces-en-lehrvideo-5ac01353151d.mp4",
+      "bytes": 1965405,
+      "sha256": "5ac01353151df2e5f44bd8bac26e0069626e5ee0584b1c7ab08c3d309725abcd",
+      "duration": 83.69,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "atta",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/atta-names-faces-fr-lehrvideo-b28e99c73cd3.mp4",
+      "bytes": 1958186,
+      "sha256": "b28e99c73cd391737e6fc9e3b9953b91549629d916c9c8c3f307f5084bad4d35",
+      "duration": 86.76,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "lin",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-names-faces-de-lehrvideo-4d43bffd37a0.mp4",
+      "bytes": 1966157,
+      "sha256": "4d43bffd37a071fb8d5dfab62c0338cc215c36450d6a8d01231fa6c5684dec03",
+      "duration": 83.78,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "lin",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-names-faces-en-lehrvideo-cb72a480168d.mp4",
+      "bytes": 2006136,
+      "sha256": "cb72a480168dcad647b736176fb378c5b0b966f3a0264b1b4dd42f103cd12e94",
+      "duration": 83.6,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenVoice V2 · MIT",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "lin",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/lin-names-faces-fr-lehrvideo-021ca0936c56.mp4",
+      "bytes": 1838544,
+      "sha256": "021ca0936c5605f4b1b13b19846f79b9a3d50392f91c1fa8e0c26aa778d3138e",
+      "duration": 75.9,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "noah",
+      "language": "de",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-names-faces-de-lehrvideo-49148ffbe7f2.mp4",
+      "bytes": 2016621,
+      "sha256": "49148ffbe7f2b9386e25faae8732311c25b0978a47318effeddd7c737d3b3f76",
+      "duration": 85.018,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "noah",
+      "language": "en",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-names-faces-en-lehrvideo-27351b4ed5f9.mp4",
+      "bytes": 1900670,
+      "sha256": "27351b4ed5f9556355345282f71315f53b9d3e256a6a605d8fbcc2b54bc7ba3f",
+      "duration": 78.73,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "course": "names-faces",
+      "coach": "noah",
+      "language": "fr",
+      "presentation": "lehrvideo",
+      "src": "/course-media/video/noah-names-faces-fr-lehrvideo-854c24b556d7.mp4",
+      "bytes": 1898458,
+      "sha256": "854c24b556d71c91eda387d181c96457d188df92fc8f2b072677ec7798eb065d",
+      "duration": 82.532,
+      "credits": [
+        {
+          "name": "ANITEW original illustrations",
+          "url": "https://github.com/Impekal/anitew",
+          "license": "Original ANITEW graphics"
+        },
+        {
+          "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Qwen3-TTS · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "license": "Apache-2.0"
         }
       ]
     }

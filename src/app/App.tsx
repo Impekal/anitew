@@ -99,7 +99,6 @@ import {
 import { type Dictionary, isTranslated } from '../i18n/index.ts'
 import { AboutPanel } from './AboutPanel.tsx'
 import { BackupPanel } from './BackupPanel.tsx'
-import { LearnPanel } from './LearnPanel.tsx'
 import { MenuIcon, type MenuIconKind } from './MenuIcon.tsx'
 import { OnboardingScreen } from './onboarding/OnboardingScreen.tsx'
 import { CoursesPanel } from './CoursesPanel.tsx'
@@ -1233,10 +1232,7 @@ export function App() {
           />
         ),
       },
-      courses: {
-        title: dictionary.coursesHeading,
-        body: <CoursesPanel language={language} platform={platform} />,
-      },
+
       science: {
         title: dictionary.science.heading,
         body: <SciencePanel language={language} />,
@@ -1254,10 +1250,16 @@ export function App() {
       */
       learn: {
         title: dictionary.learn.heading,
+        /*
+          Nutzer 30.11.2026 „Zusammenlegen“: „Lernen“ und „Lernkurse“ sind ein Bereich. Einführung und
+          Kurse nach Kapiteln; die vier Kurzlektionen (mit „Üben“) stehen im Kapitel Merktechniken.
+        */
         body: (
-          <LearnPanel
+          <CoursesPanel
             dictionary={dictionary}
             language={language}
+            platform={platform}
+            onOpenPalace={() => openPage('palace')}
             onPractise={(moduleId, laenge) => {
               /*
                * Die Übungsrunde beginnt sofort und enthält nur diese Methode
@@ -1864,10 +1866,6 @@ export function App() {
             */}
             <section className="menu-group">
               <h2 className="menu-label">{understandLabel(language)}</h2>
-              <button type="button" className="drawer-item" onClick={() => openPage('courses')}>
-                <MenuIcon kind="courses" />
-                <span>{dictionary.coursesHeading}</span>
-              </button>
               <button type="button" className="drawer-item" onClick={() => openPage('help')}>
                 <MenuIcon kind="help" />
                 <span>{helpHeading(language)}</span>

@@ -4,7 +4,7 @@ test('reading view does not load a video before playback is selected',async({pag
  const videos:string[]=[]
  page.on('request',request=>{if(request.url().includes('/course-media/video/'))videos.push(request.url())})
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await expect(page.locator('video')).toHaveCount(0)
  await expect(page.getByRole('option',{name:'Videokurs',exact:true})).toHaveCount(0)
@@ -21,7 +21,7 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())})
   const asset=courseVideo('story-method',spoken,'atta')!
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(spoken)
@@ -32,12 +32,24 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   await expect(video.locator('track')).toHaveAttribute('srclang','de')
   const vtt=await video.locator('track').evaluate(async(el:HTMLTrackElement)=>await(await fetch(el.src)).text())
   expect(vtt).toContain('WEBVTT')
-  expect(vtt).not.toContain('18\n')
+  /*
+   * Die Spur endet an der Abfragegrenze — es gibt genau die Cues davor, und
+   * keinen danach. Gemeint war immer das; geprüft wurde vorher
+   * `not.toContain('18\n')`, und das ist die Teilzeichenketten-Falle: „18\n"
+   * steckt auch in der Zeitmarke „00:00:56.818\n". Französisch hat genau so
+   * eine, Deutsch und Englisch nicht — deshalb war fr rot und die beiden
+   * anderen aus Glück grün, obwohl alle drei Spuren richtig bei Cue 16 enden
+   * (gemessen 25.11.2026). Jetzt werden die Cue-Nummern gezählt, zeilenweise
+   * verankert, und gegen die Cues des Mediums gehalten.
+   */
+  const grenze=asset.recallBoundary??asset.cues[16].start
+  expect([...vtt.matchAll(/^(\d+)$/gm)].map(treffer=>Number(treffer[1])))
+   .toEqual(asset.cues.flatMap((cue,index)=>cue.start>=grenze?[]:[index+1]))
   await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
   await expect(page.getByText(/Dieses Video ist offline verfügbar/)).toBeVisible()
   await context.setOffline(true)
   await page.reload()
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
   await expect(video).toHaveAttribute('src',asset.src)
   await video.evaluate((el:HTMLVideoElement)=>el.load())
@@ -58,7 +70,29 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   await video.evaluate((el:HTMLVideoElement)=>{el.currentTime=0})
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.seeking)).toBe(false)
   await page.screenshot({path:test.info().outputPath('complete-video.png')})
-  await video.evaluate((el:HTMLVideoElement,boundary)=>{el.currentTime=boundary+.05;el.dispatchEvent(new Event('timeupdate'))},asset.recallBoundary??asset.cues[16].start)
+  /*
+   * Ziehen wie bei YouTube: hinter die Abfragegrenze springen darf die Übung nicht
+   * starten. Hier wird wirklich `currentTime` gesetzt und auf das echte seeking-Ende
+   * gewartet — kein nachgebautes timeupdate —, denn genau das unterscheidet den Sprung
+   * vom Hineinlaufen. Untertitel und Kapitel müssen dann mitgehen, sonst läuft das Bild
+   * weiter und darunter steht nichts.
+   */
+  await video.evaluate((el:HTMLVideoElement,boundary)=>{el.currentTime=boundary+.05},grenze)
+  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.seeking)).toBe(false)
+  await expect(video).toHaveCount(1)
+  await expect(page.getByLabel('Deine Antwort',{exact:true})).toHaveCount(0)
+  await expect.poll(async()=>{
+   const text=await video.locator('track').evaluate(async(el:HTMLTrackElement)=>await(await fetch(el.src)).text())
+   return [...text.matchAll(/^(\d+)$/gm)].length
+  }).toBe(asset.cues.length)
+  await expect(page.locator('.course-caption')).not.toBeEmpty()
+  /*
+   * Und das Hineinlaufen beendet das Video weiterhin: 0,4 s davor einsetzen, abspielen,
+   * die Grenze von selbst erreichen.
+   */
+  await video.evaluate((el:HTMLVideoElement,boundary)=>{el.muted=true;el.currentTime=boundary-.4},grenze)
+  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.seeking)).toBe(false)
+  await video.evaluate((el:HTMLVideoElement)=>el.play())
   await expect(page.getByLabel('Deine Antwort',{exact:true})).toBeVisible()
   await expect(video).toHaveCount(0)
   await page.getByLabel('Deine Antwort',{exact:true}).fill('Schlüssel, Zitrone, Fahrrad')
@@ -73,7 +107,7 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
 
 for(const spoken of ['de','fr'] as const)test(`${spoken}: first audio course shows its coach only during introduction`,async({page})=>{
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption(spoken)

@@ -1,4 +1,5 @@
 import { courseExtraCaptions } from './courseExtraCaptions.ts'
+import { courseNewCaptions } from './courseNewCaptions.ts'
 import { courseLibraryMedia } from './courseLibraryMedia.ts'
 import type { CourseId } from '../core/courses/progress.ts'
 import type { CourseLanguage } from './courseUi.ts'
@@ -39,6 +40,15 @@ const recallPrompts = {
 } as const
 
 export function libraryCaptions(id:Exclude<CourseId,'story-method'>,spoken:CourseLanguage,target:string):string[]|undefined {
+ // Neue Kurse (30.11.2026): Untertitel übersetzen genau das Gesprochene – sprachabhängige Cues je gesprochener Sprache.
+ const fresh=courseNewCaptions[id]
+ if(fresh) {
+  if(spoken===target)return courseLibraryMedia[id][spoken].cues.map(cue=>cue.text)
+  const base:(string|null)[]=target==='de'||target==='en'||target==='fr'?courseLibraryMedia[id][target].cues.map(cue=>cue.text):fresh.base[target]??[]
+  if(!base.length)return undefined
+  const lines=base.map((line,index)=>fresh.spoken[spoken]?.[target]?.[String(index)]??line)
+  return lines.every((line):line is string=>typeof line==='string')?lines:undefined
+ }
  if(target!=='de'&&target!=='en'&&target!=='fr')return courseExtraCaptions[id]?.[spoken]?.[target]
  const source=courseLibraryMedia[id][spoken]
  const translated:string[]=courseLibraryMedia[id][target].cues.map(cue=>cue.text)

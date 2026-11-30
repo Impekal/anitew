@@ -10,7 +10,7 @@ for(const spoken of ['fr','de','en'] as const)test.describe(`${spoken} illustrat
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())})
   const asset=courseVideo('long-words',spoken,'atta')!
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(spoken)
@@ -27,7 +27,7 @@ for(const spoken of ['fr','de','en'] as const)test.describe(`${spoken} illustrat
   await expect(page.getByText(/Dieses Video ist offline verfügbar/)).toBeVisible()
   await context.setOffline(true)
   await page.reload()
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(video).toHaveAttribute('src',asset.src)
   await video.evaluate((el:HTMLVideoElement)=>el.load())

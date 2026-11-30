@@ -4,13 +4,13 @@ import {courseNarration} from '../../src/i18n/courseNarrations.ts'
 // On macOS a missing audio output device can freeze Chromium's playback clock.
 // Keep real media decoding and timing, but use its silent output sink in local tests.
 test.use({channel:'chromium',launchOptions:{args:['--disable-gpu',...(process.platform==='darwin'?['--disable-audio-output']:[])]}})
-for (const language of ['de'] as const) test(`${language}: Atta and Lin use different saved voices offline, while Noah keeps his original recording`,async({page,context})=>{
+for (const language of ['de'] as const) test(`${language}: Atta and Lin use different saved voices offline, while Noah plays his own German recording`,async({page,context})=>{
  test.setTimeout(90_000)
  const external:string[]=[]
  const origin=new URL(test.info().project.use.baseURL!).origin
  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())})
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption(language)
@@ -29,7 +29,7 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
  await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
  await context.setOffline(true)
  await page.reload()
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await expect(audio).toHaveAttribute('src',lin.src)
  await audio.evaluate(async(el:HTMLAudioElement)=>{await el.play()})
@@ -43,13 +43,25 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
  await audio.evaluate((el:HTMLAudioElement)=>el.load())
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.readyState)).toBeGreaterThan(0)
  expect(await audio.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true)
+ // Noah speaks German in his own voice since 2026-11-25 — never the old Piper track.
  await page.locator('#course-coach-all').selectOption('noah')
- await expect(audio).toHaveAttribute('src',`/course-media/story/${language}.m4a`)
+ await expect(audio).toHaveAttribute('src',courseNarration('story-method',language,'noah')!.src)
+ await expect(page.getByText('Kursstimme: Noah.',{exact:true})).toBeVisible()
+ await expect(page.locator('.course-media-missing')).toHaveCount(0)
  await page.locator('#course-coach-all').selectOption('atta')
  await audio.evaluate((el:HTMLAudioElement)=>el.load())
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.readyState)).toBeGreaterThan(0)
+ // User decision 2026-11-25 („ja raus“): seeking works like YouTube. Dragging past the
+ // recall boundary must NOT start the exercise; playing into it must.
+ const boundary=atta.cues[16].start
  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=el.duration-1})
- await expect(page.getByLabel('Deine Antwort',{exact:true})).toBeVisible()
+ await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.seeking)).toBe(false)
+ await expect(page.getByLabel('Deine Antwort',{exact:true})).toHaveCount(0)
+ await expect(audio).toHaveCount(1)
+ await audio.evaluate((el:HTMLAudioElement,t:number)=>{el.currentTime=t},boundary-.4)
+ await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.seeking)).toBe(false)
+ await audio.evaluate(async(el:HTMLAudioElement)=>{await el.play()})
+ await expect(page.getByLabel('Deine Antwort',{exact:true})).toBeVisible({timeout:10_000})
  await expect(audio).toHaveCount(0)
  await expect(page.locator('.course-caption')).toHaveCount(0)
  expect(external).toEqual([])
@@ -58,7 +70,7 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
 for(const language of ['en','fr'] as const) test(`${language}: approved story voice downloads and plays offline with matching credits`,async({page,context})=>{
  test.setTimeout(90_000)
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption(language)
@@ -76,7 +88,7 @@ for(const language of ['en','fr'] as const) test(`${language}: approved story vo
  }
  await context.setOffline(true)
  await page.reload()
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
  await expect(audio).toHaveAttribute('src',atta.src)
  await audio.evaluate(async(el:HTMLAudioElement)=>{await el.play()})
@@ -94,13 +106,13 @@ for(const language of ['en','fr'] as const) test(`${language}: approved story vo
  }
 })
 
-test('French library keeps the shared recording offline across all coach choices',async({page,context})=>{
+test('French library keeps the shared recording offline for Atta, while Lin and Noah have their own',async({page,context})=>{
  test.setTimeout(90_000)
  const external:string[]=[]
  const origin=new URL(test.info().project.use.baseURL!).origin
  page.on('request',request=>{if(/^https?:/.test(request.url())&&!request.url().startsWith(origin+'/'))external.push(request.url())})
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  const open=()=>page.getByRole('button',{name:'Kurs öffnen : Passende Vorgehensweisen unterscheiden',exact:true}).click()
  await open()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
@@ -112,15 +124,20 @@ test('French library keeps the shared recording offline across all coach choices
  await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
  await context.setOffline(true)
  await page.reload()
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await open()
  await page.locator('.course-coaches summary').click()
  await page.locator('#course-coach-mode').selectOption('global')
- for(const coach of ['lin','noah','atta']){
+ // Noah (2026-11-26) and Lin (2026-11-27) speak French in their own voices (not downloaded here, so only the source is checked).
+ for(const coach of ['noah','lin'] as const){
   await page.locator('#course-coach-all').selectOption(coach)
-  await expect(audio).toHaveAttribute('src',shared.src)
-  await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
+  const own=courseNarration('interleaved-practice','fr',coach)!
+  expect([own.coach,own.synthesis]).toEqual([coach,'qwen-own-name'])
+  await expect(audio).toHaveAttribute('src',own.src)
  }
+ await page.locator('#course-coach-all').selectOption('atta')
+ await expect(audio).toHaveAttribute('src',shared.src)
+ await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
  await audio.evaluate(async(el:HTMLAudioElement)=>{await el.play()})
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.currentTime)).toBeGreaterThan(.2)
  expect(external).toEqual([])

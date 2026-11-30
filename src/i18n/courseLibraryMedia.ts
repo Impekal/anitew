@@ -2923,5 +2923,501 @@ export const courseLibraryMedia = {
       "sha256": "73636e755e9e4ef064b38428b244932ed605f0d2a7b93ff672e9a5eb07b4547c",
       "src": "/course-media/library/text-verbatim-fr-73636e755e9e.m4a"
     }
+  },
+  "major-digits": {
+    "de": {
+      "course": "major-digits",
+      "language": "de",
+      "model": "structure-only",
+      "textSha256": "e67d19a4c6b551688ea7da126ac75a2fadc6356b747cd63e9abc5acc9f84cfea",
+      "duration": 97.53000000000003,
+      "cues": [
+        {
+          "section": "title",
+          "text": "Alle zehn Ziffer-Laute",
+          "start": 0.0,
+          "end": 4.99
+        },
+        {
+          "section": "purpose",
+          "text": "Du lernst alle zehn festen Ziffer-Laut-Paare des Major-Systems. Erst damit lässt sich jede Zahl in ein Wort übersetzen, und zurück.",
+          "start": 5.59,
+          "end": 13.75
+        },
+        {
+          "section": "limit",
+          "text": "Zehn Paare auf einmal sind viel. Lerne sie in kleinen Gruppen und wiederhole sie, bis sie ohne Nachdenken sitzen. Es zählen Laute, nicht Buchstaben.",
+          "start": 14.2,
+          "end": 24.6
+        },
+        {
+          "section": "step-0",
+          "text": "Eins ist t oder d, zwei ist n, drei ist m: so viele Abstriche wie die Ziffer.",
+          "start": 25.05,
+          "end": 31.37
+        },
+        {
+          "section": "step-1",
+          "text": "Vier ist r, denn vier endet auf r. Fünf ist l, die Hand mit fünf Fingern bildet ein L. Neun ist p oder b, die Neun gespiegelt ist ein p.",
+          "start": 31.82,
+          "end": 41.98
+        },
+        {
+          "section": "step-2",
+          "text": "Sieben ist k oder g, zwei Siebenen ergeben ein K. Acht ist f oder w, das f hat zwei Schlaufen wie die Acht.",
+          "start": 42.43,
+          "end": 50.03
+        },
+        {
+          "section": "step-3",
+          "text": "Null ist s oder z, die Null ist rund wie ein zischendes S. Sechs ist sch, ch oder j, ein gespiegeltes j ist eine Sechs.",
+          "start": 50.48,
+          "end": 59.76
+        },
+        {
+          "section": "step-4",
+          "text": "Prüfe dich gemischt: von der Ziffer zum Laut und vom Laut zur Ziffer.",
+          "start": 60.21,
+          "end": 64.45
+        },
+        {
+          "section": "example",
+          "text": "Rose, Kamm, Hafen.",
+          "start": 64.9,
+          "end": 67.46
+        },
+        {
+          "section": "explanation",
+          "text": "In Rose stehen r und s, also vier und null: vierzig. In Kamm stehen k und m: dreiundsiebzig, das doppelte m ist ein einziger Laut. In Hafen zählt das h nicht; f und n ergeben zweiundachtzig.",
+          "start": 67.91,
+          "end": 83.11
+        },
+        {
+          "section": "recall",
+          "text": "Übersetze Rose, Kamm und Hafen zurück in Zahlen und nenne zu jeder Ziffer den Laut.",
+          "start": 83.56,
+          "end": 88.76
+        },
+        {
+          "section": "transfer",
+          "text": "Wiederhole die zehn Paare in den nächsten Tagen gemischt. Bilde dann Wörter für eigene Zahlen, etwa eine Hausnummer, und prüfe jedes Mal den Rückweg.",
+          "start": 89.21,
+          "end": 97.53
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    },
+    "en": {
+      "course": "major-digits",
+      "language": "en",
+      "model": "structure-only",
+      "textSha256": "09e575fc686ad497c73cc98d91940d0f492612def6bc24627cfdf4330a2bd78e",
+      "duration": 98.3700416666667,
+      "cues": [
+        {
+          "section": "title",
+          "text": "All ten digit sounds",
+          "start": 0.0,
+          "end": 5.35
+        },
+        {
+          "section": "purpose",
+          "text": "You learn all ten fixed digit-to-sound pairs of the Major System. Only then can every number be turned into a word, and back.",
+          "start": 5.95,
+          "end": 13.87
+        },
+        {
+          "section": "limit",
+          "text": "Ten pairs at once is a lot. Learn them in small groups and repeat them until they come without thinking. Sounds count, not letters.",
+          "start": 14.32,
+          "end": 23.68
+        },
+        {
+          "section": "step-0",
+          "text": "One is t or d, two is n, three is m: as many downstrokes as the digit.",
+          "start": 24.13,
+          "end": 30.93
+        },
+        {
+          "section": "step-1",
+          "text": "Four is r, because four ends in r. Five is l, the Roman fifty is an L. Nine is p or b, a mirrored nine is a p.",
+          "start": 31.38,
+          "end": 40.82
+        },
+        {
+          "section": "step-2",
+          "text": "Seven is k or hard g, two sevens make a K. Eight is f or v, a written f has two loops like an eight.",
+          "start": 41.27,
+          "end": 49.67
+        },
+        {
+          "section": "step-3",
+          "text": "Zero is s or z, as zero starts with z. Six is sh, ch or j, a mirrored j looks like a six.",
+          "start": 50.12,
+          "end": 59.48
+        },
+        {
+          "section": "step-4",
+          "text": "Test yourself in mixed order: from digit to sound and from sound to digit.",
+          "start": 59.93,
+          "end": 64.730042
+        },
+        {
+          "section": "example",
+          "text": "Rose, comb, fan.",
+          "start": 65.180042,
+          "end": 67.500042
+        },
+        {
+          "section": "explanation",
+          "text": "Rose holds r and z: four and zero, forty. Comb holds k and m: seventy-three, the b is silent and does not count. Fan holds f and n: eighty-two. Only spoken consonant sounds count.",
+          "start": 67.950042,
+          "end": 82.510042
+        },
+        {
+          "section": "recall",
+          "text": "Turn rose, comb and fan back into numbers and name the sound for each digit.",
+          "start": 82.960042,
+          "end": 88.160042
+        },
+        {
+          "section": "transfer",
+          "text": "Repeat the ten pairs in mixed order over the next few days. Then form words for numbers of your own, such as a house number, and check the way back every time.",
+          "start": 88.610042,
+          "end": 98.370042
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    },
+    "fr": {
+      "course": "major-digits",
+      "language": "fr",
+      "model": "structure-only",
+      "textSha256": "f2007269c7a352214b78397c3edbb9e40a213c3adf8cea170ed07e26260e8c60",
+      "duration": 107.67387500000004,
+      "cues": [
+        {
+          "section": "title",
+          "text": "Les dix sons des chiffres",
+          "start": 0.0,
+          "end": 6.253833
+        },
+        {
+          "section": "purpose",
+          "text": "Tu apprends les dix paires fixes chiffre-son du système Major. C’est seulement ainsi que chaque nombre peut devenir un mot, et inversement.",
+          "start": 6.853833,
+          "end": 14.933875
+        },
+        {
+          "section": "limit",
+          "text": "Dix paires d’un coup, c’est beaucoup. Apprends-les par petits groupes et répète-les jusqu’à ce qu’elles viennent sans réfléchir. Ce sont les sons qui comptent, pas les lettres.",
+          "start": 15.383875,
+          "end": 24.823875
+        },
+        {
+          "section": "step-0",
+          "text": "Un, c’est t ou d, deux c’est n, trois c’est m : autant de jambages que le chiffre.",
+          "start": 25.273875,
+          "end": 32.873875
+        },
+        {
+          "section": "step-1",
+          "text": "Quatre, c’est r, car quatre se termine par r. Cinq, c’est l, le cinquante romain est un L. Neuf, c’est p ou b, un neuf retourné est un p.",
+          "start": 33.323875,
+          "end": 46.523875
+        },
+        {
+          "section": "step-2",
+          "text": "Sept, c’est k ou g dur, deux sept accolés forment un K. Huit, c’est f ou v, le f écrit a deux boucles comme le huit.",
+          "start": 46.973875,
+          "end": 55.853875
+        },
+        {
+          "section": "step-3",
+          "text": "Zéro, c’est s ou z, comme le z de zéro. Six, c’est ch ou j, un j retourné ressemble à un six.",
+          "start": 56.303875,
+          "end": 66.383875
+        },
+        {
+          "section": "step-4",
+          "text": "Teste-toi dans le désordre : du chiffre au son et du son au chiffre.",
+          "start": 66.833875,
+          "end": 71.873875
+        },
+        {
+          "section": "example",
+          "text": "Rose, cime, faune.",
+          "start": 72.323875,
+          "end": 74.963875
+        },
+        {
+          "section": "explanation",
+          "text": "Rose contient r et z : quatre et zéro, quarante. Cime contient k et m : soixante-treize. Faune contient f et n : quatre-vingt-deux. Seuls les sons consonnes prononcés comptent.",
+          "start": 75.413875,
+          "end": 90.853875
+        },
+        {
+          "section": "recall",
+          "text": "Retraduis rose, cime et faune en nombres et donne le son de chaque chiffre.",
+          "start": 91.303875,
+          "end": 96.263875
+        },
+        {
+          "section": "transfer",
+          "text": "Répète les dix paires dans le désordre les jours suivants. Forme ensuite des mots pour tes propres nombres, par exemple un numéro de maison, et vérifie à chaque fois le chemin du retour.",
+          "start": 96.713875,
+          "end": 107.673875
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    }
+  },
+  "names-faces": {
+    "de": {
+      "course": "names-faces",
+      "language": "de",
+      "model": "structure-only",
+      "textSha256": "350fac9c2a21cab80b6e4b3187f8aa4897221152f51c29e681dbba7dcf9f6a8b",
+      "duration": 79.05004166666669,
+      "cues": [
+        {
+          "section": "title",
+          "text": "Namen und Gesichter verbinden",
+          "start": 0.0,
+          "end": 5.87
+        },
+        {
+          "section": "purpose",
+          "text": "Du verbindest einen Namen mit einem auffälligen Merkmal des Gesichts. Beim Wiedersehen führt dich das Gesicht zum Namen zurück.",
+          "start": 6.47,
+          "end": 13.11
+        },
+        {
+          "section": "limit",
+          "text": "Die Methode braucht beim Kennenlernen einen Moment Aufmerksamkeit. Merkmale, die sich ändern, wie Frisur, Brille oder Kleidung, sind unsichere Haken. Prüfe, ob dein Bild wirklich zum Namen zurückführt.",
+          "start": 13.56,
+          "end": 26.2
+        },
+        {
+          "section": "step-0",
+          "text": "Sprich den Namen beim Kennenlernen einmal nach.",
+          "start": 26.65,
+          "end": 29.53
+        },
+        {
+          "section": "step-1",
+          "text": "Such am Gesicht ein Merkmal, das dir zuerst auffällt und das bleibt.",
+          "start": 29.98,
+          "end": 34.3
+        },
+        {
+          "section": "step-2",
+          "text": "Mach aus dem Namen ein Bild: Eine Rose blüht, ein Stein wiegt.",
+          "start": 34.75,
+          "end": 38.99
+        },
+        {
+          "section": "step-3",
+          "text": "Häng das Bild an das Merkmal, groß, deutlich und in Bewegung.",
+          "start": 39.44,
+          "end": 43.68
+        },
+        {
+          "section": "step-4",
+          "text": "Ruf später vom Gesicht aus den Namen ab und prüfe ihn.",
+          "start": 44.13,
+          "end": 47.49
+        },
+        {
+          "section": "example",
+          "text": "Frau Rosenberg, auffällig hohe Stirn.",
+          "start": 47.94,
+          "end": 50.82
+        },
+        {
+          "section": "explanation",
+          "text": "Auf der hohen Stirn wächst ein Berg voller Rosen. Beim Wiedersehen fällt der Blick zuerst auf die Stirn, und dort stehen die Rosen auf dem Berg: Rosen-berg. Das Bild hängt an einem Merkmal, das bleibt, und führt Silbe für Silbe zum Namen.",
+          "start": 51.27,
+          "end": 65.67
+        },
+        {
+          "section": "recall",
+          "text": "Wie heißt die Frau mit der hohen Stirn? Beschreibe das Bild und wie es zum Namen führt.",
+          "start": 66.12,
+          "end": 71.32
+        },
+        {
+          "section": "transfer",
+          "text": "Probiere es beim nächsten Menschen, den du kennenlernst. Mit „Im Training üben“ übst du Gesichter und Namen gezielt.",
+          "start": 71.77,
+          "end": 79.050042
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    },
+    "en": {
+      "course": "names-faces",
+      "language": "en",
+      "model": "structure-only",
+      "textSha256": "c8414f389a0c5562a3319974e71ec642ff8d3cb7e5dfcf4d1de4d1ee0d4e55a4",
+      "duration": 80.37008333333334,
+      "cues": [
+        {
+          "section": "title",
+          "text": "Connect names and faces",
+          "start": 0.0,
+          "end": 5.59
+        },
+        {
+          "section": "purpose",
+          "text": "You link a name to a striking feature of a face. When you meet the person again, the face leads you back to the name.",
+          "start": 6.19,
+          "end": 13.63
+        },
+        {
+          "section": "limit",
+          "text": "The method needs a moment of attention when you are introduced. Features that change, such as hairstyle, glasses or clothes, are unreliable hooks. Check that your image really leads back to the name.",
+          "start": 14.08,
+          "end": 25.92
+        },
+        {
+          "section": "step-0",
+          "text": "Repeat the name once when you are introduced.",
+          "start": 26.37,
+          "end": 29.09
+        },
+        {
+          "section": "step-1",
+          "text": "Find the feature of the face that strikes you first and that stays.",
+          "start": 29.54,
+          "end": 33.38
+        },
+        {
+          "section": "step-2",
+          "text": "Turn the name into an image: a rose blooms, a stone is heavy.",
+          "start": 33.83,
+          "end": 39.19
+        },
+        {
+          "section": "step-3",
+          "text": "Hang the image on the feature, large, clear and moving.",
+          "start": 39.64,
+          "end": 43.64
+        },
+        {
+          "section": "step-4",
+          "text": "Later, recall the name starting from the face, and check it.",
+          "start": 44.09,
+          "end": 48.01
+        },
+        {
+          "section": "example",
+          "text": "Mrs Rosehill, a strikingly high forehead.",
+          "start": 48.46,
+          "end": 51.58
+        },
+        {
+          "section": "explanation",
+          "text": "On the high forehead grows a hill covered in roses. When you meet her again, your eyes go to the forehead first, and there the roses stand on the hill: Rose-hill. The image hangs on a feature that stays and leads to the name syllable by syllable.",
+          "start": 52.03,
+          "end": 66.19
+        },
+        {
+          "section": "recall",
+          "text": "What is the name of the woman with the high forehead? Describe the image and how it leads to the name.",
+          "start": 66.64,
+          "end": 72.640042
+        },
+        {
+          "section": "transfer",
+          "text": "Try it with the next person you meet. With “Practise in training” you can practise faces and names on purpose.",
+          "start": 73.090042,
+          "end": 80.370083
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    },
+    "fr": {
+      "course": "names-faces",
+      "language": "fr",
+      "model": "structure-only",
+      "textSha256": "635f5c143ef0e15bb54e1d2b76bd6661ebf9fd0be20da0ad5232a9c3ec6e4102",
+      "duration": 83.43383333333334,
+      "cues": [
+        {
+          "section": "title",
+          "text": "Relier les noms aux visages",
+          "start": 0.0,
+          "end": 7.053833
+        },
+        {
+          "section": "purpose",
+          "text": "Tu relies un nom à un trait marquant du visage. Quand tu revois la personne, le visage te ramène au nom.",
+          "start": 7.653833,
+          "end": 14.613833
+        },
+        {
+          "section": "limit",
+          "text": "La méthode demande un instant d’attention au moment des présentations. Les traits qui changent, comme la coiffure, les lunettes ou les vêtements, sont des accroches peu sûres. Vérifie que ton image ramène vraiment au nom.",
+          "start": 15.063833,
+          "end": 28.663833
+        },
+        {
+          "section": "step-0",
+          "text": "Répète le nom une fois lors des présentations.",
+          "start": 29.113833,
+          "end": 32.233833
+        },
+        {
+          "section": "step-1",
+          "text": "Cherche sur le visage le trait qui te frappe en premier et qui reste.",
+          "start": 32.683833,
+          "end": 36.923833
+        },
+        {
+          "section": "step-2",
+          "text": "Transforme le nom en image : une rose fleurit, une pierre pèse.",
+          "start": 37.373833,
+          "end": 42.653833
+        },
+        {
+          "section": "step-3",
+          "text": "Accroche l’image au trait, grande, nette et en mouvement.",
+          "start": 43.103833,
+          "end": 47.583833
+        },
+        {
+          "section": "step-4",
+          "text": "Plus tard, retrouve le nom à partir du visage et vérifie-le.",
+          "start": 48.033833,
+          "end": 52.193833
+        },
+        {
+          "section": "example",
+          "text": "Madame Rosemont, un front très haut.",
+          "start": 52.643833,
+          "end": 55.363833
+        },
+        {
+          "section": "explanation",
+          "text": "Sur le front haut s’élève un mont couvert de roses. Quand tu la revois, ton regard va d’abord au front, et les roses y sont sur le mont : Rose-mont. L’image s’accroche à un trait qui reste et mène au nom syllabe par syllabe.",
+          "start": 55.813833,
+          "end": 69.413833
+        },
+        {
+          "section": "recall",
+          "text": "Comment s’appelle la femme au front haut ? Décris l’image et comment elle mène au nom.",
+          "start": 69.863833,
+          "end": 75.383833
+        },
+        {
+          "section": "transfer",
+          "text": "Essaie avec la prochaine personne que tu rencontres. Avec « S’entraîner », tu travailles les visages et les noms de façon ciblée.",
+          "start": 75.833833,
+          "end": 83.433833
+        }
+      ],
+      "note": "Neuer Kurs (30.11.2026): nur Abschnittsfolge und Zeiten (aus Attas Kursspur). Keine Bibliotheks-Tondatei – es gibt keine Piper-Fassung und es wird keine erzeugt."
+    }
   }
 } as const

@@ -7,7 +7,7 @@ test.use({trace:'retain-on-failure'})
 
 test('course hides the source, requires review and retains completion after reload', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Lange Wörter sicher behalten', exact:true}).click()
   await expect(page.getByText('Was ist das und wozu dient es?')).toBeVisible()
   await expect(page.locator('.course-lesson blockquote')).toHaveText('Krankenversicherungsbeitrag')
@@ -21,13 +21,13 @@ test('course hides the source, requires review and retains completion after relo
   await page.getByRole('button', {name:'Übung abschließen',exact:true}).click()
   await expect(page.getByText('Übung durchgeführt und gespeichert.', {exact:true})).toBeVisible()
   await page.reload()
-  await openPage(page, 'Lernkurse')
-  await expect(page.getByText('1 von 12 Übungen durchgeführt', {exact:true})).toBeVisible()
+  await openPage(page,'Lernen')
+  await expect(page.getByText('1 von 14 Übungen durchgeführt', {exact:true})).toBeVisible()
 })
 
 test('own text is hidden during recall and discarded when leaving the course', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Lange Texte inhaltlich behalten',exact:true}).click()
   await page.getByText('Mit eigenem Material üben', {exact:true}).click()
   await page.getByLabel('Eigenes Material statt Beispiel verwenden', {exact:true}).check()
@@ -53,7 +53,7 @@ test('downloaded app can open an unvisited reading course offline', async ({ pag
   })
   await context.setOffline(true)
   await page.reload()
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Texte wortgetreu lernen',exact:true}).click()
   await expect(page.getByText('Am Morgen öffne ich das Fenster. Frische Luft strömt ins Zimmer. Danach beginne ich meinen Tag.', {exact:true})).toBeVisible()
   await page.getByRole('button', {name:'Vorlage ausblenden und üben',exact:true}).click()
@@ -63,7 +63,7 @@ test('downloaded app can open an unvisited reading course offline', async ({ pag
 
 test('active recall uses criteria for the learner’s own material', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Aktives Abrufen',exact:true}).click()
   await page.getByText('Mit eigenem Material üben', {exact:true}).click()
   await page.getByLabel('Eigener Text oder eigenes Wort (nur für diesen Versuch)', {exact:true}).fill('Frage: Wie viele Seiten hat ein Dreieck? Antwort: Drei.')
@@ -81,7 +81,7 @@ test('active recall uses criteria for the learner’s own material', async ({ pa
 test('English spaced practice explains the existing schedule without promising new cards', async ({ page }) => {
   await visit(page)
   await page.getByRole('combobox', {name:'Sprache',exact:true}).selectOption('en')
-  await openPage(page, 'Learning courses')
+  await openPage(page,'Learn')
   await page.getByRole('button', {name:'Open course : Spaced practice',exact:true}).click()
   await expect(page.getByText('What is it for?', {exact:true})).toBeVisible()
   await expect(page.getByText('Practise with your own material', {exact:true})).toHaveCount(0)
@@ -95,7 +95,7 @@ test('English spaced practice explains the existing schedule without promising n
 
 test('grouping requires recall of the items, not only headings', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Sinnvolle Einheiten bilden',exact:true}).click()
   await expect(page.locator('.course-lesson blockquote')).toContainText('Apfel · Hammer · Hemd')
   await page.getByRole('button', {name:'Vorlage ausblenden und üben',exact:true}).click()
@@ -108,7 +108,7 @@ test('grouping requires recall of the items, not only headings', async ({ page }
 
 test('self explanation offers an example and appropriate checks for personal material', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Zusammenhänge selbst erklären',exact:true}).click()
   await expect(page.locator('.course-lesson blockquote')).toContainText('3/4 = 6/8')
   await page.getByText('Mit eigenem Material üben', {exact:true}).click()
@@ -130,7 +130,7 @@ for (const [title, example] of [
 ]) {
   test(`additional method ${title} hides its worked example before recall`, async ({ page }) => {
     await visit(page)
-    await openPage(page, 'Lernkurse')
+    await openPage(page,'Lernen')
     await page.getByRole('button', {name:`Kurs öffnen : ${title}`,exact:true}).click()
     await expect(page.locator('.course-lesson blockquote')).toContainText(example)
     await page.getByRole('button', {name:'Vorlage ausblenden und üben',exact:true}).click()
@@ -147,7 +147,7 @@ test('French course content and controls work offline and share progress with Ge
   await visit(page)
   await page.getByRole('combobox', {name:'Sprache',exact:true}).selectOption('fr')
   // Let the selected language take effect before the offline document restart.
-  await openPage(page, 'Cours d’apprentissage')
+  await openPage(page,'Apprendre')
   await expect(page.locator('.courses')).toHaveAttribute('lang','fr')
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
@@ -155,7 +155,7 @@ test('French course content and controls work offline and share progress with Ge
   })
   await context.setOffline(true)
   await page.reload()
-  await openPage(page, 'Cours d’apprentissage')
+  await openPage(page,'Apprendre')
   await expect(page.locator('.courses')).toHaveAttribute('lang','fr')
   await page.getByRole('button', {name:'Ouvrir le cours : Retenir les mots longs',exact:true}).click()
   await expect(page.locator('.course-lesson blockquote')).toHaveText('incompréhensible')
@@ -169,14 +169,14 @@ test('French course content and controls work offline and share progress with Ge
   await context.setOffline(false)
   await page.reload()
   await page.getByRole('combobox', {name:'Langue',exact:true}).selectOption('de')
-  await openPage(page, 'Lernkurse')
-  await expect(page.getByText('1 von 12 Übungen durchgeführt', {exact:true})).toBeVisible()
+  await openPage(page,'Lernen')
+  await expect(page.getByText('1 von 14 Übungen durchgeführt', {exact:true})).toBeVisible()
 })
 
 test('French personal-text criteria never use the example’s factual answers', async ({ page }) => {
   await visit(page)
   await page.getByRole('combobox', {name:'Sprache',exact:true}).selectOption('fr')
-  await openPage(page, 'Cours d’apprentissage')
+  await openPage(page,'Apprendre')
   await page.getByRole('button', {name:'Ouvrir le cours : Retenir le sens d’un texte long',exact:true}).click()
   await page.getByText('S’entraîner avec son propre contenu', {exact:true}).click()
   await page.getByLabel('Ton texte ou ton mot (pour cet essai uniquement)', {exact:true}).fill('Mon texte personnel sur un bateau.')
@@ -190,7 +190,7 @@ test('French personal-text criteria never use the example’s factual answers', 
 
 test('coach choices persist and changing assignment preserves a recall answer', async ({page}) => {
   await visit(page)
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button', {name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(page.locator('.course-coach-current img')).toHaveAttribute('src','/coaches/atta.webp')
   await page.getByRole('button', {name:'Vorlage ausblenden und üben',exact:true}).click()
@@ -204,7 +204,7 @@ test('coach choices persist and changing assignment preserves a recall answer', 
   await expect(page.getByLabel('Deine Antwort', {exact:true})).toHaveValue('Meine Antwort bleibt bestehen')
   await page.reload()
   await page.getByRole('combobox',{name:'Sprache',exact:true}).selectOption('fr')
-  await openPage(page, 'Cours d’apprentissage')
+  await openPage(page,'Apprendre')
   await page.locator('.course-coaches summary').click()
   await expect(page.locator('#course-coach-mode')).toHaveValue('global')
   await expect(page.locator('#course-coach-all')).toHaveValue('lin')
@@ -215,7 +215,7 @@ test('coach choices persist and changing assignment preserves a recall answer', 
   await expect(page.locator('#course-coach-story-method')).toHaveValue('default')
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.reload()
-  await openPage(page, 'Cours d’apprentissage')
+  await openPage(page,'Apprendre')
   await page.locator('.course-coaches summary').click()
   await expect(page.locator('#course-coach-long-words')).toHaveValue('atta')
 })
@@ -232,7 +232,7 @@ test('all coach portraits load offline without external image requests', async (
   })
   await context.setOffline(true)
   await page.reload()
-  await openPage(page, 'Lernkurse')
+  await openPage(page,'Lernen')
   await page.locator('.course-coaches summary').click()
   const images = page.locator('.course-coach-gallery img')
   await expect(images).toHaveCount(3)
@@ -249,7 +249,7 @@ test('story narration has independent language, persistent speed and the same re
   test.setTimeout(60_000) // Three local audio loads plus a persisted exercise and reload.
   await visit(page)
   await page.getByRole('combobox',{name:'Sprache',exact:true}).selectOption('es')
-  await openPage(page,'Cursos de aprendizaje')
+  await openPage(page,'Aprender')
   await page.getByRole('button',{name:'Open course : Connect items through stories',exact:true}).click()
   await page.getByRole('button',{name:'Listen and watch',exact:true}).click()
   const audio=page.locator('.course-media audio')
@@ -270,9 +270,17 @@ test('story narration has independent language, persistent speed and the same re
   await audio.evaluate((element:HTMLAudioElement)=>element.load())
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.seekable.length ? element.seekable.end(0) : 0)).toBeGreaterThan(60)
-  // Seeking past the solution boundary must enter recall rather than reveal it.
+  // User decision 2026-11-25 („ja raus“): seeking works like YouTube. Dragging past the
+  // solution boundary must NOT start recall; playback running into it must.
+  const boundary=courseNarration('story-method','fr','atta')!.cues[16].start
   await audio.evaluate((element:HTMLAudioElement)=>{element.currentTime=element.duration-1})
-  await expect(page.getByLabel('Your answer',{exact:true})).toBeVisible()
+  await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.seeking)).toBe(false)
+  await expect(page.getByLabel('Your answer',{exact:true})).toHaveCount(0)
+  await expect(audio).toHaveCount(1)
+  await audio.evaluate((element:HTMLAudioElement,t:number)=>{element.currentTime=t},boundary-.4)
+  await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.seeking)).toBe(false)
+  await audio.evaluate(async(element:HTMLAudioElement)=>{await element.play()})
+  await expect(page.getByLabel('Your answer',{exact:true})).toBeVisible({timeout:10_000})
   await expect(audio).toHaveCount(0)
   await expect(page.locator('.course-lesson blockquote')).toHaveCount(0)
   await expect(page.locator('.course-media details')).toHaveCount(0)
@@ -283,8 +291,8 @@ test('story narration has independent language, persistent speed and the same re
   await page.getByRole('button',{name:'Complete exercise',exact:true}).click()
   await expect(page.getByText('Exercise practised and saved.',{exact:true})).toBeVisible()
   await page.reload()
-  await openPage(page,'Cursos de aprendizaje')
-  await expect(page.getByText('1 of 12 exercises practised',{exact:true})).toBeVisible()
+  await openPage(page,'Aprender')
+  await expect(page.getByText('1 of 14 exercises practised',{exact:true})).toBeVisible()
   await page.getByRole('button',{name:'Open course : Connect items through stories',exact:true}).click()
   await expect(page.getByRole('button',{name:'Read only',exact:true})).toBeVisible()
   await expect(page.locator('#course-audio-language')).toHaveValue('fr')
@@ -298,7 +306,7 @@ test('original story tracks remain cached and selected Noah recordings play offl
     await navigator.serviceWorker.ready
     if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}))
   })
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
   await page.locator('.course-coaches summary').click()
   await page.locator('#course-coach-mode').selectOption('global')
@@ -322,12 +330,18 @@ test('original story tracks remain cached and selected Noah recordings play offl
     expect(result.bytes).toBeGreaterThan(100_000)
   }
   await page.reload()
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Begriffe durch Geschichten verbinden',exact:true}).click()
   for(const language of ['de','en','fr']){
     await page.locator('#course-audio-language').selectOption(language)
     await expect(page.locator('#course-audio-language')).toBeEnabled()
     const audio=page.locator('.course-media audio')
+    if(!courseNarration('story-method',language as 'de'|'en'|'fr','noah')){
+      // No Noah recording in this language: visible error, never the old Piper track (2026-11-25).
+      await expect(page.locator('.course-media-missing')).toBeVisible()
+      await expect(audio).toHaveCount(0)
+      continue
+    }
     await audio.evaluate((element:HTMLAudioElement)=>element.load())
     await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.readyState)).toBeGreaterThan(0)
     expect(await audio.evaluate((element:HTMLAudioElement)=>element.duration)).toBeGreaterThan(60)
@@ -345,7 +359,7 @@ test('original story tracks remain cached and selected Noah recordings play offl
 test('course stages unlock progressively and course AP cannot be farmed',async({page})=>{
   test.setTimeout(60_000)
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(page.locator('#course-stage option[value="2"]')).toBeDisabled()
   await expect(page.locator('#course-stage option[value="3"]')).toBeDisabled()
@@ -368,7 +382,7 @@ test('course stages unlock progressively and course AP cannot be farmed',async({
   await leavePage(page)
   await expect(page.locator('.journey-xp')).toContainText('10 AP')
   await page.reload()
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(page.locator('#course-stage option[value="3"]')).toBeEnabled()
   await complete('Krankenversicherungsbeitrag')
@@ -379,7 +393,7 @@ test('course stages unlock progressively and course AP cannot be farmed',async({
 test('additional narration downloads deliberately and works after an offline restart',async({page,context})=>{
  test.setTimeout(60_000)
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  const audio=page.locator('.course-media audio')
@@ -392,7 +406,7 @@ test('additional narration downloads deliberately and works after an offline res
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}))})
  await context.setOffline(true)
  await page.reload()
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
  await expect(page.getByRole('button',{name:'Nur lesen',exact:true})).toBeVisible()
  await expect(page.getByText(/Diese Tonspur ist offline verfügbar/)).toBeVisible()
@@ -406,7 +420,7 @@ test('additional narration downloads deliberately and works after an offline res
 
 test('a different narration language recalls its own word example',async({page})=>{
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
  await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
  await page.locator('#course-audio-language').selectOption('en')
@@ -420,7 +434,7 @@ test('a different narration language recalls its own word example',async({page})
 
 test('exact wording comparison also helps with private material without saving it',async({page})=>{
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Texte wortgetreu lernen',exact:true}).click()
  await page.getByText('Mit eigenem Material üben',{exact:true}).click()
  await page.getByLabel('Eigener Text oder eigenes Wort (nur für diesen Versuch)',{exact:true}).fill('Die Wolke zieht weiter.')
@@ -431,7 +445,7 @@ test('exact wording comparison also helps with private material without saving i
  await expect(page.locator('.course-word-diff')).toContainText('zieht')
  await expect(page.locator('.course-word-diff')).toContainText('fliegt')
  await page.reload()
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Texte wortgetreu lernen',exact:true}).click()
  await expect(page.getByLabel('Eigener Text oder eigenes Wort (nur für diesen Versuch)',{exact:true})).toHaveValue('')
 })
@@ -443,7 +457,7 @@ for(const language of ['en','fr'] as const){
   await visit(page)
   const externalMedia:string[]=[]
   page.on('request',request=>{if(['media','image'].includes(request.resourceType())&&!request.url().startsWith(new URL(page.url()).origin))externalMedia.push(request.url())})
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await page.locator('.course-coaches summary').click()
   await page.locator('#course-coach-mode').selectOption('global')
@@ -457,7 +471,7 @@ for(const language of ['en','fr'] as const){
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}))})
   await context.setOffline(true)
   await page.reload()
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(audio).toHaveAttribute('src',pack.src)
   await audio.evaluate((element:HTMLAudioElement)=>element.load())
@@ -484,7 +498,7 @@ for(const language of ['en','fr'] as const){
 
 test('the fraction illustration shows the same whole and selected quantity before and after subdivision',async({page})=>{
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Zusammenhänge selbst erklären',exact:true}).click()
  const diagram=page.getByRole('img',{name:'3/4 = 6/8',exact:true})
  await expect(diagram).toBeVisible()
@@ -503,7 +517,7 @@ for(const language of ['de','en','fr'] as const){
  test(`course diagrams follow ${language} narration and disappear before the recall prompt`,async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)
@@ -542,9 +556,9 @@ for(const language of ['de','en','fr'] as const){
 }
 
 for(const copy of [
- {language:'de',page:'Lernkurse',open:'Kurs öffnen',groups:'Sinnvolle Einheiten bilden',loci:'Orte als Gedächtnisstützen nutzen',back:'Zur Kursübersicht',hide:'Vorlage ausblenden und üben',items:[['Apfel','Birne','Banane'],['Hammer','Säge','Zange'],['Hemd','Jacke','Hose']],route:'Haustür · Brot → Regal · Seife → Tisch · Kerze'},
- {language:'en',page:'Learning courses',open:'Open course',groups:'Build meaningful groups',loci:'Use places as memory cues',back:'Back to courses',hide:'Hide source and practise',items:[['Apple','Pear','Banana'],['Hammer','Saw','Pliers'],['Shirt','Jacket','Trousers']],route:'Door · bread → Shelf · soap → Table · candle'},
- {language:'fr',page:'Cours d’apprentissage',open:'Ouvrir le cours',groups:'Former des groupes cohérents',loci:'Utiliser les lieux comme indices',back:'Retour aux cours',hide:'Masquer le modèle et s’entraîner',items:[['Pomme','Poire','Banane'],['Marteau','Scie','Pince'],['Chemise','Veste','Pantalon']],route:'Porte · pain → Étagère · savon → Table · bougie'},
+ {language:'de',page:'Lernen',open:'Kurs öffnen',groups:'Sinnvolle Einheiten bilden',loci:'Orte als Gedächtnisstützen nutzen',back:'Zur Kursübersicht',hide:'Vorlage ausblenden und üben',items:[['Apfel','Birne','Banane'],['Hammer','Säge','Zange'],['Hemd','Jacke','Hose']],route:'Haustür · Brot → Regal · Seife → Tisch · Kerze'},
+ {language:'en',page:'Learn',open:'Open course',groups:'Build meaningful groups',loci:'Use places as memory cues',back:'Back to courses',hide:'Hide source and practise',items:[['Apple','Pear','Banana'],['Hammer','Saw','Pliers'],['Shirt','Jacket','Trousers']],route:'Door · bread → Shelf · soap → Table · candle'},
+ {language:'fr',page:'Apprendre',open:'Ouvrir le cours',groups:'Former des groupes cohérents',loci:'Utiliser les lieux comme indices',back:'Retour aux cours',hide:'Masquer le modèle et s’entraîner',items:[['Pomme','Poire','Banane'],['Marteau','Scie','Pince'],['Chemise','Veste','Pantalon']],route:'Porte · pain → Étagère · savon → Table · bougie'},
 ]){
  test(`concrete ${copy.language} learning diagrams retain all items and disappear for recall`,async({page,context},testInfo)=>{
   await visit(page)
@@ -577,7 +591,7 @@ for(const copy of [
 for(const language of ['de','en','fr'] as const){
  test(`word reconstruction and number decoding follow the ${language} example`,async({page})=>{
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   for(const [title,id,expected] of [
    ['Lange Wörter sicher behalten','long-words',{de:'Krankenversicherungsbeitrag',en:'unpredictability',fr:'incompréhensible'}[language]],
    ['Zahlen in Bilder übersetzen','number-images',{de:'Tanne',en:'tin',fr:'tonne'}[language]],
@@ -613,7 +627,7 @@ for(const [language,foreign,bridge,meaning,target,scene] of [
 ] as const){
  test(`keyword picture keeps the ${language} sound cue separate from the foreign word`,async({page},testInfo)=>{
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Neue Vokabeln mit Schlüsselwörtern verbinden',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)
@@ -640,7 +654,7 @@ for(const [language,foreign,bridge,meaning,target,scene] of [
 for(const language of ['de','en','fr'] as const){
  test(`text pictures preserve the ${language} learning goal and hide their source`,async({page},testInfo)=>{
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   for(const [title,id] of [['Lange Texte inhaltlich behalten','text-meaning'],['Texte wortgetreu lernen','text-verbatim']] as const){
    await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
    await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
@@ -680,7 +694,7 @@ for(const [language,shorter,longer,noCards] of [
 ] as const){
  test(`retrieval diagrams distinguish correction and reliable ${language} recall`,async({page},testInfo)=>{
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   for(const [title,id] of [['Aktives Abrufen','active-recall'],['Verteiltes Wiederholen','spaced-practice']] as const){
    await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
    await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
@@ -717,7 +731,7 @@ for(const [language,shorter,longer,noCards] of [
 for(const language of ['de','en','fr'] as const){
  test(`area diagram explains the half rectangle in the ${language} example`,async({page},testInfo)=>{
   await visit(page)
-  await openPage(page,'Lernkurse')
+  await openPage(page,'Lernen')
   await page.getByRole('button',{name:'Kurs öffnen : Passende Vorgehensweisen unterscheiden',exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption(language)

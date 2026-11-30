@@ -2,7 +2,10 @@ export type CourseLanguage = 'de' | 'en' | 'fr'
 export const courseLanguage = (language: string): CourseLanguage => language === 'de' || language === 'fr' ? language : 'en'
 const french = {
   "Saved progress is unavailable.": "La progression enregistrée est indisponible.",
-  "Read, recall and compare. These exercises work offline. The existing training lessons remain available. Coach videos are still being developed.": "Lis, rappelle et compare. Ces exercices fonctionnent hors ligne. Les leçons d’entraînement existantes restent disponibles. Les vidéos des coachs sont encore en préparation.",
+  "Practise in training": "S’entraîner",
+  "How long should the round be? It contains only this method and counts like any training.": "Combien de temps doit durer la séance ? Elle ne contient que cette méthode et compte comme tout entraînement.",
+  "Build your own palace": "Construire ton propre palais",
+  "Read, recall and compare. These exercises work offline. The existing training lessons remain available.": "Lis, rappelle et compare. Ces exercices fonctionnent hors ligne. Les leçons d’entraînement existantes restent disponibles.",
   "Completion records practice, not measured memory performance.": "La validation indique qu’un exercice a été effectué, pas une mesure de la mémoire.",
   "Exercise practised": "Exercice effectué",
   "Open course": "Ouvrir le cours",

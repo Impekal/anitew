@@ -5,7 +5,7 @@ test.use({channel:'chromium',launchOptions:{args:['--disable-gpu',...(process.pl
 for(const [id,title] of [['method-of-loci','Orte als Gedächtnisstützen nutzen'],['number-images','Zahlen in Bilder übersetzen'],['interleaved-practice','Passende Vorgehensweisen unterscheiden']] as const){
  test(`${id}: complete French visual lesson works offline through practice`,async({page,context})=>{
   test.setTimeout(90000)
-  await visit(page);await openPage(page,'Lernkurse')
+  await visit(page);await openPage(page,'Lernen')
   await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
   await page.getByRole('button',{name:'Anhören und ansehen',exact:true}).click()
   await page.locator('#course-audio-language').selectOption('fr')
@@ -16,7 +16,7 @@ for(const [id,title] of [['method-of-loci','Orte als Gedächtnisstützen nutzen'
   await expect(page.locator('.course-coach-presence')).toHaveCount(0)
   await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
   await expect(page.getByText(/Dieses Video ist offline verfügbar/)).toBeVisible()
-  await context.setOffline(true);await page.reload();await openPage(page,'Lernkurse')
+  await context.setOffline(true);await page.reload();await openPage(page,'Lernen')
   await page.getByRole('button',{name:`Kurs öffnen : ${title}`,exact:true}).click()
   await video.evaluate((el:HTMLVideoElement)=>el.load())
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.readyState)).toBeGreaterThanOrEqual(2)

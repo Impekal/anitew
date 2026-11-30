@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Language, Platform } from '../core/index.ts'
+import type { Language, ModuleId, Platform, TrainingMode } from '../core/index.ts'
+import type { Dictionary } from '../i18n/index.ts'
+import { MODES } from '../core/index.ts'
 import { COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import { readingCourses, type ReadingCourse } from '../i18n/courses.ts'
 import { courseLanguage, courseCopy, courseStages, type CourseLanguage } from '../i18n/courseUi.ts'
 import { CourseCoachPanel } from './CourseCoachPanel.tsx'
+import { CourseIntroduction } from './CourseIntroduction.tsx'
+import { courseChapters } from '../i18n/courseChapters.ts'
 import { StoryCourseMedia, type NarratedLesson } from './StoryCourseMedia.tsx'
 import { COURSE_STAGES_KEY, availableCourseStage, courseStages as savedStages, type CourseStage, type CourseStages } from '../core/courses/stages.ts'
 import { courseStageUi } from '../i18n/courseStageUi.ts'
@@ -13,7 +17,7 @@ import { VerbatimComparison } from './VerbatimComparison.tsx'
 import type { CoachId } from '../core/courses/coaches.ts'
 import './courses.css'
 
-export function CoursesPanelImpl({ language, platform }: { language: Language; platform: Platform }) {
+export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void }) {
   const locale = courseLanguage(language)
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const courses = readingCourses[locale]
@@ -52,30 +56,34 @@ export function CoursesPanelImpl({ language, platform }: { language: Language; p
   const stageCopy = courseStageUi[locale]
   const course = baseCourse && (studyStage === 2 ? {...baseCourse, ...advancedExample(locale, baseCourse.id), allowOwn:false} : studyStage === 3 ? {...baseCourse, allowOwn:true, ownCriteria:[...stageCopy.criteria]} : baseCourse)
   return <section className="courses" lang={locale} dir="ltr">
-    <p className="hint">{copy('Lesen, selbst abrufen, vergleichen. Die Übungen funktionieren ohne Netz. Die bisherigen Trainingslektionen bleiben verfügbar. Coach-Videos sind noch in Arbeit.', 'Read, recall and compare. These exercises work offline. The existing training lessons remain available. Coach videos are still being developed.')}</p>
+    <p className="hint">{copy('Lesen, selbst abrufen, vergleichen. Die Übungen funktionieren ohne Netz. Die bisherigen Trainingslektionen bleiben verfügbar.', 'Read, recall and compare. These exercises work offline. The existing training lessons remain available.')}</p>
     {language !== 'de' && language !== 'en' && language !== 'fr' && <p className="hint">These reading courses are currently available in English, German and French.</p>}
+    {!course && <CourseIntroduction platform={platform} locale={locale} />}
     <p role="status">{notice}</p>
     <CourseCoachPanel platform={platform} locale={locale} courses={courses} selected={selected} onChange={setCoach} />
     {!course ? <>
       <p>{locale === 'fr' ? `${completed.length} exercices effectués sur ${courses.length}` : locale === 'de' ? `${completed.length} von ${courses.length} Übungen durchgeführt` : `${completed.length} of ${courses.length} exercises practised`}</p>
       <p className="hint">{copy('Der Abschluss dokumentiert eine Übung, keine gemessene Gedächtnisleistung.', 'Completion records practice, not measured memory performance.')}</p>
-      <div className="course-list">{courses.map(item => <article key={item.id}>
-        <h3>{item.title}</h3><p>{item.purpose}</p>
+      <div className="course-list">{courseChapters(courses, locale).map(chapter => <section key={chapter.title} className="course-chapter" aria-labelledby={`course-chapter-${chapter.index}`}>
+        <h3 id={`course-chapter-${chapter.index}`}><span className="course-chapter-number">{chapter.index}</span> {chapter.title}</h3>
+        {chapter.courses.map(item => <article key={item.id}>
+        <h4>{item.title}</h4><p>{item.purpose}</p>
         {completed.includes(item.id) && <p>{copy('Übung durchgeführt', 'Exercise practised')}</p>}
         <button type="button" disabled={!loaded} onClick={() => {select(item.id);setStudyStage(1)}}>{copy('Kurs öffnen', 'Open course')}<span className="course-sr-only">: {item.title}</span></button>
-      </article>)}</div>
+      </article>)}
+      </section>)}</div>
     </> : <>
       <label htmlFor="course-stage">{stageCopy.label}</label>
       <select id="course-stage" value={studyStage} onChange={event=>setStudyStage(Number(event.target.value) as CourseStage)}>
         {([1,2,3] as const).map(level=><option key={level} value={level} disabled={level>availableCourseStage(course.id,completed,stages)}>{stageCopy.names[level-1]}</option>)}
       </select>
       <p className="hint">{stageCopy.hint} {availableCourseStage(course.id,completed,stages)<3 ? stageCopy.locked : ''}</p>
-      <ReadingLesson coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onComplete={() => save(course.id, studyStage)} />
+      <ReadingLesson onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onComplete={() => save(course.id, studyStage)} />
     </>}
   </section>
 }
 
-function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, language, personal, mediaAvailable }: { coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onComplete: () => Promise<void> }) {
+function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onComplete: () => Promise<void> }) {
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const [stage, setStage] = useState<'learn' | 'recall' | 'compare' | 'done'>('learn')
   const [answer, setAnswer] = useState('')
@@ -113,6 +121,8 @@ function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, la
       </details>}
       <button type="button" className="primary" disabled={usingOwn && !own.trim()} onClick={() => {setAnswer('');setChecked([]);setStage('recall')}}>{copy('Vorlage ausblenden und üben', 'Hide source and practise')}</button>
     </>}
+    {/* Wie früher in „Lernen“: jederzeit im Training üben, nicht erst nach dem Abschluss – auch im Video-Modus. */}
+    {stage === 'learn' && <CourseTraining id={course.id} locale={locale} onPractise={onPractise} onOpenPalace={onOpenPalace} />}
     {(stage === 'recall' || stage === 'compare') && <>
       <p lang={usingOwn?locale:narrated?.textLanguage ?? locale} dir="auto">{usingOwn ? (copy('Rufe dein Material passend zum Lernziel ohne Vorlage ab.', 'Recall your material without looking, following the course goal.')) : narrated?.prompt ?? course.prompt}</p>
       <label htmlFor="course-answer">{copy('Deine Antwort', 'Your answer')}</label>
@@ -128,6 +138,30 @@ function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, la
       <button type="button" className="primary" disabled={saving || checked.length !== criteria.length} onClick={() => void finish()}>{copy('Übung abschließen', 'Complete exercise')}</button>
       <p role="status">{error}</p>
     </>}
-    {stage === 'done' && <><p role="status">{copy('Übung durchgeführt und gespeichert.', 'Exercise practised and saved.')}</p><p>{course.transfer}</p><p>{copy('Versuche den Abruf später erneut. Wenn er schwerfällt, kürze den Abschnitt oder kläre die unsicheren Stellen.', 'Try recalling it again later. If it is difficult, shorten the passage or clarify uncertain parts.')}</p><button type="button" onClick={() => setStage('learn')}>{copy('Noch einmal üben', 'Practise again')}</button></>}
+    {stage === 'done' && <><p role="status">{copy('Übung durchgeführt und gespeichert.', 'Exercise practised and saved.')}</p><p>{course.transfer}</p>
+      <CourseTraining id={course.id} locale={locale} onPractise={onPractise} onOpenPalace={onOpenPalace} /><p>{copy('Versuche den Abruf später erneut. Wenn er schwerfällt, kürze den Abschnitt oder kläre die unsicheren Stellen.', 'Try recalling it again later. If it is difficult, shorten the passage or clarify uncertain parts.')}</p><button type="button" onClick={() => setStage('learn')}>{copy('Noch einmal üben', 'Practise again')}</button></>}
   </article>
+}
+
+/*
+  Nutzer 30.11.2026 „Zusammenlegen“: Was nur im früheren Bereich „Lernen“ ging, steht jetzt im Kurs.
+  „Im Training üben“ startet eine Trainingsrunde nur mit dieser Methode (gemessen, Wiederholungen geplant);
+  der Orte-Kurs führt zusätzlich in das Werkzeug „Der Gedächtnispalast“.
+*/
+const TRAINING_MODULE: Partial<Record<CourseId, ModuleId>> = {
+  'story-method': 'words', 'method-of-loci': 'palace', 'number-images': 'numbers', 'major-digits': 'numbers', 'names-faces': 'faces',
+}
+const LAENGEN: readonly TrainingMode[] = ['emergency', 'short', 'daily']
+function CourseTraining({ id, locale, onPractise, onOpenPalace }: { id: CourseId; locale: CourseLanguage; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void }) {
+  const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
+  const module = TRAINING_MODULE[id]
+  const [open, setOpen] = useState(false)
+  if (!module) return null
+  return <div className="course-training">
+    {!open ? <button type="button" className="primary" onClick={() => setOpen(true)}>{copy('Im Training üben', 'Practise in training')}</button> : <>
+      <p>{copy('Wie lange soll die Runde dauern? Sie enthält nur diese Methode und zählt wie jedes Training.', 'How long should the round be? It contains only this method and counts like any training.')}</p>
+      <div className="course-training-lengths">{LAENGEN.map(mode => <button key={mode} type="button" onClick={() => onPractise(module, mode)}>{Math.round(MODES[mode].seconds / 60)} min</button>)}</div>
+    </>}
+    {id === 'method-of-loci' && <button type="button" onClick={onOpenPalace}>{copy('Eigenen Palast anlegen', 'Build your own palace')}</button>}
+  </div>
 }

@@ -13,10 +13,13 @@ it('bundles every remaining course with three aligned, intact local narration tr
   expect(pack.cues[1].section).toBe('purpose')
   expect(pack.cues[2].section).toBe('limit')
   expect(pack.cues.findIndex(cue=>cue.section==='example')).toBeGreaterThan(2)
-  const audio=readFileSync(`public${pack.src}`)
-  expect(audio.length).toBe(pack.bytes)
-  expect(createHash('sha256').update(audio).digest('hex')).toBe(pack.sha256)
   expect(pack.duration).toBeGreaterThan(40)
+  // Courses added on 2026-11-30 carry structure only: no library (Piper) audio exists or may be created for them.
+  if(id==='major-digits'||id==='names-faces'){expect('src' in pack).toBe(false);continue}
+  const legacy=pack as typeof pack&{src:string;bytes:number;sha256:string}
+  const audio=readFileSync(`public${legacy.src}`)
+  expect(audio.length).toBe(legacy.bytes)
+  expect(createHash('sha256').update(audio).digest('hex')).toBe(legacy.sha256)
  }
 })
 

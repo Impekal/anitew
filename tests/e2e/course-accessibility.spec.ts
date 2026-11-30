@@ -4,7 +4,7 @@ import {visitCourseReader as visit,openPage} from './helpers.ts'
 for(const colorScheme of ['light','dark'] as const)test(`course controls stay usable with large text in ${colorScheme} mode`,async({page})=>{
  await page.emulateMedia({colorScheme,reducedMotion:'reduce'})
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).press('Enter')
  await expect(page.locator('.course-lesson h3')).toBeFocused()
  await page.addStyleTag({content:'html{font-size:200% !important} .courses{font-size:2rem !important}'})

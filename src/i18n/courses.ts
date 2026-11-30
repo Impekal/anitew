@@ -281,6 +281,52 @@ export const readingCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
       "allowOwn": false
     },
     {
+      "id": "major-digits",
+      "title": "Alle zehn Ziffer-Laute",
+      "purpose": "Du lernst alle zehn festen Ziffer-Laut-Paare des Major-Systems. Erst damit lässt sich jede Zahl in ein Wort übersetzen, und zurück.",
+      "limit": "Zehn Paare auf einmal sind viel. Lerne sie in kleinen Gruppen und wiederhole sie, bis sie ohne Nachdenken sitzen. Es zählen Laute, nicht Buchstaben.",
+      "steps": [
+        "Eins ist t oder d, zwei ist n, drei ist m: so viele Abstriche wie die Ziffer.",
+        "Vier ist r, denn vier endet auf r. Fünf ist l, die Hand mit fünf Fingern bildet ein L. Neun ist p oder b, die Neun gespiegelt ist ein p.",
+        "Sieben ist k oder g, zwei Siebenen ergeben ein K. Acht ist f oder w, das f hat zwei Schlaufen wie die Acht.",
+        "Null ist s oder z, die Null ist rund wie ein zischendes S. Sechs ist sch, ch oder j, ein gespiegeltes j ist eine Sechs.",
+        "Prüfe dich gemischt: von der Ziffer zum Laut und vom Laut zur Ziffer."
+      ],
+      "example": "Rose, Kamm, Hafen.",
+      "explanation": "In Rose stehen r und s, also vier und null: vierzig. In Kamm stehen k und m: dreiundsiebzig, das doppelte m ist ein einziger Laut. In Hafen zählt das h nicht; f und n ergeben zweiundachtzig.",
+      "prompt": "Übersetze Rose, Kamm und Hafen zurück in Zahlen und nenne zu jeder Ziffer den Laut.",
+      "criteria": [
+        "Ich habe 40, 73 und 82 genannt.",
+        "Ich habe zu jeder Ziffer den Laut genannt.",
+        "Ich habe erklärt, warum das doppelte m und das h keine weitere Ziffer ergeben."
+      ],
+      "transfer": "Wiederhole die zehn Paare in den nächsten Tagen gemischt. Bilde dann Wörter für eigene Zahlen, etwa eine Hausnummer, und prüfe jedes Mal den Rückweg.",
+      "allowOwn": false
+    },
+    {
+      "id": "names-faces",
+      "title": "Namen und Gesichter verbinden",
+      "purpose": "Du verbindest einen Namen mit einem auffälligen Merkmal des Gesichts. Beim Wiedersehen führt dich das Gesicht zum Namen zurück.",
+      "limit": "Die Methode braucht beim Kennenlernen einen Moment Aufmerksamkeit. Merkmale, die sich ändern, wie Frisur, Brille oder Kleidung, sind unsichere Haken. Prüfe, ob dein Bild wirklich zum Namen zurückführt.",
+      "steps": [
+        "Sprich den Namen beim Kennenlernen einmal nach.",
+        "Such am Gesicht ein Merkmal, das dir zuerst auffällt und das bleibt.",
+        "Mach aus dem Namen ein Bild: Eine Rose blüht, ein Stein wiegt.",
+        "Häng das Bild an das Merkmal, groß, deutlich und in Bewegung.",
+        "Ruf später vom Gesicht aus den Namen ab und prüfe ihn."
+      ],
+      "example": "Frau Rosenberg, auffällig hohe Stirn.",
+      "explanation": "Auf der hohen Stirn wächst ein Berg voller Rosen. Beim Wiedersehen fällt der Blick zuerst auf die Stirn, und dort stehen die Rosen auf dem Berg: Rosen-berg. Das Bild hängt an einem Merkmal, das bleibt, und führt Silbe für Silbe zum Namen.",
+      "prompt": "Wie heißt die Frau mit der hohen Stirn? Beschreibe das Bild und wie es zum Namen führt.",
+      "criteria": [
+        "Ich habe Rosenberg genannt.",
+        "Ich habe Merkmal und Bild beschrieben: Rosen auf einem Berg, auf der Stirn.",
+        "Ich habe erklärt, wie das Bild Silbe für Silbe zum Namen führt."
+      ],
+      "transfer": "Probiere es beim nächsten Menschen, den du kennenlernst. Mit „Im Training üben“ übst du Gesichter und Namen gezielt.",
+      "allowOwn": false
+    },
+    {
       "id": "interleaved-practice",
       "title": "Passende Vorgehensweisen unterscheiden",
       "purpose": "Beim gezielten Mischen wechselst du zwischen ähnlichen Aufgabentypen und entscheidest selbst, welches Vorgehen passt. So übst du auch die Auswahl einer Methode.",
@@ -581,6 +627,52 @@ export const readingCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
         "I explained why the vowel adds no digit."
       ],
       "transfer": "Practise further fixed mappings in the existing Major lessons before tackling longer numbers. Check that every image you create decodes to the exact intended number.",
+      "allowOwn": false
+    },
+    {
+      "id": "major-digits",
+      "title": "All ten digit sounds",
+      "purpose": "You learn all ten fixed digit-to-sound pairs of the Major System. Only then can every number be turned into a word, and back.",
+      "limit": "Ten pairs at once is a lot. Learn them in small groups and repeat them until they come without thinking. Sounds count, not letters.",
+      "steps": [
+        "One is t or d, two is n, three is m: as many downstrokes as the digit.",
+        "Four is r, because four ends in r. Five is l, the Roman fifty is an L. Nine is p or b, a mirrored nine is a p.",
+        "Seven is k or hard g, two sevens make a K. Eight is f or v, a written f has two loops like an eight.",
+        "Zero is s or z, as zero starts with z. Six is sh, ch or j, a mirrored j looks like a six.",
+        "Test yourself in mixed order: from digit to sound and from sound to digit."
+      ],
+      "example": "Rose, comb, fan.",
+      "explanation": "Rose holds r and z: four and zero, forty. Comb holds k and m: seventy-three, the b is silent and does not count. Fan holds f and n: eighty-two. Only spoken consonant sounds count.",
+      "prompt": "Turn rose, comb and fan back into numbers and name the sound for each digit.",
+      "criteria": [
+        "I gave 40, 73 and 82.",
+        "I named the sound for each digit.",
+        "I explained why the silent b in comb adds no digit."
+      ],
+      "transfer": "Repeat the ten pairs in mixed order over the next few days. Then form words for numbers of your own, such as a house number, and check the way back every time.",
+      "allowOwn": false
+    },
+    {
+      "id": "names-faces",
+      "title": "Connect names and faces",
+      "purpose": "You link a name to a striking feature of a face. When you meet the person again, the face leads you back to the name.",
+      "limit": "The method needs a moment of attention when you are introduced. Features that change, such as hairstyle, glasses or clothes, are unreliable hooks. Check that your image really leads back to the name.",
+      "steps": [
+        "Repeat the name once when you are introduced.",
+        "Find the feature of the face that strikes you first and that stays.",
+        "Turn the name into an image: a rose blooms, a stone is heavy.",
+        "Hang the image on the feature, large, clear and moving.",
+        "Later, recall the name starting from the face, and check it."
+      ],
+      "example": "Mrs Rosehill, a strikingly high forehead.",
+      "explanation": "On the high forehead grows a hill covered in roses. When you meet her again, your eyes go to the forehead first, and there the roses stand on the hill: Rose-hill. The image hangs on a feature that stays and leads to the name syllable by syllable.",
+      "prompt": "What is the name of the woman with the high forehead? Describe the image and how it leads to the name.",
+      "criteria": [
+        "I named Rosehill.",
+        "I described the feature and the image: roses on a hill, on the forehead.",
+        "I explained how the image leads to the name syllable by syllable."
+      ],
+      "transfer": "Try it with the next person you meet. With “Practise in training” you can practise faces and names on purpose.",
       "allowOwn": false
     },
     {
@@ -885,6 +977,52 @@ export const readingCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
       ],
       "allowOwn": false,
       "transfer": "Travaille les autres correspondances fixes dans les leçons existantes avant de mémoriser des nombres plus longs. Vérifie que chaque image te ramène exactement au nombre voulu."
+    },
+    {
+      "id": "major-digits",
+      "title": "Les dix sons des chiffres",
+      "purpose": "Tu apprends les dix paires fixes chiffre-son du système Major. C’est seulement ainsi que chaque nombre peut devenir un mot, et inversement.",
+      "limit": "Dix paires d’un coup, c’est beaucoup. Apprends-les par petits groupes et répète-les jusqu’à ce qu’elles viennent sans réfléchir. Ce sont les sons qui comptent, pas les lettres.",
+      "steps": [
+        "Un, c’est t ou d, deux c’est n, trois c’est m : autant de jambages que le chiffre.",
+        "Quatre, c’est r, car quatre se termine par r. Cinq, c’est l, le cinquante romain est un L. Neuf, c’est p ou b, un neuf retourné est un p.",
+        "Sept, c’est k ou g dur, deux sept accolés forment un K. Huit, c’est f ou v, le f écrit a deux boucles comme le huit.",
+        "Zéro, c’est s ou z, comme le z de zéro. Six, c’est ch ou j, un j retourné ressemble à un six.",
+        "Teste-toi dans le désordre : du chiffre au son et du son au chiffre."
+      ],
+      "example": "Rose, cime, faune.",
+      "explanation": "Rose contient r et z : quatre et zéro, quarante. Cime contient k et m : soixante-treize. Faune contient f et n : quatre-vingt-deux. Seuls les sons consonnes prononcés comptent.",
+      "prompt": "Retraduis rose, cime et faune en nombres et donne le son de chaque chiffre.",
+      "criteria": [
+        "J’ai donné 40, 73 et 82.",
+        "J’ai donné le son de chaque chiffre.",
+        "J’ai expliqué que seuls les sons consonnes prononcés comptent."
+      ],
+      "transfer": "Répète les dix paires dans le désordre les jours suivants. Forme ensuite des mots pour tes propres nombres, par exemple un numéro de maison, et vérifie à chaque fois le chemin du retour.",
+      "allowOwn": false
+    },
+    {
+      "id": "names-faces",
+      "title": "Relier les noms aux visages",
+      "purpose": "Tu relies un nom à un trait marquant du visage. Quand tu revois la personne, le visage te ramène au nom.",
+      "limit": "La méthode demande un instant d’attention au moment des présentations. Les traits qui changent, comme la coiffure, les lunettes ou les vêtements, sont des accroches peu sûres. Vérifie que ton image ramène vraiment au nom.",
+      "steps": [
+        "Répète le nom une fois lors des présentations.",
+        "Cherche sur le visage le trait qui te frappe en premier et qui reste.",
+        "Transforme le nom en image : une rose fleurit, une pierre pèse.",
+        "Accroche l’image au trait, grande, nette et en mouvement.",
+        "Plus tard, retrouve le nom à partir du visage et vérifie-le."
+      ],
+      "example": "Madame Rosemont, un front très haut.",
+      "explanation": "Sur le front haut s’élève un mont couvert de roses. Quand tu la revois, ton regard va d’abord au front, et les roses y sont sur le mont : Rose-mont. L’image s’accroche à un trait qui reste et mène au nom syllabe par syllabe.",
+      "prompt": "Comment s’appelle la femme au front haut ? Décris l’image et comment elle mène au nom.",
+      "criteria": [
+        "J’ai nommé Rosemont.",
+        "J’ai décrit le trait et l’image : des roses sur un mont, sur le front.",
+        "J’ai expliqué comment l’image mène au nom syllabe par syllabe."
+      ],
+      "transfer": "Essaie avec la prochaine personne que tu rencontres. Avec « S’entraîner », tu travailles les visages et les noms de façon ciblée.",
+      "allowOwn": false
     },
     {
       "id": "interleaved-practice",

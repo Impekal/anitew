@@ -4,11 +4,12 @@ import {createHash} from 'node:crypto'
 import {courseNarrations,courseNarration} from '../../src/i18n/courseNarrations.ts'
 import {storyMedia} from '../../src/i18n/storyMedia.ts'
 import {courseLibraryMedia} from '../../src/i18n/courseLibraryMedia.ts'
+import {COURSE_IDS} from '../../src/core/courses/progress.ts'
 it('retains every German course and registers only reviewed language and coach combinations',()=>{
  const languages=[...new Set(courseNarrations.map(pack=>pack.language))]
  expect(languages).toContain('de')
  const courses=['story-method',...Object.keys(courseLibraryMedia)]
- const expected=courses.flatMap(course=>[`${course}:atta:de`,`${course}:lin:de`,`${course}:atta:en`,`${course}:noah:en`,`${course}:atta:fr`,`${course}:lin:en`,`${course}:lin:fr`])
+ const expected=courses.flatMap(course=>[`${course}:atta:de`,`${course}:lin:de`,`${course}:atta:en`,`${course}:noah:en`,`${course}:noah:de`,`${course}:noah:fr`,`${course}:atta:fr`,`${course}:lin:en`,`${course}:lin:fr`])
  expect(courseNarrations.map(pack=>`${pack.course}:${pack.coach}:${pack.language}`).sort()).toEqual(expected.sort())
  const manifest=JSON.parse(readFileSync('public/course-media/coach-narration-manifest.json','utf8')) as {src:string;sha256:string;bytes:number}[]
  expect(manifest.map(({src,sha256,bytes})=>({src,sha256,bytes}))).toEqual(courseNarrations.map(({src,sha256,bytes})=>({src,sha256,bytes})))
@@ -16,12 +17,18 @@ it('retains every German course and registers only reviewed language and coach c
 it('keeps distinct verified local voices and the same lesson cues',()=>{
  expect(courseNarration('story-method','de','atta')).toBeDefined()
  expect(courseNarration('story-method','de','lin')).toBeDefined()
- expect(courseNarration('story-method','de','noah')).toBeUndefined()
- expect(courseNarration('story-method','en','noah')?.synthesis).toBe('qwen-openvoice')
+ // Noah has his own voice in German and English since 2026-11-25 (no Atta conversion, no Piper).
+ expect(courseNarration('story-method','de','noah')?.synthesis).toBe('qwen-own-name')
+ expect(courseNarration('story-method','en','noah')?.synthesis).toBe('qwen-own-name')
+ expect(courseNarrations.filter(p=>p.coach==='noah').every(p=>p.synthesis==='qwen-own-name')).toBe(true)
  expect(courseNarration('story-method','fr','atta')?.synthesis).toBe('qwen-french-shared')
  expect(courseNarration('story-method','en','atta')?.synthesis).toBe('qwen-own-name')
- expect(courseNarration('story-method','fr','lin')).toBe(courseNarration('story-method','fr','atta'))
- expect(courseNarration('story-method','fr','noah')).toBe(courseNarration('story-method','fr','atta'))
+ // Noah has his own French voice since 2026-11-26, Lin since 2026-11-27 (L1); no coach falls back to Atta's.
+ expect(courseNarration('story-method','fr','lin')?.coach).toBe('lin')
+ expect(courseNarration('story-method','fr','lin')?.synthesis).toBe('qwen-own-name')
+ expect(courseNarrations.some(p=>p.coach==='lin'&&p.language==='fr'&&p.synthesis!=='qwen-own-name')).toBe(false)
+ expect(courseNarration('story-method','fr','noah')?.coach).toBe('noah')
+ expect(courseNarration('story-method','fr','noah')?.synthesis).toBe('qwen-own-name')
  expect(courseNarration('story-method','de',null)).toBeUndefined()
  expect(new Set(courseNarrations.map(p=>p.sha256)).size).toBe(courseNarrations.length)
  for(const pack of courseNarrations){
@@ -43,7 +50,7 @@ it('keeps distinct verified local voices and the same lesson cues',()=>{
 
 it('uses the approved shared French voice for every French course',()=>{
  const french=courseNarrations.filter(p=>p.coach==='atta'&&p.language==='fr')
- expect(french).toHaveLength(12)
+ expect(french).toHaveLength(COURSE_IDS.length) // one shared French track per course (14 since 2026-11-30)
  expect(french.every(p=>p.synthesis==='qwen-french-shared')).toBe(true)
  const story=french.find(p=>p.course==='story-method')!
  expect(story.synthesis).toBe('qwen-french-shared')
@@ -55,7 +62,13 @@ it('uses the approved shared French voice for every French course',()=>{
 it('shares upgraded French narration across coach choices without changing other languages',()=>{
  for(const course of courseNarrations.filter(p=>p.language==='fr'&&p.coach==='atta').map(p=>p.course)){
   const shared=courseNarration(course,'fr','atta')
-  for(const coach of ['noah','lin',null] as const)expect(courseNarration(course,'fr',coach)).toBe(shared)
+  expect(courseNarration(course,'fr',null)).toBe(shared)
+  for(const coach of ['noah','lin'] as const){
+   const own=courseNarration(course,'fr',coach)
+   expect(own).not.toBe(shared)
+   expect([own?.coach,own?.synthesis]).toEqual([coach,'qwen-own-name'])
+   expect(own?.cues.map(c=>c.spokenText??c.text)).toEqual(shared?.cues.map(c=>c.spokenText??c.text))
+  }
   expect(shared?.synthesis).toBe('qwen-french-shared')
  }
  expect(courseNarration('story-method','en','lin')).not.toBe(courseNarration('story-method','en','atta'))
@@ -63,7 +76,9 @@ it('shares upgraded French narration across coach choices without changing other
 
 it('keeps German brand-name passages in the selected synthetic coach voice',()=>{
  const named=courseNarrations.filter(p=>p.language==='de'&&p.cues.some(c=>c.text.includes('ANITEW')))
- expect(named).toHaveLength(4)
+ // Two named courses per German coach: Atta, Lin and (since 2026-11-25) Noah.
+ expect(named).toHaveLength(6)
+ expect(new Set(named.map(p=>p.coach))).toEqual(new Set(['atta','lin','noah']))
  const manifest=JSON.parse(readFileSync('public/course-media/coach-narration-manifest.json','utf8')) as {src:string;nameSplice?:boolean}[]
  for(const pack of named){
   expect(pack.synthesis).toBe('qwen-own-name')

@@ -17,6 +17,8 @@ export function LearnPanel(props: {
   dictionary: Dictionary
   language: string
   onPractise: (module: ModuleId, mode: TrainingMode) => void
+  /** Innerhalb der Lernkurse (Kapitel Merktechniken): ohne eigenen Einleitungssatz. */
+  embedded?: boolean
 }) {
   return (
     <Suspense fallback={null}>

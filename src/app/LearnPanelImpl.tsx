@@ -66,6 +66,8 @@ interface Props {
    * angeboten werden."
    */
   onPractise: (module: ModuleId, mode: TrainingMode) => void
+  /** Nutzer 30.11.2026 „Zusammenlegen“: in „Lernen“ eingebettet, ohne eigenen Einleitungssatz. */
+  embedded?: boolean
 }
 
 /**
@@ -88,7 +90,7 @@ async function ladeStand(): Promise<LearnState> {
   return { storyTaught, linkTaught, palaceTaught, majorMethodTaught, majorDigits }
 }
 
-export function LearnPanelImpl({ dictionary, language, onPractise }: Props) {
+export function LearnPanelImpl({ dictionary, language, onPractise, embedded = false }: Props) {
   const texte = useMemo(() => learnCopyFor(language), [language])
   const lektionen = useMemo(() => lessonCopyFor(language), [language])
   const [stand, setStand] = useState<LearnState | undefined>(undefined)
@@ -193,7 +195,7 @@ export function LearnPanelImpl({ dictionary, language, onPractise }: Props) {
 
   return (
     <div className="learn">
-      <p className="learn-intro">{texte.intro}</p>
+      {!embedded && <p className="learn-intro">{texte.intro}</p>}
       <p className="learn-progress" role="status">
         {texte.progress
           .replace('{known}', String(gesamt.known))

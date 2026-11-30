@@ -3,7 +3,7 @@ import {visit,openPage} from './helpers.ts'
 import {readingCourses} from '../../src/i18n/courses.ts'
 import {courseVideo} from '../../src/i18n/courseVideos.ts'
 
-const menus={de:'Lernkurse',en:'Learning courses',fr:'Cours d’apprentissage'}
+const menus={de:'Lernen',en:'Learn',fr:'Apprendre'}
 async function openLongWords(page:Parameters<typeof visit>[0],language:'de'|'en'|'fr'='de') {
  await openPage(page,menus[language])
  const title=readingCourses[language].find(course=>course.id==='long-words')!.title
@@ -27,7 +27,7 @@ for(const language of ['de','en','fr'] as const)test(`${language}: fresh course 
 
 test('all twelve default German lessons offer their video immediately',async({page})=>{
  await visit(page)
- await openPage(page,'Lernkurse')
+ await openPage(page,'Lernen')
  for(const course of readingCourses.de){
   await page.locator('.course-list article').filter({has:page.getByRole('heading',{name:course.title,exact:true})}).getByRole('button').click()
   await expect(page.locator('#course-format')).toHaveValue('video')
