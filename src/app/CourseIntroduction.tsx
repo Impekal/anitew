@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Platform } from '../core/index.ts'
 import { COACH_SETTINGS_KEY, coachPreferences, type CoachId } from '../core/courses/coaches.ts'
+import { COURSE_INTRODUCTION_SEEN_KEY } from '../core/courses/progress.ts'
 import type { CourseLanguage } from '../i18n/courseUi.ts'
 import { courseIntroduction } from '../i18n/courseIntroduction.ts'
 
@@ -26,6 +27,7 @@ export function CourseIntroduction({ platform, locale }: { platform: Platform; l
   async function open() {
     const chosen = await chosenCoach()
     setFace(chosen); setTime(0); setCoach(chosen)
+    void platform.settings.write(COURSE_INTRODUCTION_SEEN_KEY, true).catch(() => undefined)
   }
   const video = coach ? courseIntroduction(locale, coach) : undefined
   const cue = video?.cues.find(c => time >= c.start && time < c.end + 0.3)

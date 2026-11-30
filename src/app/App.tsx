@@ -1,4 +1,7 @@
-import { COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
+import { COURSE_INTRODUCTION_SEEN_KEY, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
+import type { HomeTab } from '../core/homeLayout.ts'
+import { homeCopyFor } from '../i18n/homeCopy.ts'
+import { FirstSteps, HomeTodayCardsMount, TabBar } from './HomeTabs.tsx'
 import { type ReactNode, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -233,6 +236,18 @@ export function App() {
   const [pageId, setPageId] = useState<MenuIconKind | undefined>(undefined)
   const [menuOpen, setMenuOpen] = useState(false)
   /*
+   * Vier feste Bereiche unten (Nutzer 30.11.2026, Muster outputs/tabs-muster-2026-11-30).
+   * Die App öffnet immer auf „Heute“; Seiten aus dem Menü liegen weiter darüber und
+   * kehren beim Schließen in den Bereich zurück, aus dem sie geöffnet wurden.
+   */
+  const [tab, setTab] = useState<HomeTab>('today')
+  const [courseToOpen, setCourseToOpen] = useState<CourseId | undefined>(undefined)
+  const chooseTab = useCallback((next: HomeTab) => {
+    setCourseToOpen(undefined)
+    setTab(next)
+    window.scrollTo(0, 0)
+  }, [])
+  /*
    * Wo die Startseite stand, als eine Core-Seite geöffnet wurde. Beim
    * Schließen kehrt man dorthin zurück, statt oben zu landen.
    */
@@ -313,7 +328,15 @@ export function App() {
       if (active) setPractisedCourses(courseProgress(value))
     }).catch(() => undefined)
     return () => { active = false }
-  }, [platform, pageId])
+  }, [platform, pageId, tab])
+  const [introductionSeen, setIntroductionSeen] = useState(false)
+  useEffect(() => {
+    let active = true
+    void platform.settings.read(COURSE_INTRODUCTION_SEEN_KEY).then(value => {
+      if (active) setIntroductionSeen(value === true)
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [platform, pageId, tab])
   const [trainingDays, setTrainingDays] = useState<readonly string[]>([])
   useEffect(() => {
     void loadTrainingDays()
@@ -1442,9 +1465,87 @@ export function App() {
 
   const seconds = Math.ceil(MODES[mode].seconds * 1.25)
   const label = `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, '0')}`
+  const home = homeCopyFor(language)
+  /*
+   * „Erste Schritte“ stehen, bis gemessen, die Einführung geöffnet und ein Kurs
+   * gemacht ist. Solange die Anfangsmessung offen ist, trägt diese Karte ihre
+   * Einladung — die Einzelkarte darunter entfällt dann, damit es nur einen Knopf gibt.
+   */
+  const measureDone = runs.length > 0 || open !== undefined
+  const firstSteps = !(measureDone && introductionSeen && practisedCourses.length > 0)
+  const inviteInSteps = firstSteps && !measureDone
+  const challenge = (
+      <section className="challenge">
+        {/* Kein Titel über dem Knopf — „5:00 Beginnen“ erklärt sich, und ein
+            Etikett darüber wäre genau das Möbel, das G-2 weglässt. */}
+        {/*
+          `() => start()` und nicht `start`: Sonst reicht React das
+          Klick-Ereignis als Argument durch, und `start` läse darin eine
+          Übungsrunde, die es nicht gibt.
+        */}
+        <button type="button" className="start" onClick={() => start()}>
+          <span className="start-time">{label}</span>
+          <span className="start-label">{dictionary.start.start}</span>
+        </button>
+
+        {/*
+          E6: Die Entscheidung wird gesagt, nicht nur getroffen. Eine Zeile,
+          keine Meldung — und sie steht nur da, wenn es wirklich einen
+          Schwerpunkt gibt (D-011/G-2).
+        */}
+        {(missionPreview?.focus !== undefined || focus !== undefined) && (
+          <>
+            <p className="focus">
+              {dictionary.profile.focus}{' '}
+              <strong>
+                {(dictionary.profile.modules as Record<string, string>)[missionPreview?.focus ?? focus?.moduleId ?? '']}
+              </strong>
+            </p>
+            {/*
+              Der Grund gehört dazu, sonst ist es eine Behauptung (E6). Und
+              zwar der **richtige** Grund: Kommt der Schwerpunkt aus der
+              Zählung, steht da die Zählung; kommt er nur aus dem selbst
+              genannten Ziel, steht da das Ziel — „dort blieb am wenigsten“
+              wäre sonst eine erfundene Messung (R-1).
+            */}
+            <p className="hint focus-why">
+              {missionPreview?.reason === 'due'
+                ? dictionary.profile.focusWhyDue
+                : missionPreview?.reason === 'personal'
+                  ? dictionary.profile.focusWhyPersonal
+                  : missionPreview?.reason === 'interference'
+                    ? dictionary.profile.focusWhyInterference
+                    : missionPreview?.reason === 'undertrained'
+                      ? dictionary.profile.focusWhyUndertrained
+                      : focus?.source === 'measured'
+                        ? dictionary.profile.focusWhy
+                        : dictionary.profile.focusWhyGoal}
+            </p>
+          </>
+        )}
+
+        <p className="hint response-time-note">{dictionary.start.answerTime}</p>
+        <h2 id="challenge-heading">{dictionary.start.heading}</h2>
+        <div className="modes" role="group" aria-labelledby="challenge-heading">
+          {MODE_ORDER.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={id === mode ? 'mode mode-active' : 'mode'}
+              aria-pressed={id === mode}
+              aria-describedby={`mode-range-${id}`}
+              onClick={() => setMode(id)}
+            >
+              {dictionary.start.modes[id]}
+              <small id={`mode-range-${id}`} className="mode-range" aria-hidden="true">{MODE_RANGES[id]}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+  )
 
   return (
-    <main className="app">
+    <main className="app app-tabs">
       <header className="brand">
         <div className="brand-row">
           <h1>{dictionary.app.name}</h1>
@@ -1482,6 +1583,26 @@ export function App() {
         <section className="note" role="status">
           <p>{dictionary.storage.note}</p>
         </section>
+      )}
+
+      {tab === 'today' && (<>
+      {firstSteps && (
+        <FirstSteps
+          language={language}
+          measureTitle={dictionary.benchmark.invite}
+          measureWhy={dictionary.benchmark.inviteNote}
+          measureDone={measureDone}
+          measureAction={step.kind === 'invite' && aborted === undefined ? (
+            <div className="note-actions">
+              <button type="button" className="quiet" onClick={startBenchmark} disabled={starting}>
+                {dictionary.benchmark.start}
+              </button>
+            </div>
+          ) : null}
+          introDone={introductionSeen}
+          courseDone={practisedCourses.length > 0}
+          onTab={chooseTab}
+        />
       )}
 
       <TodayLine
@@ -1536,7 +1657,7 @@ export function App() {
         </section>
       )}
 
-      {step.kind === 'invite' && aborted === undefined && (
+      {step.kind === 'invite' && aborted === undefined && !inviteInSteps && (
         <section className="note" role="status">
           <h2>{dictionary.benchmark.invite}</h2>
           <p>{dictionary.benchmark.inviteNote}</p>
@@ -1636,73 +1757,7 @@ export function App() {
         </section>
       )}
 
-      <section className="challenge">
-        {/* Kein Titel über dem Knopf — „5:00 Beginnen“ erklärt sich, und ein
-            Etikett darüber wäre genau das Möbel, das G-2 weglässt. */}
-        {/*
-          `() => start()` und nicht `start`: Sonst reicht React das
-          Klick-Ereignis als Argument durch, und `start` läse darin eine
-          Übungsrunde, die es nicht gibt.
-        */}
-        <button type="button" className="start" onClick={() => start()}>
-          <span className="start-time">{label}</span>
-          <span className="start-label">{dictionary.start.start}</span>
-        </button>
-
-        {/*
-          E6: Die Entscheidung wird gesagt, nicht nur getroffen. Eine Zeile,
-          keine Meldung — und sie steht nur da, wenn es wirklich einen
-          Schwerpunkt gibt (D-011/G-2).
-        */}
-        {(missionPreview?.focus !== undefined || focus !== undefined) && (
-          <>
-            <p className="focus">
-              {dictionary.profile.focus}{' '}
-              <strong>
-                {(dictionary.profile.modules as Record<string, string>)[missionPreview?.focus ?? focus?.moduleId ?? '']}
-              </strong>
-            </p>
-            {/*
-              Der Grund gehört dazu, sonst ist es eine Behauptung (E6). Und
-              zwar der **richtige** Grund: Kommt der Schwerpunkt aus der
-              Zählung, steht da die Zählung; kommt er nur aus dem selbst
-              genannten Ziel, steht da das Ziel — „dort blieb am wenigsten“
-              wäre sonst eine erfundene Messung (R-1).
-            */}
-            <p className="hint focus-why">
-              {missionPreview?.reason === 'due'
-                ? dictionary.profile.focusWhyDue
-                : missionPreview?.reason === 'personal'
-                  ? dictionary.profile.focusWhyPersonal
-                  : missionPreview?.reason === 'interference'
-                    ? dictionary.profile.focusWhyInterference
-                    : missionPreview?.reason === 'undertrained'
-                      ? dictionary.profile.focusWhyUndertrained
-                      : focus?.source === 'measured'
-                        ? dictionary.profile.focusWhy
-                        : dictionary.profile.focusWhyGoal}
-            </p>
-          </>
-        )}
-
-        <p className="hint response-time-note">{dictionary.start.answerTime}</p>
-        <h2 id="challenge-heading">{dictionary.start.heading}</h2>
-        <div className="modes" role="group" aria-labelledby="challenge-heading">
-          {MODE_ORDER.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className={id === mode ? 'mode mode-active' : 'mode'}
-              aria-pressed={id === mode}
-              aria-describedby={`mode-range-${id}`}
-              onClick={() => setMode(id)}
-            >
-              {dictionary.start.modes[id]}
-              <small id={`mode-range-${id}`} className="mode-range" aria-hidden="true">{MODE_RANGES[id]}</small>
-            </button>
-          ))}
-        </div>
-      </section>
+      {challenge}
 
       <div className="today-history" aria-label={dictionary.today.heading}>
         <TrainingJourney courses={practisedCourses} days={trainingDays} today={today} returns={returns.total} language={language} />
@@ -1716,6 +1771,20 @@ export function App() {
         und nicht ueber dem Start: Er soll begleiten, nicht den Weg
         versperren (D-015).
       */}
+      <HomeTodayCardsMount
+        platform={platform}
+        language={language}
+        today={today}
+        practisedCourses={practisedCourses}
+        refreshKey={systemPulse}
+        onContinueCourse={course => {
+          setTab('courses')
+          setCourseToOpen(course)
+          window.scrollTo(0, 0)
+        }}
+        onOpen={openPage}
+      />
+
       <DailyTipMount platform={platform} today={today} />
 
       <footer className="footer">
@@ -1771,6 +1840,96 @@ export function App() {
           Messung steht darüber und bleibt davon getrennt (F1).
         */}
       </footer>
+      </>)}
+
+      {tab === 'courses' && (
+        <section className="page-body home-courses" aria-labelledby="home-courses-heading">
+          <h2 id="home-courses-heading" className="home-section-title">{home.tabs.courses}</h2>
+          <CoursesPanel
+            key={courseToOpen ?? 'list'}
+            dictionary={dictionary}
+            language={language}
+            platform={platform}
+            initialCourse={courseToOpen}
+            onOpenPalace={() => openPage('palace')}
+            onPractise={(moduleId, laenge) => {
+              start({ onlyModule: moduleId, mode: laenge })
+            }}
+          />
+        </section>
+      )}
+
+      {tab === 'practise' && (<>
+        <h2 className="home-section-title">{home.tabs.practise}</h2>
+        <p className="hint">{home.practise.note}</p>
+        {challenge}
+        <section className="note" aria-labelledby="practise-method-heading">
+          <h2 id="practise-method-heading">{home.practise.byMethod}</h2>
+          <p className="hint">{home.practise.byMethodNote}</p>
+          <div className="note-actions">
+            {(['words', 'numbers', 'faces', 'palace', 'people', 'math'] as const).map(id => (
+              <button key={id} type="button" className="quiet" onClick={() => start({ onlyModule: id, mode })}>
+                {(dictionary.profile.modules as Record<string, string>)[id]}
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="note home-list" aria-labelledby="practise-more-heading">
+          <h2 id="practise-more-heading">{home.practise.more}</h2>
+          <button type="button" className="home-link" onClick={() => openPage('palace')}>
+            <MenuIcon kind="palace" />
+            <span>{dictionary.palace.heading}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('contents')}>
+            <MenuIcon kind="contents" />
+            <span>{dictionary.own.heading}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('brainCare')}>
+            <MenuIcon kind="brainCare" />
+            <span>{brainCareHeading(language)}</span>
+          </button>
+        </section>
+      </>)}
+
+      {tab === 'me' && (<>
+        <h2 className="home-section-title">{home.tabs.me}</h2>
+        <p className="hint">{home.me.note}</p>
+        <section className="note home-list" aria-label={home.tabs.me}>
+          <button type="button" className="home-link" onClick={() => openPage('memories')}>
+            <MenuIcon kind="memories" />
+            <span>{dictionary.memory.heading}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('benchmark')}>
+            <MenuIcon kind="benchmark" />
+            <span>{dictionary.benchmark.heading}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('habits')}>
+            <MenuIcon kind="habits" />
+            <span>{habitsHeading(language)}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('profile')}>
+            <MenuIcon kind="profile" />
+            <span>{dictionary.profile.heading}</span>
+          </button>
+          {achievementsOf(achievementInput).length > 0 && (
+            <button type="button" className="home-link" onClick={() => openPage('reached')}>
+              <MenuIcon kind="reached" />
+              <span>{dictionary.achievements.heading}</span>
+            </button>
+          )}
+          <button type="button" className="home-link" onClick={() => openPage('coach')}>
+            <MenuIcon kind="coach" />
+            <span>{dictionary.coach.heading}</span>
+          </button>
+          <button type="button" className="home-link" onClick={() => openPage('about')}>
+            <MenuIcon kind="about" />
+            <span>{dictionary.onboarding.editHeading}</span>
+          </button>
+        </section>
+      </>)}
+
+      {/* Das Menü ist ein eigenes Fenster; die Leiste darf seine unteren Einträge nicht verdecken. */}
+      {!menuOpen && <TabBar tab={tab} language={language} onChange={chooseTab} />}
 
       {/*
         Die Schublade: dieselben zwei Gruppen wie im Kopf gedacht — Dein

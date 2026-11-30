@@ -17,12 +17,12 @@ import { VerbatimComparison } from './VerbatimComparison.tsx'
 import type { CoachId } from '../core/courses/coaches.ts'
 import './courses.css'
 
-export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void }) {
+export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; initialCourse?: CourseId }) {
   const locale = courseLanguage(language)
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const courses = readingCourses[locale]
   const [coach,setCoach]=useState<CoachId|null>(null)
-  const [selected, select] = useState<CourseId | null>(null)
+  const [selected, select] = useState<CourseId | null>(initialCourse ?? null)
   const [studyStage, setStudyStage] = useState<CourseStage>(1)
   const [stages, setStages] = useState<CourseStages>({})
   const [completed, setCompleted] = useState<CourseId[]>([])
