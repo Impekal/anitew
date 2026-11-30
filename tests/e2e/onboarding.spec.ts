@@ -141,7 +141,7 @@ test('markiert bei unübersetzter Systemsprache die englische Fassung als aktiv'
    */
   const context = await browser.newContext({ locale: 'tr-TR' })
   const page = await context.newPage()
-  await page.goto('http://127.0.0.1:4173/')
+  await page.goto('/')
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr')
   await expect(page.locator('.first-run-drive-card')).toBeVisible({ timeout: 10_000 })

@@ -29,6 +29,23 @@ const LAYOUT = /layout\.spec\.ts/
 const WEBKIT_SONDE = /webkitDrawer\.spec\.ts/
 const MIT_WEBKIT = process.env.ANITEW_WEBKIT === '1'
 
+/*
+ * Der Port ist übersteuerbar, weil auf dem Entwicklungsrechner oft schon eine
+ * Vorschau auf 4173 läuft. Am 24.11.2026 hat die Suite deshalb **gar nicht**
+ * gestartet („Port 4173 is already in use") — und weil der Aufruf durch eine
+ * Pipe lief, kam trotzdem Exit 0 zurück. Ein Tor, das nie gelaufen ist, darf
+ * nicht wie ein grünes aussehen.
+ *
+ * Den fremden Server stattdessen weiterzuverwenden wäre falsch: er liefert
+ * einen beliebig alten `dist`-Stand, und geprüft werden soll der eigene.
+ * Deshalb wird bei eigenem Port auch nichts wiederverwendet.
+ *
+ * Ohne die Variable bleibt alles wie bisher — die CI läuft unverändert.
+ */
+const PORT = process.env.ANITEW_E2E_PORT || '4173'
+const EIGENER_PORT = PORT !== '4173'
+const URL = `http://127.0.0.1:${PORT}`
+
 export default defineConfig({
   testDir: './tests/e2e',
   /*
@@ -59,7 +76,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'line' : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: URL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     // Die App übernimmt die Sprache des Geräts (D-007) — also muss das Gerät
@@ -120,9 +137,9 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    command: `npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
+    url: URL,
+    reuseExistingServer: !process.env.CI && !EIGENER_PORT,
     timeout: 120_000,
   },
 })

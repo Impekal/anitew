@@ -267,7 +267,7 @@ test('drei Sekunden beim Wiederkommen — und gar kein Splash, wenn die App scho
   const fresh = await page.context().browser()?.newContext({ locale: 'de-DE' })
   if (fresh !== undefined) {
     const second = await fresh.newPage()
-    await second.goto('http://127.0.0.1:4173/')
+    await second.goto('/')
     await expect(second.locator('#anitew-launch')).toBeVisible()
     expect(await second.evaluate(() => document.documentElement.dataset.anitewLaunch)).toBe('show')
     await fresh.close()

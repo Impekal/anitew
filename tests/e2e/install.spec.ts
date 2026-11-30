@@ -96,7 +96,7 @@ test('spricht das Install-Gate englisch, sagt es das auch dem Dokument', async (
    */
   const context = await browser.newContext({ locale: 'en-US' })
   const page = await context.newPage()
-  await page.goto('http://127.0.0.1:4173/?installGate=1')
+  await page.goto('/?installGate=1')
 
   await expect(page.getByRole('heading', { name: 'Install ANITEW as an app' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')

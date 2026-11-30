@@ -24,6 +24,7 @@ import {
 } from '../core/index.ts'
 import { type ItemStateRow, db } from './db.ts'
 import { loadMemoryGraph } from './memoryStore.ts'
+import { loadOptimizedSchedulerWeights } from './schedulerWeights.ts'
 
 /** Das Modul, zu dem die Wortlisten gehören. */
 export const WORD_MODULE = 'words'
@@ -88,6 +89,25 @@ export async function loadDue(language: string): Promise<DueItem[]> {
  * Termin und die andere den alten, und niemand könnte das später auseinander-
  * halten.
  */
+/*
+ * C10: Personalisierung gehört nicht zum Kaltstart. Das gilt weiterhin — aber
+ * es betrifft den **Optimierer**, und der wird weiter unten nachgeladen, nach
+ * dem Schreiben.
+ *
+ * Hier stand bis zum 23.11.2026 ein zweites `await import(...)`, und zwar
+ * mitten auf dem Schreibweg: `recordOutcome` begann erst zu speichern, nachdem
+ * `schedulerWeights.ts` als eigenes Stück geholt war. Wer die App direkt nach
+ * dem Abschlussbildschirm schloss, verlor die Termine der ganzen Einheit —
+ * stillschweigend, weil der Aufruf bewusst unbeaufsichtigt läuft, damit kein
+ * Dialog mitten im Training aufgeht.
+ *
+ * Gemessen hat diese Aufteilung nichts eingespart: Das Stück war 1 256 Bytes
+ * groß, und `schedulerWeights.ts` zieht nur `core/index.ts` und `db.ts` mit —
+ * beide liegen ohnehin im Hauptbündel, weil diese Datei sie selbst benutzt. Es
+ * war also kein Kompromiss zwischen Kaltstart und Sicherheit, sondern reiner
+ * Verlust. Darum jetzt fest eingebunden: Der Schreibweg wartet auf nichts, was
+ * erst geholt werden muss.
+ */
 export async function recordOutcome(
   moduleId: string,
   language: string,
@@ -101,10 +121,6 @@ export async function recordOutcome(
   ]
   if (entries.length === 0) return
 
-  // C10: Personalisierung gehört nicht zum Kaltstart. Erst wenn wirklich ein
-  // Ergebnis geschrieben wird, laden wir die kleine Persistenzschicht und
-  // verwenden ausschließlich bereits validierte lokale Gewichte.
-  const { loadOptimizedSchedulerWeights } = await import('./schedulerWeights.ts')
   const weights = await loadOptimizedSchedulerWeights()
 
   await db.transaction('rw', db.itemStates, async () => {

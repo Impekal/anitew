@@ -1,6 +1,15 @@
 import { useEffect, useRef } from 'react'
 
-/** Local opening; the A sound finishes before lesson narration starts. */
+/**
+ * Local opening before a lesson. Silent, and not by accident:
+ * `lesson-intro.mp4` carries no audio stream at all (measured 25.11.2026:
+ * 1.200 s, h264, no audio) and the element is muted on top of that. The
+ * comment here used to claim "the A sound finishes before lesson narration
+ * starts" — there is no A sound to finish, so nothing was guarded by it.
+ * What the timing actually guards is the eye: `finish` never reports done
+ * before 1300 ms, so the mark does not flash past. The 3000 ms timer below is
+ * the way out if the decoder never fires `ended`.
+ */
 export function LessonIntro({onDone}:{onDone:()=>void}) {
   const done=useRef(onDone)
   done.current=onDone

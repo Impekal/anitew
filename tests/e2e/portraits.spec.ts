@@ -6,11 +6,17 @@ import { visit } from './helpers.ts'
 const names = [...new Set(['de', 'en', 'fr', 'es'].flatMap(language => namePool(language as 'de')))]
 const sources = names.map(name => faceFor(name)!.src)
 
-test('alle Portraitfotos sind schon vor dem ersten Anzeigen offline verfügbar', async ({ page, context }) => {
+test('alle Portraitfotos sind schon vor dem ersten Anzeigen offline verfügbar', async ({ page, context, baseURL }) => {
   test.setTimeout(60_000)
+  /*
+   * „Fremd" heißt: nicht von unserem eigenen Server. Welcher das ist, sagt
+   * `baseURL` — vorher stand hier Port 4173 fest, und mit `ANITEW_E2E_PORT`
+   * galten dann **alle** eigenen Bilder als fremd (gemessen 25.11.2026).
+   */
+  const eigen = new URL(baseURL!).origin
   const externalImages: string[] = []
   context.on('request', request => {
-    if (request.resourceType() === 'image' && new URL(request.url()).origin !== 'http://127.0.0.1:4173') {
+    if (request.resourceType() === 'image' && new URL(request.url()).origin !== eigen) {
       externalImages.push(request.url())
     }
   })

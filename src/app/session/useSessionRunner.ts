@@ -88,6 +88,21 @@ export function useSessionRunner(
   const sessionRef = useRef(initial)
   const advancingRef = useRef(false)
 
+  /*
+   * Die offenen Schreibvorgänge der Einheit.
+   *
+   * Sie laufen bewusst neben dem Training, nicht in ihm: Ein Block darf nicht
+   * auf die Platte warten. Aber die Einheit darf auch nicht als abgeschlossen
+   * gelten, solange ihre Ergebnisse noch unterwegs sind — sonst beschreibt die
+   * Abschlussmarke Daten, die es noch nicht gibt.
+   */
+  const offeneSchreibvorgaenge = useRef<Promise<unknown>[]>([])
+  const schreibe = useCallback((vorgang: Promise<unknown>) => {
+    const still = vorgang.catch(() => undefined)
+    offeneSchreibvorgaenge.current.push(still)
+    return still
+  }, [])
+
   const plan = initial.plan
   const block = plan.blocks[blockIndex]
   const finished = blockIndex >= plan.blocks.length
@@ -204,7 +219,7 @@ export function useSessionRunner(
         const duration = platform.clock.elapsed() - blockStartedRef.current
         const at = platform.clock.now()
 
-        void logRecall(
+        schreibe(logRecall(
           sessionRef.current.sessionId,
           at,
           graded,
@@ -216,7 +231,7 @@ export function useSessionRunner(
           // C10: Nur Module, die wirklich einen FSRS-Termin fortschreiben,
           // tragen vollständige Scheduler-ID + Trainingstag ins Rohprotokoll.
           entersReview(block.moduleId) ? { language: plan.language, day: plan.day } : undefined,
-        ).catch(() => undefined)
+        ))
 
         /*
          * Hier wird aus einer Antwort ein Termin (D-004).
@@ -232,10 +247,10 @@ export function useSessionRunner(
          * war.
          */
         if (entersReview(block.moduleId)) {
-          void recordOutcome(block.moduleId, plan.language, plan.day, at, {
+          schreibe(recordOutcome(block.moduleId, plan.language, plan.day, at, {
             recalled: graded.correct,
             missed: graded.missed,
-          }).catch(() => undefined)
+          }))
         }
 
         /*
@@ -254,9 +269,7 @@ export function useSessionRunner(
             setLandingPulse(true)
             window.setTimeout(() => setLandingPulse(false), 900)
           }
-          void applyMemoryOutcome({ correct: graded.correct, missed: graded.missed }, at).catch(
-            () => undefined,
-          )
+          schreibe(applyMemoryOutcome({ correct: graded.correct, missed: graded.missed }, at))
         }
 
         setResults(nextResults)
@@ -271,12 +284,17 @@ export function useSessionRunner(
       platform.sound.play(nextIndex >= plan.blocks.length ? 'done' : 'block')
 
       if (nextIndex >= plan.blocks.length) {
-        void completeSession(sessionRef.current.sessionId, platform.clock.now()).catch(
-          () => undefined,
-        )
+        const offen = offeneSchreibvorgaenge.current
+        offeneSchreibvorgaenge.current = []
+        const sessionId = sessionRef.current.sessionId
+        const at = platform.clock.now()
+        void (async () => {
+          await Promise.all(offen)
+          await completeSession(sessionId, at)
+        })().catch(() => undefined)
       }
     },
-    [answers, block, blockIndex, entries, persist, plan, platform, results],
+    [answers, block, blockIndex, entries, persist, plan, platform, results, schreibe],
   )
 
   // Der Herzschlag. Techniklektionen hängen bewusst **nicht** daran: Sie
