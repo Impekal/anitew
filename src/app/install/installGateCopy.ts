@@ -19,6 +19,7 @@ export interface InstallGateCopy {
   readonly safariText: string
   readonly copyAddress: string
   readonly copied: string
+  readonly close: string
   readonly continueInBrowser: string
   readonly browserNote: string
   readonly legalLabel: string
@@ -71,6 +72,7 @@ const DE: InstallGateCopy = {
   safariText: 'Auf iPhone und iPad legt nur Safari ANITEW als echte App auf den Home-Bildschirm. Aus diesem Browser hinzugefügt, öffnet es mit Adressleiste. Adresse kopieren, in Safari öffnen, dann Teilen → „Zum Home-Bildschirm“.',
   copyAddress: 'Adresse kopieren',
   copied: 'Kopiert',
+  close: 'Schließen',
   continueInBrowser: 'Nicht installieren, im Browser fortfahren',
   browserNote:
     'Die Browser-Version wird erst mit dem zweiten Button freigegeben. In einer neuen Browser-Sitzung erinnert ANITEW erneut an die Installation; die installierte App sieht diese Seite nie.',
@@ -124,6 +126,7 @@ const EN: InstallGateCopy = {
   safariText: 'On iPhone and iPad, only Safari adds ANITEW to the Home Screen as a real app. Added from this browser, it opens with an address bar. Copy the address, open it in Safari, then Share → Add to Home Screen.',
   copyAddress: 'Copy address',
   copied: 'Copied',
+  close: 'Close',
   continueInBrowser: 'Do not install, continue in the browser',
   browserNote:
     'The browser version is unlocked only with the second button. In a new browser session ANITEW will remind you about installing again; the installed app never sees this page.',
@@ -178,6 +181,7 @@ const FR: InstallGateCopy = {
   safariText: 'Sur iPhone et iPad, seul Safari ajoute ANITEW à l’écran d’accueil comme une vraie app. Ajoutée depuis ce navigateur, elle s’ouvre avec une barre d’adresse. Copiez l’adresse, ouvrez-la dans Safari, puis Partager → « Sur l’écran d’accueil ».',
   copyAddress: 'Copier l’adresse',
   copied: 'Copiée',
+  close: 'Fermer',
   continueInBrowser: 'Ne pas installer, continuer dans le navigateur',
   browserNote:
     'La version navigateur ne se débloque qu’avec le second bouton. Dans une nouvelle session de navigateur, ANITEW rappellera l’installation ; l’app installée ne voit jamais cette page.',
@@ -231,6 +235,7 @@ const ES: InstallGateCopy = {
   safariText: 'En iPhone y iPad, solo Safari añade ANITEW a la pantalla de inicio como una app de verdad. Añadida desde este navegador, se abre con barra de direcciones. Copia la dirección, ábrela en Safari y luego Compartir → «Añadir a pantalla de inicio».',
   copyAddress: 'Copiar dirección',
   copied: 'Copiada',
+  close: 'Cerrar',
   continueInBrowser: 'No instalar, seguir en el navegador',
   browserNote:
     'La versión de navegador se desbloquea solo con el segundo botón. En una nueva sesión de navegador, ANITEW recordará de nuevo la instalación; la app instalada nunca ve esta página.',
@@ -284,6 +289,7 @@ const IT: InstallGateCopy = {
   safariText: 'Su iPhone e iPad solo Safari aggiunge ANITEW alla schermata Home come vera app. Aggiunta da questo browser, si apre con la barra degli indirizzi. Copia l’indirizzo, aprilo in Safari, poi Condividi → «Aggiungi alla schermata Home».',
   copyAddress: 'Copia indirizzo',
   copied: 'Copiato',
+  close: 'Chiudi',
   continueInBrowser: 'Non installare, continuare nel browser',
   browserNote:
     'La versione browser si sblocca solo col secondo pulsante. In una nuova sessione del browser ANITEW ricorderà di nuovo l’installazione; l’app installata non vede mai questa pagina.',
@@ -337,6 +343,7 @@ const PT: InstallGateCopy = {
   safariText: 'No iPhone e iPad, só o Safari adiciona o ANITEW ao ecrã principal como app verdadeira. Adicionada a partir deste navegador, abre com barra de endereço. Copia o endereço, abre-o no Safari e depois Partilhar → «Adicionar ao ecrã principal».',
   copyAddress: 'Copiar endereço',
   copied: 'Copiado',
+  close: 'Fechar',
   continueInBrowser: 'Não instalar, continuar no navegador',
   browserNote:
     'A versão de navegador só se desbloqueia com o segundo botão. Numa nova sessão de navegador a ANITEW voltará a lembrar a instalação; a app instalada nunca vê esta página.',

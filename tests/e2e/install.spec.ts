@@ -107,6 +107,16 @@ test('bietet das Installieren schon beim ersten Ankommen an', async ({ page }) =
   await expect(page.getByLabel('Dein Gerät')).toHaveCount(0)
   await offer.click()
   await expect(page.getByLabel('Dein Gerät')).toBeVisible()
+  // Rechts oben ein X schließt die Anleitung wieder (Nutzer 1.12.2026).
+  const close = page.getByRole('button', { name: 'Schließen', exact: true })
+  const box = await close.boundingBox()
+  const panel = await page.locator('.install-page').boundingBox()
+  expect(box !== null && panel !== null && box.x + box.width / 2 > panel.x + panel.width * 0.75).toBe(true)
+  await close.click()
+  await expect(page.getByLabel('Dein Gerät')).toHaveCount(0)
+  await expect(offer).toBeFocused()
+  await offer.click()
+  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
   // Das Ankommen geht ungehindert weiter.
   await expect(page.locator('.arrival-begin')).toBeEnabled()
 })

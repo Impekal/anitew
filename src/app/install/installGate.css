@@ -159,3 +159,31 @@
     transition: none !important;
   }
 }
+
+/* Schließen-X der Anleitung auf dem Willkommensbildschirm (Nutzer 1.12.2026) – Zeichen wie am Menü. */
+.install-page-closable {
+  position: relative;
+  padding-top: 48px;
+}
+.install-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+.install-close:hover,
+.install-close:focus-visible {
+  color: var(--v4-gold-hot);
+}
+.install-close svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

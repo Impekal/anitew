@@ -3,7 +3,7 @@ import { courseNarration } from '../i18n/courseNarrations.ts'
 import { coachAudio } from './coachAudio.ts'
 import { courseCoachCopy } from '../i18n/courseCoaches.ts'
 import { videoCaptions, playbackCaptions } from '../core/courses/captions.ts'
-import type { CoachId } from '../core/courses/coaches.ts'
+import { COACH_IDS, type CoachId } from '../core/courses/coaches.ts'
 import { courseVideo,courseVideoCopy } from '../i18n/courseVideos.ts'
 import { useEffect, useRef, useState } from 'react'
 import type { Language, Platform } from '../core/index.ts'
@@ -20,7 +20,7 @@ import { courseLanguage } from '../i18n/courseUi.ts'
 
 export interface NarratedLesson { example:string;prompt:string;language:Language;textLanguage:Language;purpose:string;limit:string;steps:string[];explanation:string }
 
-export function StoryCourseMedia({coach,language,platform,solution=false,onRecall,courseId,courseTitle,onMaterial,onPresentation}:{coach:CoachId|null;onMaterial?:(material:NarratedLesson|undefined)=>void;onPresentation:(enabled:boolean)=>void;language:Language;platform:Platform;solution?:boolean;onRecall:(material?:NarratedLesson)=>void;courseId:CourseId;courseTitle:string}) {
+export function StoryCourseMedia({coach,onCoach,language,platform,solution=false,onRecall,courseId,courseTitle,onMaterial,onPresentation}:{coach:CoachId|null;onCoach?:(next:CoachId)=>void;onMaterial?:(material:NarratedLesson|undefined)=>void;onPresentation:(enabled:boolean)=>void;language:Language;platform:Platform;solution?:boolean;onRecall:(material?:NarratedLesson)=>void;courseId:CourseId;courseTitle:string}) {
   const locale=courseLanguage(language)
   const t={...courseMediaUi[locale],title:courseTitle}
   const [preferences,setPreferences]=useState(()=>mediaPreferences(null))
@@ -139,12 +139,19 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
     <h4>{t.title}</h4><p className="hint">{playingVideo?(videoAsset?.presentation==='illustrated'?vt.illustratedNote:vt.note):t.note}</p>
     {!missingRecording && <p className="hint">{playingVideo?(locale==='de'?'Videodauer':locale==='fr'?'Durée vidéo':'Video duration'):(locale==='de'?'Tonspur':locale==='fr'?'Piste audio':'Audio')}: {Math.floor(Math.ceil(playbackDuration/preferences.speed)/60)}:{String(Math.ceil(playbackDuration/preferences.speed)%60).padStart(2,'0')} · {locale==='de'?'Übungszeit zusätzlich':locale==='fr'?'temps de pratique en plus':'plus practice time'}</p>}
     <button type="button" aria-pressed={enabled} disabled={!ready||saving} onClick={()=>{player.current?.pause();setTime(0);setEnabled(!enabled);void save({...preferences,view:enabled?'read':'listen'})}}>{enabled?t.read:t.listen}</button>
+    {/* Coach und gesprochene Sprache jederzeit, auch mitten in der Lektion (Nutzer 1.12.2026). */}
+    <fieldset className="course-quick" disabled={!ready||saving}><legend className="course-sr-only">{t.title}</legend>
+      {coach!==null && onCoach && <><label htmlFor="course-quick-coach">Coach</label>
+      <select id="course-quick-coach" value={coach} onChange={e=>{player.current?.pause();setShowIntro(false);setTime(0);lastTime.current=0;onCoach(e.target.value as CoachId)}}>
+        {COACH_IDS.map(id=><option key={id} value={id}>{courseCoachCopy[locale].names[id]}</option>)}
+      </select></>}
+      <label htmlFor="course-audio-language">{t.audio}</label>
+      <select id="course-audio-language" value={preferences.audio} onChange={e=>void save(mediaPreferences({...preferences,audio:e.target.value}))}>
+        <option value="auto">{t.auto}</option><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option>
+      </select>
+    </fieldset>
     {enabled && <>
       <fieldset disabled={saving}><legend className="course-sr-only">{t.title}</legend>
-        <label htmlFor="course-audio-language">{t.audio}</label>
-        <select id="course-audio-language" value={preferences.audio} onChange={e=>void save(mediaPreferences({...preferences,audio:e.target.value}))}>
-          <option value="auto">{t.auto}</option><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option>
-        </select>
         <label htmlFor="course-speed">{t.speed}</label>
         <select id="course-speed" value={preferences.speed} onChange={e=>{
           const speed=Number(e.target.value);setPreferences({...preferences,speed});if(player.current)player.current.playbackRate=speed

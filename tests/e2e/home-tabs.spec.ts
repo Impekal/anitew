@@ -119,10 +119,10 @@ test('ohne Wochenwerte gibt es keine Projektion; solange die ersten Schritte ste
   await expect(page.locator('.memory-bar')).toHaveCount(0)
 })
 
-test('die Leiste „Learning Memory“ steht vor dem Üben und führt dorthin, wo man war', async ({ page }) => {
+test('die Leiste „Lerngedächtnis“ steht vor dem Üben und führt dorthin, wo man war', async ({ page }) => {
   await pastFirstSteps(page, { course: 'story-method', stage: 2 })
   const bar = page.locator('main > .memory-bar')
-  await expect(bar).toContainText('Learning Memory')
+  await expect(bar).toContainText('Lerngedächtnis')
   await expect(bar).toContainText('Kurs 8 von 14')
   await expect(bar).toContainText('Stufe 2')
   expect((await bar.boundingBox())!.y).toBeLessThan((await page.locator('button.start').boundingBox())!.y)
@@ -186,4 +186,47 @@ test('nach einem Kurs geht es direkt weiter – zur nächsten Stufe oder zum nä
   await expect(page.getByRole('button', { name: 'Zur Kursübersicht', exact: true })).toBeVisible()
   // Die Markierung zieht mit: „Hier warst du“ steht jetzt beim neuen Kurs.
   await expect(page.locator('.course-here-mark')).toContainText('Hier warst du')
+})
+
+test('Zurück aus einer Lektion führt in die Kursübersicht – nicht ins Menü', async ({ page }) => {
+  // Nutzer 1.12.2026: „wenn man zurück drückt, dann landet man wieder im Menü, nicht in den Kursen“.
+  await visitCourseReader(page)
+  await tabs(page).getByRole('button', { name: 'Kurse', exact: true }).click()
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await expect(page.locator('.course-lesson')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.course-list')).toBeVisible()
+  await expect(page.locator('.course-lesson')).toHaveCount(0)
+  await page.waitForTimeout(400)
+  await expect(page.locator('.drawer')).toHaveCount(0)
+  await expect(tabs(page).getByRole('button', { name: 'Kurse', exact: true })).toHaveAttribute('aria-current', 'page')
+  // Der eigene Knopf „Zur Kursübersicht“ hinterlässt keinen toten Verlaufseintrag.
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await page.getByRole('button', { name: 'Zur Kursübersicht', exact: true }).click()
+  await expect(page.locator('.course-list')).toBeVisible()
+  expect(await page.evaluate(() => (history.state as { course?: string } | null)?.course)).toBeUndefined()
+})
+
+test('Coach und Sprache lassen sich mitten in der Lektion wechseln', async ({ page }) => {
+  // Nutzer 1.12.2026: „bei den einzelnen Kursen selbst … Coach und Sprache jederzeit wechseln, auch während der Lektion“.
+  await visitCourseReader(page)
+  await tabs(page).getByRole('button', { name: 'Kurse', exact: true }).click()
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  const coach = page.locator('.course-lesson #course-quick-coach')
+  await expect(coach).toBeVisible()
+  await expect(page.locator('.course-lesson #course-audio-language')).toBeVisible()
+  const before = await coach.inputValue()
+  const next = before === 'lin' ? 'noah' : 'lin'
+  const name = next === 'lin' ? 'Lin' : 'Noah'
+  await coach.selectOption(next)
+  await expect(page.locator('.course-coach-current figcaption')).toContainText(name)
+  await expect(coach).toHaveValue(next)
+  await page.locator('.course-lesson #course-audio-language').selectOption('fr')
+  await expect(page.locator('.course-lesson #course-audio-language')).toHaveValue('fr')
+  // Der Wechsel gilt nur für diesen Kurs und bleibt nach dem Neuladen.
+  await page.reload()
+  await tabs(page).getByRole('button', { name: 'Kurse', exact: true }).click()
+  await page.locator('.course-lesson, .course-list').first().waitFor()
+  if (await page.locator('.course-list').count()) await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await expect(page.locator('.course-lesson #course-quick-coach')).toHaveValue(next)
 })

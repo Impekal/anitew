@@ -39,8 +39,10 @@ export function iosOutsideSafari(ua: string = navigator.userAgent): boolean {
   return !safari
 }
 
-export function InstallPage({ language, why }: {
+export function InstallPage({ language, why, onClose }: {
   language: string
+  /** Auf dem Willkommensbildschirm (Nutzer 1.12.2026): ein X rechts oben schließt die Anleitung wieder. */
+  onClose?: () => void
   /** Auf iPhone/iPad: der Grund (Safari räumt nach sieben Tagen ohne Benutzung auf). */
   why?: { lead: string; backup: string }
 }) {
@@ -51,6 +53,8 @@ export function InstallPage({ language, why }: {
   const [installed, setInstalled] = useState(false)
   const [outsideSafari] = useState(() => iosOutsideSafari())
   const [copied, setCopied] = useState(false)
+  // Wer die Anleitung mit dem X schließt, landet wieder auf dem Knopf, der sie geöffnet hat.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null)
 
   useEffect(() => {
     const onInstalled = () => {
@@ -79,7 +83,17 @@ export function InstallPage({ language, why }: {
   }
 
   return (
-    <div className="privacy install-page">
+    <div className={onClose === undefined ? 'privacy install-page' : 'privacy install-page install-page-closable'}>
+      {onClose !== undefined && (
+        <button type="button" className="install-close" aria-label={copy.close} title={copy.close} onClick={() => {
+            onClose()
+            opener?.focus()
+          }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      )}
       {outsideSafari && (
         <div className="install-gate-steps install-safari" role="note">
           <h2>{copy.safariTitle}</h2>

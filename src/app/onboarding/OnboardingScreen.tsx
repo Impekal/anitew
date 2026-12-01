@@ -202,7 +202,11 @@ export function OnboardingScreen({
               </button>
             )}
             {install !== undefined && installOpen && (
-              <InstallPageMount language={shownLanguage} why={install.why} />
+              <InstallPageMount
+                language={shownLanguage}
+                why={install.why}
+                onClose={() => setInstallOpen(false)}
+              />
             )}
           </>
         )}

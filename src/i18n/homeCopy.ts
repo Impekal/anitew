@@ -52,7 +52,7 @@ const de: HomeCopy = {
   down: '{card} nach unten',
   hide: '{card} ausblenden',
   show: '{card} einblenden',
-  cards: { memoryBar: 'Learning Memory', today: 'Tagesüberblick', pulse: 'Gedächtnispuls', start: 'Startknopf', history: 'Trainingsweg', tip: 'Tagestipp', progress: 'Dein Verlauf', projection: 'Projektion', habits: 'Gewohnheiten', palace: 'Gedächtnispalast', memories: 'Eigene Erinnerungen', install: 'App installieren' },
+  cards: { memoryBar: 'Lerngedächtnis', today: 'Tagesüberblick', pulse: 'Gedächtnispuls', start: 'Startknopf', history: 'Trainingsweg', tip: 'Tagestipp', progress: 'Dein Verlauf', projection: 'Projektion', habits: 'Gewohnheiten', palace: 'Gedächtnispalast', memories: 'Eigene Erinnerungen', install: 'App installieren' },
   steps: {
     heading: 'Erste Schritte',
     note: 'In dieser Reihenfolge ist dein Fortschritt später echt messbar.',
@@ -126,7 +126,7 @@ const fr: HomeCopy = {
   down: 'Descendre {card}',
   hide: 'Masquer {card}',
   show: 'Afficher {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Aperçu du jour', pulse: 'Pouls de la mémoire', start: 'Bouton de départ', history: 'Parcours', tip: 'Astuce du jour', progress: 'Ta progression', projection: 'Projection', habits: 'Habitudes', palace: 'Palais de mémoire', memories: 'Tes propres souvenirs', install: 'Installer l’app' },
+  cards: { memoryBar: 'Mémoire d’apprentissage', today: 'Aperçu du jour', pulse: 'Pouls de la mémoire', start: 'Bouton de départ', history: 'Parcours', tip: 'Astuce du jour', progress: 'Ta progression', projection: 'Projection', habits: 'Habitudes', palace: 'Palais de mémoire', memories: 'Tes propres souvenirs', install: 'Installer l’app' },
   steps: {
     heading: 'Premiers pas',
     note: 'Dans cet ordre, ta progression pourra être mesurée honnêtement.',
@@ -163,7 +163,7 @@ const es: HomeCopy = {
   down: 'Bajar {card}',
   hide: 'Ocultar {card}',
   show: 'Mostrar {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Resumen del día', pulse: 'Pulso de la memoria', start: 'Botón de inicio', history: 'Recorrido', tip: 'Consejo del día', progress: 'Tu progreso', projection: 'Proyección', habits: 'Hábitos', palace: 'Palacio de la memoria', memories: 'Tus propios recuerdos', install: 'Instalar la app' },
+  cards: { memoryBar: 'Memoria de aprendizaje', today: 'Resumen del día', pulse: 'Pulso de la memoria', start: 'Botón de inicio', history: 'Recorrido', tip: 'Consejo del día', progress: 'Tu progreso', projection: 'Proyección', habits: 'Hábitos', palace: 'Palacio de la memoria', memories: 'Tus propios recuerdos', install: 'Instalar la app' },
   steps: {
     heading: 'Primeros pasos',
     note: 'En este orden, tu progreso se podrá medir de verdad más adelante.',
@@ -200,7 +200,7 @@ const it: HomeCopy = {
   down: 'Sposta giù {card}',
   hide: 'Nascondi {card}',
   show: 'Mostra {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Panoramica del giorno', pulse: 'Polso della memoria', start: 'Pulsante di avvio', history: 'Percorso', tip: 'Consiglio del giorno', progress: 'I tuoi progressi', projection: 'Proiezione', habits: 'Abitudini', palace: 'Palazzo della memoria', memories: 'I tuoi ricordi', install: 'Installa l’app' },
+  cards: { memoryBar: 'Memoria di apprendimento', today: 'Panoramica del giorno', pulse: 'Polso della memoria', start: 'Pulsante di avvio', history: 'Percorso', tip: 'Consiglio del giorno', progress: 'I tuoi progressi', projection: 'Proiezione', habits: 'Abitudini', palace: 'Palazzo della memoria', memories: 'I tuoi ricordi', install: 'Installa l’app' },
   steps: {
     heading: 'Primi passi',
     note: 'In quest’ordine i tuoi progressi potranno essere misurati davvero.',
@@ -237,7 +237,7 @@ const pt: HomeCopy = {
   down: 'Descer {card}',
   hide: 'Ocultar {card}',
   show: 'Mostrar {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Resumo do dia', pulse: 'Pulso da memória', start: 'Botão de início', history: 'Percurso', tip: 'Dica do dia', progress: 'O teu progresso', projection: 'Projeção', habits: 'Hábitos', palace: 'Palácio da memória', memories: 'As tuas memórias', install: 'Instalar a app' },
+  cards: { memoryBar: 'Memória de aprendizagem', today: 'Resumo do dia', pulse: 'Pulso da memória', start: 'Botão de início', history: 'Percurso', tip: 'Dica do dia', progress: 'O teu progresso', projection: 'Projeção', habits: 'Hábitos', palace: 'Palácio da memória', memories: 'As tuas memórias', install: 'Instalar a app' },
   steps: {
     heading: 'Primeiros passos',
     note: 'Nesta ordem, o teu progresso poderá ser medido a sério mais tarde.',
