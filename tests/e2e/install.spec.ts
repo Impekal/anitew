@@ -43,15 +43,39 @@ test('hält den ersten Bildschirm auch auf dem iPhone frei (D-011/G-2)', async (
 })
 
 /*
- * Nutzer 1.12.2026: „App-Installieren muss nicht so sein, als würde das die Seite sperren … nach der
- * gleichen Logik wie bei AKIYES“. Kein Sperrbildschirm mehr vor der App; das Installieren ist ein
- * Angebot in der App – auf Heute, unter Ich und im Menü –, das verschwindet, sobald sie installiert ist.
+ * Nutzer 1.12.2026 abends: „App-Installieren mit Sperre am Anfang ist doch besser und einfacher“.
+ * Im Browser steht vor der App die Sperre; weiter geht es nur über Installieren oder bewusst
+ * „im Browser fortfahren“. Wer im Browser bleibt, findet das Angebot weiter auf Heute, unter Ich und im Menü.
  */
-test('öffnet die App direkt – kein Sperrbildschirm vor dem Start', async ({ page }) => {
+test('blockiert den Browser bis zur bewussten Installationsentscheidung', async ({ page }) => {
   await page.goto('/?installGate=1')
-  await expect(page.locator('.onboarding, .challenge, .arrival').first()).toBeVisible()
+
+  await expect(page.getByRole('heading', { name: 'ANITEW als App installieren' })).toBeVisible()
+  // Die Sperre rendert vor useLanguage; `<html lang>` muss trotzdem zur angezeigten Fassung passen.
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+  await expect(page.getByText('Meist weniger als eine Minute.')).toBeVisible()
+  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'App installieren', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '/impressum.html')
+  await expect(page.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute('href', '/datenschutz.html')
+  await expect(page.locator('.onboarding, .challenge, .arrival')).toHaveCount(0)
+
+  await page.getByLabel('Dein Gerät').selectOption('windows')
+  await page.getByRole('button', { name: 'App installieren', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /^Installation auf / })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Nicht installieren, im Browser fortfahren' }).click()
   await expect(page.getByRole('heading', { name: 'ANITEW als App installieren' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Nicht installieren, im Browser fortfahren' })).toHaveCount(0)
+  await expect(page.locator('.onboarding, .challenge, .arrival').first()).toBeVisible()
+})
+
+test('spricht die Sperre englisch und sagt es auch dem Dokument', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'en-US' })
+  const page = await context.newPage()
+  await page.goto('/?installGate=1')
+  await expect(page.getByRole('heading', { name: 'Install ANITEW as an app' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await context.close()
 })
 
 test('bietet das Installieren auf Heute, unter Ich und im Menü an – freiwillig', async ({ page }) => {
@@ -95,40 +119,13 @@ test('spricht die Installationsseite in der Sprache der App', async ({ browser }
   await context.close()
 })
 
-/*
- * Nutzer 1.12.2026 (Screenshot vom iPhone, erstes Ankommen): „App installieren gibt es nirgendwo“.
- * Wie AKIYES steht das Angebot schon auf dem Willkommensbildschirm – oben unter der Sprachwahl, ohne Sperre.
- */
-test('bietet das Installieren schon beim ersten Ankommen an', async ({ page }) => {
-  await page.goto('/')
-  const offer = page.locator('.arrival-install')
-  await expect(offer).toBeVisible()
-  await expect(offer).toHaveText('App installieren')
-  await expect(page.getByLabel('Dein Gerät')).toHaveCount(0)
-  await offer.click()
-  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
-  // Rechts oben ein X schließt die Anleitung wieder (Nutzer 1.12.2026).
-  const close = page.getByRole('button', { name: 'Schließen', exact: true })
-  const box = await close.boundingBox()
-  const panel = await page.locator('.install-page').boundingBox()
-  expect(box !== null && panel !== null && box.x + box.width / 2 > panel.x + panel.width * 0.75).toBe(true)
-  await close.click()
-  await expect(page.getByLabel('Dein Gerät')).toHaveCount(0)
-  await expect(offer).toBeFocused()
-  await offer.click()
-  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
-  // Das Ankommen geht ungehindert weiter.
-  await expect(page.locator('.arrival-begin')).toBeEnabled()
-})
-
 const DUCKDUCKGO_IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1 Ddg/18.1'
 
 test('sagt in DuckDuckGo & Co. auf dem iPhone, dass nur Safari eine echte App anlegt (wie AKIYES)', async ({ browser }) => {
   const context = await browser.newContext({ ...devices['iPhone 13'], userAgent: DUCKDUCKGO_IPHONE })
   const page = await context.newPage()
-  await page.goto('/')
-  await page.locator('.arrival-install').click()
+  await page.goto('/?installGate=1')
   await expect(page.getByRole('heading', { name: 'App im Vollbild nur über Safari' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Adresse kopieren' })).toBeVisible()
   await context.close()
@@ -137,8 +134,7 @@ test('sagt in DuckDuckGo & Co. auf dem iPhone, dass nur Safari eine echte App an
 test('lässt den Safari-Hinweis in Safari selbst weg', async ({ browser }) => {
   const context = await browser.newContext({ ...devices['iPhone 13'] })
   const page = await context.newPage()
-  await page.goto('/')
-  await page.locator('.arrival-install').click()
+  await page.goto('/?installGate=1')
   await expect(page.getByRole('heading', { name: 'Installation auf iPhone / iPad' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'App im Vollbild nur über Safari' })).toHaveCount(0)
   await context.close()

@@ -504,9 +504,7 @@ export const de = {
     */
     /** Seitentitel und Angebot auf jedem Gerät (Nutzer 1.12.2026, Angebot statt Sperre, wie AKIYES). */
     app: 'App installieren',
-    why: 'Im Browser räumt iOS den Speicher einer Seite auf, die sieben Tage lang nicht benutzt wurde — mit ihm deine Trainingsgeschichte. Vom Startbildschirm aus passiert das nicht.',
     // Der zweite Weg, und er gilt immer: Die Datei gehört dir.
-    orBackup: 'Wer das nicht will, sollte regelmäßig eine Sicherung speichern. Die Datei liegt dann bei dir und überlebt jedes Aufräumen.',
   },
   storage: {
     /*

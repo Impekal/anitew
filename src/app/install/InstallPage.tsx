@@ -4,9 +4,8 @@ import './installGate.css'
 import { type InstallDevice, installGateCopy } from './installGateCopy.ts'
 
 /*
- * Die Installationsseite in der App (Nutzer 1.12.2026, Logik wie AKIYES): kein Sperrbildschirm vor dem
- * Start, sondern ein Angebot, das man öffnet, wenn man will. Texte, Geräte und Schritte sind die der
- * bisherigen Einstiegsseite; ohne „im Browser fortfahren“ – man ist ja schon in der App.
+ * Die Installationsanleitung (Nutzer 1.12.2026): Inhalt der Sperre vor dem Start (InstallGate.tsx, dort
+ * mit „im Browser fortfahren“) und der Seite „App installieren“ in der App für alle, die im Browser blieben.
  */
 
 type InstallPromptChoice = { outcome: 'accepted' | 'dismissed' }
@@ -39,12 +38,10 @@ export function iosOutsideSafari(ua: string = navigator.userAgent): boolean {
   return !safari
 }
 
-export function InstallPage({ language, why, onClose }: {
+export function InstallPage({ language, ios }: {
   language: string
-  /** Auf dem Willkommensbildschirm (Nutzer 1.12.2026): ein X rechts oben schließt die Anleitung wieder. */
-  onClose?: () => void
-  /** Auf iPhone/iPad: der Grund (Safari räumt nach sieben Tagen ohne Benutzung auf). */
-  why?: { lead: string; backup: string }
+  /** Auf iPhone/iPad: der Grund vorn (Safari räumt nach sieben Tagen ohne Benutzung auf) und die Sicherung. */
+  ios?: boolean
 }) {
   const copy = useMemo(() => installGateCopy(language), [language])
   const [device, setDevice] = useState<InstallDevice>(() => detectDevice())
@@ -53,8 +50,6 @@ export function InstallPage({ language, why, onClose }: {
   const [installed, setInstalled] = useState(false)
   const [outsideSafari] = useState(() => iosOutsideSafari())
   const [copied, setCopied] = useState(false)
-  // Wer die Anleitung mit dem X schließt, landet wieder auf dem Knopf, der sie geöffnet hat.
-  const [opener] = useState(() => document.activeElement as HTMLElement | null)
 
   useEffect(() => {
     const onInstalled = () => {
@@ -83,17 +78,7 @@ export function InstallPage({ language, why, onClose }: {
   }
 
   return (
-    <div className={onClose === undefined ? 'privacy install-page' : 'privacy install-page install-page-closable'}>
-      {onClose !== undefined && (
-        <button type="button" className="install-close" aria-label={copy.close} title={copy.close} onClick={() => {
-            onClose()
-            opener?.focus()
-          }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      )}
+    <div className="privacy install-page">
       {outsideSafari && (
         <div className="install-gate-steps install-safari" role="note">
           <h2>{copy.safariTitle}</h2>
@@ -114,7 +99,7 @@ export function InstallPage({ language, why, onClose }: {
           </div>
         </div>
       )}
-      <p className="privacy-lead">{why?.lead ?? copy.lead}</p>
+      <p className="privacy-lead">{ios ? copy.iosWhy : copy.lead}</p>
       <p className="install-gate-time">{copy.time}</p>
       <label className="install-gate-device">
         <span>{copy.deviceLabel}</span>
@@ -149,7 +134,7 @@ export function InstallPage({ language, why, onClose }: {
           {copy.install}
         </button>
       </div>
-      {why && <p className="hint">{why.backup}</p>}
+      {ios && <p className="hint">{copy.iosBackup}</p>}
     </div>
   )
 }

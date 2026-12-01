@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 
 import { App } from './app/App.tsx'
 import { keepUpToDate } from './platform/web/updates.ts'
+import { isStandalone } from './app/standalone.ts'
 import './styles.css'
 import './anitew-redesign.css'
 import './anitew-overlay-safety.css'
@@ -339,19 +340,31 @@ function renderApp(): void {
 }
 
 /*
- * Kein Sperrbildschirm mehr vor der App (Nutzer 1.12.2026: „App-Installieren muss nicht so sein, als
- * würde das die Seite sperren … nach der gleichen Logik wie bei AKIYES“). Die App öffnet sofort; das
- * Installieren ist ein Angebot in der App (Heute-Karte, Ich, Menü). Chromium reicht sein eigenes
- * Installationsangebot nur einmal und früh herein – es wird hier gleich beim Start aufbewahrt, damit
- * der Knopf auf der Installationsseite später wirklich mit einem Klick installiert.
+ * Installieren als Sperre vor dem Start (Nutzer 1.12.2026 abends: „mit Sperre am Anfang ist doch besser
+ * und einfacher“). Wer im Browser bleiben will, tippt „Im Browser fortfahren“ (gilt für die Sitzung).
+ * Chromium reicht sein Installationsangebot nur einmal und früh herein – es wird hier gleich beim Start
+ * aufbewahrt, damit der Knopf auf der Sperre wirklich mit einem Klick installiert.
  */
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault()
   ;(window as { anitewInstallPrompt?: Event }).anitewInstallPrompt = event
 })
 
+function shouldShowInstallGate(): boolean {
+  if (location.search.includes('installGate=1')) return true
+  if (navigator.webdriver || isStandalone()) return false
+  try {
+    return sessionStorage.getItem('anitew.install-gate.continue.v1') !== '1'
+  } catch {
+    return true
+  }
+}
+
 function renderEntry(): void {
-  renderApp()
+  if (!shouldShowInstallGate()) return renderApp()
+  void import('./app/install/InstallGate.tsx')
+    .then(({ InstallGate }) => root.render(<StrictMode><InstallGate onContinue={renderApp} /></StrictMode>))
+    .catch(renderApp)
 }
 
 const oauthReturn = new URL(window.location.href).searchParams.has('googleOAuth')

@@ -313,8 +313,6 @@ export const en: Dictionary = {
   install: {
     /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
     app: 'Install the app',
-    why: 'In the browser, iOS clears the storage of a site that has not been used for seven days — and your training history with it. Started from the home screen, that does not happen.',
-    orBackup: 'If you would rather not, save a backup regularly. The file then lives with you and survives any clean-up.',
   },
   storage: {
     note: 'This device is not saving anything right now — probably a private window. Training runs, but everything is gone when you close it. For lasting progress, use a normal window.',

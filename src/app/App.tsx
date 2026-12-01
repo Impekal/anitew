@@ -104,6 +104,7 @@ import { BackupPanel } from './BackupPanel.tsx'
 import { MenuIcon, type MenuIconKind } from './MenuIcon.tsx'
 import { OnboardingScreen } from './onboarding/OnboardingScreen.tsx'
 import { CoursesPanel } from './CoursesPanel.tsx'
+import { isStandalone } from './standalone.ts'
 import { PalacePanel } from './PalacePanel.tsx'
 import { ProfilePanel } from './ProfilePanel.tsx'
 import { ReminderPanel } from './ReminderPanel.tsx'
@@ -175,11 +176,7 @@ export function App() {
    * Startmodus ändern sich, solange die Seite läuft.
    */
   const [advice] = useState(() =>
-    installAdvice(
-      navigator.userAgent,
-      window.matchMedia('(display-mode: standalone)').matches ||
-        (navigator as { standalone?: boolean }).standalone === true,
-    ),
+    installAdvice(navigator.userAgent, isStandalone()),
   )
   const sound = useSoundSetting(platform)
   // Zeit zum Einprägen (Nutzerbefund 05.09.) — wirkt beim Planen der
@@ -1049,7 +1046,6 @@ export function App() {
     return name === undefined ? line : `${dictionary.onboarding.hello} ${name}. ${line}`
   }, [dictionary, today, profile])
 
-  const installWhy = advice.kind === 'ios' ? { lead: dictionary.install.why, backup: dictionary.install.orBackup } : undefined
   if (!ready || !profileReady) return null
 
   /*
@@ -1067,7 +1063,6 @@ export function App() {
         chooseTraining={chooseTraining}
         trainable={trainable}
         trainingSaveFailed={trainingSaveFailed}
-        install={advice.kind === 'none' ? undefined : { label: dictionary.install.app, why: installWhy }}
         onDone={(answers, firstMemory) => {
           void (async () => {
             if (firstMemory !== undefined) {
@@ -1389,7 +1384,7 @@ export function App() {
               body: (
                 <InstallPageMount
                   language={language}
-                  why={installWhy}
+                  ios={advice.kind === 'ios'}
                 />
               ),
             },

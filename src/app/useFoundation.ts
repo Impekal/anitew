@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { type DayKey, type Platform, dayKeyOf } from '../core/index.ts'
+import { isStandalone } from './standalone.ts'
 
 export interface FoundationState {
   storage: 'checking' | 'ok' | 'failed'
@@ -81,14 +82,6 @@ export function useFoundation(platform: Platform): FoundationState {
   }, [])
 
   return state
-}
-
-/** Läuft die App vom Startbildschirm aus, oder in einem Browsertab? */
-function isStandalone(): boolean {
-  if (window.matchMedia('(display-mode: standalone)').matches) return true
-  // Safari auf iOS kennt `display-mode` nicht und setzt stattdessen dieses
-  // eigene Merkmal — ohne den Sonderfall meldet jedes iPhone „im Browser“.
-  return (navigator as { standalone?: boolean }).standalone === true
 }
 
 function serviceWorkerState(): FoundationState['offline'] {

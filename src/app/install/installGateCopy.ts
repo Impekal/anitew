@@ -14,12 +14,15 @@ export interface InstallGateCopy {
   readonly stepsHeadingFor: (device: string) => string
   readonly startedNote: string
   readonly install: string
+  /** Auf iPhone/iPad der Grund vorn (Q5): Safari räumt nach sieben Tagen ohne Benutzung auf. */
+  readonly iosWhy: string
+  /** Der zweite Weg, und er gilt immer: Die Datei gehört dir. */
+  readonly iosBackup: string
   /** iPhone/iPad außerhalb von Safari (wie AKIYES, 23.11.2026): nur Safari legt eine echte App an. */
   readonly safariTitle: string
   readonly safariText: string
   readonly copyAddress: string
   readonly copied: string
-  readonly close: string
   readonly continueInBrowser: string
   readonly browserNote: string
   readonly legalLabel: string
@@ -29,6 +32,8 @@ export interface InstallGateCopy {
 
 const DE: InstallGateCopy = {
   lang: 'de',
+  iosWhy: 'Im Browser räumt iOS den Speicher einer Seite auf, die sieben Tage lang nicht benutzt wurde — mit ihm deine Trainingsgeschichte. Vom Startbildschirm aus passiert das nicht.',
+  iosBackup: 'Wer das nicht will, sollte regelmäßig eine Sicherung speichern. Die Datei liegt dann bei dir und überlebt jedes Aufräumen.',
   kicker: 'ANITEW · EINMAL EINRICHTEN',
   title: 'ANITEW als App installieren',
   time: 'Meist weniger als eine Minute.',
@@ -72,7 +77,6 @@ const DE: InstallGateCopy = {
   safariText: 'Auf iPhone und iPad legt nur Safari ANITEW als echte App auf den Home-Bildschirm. Aus diesem Browser hinzugefügt, öffnet es mit Adressleiste. Adresse kopieren, in Safari öffnen, dann Teilen → „Zum Home-Bildschirm“.',
   copyAddress: 'Adresse kopieren',
   copied: 'Kopiert',
-  close: 'Schließen',
   continueInBrowser: 'Nicht installieren, im Browser fortfahren',
   browserNote:
     'Die Browser-Version wird erst mit dem zweiten Button freigegeben. In einer neuen Browser-Sitzung erinnert ANITEW erneut an die Installation; die installierte App sieht diese Seite nie.',
@@ -83,6 +87,8 @@ const DE: InstallGateCopy = {
 
 const EN: InstallGateCopy = {
   lang: 'en',
+  iosWhy: 'In the browser, iOS clears the storage of a site that has not been used for seven days — and your training history with it. Started from the home screen, that does not happen.',
+  iosBackup: 'If you would rather not, save a backup regularly. The file then lives with you and survives any clean-up.',
   kicker: 'ANITEW · ONE-TIME SETUP',
   title: 'Install ANITEW as an app',
   time: 'Usually takes less than a minute.',
@@ -126,7 +132,6 @@ const EN: InstallGateCopy = {
   safariText: 'On iPhone and iPad, only Safari adds ANITEW to the Home Screen as a real app. Added from this browser, it opens with an address bar. Copy the address, open it in Safari, then Share → Add to Home Screen.',
   copyAddress: 'Copy address',
   copied: 'Copied',
-  close: 'Close',
   continueInBrowser: 'Do not install, continue in the browser',
   browserNote:
     'The browser version is unlocked only with the second button. In a new browser session ANITEW will remind you about installing again; the installed app never sees this page.',
@@ -138,6 +143,8 @@ const EN: InstallGateCopy = {
 
 const FR: InstallGateCopy = {
   lang: 'fr',
+  iosWhy: 'Dans le navigateur, iOS vide le stockage d’un site inutilisé pendant sept jours — et avec lui ton historique d’entraînement. Lancé depuis l’écran d’accueil, cela n’arrive pas.',
+  iosBackup: 'Qui ne le veut pas devrait enregistrer régulièrement une sauvegarde. Le fichier est alors chez toi et survit à tout nettoyage.',
   kicker: 'ANITEW · À CONFIGURER UNE FOIS',
   title: 'Installer ANITEW comme app',
   time: 'En général moins d’une minute.',
@@ -181,7 +188,6 @@ const FR: InstallGateCopy = {
   safariText: 'Sur iPhone et iPad, seul Safari ajoute ANITEW à l’écran d’accueil comme une vraie app. Ajoutée depuis ce navigateur, elle s’ouvre avec une barre d’adresse. Copiez l’adresse, ouvrez-la dans Safari, puis Partager → « Sur l’écran d’accueil ».',
   copyAddress: 'Copier l’adresse',
   copied: 'Copiée',
-  close: 'Fermer',
   continueInBrowser: 'Ne pas installer, continuer dans le navigateur',
   browserNote:
     'La version navigateur ne se débloque qu’avec le second bouton. Dans une nouvelle session de navigateur, ANITEW rappellera l’installation ; l’app installée ne voit jamais cette page.',
@@ -192,6 +198,8 @@ const FR: InstallGateCopy = {
 
 const ES: InstallGateCopy = {
   lang: 'es',
+  iosWhy: 'En el navegador, iOS limpia el almacenamiento de una página sin usar durante siete días — y con él tu historial de entrenamiento. Desde la pantalla de inicio eso no ocurre.',
+  iosBackup: 'Quien no quiera, debería guardar copias con regularidad. El archivo queda entonces contigo y sobrevive a cualquier limpieza.',
   kicker: 'ANITEW · CONFIGURAR UNA VEZ',
   title: 'Instalar ANITEW como app',
   time: 'Normalmente menos de un minuto.',
@@ -235,7 +243,6 @@ const ES: InstallGateCopy = {
   safariText: 'En iPhone y iPad, solo Safari añade ANITEW a la pantalla de inicio como una app de verdad. Añadida desde este navegador, se abre con barra de direcciones. Copia la dirección, ábrela en Safari y luego Compartir → «Añadir a pantalla de inicio».',
   copyAddress: 'Copiar dirección',
   copied: 'Copiada',
-  close: 'Cerrar',
   continueInBrowser: 'No instalar, seguir en el navegador',
   browserNote:
     'La versión de navegador se desbloquea solo con el segundo botón. En una nueva sesión de navegador, ANITEW recordará de nuevo la instalación; la app instalada nunca ve esta página.',
@@ -246,6 +253,8 @@ const ES: InstallGateCopy = {
 
 const IT: InstallGateCopy = {
   lang: 'it',
+  iosWhy: 'Nel browser iOS ripulisce la memoria di un sito non usato per sette giorni — e con essa la tua storia di allenamento. Avviato dalla schermata iniziale, questo non succede.',
+  iosBackup: 'Chi non vuole, dovrebbe salvare regolarmente un backup. Il file resta allora da te e sopravvive a ogni pulizia.',
   kicker: 'ANITEW · DA CONFIGURARE UNA VOLTA',
   title: 'Installare ANITEW come app',
   time: 'Di solito meno di un minuto.',
@@ -289,7 +298,6 @@ const IT: InstallGateCopy = {
   safariText: 'Su iPhone e iPad solo Safari aggiunge ANITEW alla schermata Home come vera app. Aggiunta da questo browser, si apre con la barra degli indirizzi. Copia l’indirizzo, aprilo in Safari, poi Condividi → «Aggiungi alla schermata Home».',
   copyAddress: 'Copia indirizzo',
   copied: 'Copiato',
-  close: 'Chiudi',
   continueInBrowser: 'Non installare, continuare nel browser',
   browserNote:
     'La versione browser si sblocca solo col secondo pulsante. In una nuova sessione del browser ANITEW ricorderà di nuovo l’installazione; l’app installata non vede mai questa pagina.',
@@ -300,6 +308,8 @@ const IT: InstallGateCopy = {
 
 const PT: InstallGateCopy = {
   lang: 'pt',
+  iosWhy: 'No navegador, o iOS limpa o armazenamento de um site sem uso durante sete dias — e com ele o teu histórico de treino. A partir do ecrã inicial isso não acontece.',
+  iosBackup: 'Quem não quiser, deve guardar cópias com regularidade. O ficheiro fica então contigo e sobrevive a qualquer limpeza.',
   kicker: 'ANITEW · CONFIGURAR UMA VEZ',
   title: 'Instalar a ANITEW como app',
   time: 'Normalmente menos de um minuto.',
@@ -343,7 +353,6 @@ const PT: InstallGateCopy = {
   safariText: 'No iPhone e iPad, só o Safari adiciona o ANITEW ao ecrã principal como app verdadeira. Adicionada a partir deste navegador, abre com barra de endereço. Copia o endereço, abre-o no Safari e depois Partilhar → «Adicionar ao ecrã principal».',
   copyAddress: 'Copiar endereço',
   copied: 'Copiado',
-  close: 'Fechar',
   continueInBrowser: 'Não instalar, continuar no navegador',
   browserNote:
     'A versão de navegador só se desbloqueia com o segundo botão. Numa nova sessão de navegador a ANITEW voltará a lembrar a instalação; a app instalada nunca vê esta página.',

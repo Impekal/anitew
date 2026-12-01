@@ -321,8 +321,6 @@ export const es: Dictionary = {
   install: {
     /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
     app: 'Instalar la app',
-    why: 'En el navegador, iOS limpia el almacenamiento de una página sin usar durante siete días — y con él tu historial de entrenamiento. Desde la pantalla de inicio eso no ocurre.',
-    orBackup: 'Quien no quiera, debería guardar copias con regularidad. El archivo queda entonces contigo y sobrevive a cualquier limpieza.',
   },
   storage: {
     note: 'Este dispositivo no está guardando nada ahora — probablemente una ventana privada. El entrenamiento funciona, pero al cerrar se pierde todo. Para un progreso duradero, usa una ventana normal.',
