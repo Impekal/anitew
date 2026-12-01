@@ -14,7 +14,6 @@ body:has(> .home-tabs) {
 /* Reihenfolge der Startseite kommt aus anitew-living*.css (order 0–6). Erste Schritte
    stehen direkt unter dem Kopf, die Karten nach dem Verlauf. */
 main.app.app-tabs:has(> .brand) > .note.first-steps { order: 0; }
-main.app.app-tabs:has(> .brand) > .home-cards { order: 5; }
 
 .home-tabs {
   position: fixed;
@@ -247,3 +246,119 @@ main.app.app-tabs:has(> .brand) > .home-cards { order: 5; }
 .home-courses > .home-section-title {
   margin-bottom: 0.75rem;
 }
+
+/* Leiste „Learning Memory“ (Nutzer 30.11.2026, Muster outputs/kursleiste-muster-2026-11-30):
+   dünn, direkt unter dem Kopf. Nur vorhandene Variablen — kein neuer Ton, kein Leuchten. */
+main.app.app-tabs:has(> .brand) > .memory-bar { order: 0; }
+main.app.app-tabs:has(> .brand) > .home-card,
+main.app.app-tabs:has(> .brand) > .home-customise-row { order: 5; }
+main.app.app-tabs:has(> .brand) > .home-editor { order: 1; }
+
+.memory-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.memory-bar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.memory-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.memory-bar-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.memory-bar-go {
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.memory-bar-where {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.memory-bar-line {
+  display: block;
+  height: 3px;
+  margin-top: 0.25rem;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.memory-bar-line > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.memory-bar-done {
+  cursor: default;
+}
+
+.home-customise-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.home-editor .home-card-top h2 {
+  margin: 0;
+}
+
+.home-editor-list {
+  list-style: none;
+  margin: 0.6rem 0 1rem;
+  padding: 0;
+}
+
+.home-editor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-editor-row:last-child {
+  border-bottom: 0;
+}
+
+/* Selbst geordnet: die Liste bestimmt die Reihenfolge. Die Startseite ordnet sonst je
+   nach Konstellation um (anitew-living*.css) — hier gewinnt die eigene Wahl. */
+main.app.home-custom > .note:not(.home-card):not(.first-steps) { order: 1 !important; }
+main.app.home-custom > .memory-bar { order: var(--home-order-memoryBar) !important; }
+main.app.home-custom > .today { order: var(--home-order-today) !important; }
+main.app.home-custom > .memory-pulse { order: var(--home-order-pulse) !important; }
+main.app.home-custom > .challenge { order: var(--home-order-start) !important; }
+main.app.home-custom > .today-history { order: var(--home-order-history) !important; }
+main.app.home-custom > .daily-tip { order: var(--home-order-tip) !important; }
+main.app.home-custom > .home-card[data-card="progress"] { order: var(--home-order-progress) !important; }
+main.app.home-custom > .home-card[data-card="projection"] { order: var(--home-order-projection) !important; }
+main.app.home-custom > .home-card[data-card="habits"] { order: var(--home-order-habits) !important; }
+main.app.home-custom > .home-card[data-card="palace"] { order: var(--home-order-palace) !important; }
+main.app.home-custom > .home-card[data-card="memories"] { order: var(--home-order-memories) !important; }
+main.app.home-custom > .home-customise-row { order: 900 !important; }
+main.app.home-custom > .footer { order: 901 !important; }

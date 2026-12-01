@@ -579,3 +579,13 @@ async function answerAt(page: Page, learned: Learned, index: number): Promise<st
   expect(value, `keine Antwort für „${question}“ in der Szene`).not.toBe('')
   return value
 }
+
+/**
+ * Kurse öffnen dort, wo man zuletzt gearbeitet hat (Nutzer 30.11.2026). Wer die
+ * Übersicht prüfen will, geht von dort mit dem ersten Knopf der Lektion zurück.
+ */
+export async function toCourseOverview(page: Page) {
+  await page.locator('.course-list, .course-lesson').first().waitFor()
+  if (await page.locator('.course-lesson').count()) await page.locator('.course-lesson > button').first().click()
+  await page.locator('.course-list').waitFor()
+}

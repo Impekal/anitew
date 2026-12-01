@@ -15,6 +15,8 @@ import { advancedExample } from '../i18n/courseAdvanced.ts'
 import { CourseIllustration } from './CourseIllustration.tsx'
 import { VerbatimComparison } from './VerbatimComparison.tsx'
 import type { CoachId } from '../core/courses/coaches.ts'
+import { COURSE_POSITION_KEY, cleanCoursePosition, positionAfter, type CoursePosition } from '../core/courses/position.ts'
+import { chapterCourseIds } from '../i18n/courseChapters.ts'
 import './courses.css'
 
 export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; initialCourse?: CourseId }) {
@@ -28,10 +30,22 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
   const [completed, setCompleted] = useState<CourseId[]>([])
   const [loaded, setLoaded] = useState(false)
   const [notice, setNotice] = useState('')
+  const [position, setPosition] = useState<CoursePosition>()
+  const here = HERE_COPY[locale]
   useEffect(() => {
     let active = true
-    void Promise.all([platform.settings.read(COURSE_PROGRESS_KEY), platform.settings.read(COURSE_STAGES_KEY)]).then(([value, storedStages]) => {
-      if (active) { setCompleted(courseProgress(value)); setStages(savedStages(storedStages, value)) }
+    void Promise.all([platform.settings.read(COURSE_PROGRESS_KEY), platform.settings.read(COURSE_STAGES_KEY), platform.settings.read(COURSE_POSITION_KEY).catch(() => undefined)]).then(([value, storedStages, storedPosition]) => {
+      if (!active) return
+      const done = courseProgress(value)
+      const levels = savedStages(storedStages, value)
+      setCompleted(done); setStages(levels)
+      const saved = cleanCoursePosition(storedPosition)
+      setPosition(saved)
+      // Kurse öffnen dort, wo man war — außer jemand kommt mit einem bestimmten Kurs hierher.
+      if (saved !== undefined && (initialCourse === undefined || initialCourse === saved.course)) {
+        select(saved.course)
+        setStudyStage(Math.min(saved.stage, availableCourseStage(saved.course, done, levels)) as CourseStage)
+      }
     }).catch(() => {
       if (active) setNotice(copy('Gespeicherter Fortschritt ist nicht verfügbar.', 'Saved progress is unavailable.'))
     }).finally(() => { if (active) setLoaded(true) })
@@ -52,6 +66,22 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
     await platform.settings.write(COURSE_PROGRESS_KEY, next)
     setCompleted(next)
   }
+  /** Merkt die Stelle — nicht beim bloßen Ansehen, sondern wenn dort gearbeitet wird. */
+  function remember(next: CoursePosition) {
+    setPosition(next)
+    void platform.settings.write(COURSE_POSITION_KEY, next).catch(() => undefined)
+  }
+  async function complete(id: CourseId, level: CourseStage) {
+    await save(id, level)
+    const done = courseProgress(await platform.settings.read(COURSE_PROGRESS_KEY))
+    const levels = savedStages(await platform.settings.read(COURSE_STAGES_KEY), done)
+    remember(positionAfter({ course: id, stage: level }, chapterCourseIds, done, levels))
+  }
+  function resume() {
+    if (position === undefined) return
+    select(position.course)
+    setStudyStage(Math.min(position.stage, availableCourseStage(position.course, completed, stages)) as CourseStage)
+  }
   const baseCourse = courses.find(item => item.id === selected)
   const stageCopy = courseStageUi[locale]
   const course = baseCourse && (studyStage === 2 ? {...baseCourse, ...advancedExample(locale, baseCourse.id), allowOwn:false} : studyStage === 3 ? {...baseCourse, allowOwn:true, ownCriteria:[...stageCopy.criteria]} : baseCourse)
@@ -61,29 +91,50 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
     {!course && <CourseIntroduction platform={platform} locale={locale} />}
     <p role="status">{notice}</p>
     <CourseCoachPanel platform={platform} locale={locale} courses={courses} selected={selected} onChange={setCoach} />
-    {!course ? <>
+    {!course && position !== undefined && courses.some(item => item.id === position.course) && <section className="course-resume" aria-labelledby="course-resume-heading">
+      <p id="course-resume-heading" className="course-here-mark">● {here.here}</p>
+      <h3>{courses.find(item => item.id === position.course)!.title}</h3>
+      <p className="hint">{stageCopy.names[position.stage - 1]}</p>
+      <button type="button" className="primary" disabled={!loaded} onClick={resume}>{here.resume}</button>
+    </section>}
+    {/* Erst wenn klar ist, wo man war: sonst blitzt die Übersicht auf, bevor der Kurs aufgeht. */}
+    {!course && !loaded ? null : !course ? <>
       <p>{locale === 'fr' ? `${completed.length} exercices effectués sur ${courses.length}` : locale === 'de' ? `${completed.length} von ${courses.length} Übungen durchgeführt` : `${completed.length} of ${courses.length} exercises practised`}</p>
       <p className="hint">{copy('Der Abschluss dokumentiert eine Übung, keine gemessene Gedächtnisleistung.', 'Completion records practice, not measured memory performance.')}</p>
       <div className="course-list">{courseChapters(courses, locale).map(chapter => <section key={chapter.title} className="course-chapter" aria-labelledby={`course-chapter-${chapter.index}`}>
         <h3 id={`course-chapter-${chapter.index}`}><span className="course-chapter-number">{chapter.index}</span> {chapter.title}</h3>
-        {chapter.courses.map(item => <article key={item.id}>
+        {chapter.courses.map(item => <article key={item.id} className={item.id === position?.course ? 'course-here' : undefined}>
         <h4>{item.title}</h4><p>{item.purpose}</p>
+        {item.id === position?.course && <p className="course-here-mark">● {here.here} · {stageCopy.names[position.stage - 1]}</p>}
         {completed.includes(item.id) && <p>{copy('Übung durchgeführt', 'Exercise practised')}</p>}
         <button type="button" disabled={!loaded} onClick={() => {select(item.id);setStudyStage(1)}}>{copy('Kurs öffnen', 'Open course')}<span className="course-sr-only">: {item.title}</span></button>
       </article>)}
       </section>)}</div>
     </> : <>
+      {position?.course === course.id
+        ? <p className="course-here-mark">● {here.here}: {stageCopy.names[position.stage - 1]}</p>
+        : position !== undefined && <p className="hint">
+            {fillHere(here.elsewhere, courses.find(item => item.id === position.course)?.title ?? '', stageCopy.names[position.stage - 1]!)}{' '}
+            <button type="button" onClick={resume}>{fillHere(here.back, courses.find(item => item.id === position.course)?.title ?? '', '')}</button>
+          </p>}
       <label htmlFor="course-stage">{stageCopy.label}</label>
-      <select id="course-stage" value={studyStage} onChange={event=>setStudyStage(Number(event.target.value) as CourseStage)}>
+      <select id="course-stage" value={studyStage} onChange={event=>{const level=Number(event.target.value) as CourseStage;setStudyStage(level);remember({course:course.id,stage:level})}}>
         {([1,2,3] as const).map(level=><option key={level} value={level} disabled={level>availableCourseStage(course.id,completed,stages)}>{stageCopy.names[level-1]}</option>)}
       </select>
       <p className="hint">{stageCopy.hint} {availableCourseStage(course.id,completed,stages)<3 ? stageCopy.locked : ''}</p>
-      <ReadingLesson onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onComplete={() => save(course.id, studyStage)} />
+      <ReadingLesson onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)} />
     </>}
   </section>
 }
 
-function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onComplete: () => Promise<void> }) {
+const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewhere: string; back: string }> = {
+  de: { here: 'Hier warst du', resume: 'Dort weitermachen', elsewhere: 'Du warst zuletzt bei „{title}“, {stage}.', back: 'Zurück zu „{title}“' },
+  en: { here: 'You were here', resume: 'Continue there', elsewhere: 'You were last at “{title}”, {stage}.', back: 'Back to “{title}”' },
+  fr: { here: 'Tu étais ici', resume: 'Reprendre ici', elsewhere: 'Tu étais en dernier à « {title} », {stage}.', back: 'Revenir à « {title} »' },
+}
+const fillHere = (template: string, title: string, stage: string) => template.replace('{title}', title).replace('{stage}', stage)
+
+function ReadingLesson({ coach, course, locale, onBack, onWork, onComplete, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void> }) {
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const [stage, setStage] = useState<'learn' | 'recall' | 'compare' | 'done'>('learn')
   const [answer, setAnswer] = useState('')
@@ -98,6 +149,8 @@ function ReadingLesson({ coach, course, locale, onBack, onComplete, platform, la
   const source = usingOwn ? own : narrated?.example ?? course.example
   const criteria = usingOwn ? course.ownCriteria ?? course.criteria : narrated ? [...courseStageUi[locale].criteria] : course.criteria
   useEffect(() => { heading.current?.focus() }, [stage])
+  // Wer abruft oder vergleicht, arbeitet hier — dann wandert „Hier warst du“ mit.
+  useEffect(() => { if (stage === 'recall' || stage === 'compare') onWork() }, [stage])
   async function finish() {
     setSaving(true); setError('')
     try { await onComplete(); setStage('done') }

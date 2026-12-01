@@ -1,19 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { DayKey, Platform } from '../core/index.ts'
-import { type CourseId } from '../core/courses/progress.ts'
+import { COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
+import { COURSE_POSITION_KEY, cleanCoursePosition, courseShare, currentPosition, type CoursePosition } from '../core/courses/position.ts'
+import { COURSE_STAGES_KEY, courseStages } from '../core/courses/stages.ts'
 import { nextDayRecall } from '../core/habits.ts'
-import {
-  DEFAULT_HOME_LAYOUT,
-  HOME_LAYOUT_KEY,
-  cleanHomeLayout,
-  hideCard,
-  moveCard,
-  showCard,
-  visibleCards,
-  type HomeCard,
-  type HomeLayout,
-} from '../core/homeLayout.ts'
+import { hideCard, moveCard, showCard, visibleCards, type HomeCard, type HomeLayout } from '../core/homeLayout.ts'
 import { MIN_WEEKS_FOR_PROJECTION, projectRecall, weeklyRecall, type RecallProjection, type WeekRecall } from '../core/progression.ts'
 import { loadRecallAnswers } from '../data/habits.ts'
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
@@ -22,6 +14,9 @@ import { readingCourses } from '../i18n/courses.ts'
 import { fillHome, homeCopyFor } from '../i18n/homeCopy.ts'
 
 const percent = (rate: number) => Math.round(rate * 100)
+
+/** Diese Elemente zeichnet diese Datei selbst; die übrigen (Start, Verlauf …) zeichnet App. */
+const OWN: readonly HomeCard[] = ['progress', 'projection', 'habits', 'palace', 'memories']
 
 /** Wochenwerte als ruhige Linie — dieselbe Akzentfarbe wie überall, kein neuer Ton. */
 function RecallLine({ weeks, projection }: { weeks: readonly WeekRecall[]; projection: RecallProjection | undefined }) {
@@ -44,13 +39,21 @@ function RecallLine({ weeks, projection }: { weeks: readonly WeekRecall[]; proje
   )
 }
 
+interface CourseState {
+  position: CoursePosition | undefined
+  share: number
+}
+
 export function HomeTodayCards({
   platform,
   language,
   today,
   practisedCourses,
   refreshKey,
-  onContinueCourse,
+  layout,
+  editing,
+  onChange,
+  onEditing,
   onOpen,
 }: {
   platform: Platform
@@ -58,24 +61,15 @@ export function HomeTodayCards({
   today: DayKey
   practisedCourses: readonly CourseId[]
   refreshKey: number
-  onContinueCourse: (course: CourseId) => void
+  layout: HomeLayout
+  editing: boolean
+  /** Solange die ersten Schritte stehen, führen die — die Leiste kommt danach. */
+  onChange: (step: (layout: HomeLayout) => HomeLayout) => void
+  onEditing: (editing: boolean) => void
   onOpen: (page: 'habits' | 'palace' | 'memories') => void
 }) {
   const copy = homeCopyFor(language)
-  const [layout, setLayout] = useState<HomeLayout>(DEFAULT_HOME_LAYOUT)
-  // Jede Änderung baut auf dem zuletzt gesetzten Stand auf — zwei schnelle Tipps
-  // hintereinander dürfen sich nicht gegenseitig überschreiben.
-  const current = useRef<HomeLayout>(DEFAULT_HOME_LAYOUT)
-  const [editing, setEditing] = useState(false)
   const [weeks, setWeeks] = useState<readonly WeekRecall[]>([])
-
-  useEffect(() => {
-    let active = true
-    void platform.settings.read(HOME_LAYOUT_KEY)
-      .then(value => { if (active) { current.current = cleanHomeLayout(value); setLayout(current.current) } })
-      .catch(() => undefined)
-    return () => { active = false }
-  }, [platform])
 
   useEffect(() => {
     let active = true
@@ -85,33 +79,46 @@ export function HomeTodayCards({
     return () => { active = false }
   }, [platform, today, refreshKey])
 
-  const change = (step: (layout: HomeLayout) => HomeLayout) => {
-    const next = step(current.current)
-    current.current = next
-    setLayout(next)
-    void platform.settings.write(HOME_LAYOUT_KEY, next).catch(() => undefined)
+  const visible = visibleCards(layout)
+
+  if (editing) {
+    return (
+      <section className="note home-editor" aria-labelledby="home-editor-heading">
+        <div className="home-card-top">
+          <h2 id="home-editor-heading">{copy.customise}</h2>
+          <button type="button" className="quiet" onClick={() => onEditing(false)}>{copy.customiseDone}</button>
+        </div>
+        <p className="hint">{copy.customiseHint}</p>
+        <ol className="home-editor-list">
+          {visible.map((id, index) => (
+            <li key={id} className="home-editor-row" data-card={id}>
+              <span>{copy.cards[id]}</span>
+              <span className="home-card-edit">
+                <button type="button" className="quiet" disabled={index === 0} aria-label={fillHome(copy.up, { card: copy.cards[id] })} onClick={() => onChange(l => moveCard(l, id, -1))}>↑</button>
+                <button type="button" className="quiet" disabled={index === visible.length - 1} aria-label={fillHome(copy.down, { card: copy.cards[id] })} onClick={() => onChange(l => moveCard(l, id, 1))}>↓</button>
+                <button type="button" className="quiet" aria-label={fillHome(copy.hide, { card: copy.cards[id] })} onClick={() => onChange(l => hideCard(l, id))}>✕</button>
+              </span>
+            </li>
+          ))}
+        </ol>
+        {layout.hidden.length > 0 && <>
+          <p className="hint">{copy.hiddenHint}</p>
+          <div className="note-actions">
+            {layout.hidden.map(id => (
+              <button key={id} type="button" className="quiet" aria-label={fillHome(copy.show, { card: copy.cards[id] })} onClick={() => onChange(l => showCard(l, id))}>+ {copy.cards[id]}</button>
+            ))}
+          </div>
+        </>}
+      </section>
+    )
   }
 
-  const courses = readingCourses[courseLanguage(language)]
   const total = chapterCourseIds.length
-  const nextIndex = chapterCourseIds.findIndex(id => !practisedCourses.includes(id))
-  const nextId = nextIndex < 0 ? undefined : chapterCourseIds[nextIndex]
-  const nextCourse = nextId === undefined ? undefined : courses.find(course => course.id === nextId)
   const projection = projectRecall(weeks)
   const latest = weeks[weeks.length - 1]
   const earliest = weeks.length > 1 ? weeks[0] : undefined
 
-  const body: Record<HomeCard, () => JSX.Element> = {
-    course: () => nextCourse === undefined
-      ? <p>{fillHome(copy.course.allDone, { total })}</p>
-      : <>
-          <p className="home-card-kicker">{fillHome(copy.course.kicker, { n: nextIndex + 1, total })}</p>
-          <h3>{nextCourse.title}</h3>
-          <p className="hint">{nextCourse.purpose}</p>
-          <div className="note-actions">
-            <button type="button" className="quiet" onClick={() => onContinueCourse(nextCourse.id)}>{copy.course.button}</button>
-          </div>
-        </>,
+  const body: Partial<Record<HomeCard, () => JSX.Element>> = {
     progress: () => <>
       {latest === undefined
         ? <p className="hint">{copy.progress.none}</p>
@@ -142,40 +149,80 @@ export function HomeTodayCards({
     </>,
   }
 
-  const visible = visibleCards(layout)
   return (
-    <div className={editing ? 'home-cards home-cards-editing' : 'home-cards'}>
-      <div className="home-cards-head">
-        {editing && <p className="hint">{copy.customiseHint}</p>}
-        <button type="button" className="quiet home-customise" aria-pressed={editing} onClick={() => setEditing(!editing)}>
-          {editing ? copy.customiseDone : copy.customise}
-        </button>
-      </div>
-      {visible.map((id, index) => (
+    <>
+      {visible.filter(id => OWN.includes(id)).map(id => (
         <section key={id} className="note home-card" data-card={id} aria-label={copy.cards[id]}>
-          <div className="home-card-top">
-            <h2>{copy.cards[id]}</h2>
-            {editing && (
-              <span className="home-card-edit">
-                <button type="button" className="quiet" disabled={index === 0} aria-label={fillHome(copy.up, { card: copy.cards[id] })} onClick={() => change(l => moveCard(l, id, -1))}>↑</button>
-                <button type="button" className="quiet" disabled={index === visible.length - 1} aria-label={fillHome(copy.down, { card: copy.cards[id] })} onClick={() => change(l => moveCard(l, id, 1))}>↓</button>
-                <button type="button" className="quiet" aria-label={fillHome(copy.hide, { card: copy.cards[id] })} onClick={() => change(l => hideCard(l, id))}>✕</button>
-              </span>
-            )}
-          </div>
-          {body[id]()}
+          <h2>{copy.cards[id]}</h2>
+          {body[id]!()}
         </section>
       ))}
-      {layout.hidden.length > 0 && (
-        <section className="home-hidden">
-          <p className="hint">{copy.hiddenHint}</p>
-          <div className="note-actions">
-            {layout.hidden.map(id => (
-              <button key={id} type="button" className="quiet" aria-label={fillHome(copy.show, { card: copy.cards[id] })} onClick={() => change(l => showCard(l, id))}>+ {copy.cards[id]}</button>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+      <div className="home-customise-row">
+        <button type="button" className="quiet home-customise" onClick={() => onEditing(true)}>{copy.customise}</button>
+      </div>
+    </>
+  )
+}
+
+/**
+ * Die Leiste „Learning Memory“ (Nutzer 30.11.2026): dünn, ganz oben, vor dem Üben. Zeigt,
+ * wo man in den Kursen steht, und führt mit einem Tipp genau dorthin.
+ */
+export function MemoryBar({
+  platform,
+  language,
+  practisedCourses,
+  refreshKey,
+  onContinueCourse,
+}: {
+  platform: Platform
+  language: string
+  practisedCourses: readonly CourseId[]
+  refreshKey: number
+  onContinueCourse: (course: CourseId) => void
+}) {
+  const copy = homeCopyFor(language)
+  const [course, setCourse] = useState<CourseState>()
+  useEffect(() => {
+    let active = true
+    void Promise.all([
+      platform.settings.read(COURSE_PROGRESS_KEY),
+      platform.settings.read(COURSE_STAGES_KEY),
+      platform.settings.read(COURSE_POSITION_KEY),
+    ]).then(([progress, stages, position]) => {
+      if (!active) return
+      const done = courseProgress(progress)
+      const levels = courseStages(stages, progress)
+      setCourse({
+        position: currentPosition(cleanCoursePosition(position), chapterCourseIds, done, levels),
+        share: courseShare(chapterCourseIds, done, levels),
+      })
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [platform, refreshKey, practisedCourses])
+
+  if (course === undefined) return null
+  const total = chapterCourseIds.length
+  const courses = readingCourses[courseLanguage(language)]
+  const position = course.position
+  const where = position === undefined ? undefined : courses.find(item => item.id === position.course)
+  if (position === undefined || where === undefined)
+    return (
+      <p className="memory-bar memory-bar-done">
+        <span className="memory-bar-name">{copy.cards.memoryBar}</span>
+        <span className="memory-bar-where">{fillHome(copy.course.allDone, { total })}</span>
+      </p>
+    )
+  return (
+    <button type="button" className="memory-bar" onClick={() => onContinueCourse(position.course)}>
+      <span className="memory-bar-head">
+        <span className="memory-bar-name">{copy.cards.memoryBar}</span>
+        <span className="memory-bar-go">{copy.course.button} ›</span>
+      </span>
+      <span className="memory-bar-where">
+        {fillHome(copy.course.kicker, { n: chapterCourseIds.indexOf(position.course) + 1, total })} · {where.title} · {fillHome(copy.course.stage, { stage: position.stage })}
+      </span>
+      <span className="memory-bar-line" aria-hidden="true"><span style={{ width: `${Math.max(2, percent(course.share))}%` }} /></span>
+    </button>
   )
 }

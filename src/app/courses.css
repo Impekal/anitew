@@ -73,3 +73,8 @@
 .course-training { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0; }
 .course-training p { flex-basis:100%; margin:0; }
 .course-training-lengths { display:flex; gap:.5rem; }
+/* „Hier warst du“ (Nutzer 30.11.2026): dieselbe Goldlinie wie der aktuelle Schritt in den Kursbildern. */
+.course-list article.course-here,.course-resume { border-color:var(--an-gold,#c2a564); }
+.course-resume { margin:1rem 0 1.25rem; padding:1rem; border:1px solid var(--an-gold,#c2a564); border-radius:1rem; }
+.course-resume h3 { margin:.2rem 0 .3rem; }
+.course-here-mark { color:var(--an-gold,#c2a564); font-weight:600; }

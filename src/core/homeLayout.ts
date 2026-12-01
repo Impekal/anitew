@@ -6,7 +6,12 @@
 export const HOME_TABS = ['today', 'courses', 'practise', 'me'] as const
 export type HomeTab = (typeof HOME_TABS)[number]
 
-export const HOME_CARDS = ['course', 'progress', 'projection', 'habits', 'palace', 'memories'] as const
+/**
+ * Alles, was auf „Heute“ stehen kann (Nutzer 30.11.2026: „man soll sowieso alles selbst
+ * einfügen, entfernen, ordnen können“). Die Leiste „Learning Memory“ ersetzt die frühere
+ * Kurskarte; ein gespeichertes 'course' wird zu 'memoryBar'.
+ */
+export const HOME_CARDS = ['memoryBar', 'today', 'pulse', 'start', 'history', 'progress', 'projection', 'tip', 'habits', 'palace', 'memories'] as const
 export type HomeCard = (typeof HOME_CARDS)[number]
 
 export const HOME_LAYOUT_KEY = 'home.layout.v1'
@@ -15,12 +20,21 @@ export interface HomeLayout {
   /** Alle Karten genau einmal, in der gewählten Reihenfolge. */
   order: readonly HomeCard[]
   hidden: readonly HomeCard[]
+  /**
+   * Erst wenn jemand selbst verschiebt (Ein- und Ausblenden allein zählt nicht), bestimmt die Liste die Reihenfolge. Vorher bleibt die
+   * gewachsene Anordnung der Startseite (Konstellation vor dem Start, wenn es eine gibt).
+   */
+  custom: boolean
 }
 
-export const DEFAULT_HOME_LAYOUT: HomeLayout = { order: HOME_CARDS, hidden: [] }
+export const DEFAULT_HOME_LAYOUT: HomeLayout = { order: HOME_CARDS, hidden: [], custom: false }
 
-const isCard = (value: unknown): value is HomeCard =>
-  typeof value === 'string' && (HOME_CARDS as readonly string[]).includes(value)
+const LEGACY: Record<string, HomeCard> = { course: 'memoryBar' }
+
+const asCard = (value: unknown): HomeCard | undefined =>
+  typeof value !== 'string' ? undefined
+    : (HOME_CARDS as readonly string[]).includes(value) ? value as HomeCard
+    : LEGACY[value]
 
 /**
  * Gespeichertes wird geprüft, nicht geglaubt: Unbekanntes fällt weg, Doppeltes zählt
@@ -28,13 +42,18 @@ const isCard = (value: unknown): value is HomeCard =>
  */
 export function cleanHomeLayout(value: unknown): HomeLayout {
   if (typeof value !== 'object' || value === null) return DEFAULT_HOME_LAYOUT
-  const raw = value as { order?: unknown; hidden?: unknown }
+  const raw = value as { order?: unknown; hidden?: unknown; custom?: unknown }
   const order: HomeCard[] = []
-  if (Array.isArray(raw.order)) for (const id of raw.order) if (isCard(id) && !order.includes(id)) order.push(id)
-  for (const id of HOME_CARDS) if (!order.includes(id)) order.push(id)
+  if (Array.isArray(raw.order)) for (const item of raw.order) { const id = asCard(item); if (id !== undefined && !order.includes(id)) order.push(id) }
+  // Neue Elemente kommen an ihre Stelle aus der Grundreihenfolge, nicht ans Ende.
+  HOME_CARDS.forEach((id, index) => {
+    if (order.includes(id)) return
+    const before = HOME_CARDS.slice(0, index).reverse().find(other => order.includes(other))
+    order.splice(before === undefined ? 0 : order.indexOf(before) + 1, 0, id)
+  })
   const hidden: HomeCard[] = []
-  if (Array.isArray(raw.hidden)) for (const id of raw.hidden) if (isCard(id) && !hidden.includes(id)) hidden.push(id)
-  return { order, hidden }
+  if (Array.isArray(raw.hidden)) for (const item of raw.hidden) { const id = asCard(item); if (id !== undefined && !hidden.includes(id)) hidden.push(id) }
+  return { order, hidden, custom: raw.custom === true }
 }
 
 export function visibleCards(layout: HomeLayout): HomeCard[] {
@@ -53,7 +72,7 @@ export function moveCard(layout: HomeLayout, id: HomeCard, step: -1 | 1): HomeLa
   const b = order.indexOf(other)
   order[a] = other
   order[b] = id
-  return { ...layout, order }
+  return { ...layout, order, custom: true }
 }
 
 export function hideCard(layout: HomeLayout, id: HomeCard): HomeLayout {

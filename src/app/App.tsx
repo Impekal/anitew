@@ -1,7 +1,7 @@
 import { COURSE_INTRODUCTION_SEEN_KEY, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import type { HomeTab } from '../core/homeLayout.ts'
 import { homeCopyFor } from '../i18n/homeCopy.ts'
-import { FirstSteps, HomeTodayCardsMount, TabBar } from './HomeTabs.tsx'
+import { FirstSteps, HomeTodayCardsMount, MemoryBarMount, TabBar, useHomeLayout } from './HomeTabs.tsx'
 import { type ReactNode, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -245,6 +245,7 @@ export function App() {
   const chooseTab = useCallback((next: HomeTab) => {
     setCourseToOpen(undefined)
     setTab(next)
+    homeLayout.setEditing(false)
     window.scrollTo(0, 0)
   }, [])
   /*
@@ -322,6 +323,7 @@ export function App() {
    * beim nächsten Öffnen.
    */
   const [practisedCourses, setPractisedCourses] = useState<CourseId[]>([])
+  const homeLayout = useHomeLayout(platform)
   useEffect(() => {
     let active = true
     void platform.settings.read(COURSE_PROGRESS_KEY).then(value => {
@@ -1545,7 +1547,10 @@ export function App() {
   )
 
   return (
-    <main className="app app-tabs">
+    <main
+      className={homeLayout.layout.custom && tab === 'today' ? 'app app-tabs home-custom' : 'app app-tabs'}
+      style={tab === 'today' ? homeLayout.orderStyle : undefined}
+    >
       <header className="brand">
         <div className="brand-row">
           <h1>{dictionary.app.name}</h1>
@@ -1605,7 +1610,22 @@ export function App() {
         />
       )}
 
-      <TodayLine
+      {/* Die Leiste steht ganz oben — auch im Code, nicht nur per CSS-Reihenfolge. */}
+      {!firstSteps && homeLayout.shows('memoryBar') && (
+        <MemoryBarMount
+          platform={platform}
+          language={language}
+          practisedCourses={practisedCourses}
+          refreshKey={systemPulse}
+          onContinueCourse={course => {
+            setTab('courses')
+            setCourseToOpen(course)
+            window.scrollTo(0, 0)
+          }}
+        />
+      )}
+
+      {homeLayout.shows('today') && <TodayLine
         platform={platform}
         dictionary={dictionary}
         training={training}
@@ -1613,14 +1633,14 @@ export function App() {
         onOpenMemories={() => openPage('memories')}
         duration={label}
         refreshKey={systemPulse}
-      />
-      <MemoryPulse
+      />}
+      {homeLayout.shows('pulse') && <MemoryPulse
         platform={platform}
         training={training}
         today={today}
         refreshKey={systemPulse}
         dictionary={dictionary}
-      />
+      />}
 
       {/*
         Die Messung meldet sich nur, wenn sie etwas will (D-011/G-2). Kein
@@ -1757,13 +1777,13 @@ export function App() {
         </section>
       )}
 
-      {challenge}
+      {homeLayout.shows('start') && challenge}
 
-      <div className="today-history" aria-label={dictionary.today.heading}>
+      {homeLayout.shows('history') && <div className="today-history" aria-label={dictionary.today.heading}>
         <TrainingJourney courses={practisedCourses} days={trainingDays} today={today} returns={returns.total} language={language} />
         <StreakLine streak={streak} dictionary={dictionary} />
         <ReturnsLine returns={returns} dictionary={dictionary} />
-      </div>
+      </div>}
 
       {/*
         Der Tipp des Tages (Geraetewunsch 31.08.) — hoechstens einmal taeglich,
@@ -1777,15 +1797,14 @@ export function App() {
         today={today}
         practisedCourses={practisedCourses}
         refreshKey={systemPulse}
-        onContinueCourse={course => {
-          setTab('courses')
-          setCourseToOpen(course)
-          window.scrollTo(0, 0)
-        }}
+        layout={homeLayout.layout}
+        editing={homeLayout.editing}
+        onChange={homeLayout.change}
+        onEditing={homeLayout.setEditing}
         onOpen={openPage}
       />
 
-      <DailyTipMount platform={platform} today={today} />
+      {homeLayout.shows('tip') && <DailyTipMount platform={platform} today={today} />}
 
       <footer className="footer">
         {/*

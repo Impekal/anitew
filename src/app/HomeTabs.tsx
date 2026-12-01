@@ -1,9 +1,8 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-import type { DayKey, Platform } from '../core/index.ts'
-import type { CourseId } from '../core/courses/progress.ts'
-import type { HomeTab } from '../core/homeLayout.ts'
+import type { Platform } from '../core/index.ts'
+import { DEFAULT_HOME_LAYOUT, HOME_LAYOUT_KEY, cleanHomeLayout, visibleCards, type HomeCard, type HomeLayout, type HomeTab } from '../core/homeLayout.ts'
 import { homeCopyFor, type HomeCopy } from '../i18n/homeCopy.ts'
 
 import './anitew-home-tabs.css'
@@ -103,14 +102,42 @@ export function FirstSteps({
 
 const Cards = lazy(async () => ({ default: (await import('./HomeTodayCards.tsx')).HomeTodayCards }))
 
-export function HomeTodayCardsMount(props: {
-  platform: Platform
-  language: string
-  today: DayKey
-  practisedCourses: readonly CourseId[]
-  refreshKey: number
-  onContinueCourse: (course: CourseId) => void
-  onOpen: (page: 'habits' | 'palace' | 'memories') => void
-}) {
+export function HomeTodayCardsMount(props: ComponentProps<typeof Cards>) {
   return <Suspense fallback={null}><Cards {...props} /></Suspense>
+}
+
+const Bar = lazy(async () => ({ default: (await import('./HomeTodayCards.tsx')).MemoryBar }))
+
+export function MemoryBarMount(props: ComponentProps<typeof Bar>) {
+  return <Suspense fallback={null}><Bar {...props} /></Suspense>
+}
+
+/**
+ * Das Layout von „Heute“ — gespeichert, geprüft gelesen. Jede Änderung baut auf dem
+ * zuletzt gesetzten Stand auf, damit zwei schnelle Tipps sich nicht überschreiben.
+ */
+export function useHomeLayout(platform: Platform) {
+  const [layout, setLayout] = useState<HomeLayout>(DEFAULT_HOME_LAYOUT)
+  const [editing, setEditing] = useState(false)
+  const current = useRef<HomeLayout>(DEFAULT_HOME_LAYOUT)
+  useEffect(() => {
+    let active = true
+    void platform.settings.read(HOME_LAYOUT_KEY)
+      .then(value => { if (active) { current.current = cleanHomeLayout(value); setLayout(current.current) } })
+      .catch(() => undefined)
+    return () => { active = false }
+  }, [platform])
+  const change = (step: (layout: HomeLayout) => HomeLayout) => {
+    const next = step(current.current)
+    current.current = next
+    setLayout(next)
+    void platform.settings.write(HOME_LAYOUT_KEY, next).catch(() => undefined)
+  }
+  /** Steht dieses Element gerade auf „Heute“? Beim Anpassen steht nur die Liste da. */
+  const shows = (id: HomeCard) => !editing && !layout.hidden.includes(id)
+  /** Nur selbst geordnet bestimmt die Liste die Reihenfolge (CSS-Variablen je Element). */
+  const orderStyle = layout.custom
+    ? Object.fromEntries(visibleCards(layout).map((id, index) => [`--home-order-${id}`, String(index + 2)])) as CSSProperties
+    : undefined
+  return { layout, change, editing, setEditing, shows, orderStyle }
 }

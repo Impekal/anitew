@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { leavePage, openPage, visitCourseReader as visit } from './helpers.ts'
+import { leavePage, openPage, toCourseOverview, visitCourseReader as visit } from './helpers.ts'
 import { courseNarration } from '../../src/i18n/courseNarrations.ts'
 
 // Preserve the first failing attempt: a successful retry cannot explain an offline failure.
@@ -22,6 +22,7 @@ test('course hides the source, requires review and retains completion after relo
   await expect(page.getByText('Übung durchgeführt und gespeichert.', {exact:true})).toBeVisible()
   await page.reload()
   await openPage(page,'Lernen')
+  await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
   await expect(page.getByText('1 von 14 Übungen durchgeführt', {exact:true})).toBeVisible()
 })
 
@@ -170,6 +171,7 @@ test('French course content and controls work offline and share progress with Ge
   await page.reload()
   await page.getByRole('combobox', {name:'Langue',exact:true}).selectOption('de')
   await openPage(page,'Lernen')
+  await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
   await expect(page.getByText('1 von 14 Übungen durchgeführt', {exact:true})).toBeVisible()
 })
 
@@ -292,6 +294,7 @@ test('story narration has independent language, persistent speed and the same re
   await expect(page.getByText('Exercise practised and saved.',{exact:true})).toBeVisible()
   await page.reload()
   await openPage(page,'Aprender')
+  await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
   await expect(page.getByText('1 of 14 exercises practised',{exact:true})).toBeVisible()
   await page.getByRole('button',{name:'Open course : Connect items through stories',exact:true}).click()
   await expect(page.getByRole('button',{name:'Read only',exact:true})).toBeVisible()
@@ -383,6 +386,7 @@ test('course stages unlock progressively and course AP cannot be farmed',async({
   await expect(page.locator('.journey-xp')).toContainText('10 AP')
   await page.reload()
   await openPage(page,'Lernen')
+  await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
   await page.getByRole('button',{name:'Kurs öffnen : Lange Wörter sicher behalten',exact:true}).click()
   await expect(page.locator('#course-stage option[value="3"]')).toBeEnabled()
   await complete('Krankenversicherungsbeitrag')
@@ -446,6 +450,7 @@ test('exact wording comparison also helps with private material without saving i
  await expect(page.locator('.course-word-diff')).toContainText('fliegt')
  await page.reload()
  await openPage(page,'Lernen')
+ await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
  await page.getByRole('button',{name:'Kurs öffnen : Texte wortgetreu lernen',exact:true}).click()
  await expect(page.getByLabel('Eigener Text oder eigenes Wort (nur für diesen Versuch)',{exact:true})).toHaveValue('')
 })
@@ -580,6 +585,7 @@ for(const copy of [
   await context.setOffline(true)
   await page.reload()
   await openPage(page,copy.page)
+  await toCourseOverview(page) // Kurse öffnen jetzt dort, wo man zuletzt gearbeitet hat.
   await page.getByRole('button',{name:`${copy.open} : ${copy.loci}`,exact:true}).click()
   await expect(diagram.getByRole('img',{name:copy.route,exact:true})).toBeVisible()
   await page.getByRole('button',{name:copy.hide,exact:true}).click()

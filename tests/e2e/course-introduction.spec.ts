@@ -9,7 +9,8 @@ test('introduction sits above the course list and plays the chosen coach, never 
  await openPage(page,'Lernen')
  const card=page.locator('.course-introduction')
  await expect(card.getByRole('heading',{name:'Einführung',exact:true})).toBeVisible()
- // Above the first course.
+ // Above the first course. The list appears once the saved course position is known.
+ await page.locator('.course-list').waitFor()
  const order=await page.evaluate(()=>{const a=document.querySelector('.course-introduction')!,b=document.querySelector('.course-list')!;return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)})
  expect(order).toBe(true)
  await card.getByRole('button',{name:'Einführung ansehen',exact:true}).click()
