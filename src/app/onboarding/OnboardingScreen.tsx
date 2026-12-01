@@ -11,6 +11,7 @@ import {
 import { type Dictionary, isTranslated } from '../../i18n/index.ts'
 import { createWebPlatform } from '../../platform/web/index.ts'
 import { persistInterfaceLanguageChoice } from '../useLanguage.ts'
+import { InstallPageMount } from '../HomeTabs.tsx'
 
 type Step = 'welcome' | 'memory' | 'time'
 
@@ -35,6 +36,11 @@ interface OnboardingScreenProps {
   /** R3-06: Ließ sich die Trainingssprache nicht speichern? */
   trainingSaveFailed: boolean
   onDone: (profile: OnboardingProfile, firstMemory?: string) => void
+  /**
+   * „App installieren“ schon beim ersten Ankommen (Nutzer 1.12.2026, wie AKIYES): ein Angebot oben unter
+   * der Sprachwahl, kein Sperrbildschirm. Fehlt, wenn ANITEW schon vom Startbildschirm läuft.
+   */
+  install?: { label: string; why?: { lead: string; backup: string } }
 }
 
 /**
@@ -67,8 +73,10 @@ export function OnboardingScreen({
   trainable,
   trainingSaveFailed,
   onDone,
+  install,
 }: OnboardingScreenProps) {
   const [step, setStep] = useState<Step>('welcome')
+  const [installOpen, setInstallOpen] = useState(false)
   const [draft, setDraft] = useState<OnboardingProfile>({})
   const [firstMemory, setFirstMemory] = useState('')
   const [languageBusy, setLanguageBusy] = useState(false)
@@ -182,6 +190,19 @@ export function OnboardingScreen({
               <p className="arrival-language-error" role="alert">
                 {dictionary.settings.saveFailed}
               </p>
+            )}
+            {install !== undefined && (
+              <button
+                type="button"
+                className="quiet arrival-install"
+                aria-expanded={installOpen}
+                onClick={() => setInstallOpen((open) => !open)}
+              >
+                {install.label}
+              </button>
+            )}
+            {install !== undefined && installOpen && (
+              <InstallPageMount language={shownLanguage} why={install.why} />
             )}
           </>
         )}

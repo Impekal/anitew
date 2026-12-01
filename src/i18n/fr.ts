@@ -319,15 +319,9 @@ export const fr: Dictionary = {
     honest: 'Ce qui se passe quand même : pour que l’app arrive sur ton appareil, elle est chargée une fois. Le fournisseur qui la livre voit alors ce que voit tout serveur web. Ensuite, ANITEW tourne sans réseau.',
   },
   install: {
-    heading: 'Sur l’écran d’accueil',
     /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
     app: 'Installer l’app',
     why: 'Dans le navigateur, iOS vide le stockage d’un site inutilisé pendant sept jours — et avec lui ton historique d’entraînement. Lancé depuis l’écran d’accueil, cela n’arrive pas.',
-    steps: [
-      'Touche l’icône de partage dans la barre du bas.',
-      'Choisis « Sur l’écran d’accueil ».',
-      'Lance ANITEW depuis là.',
-    ],
     orBackup: 'Qui ne le veut pas devrait enregistrer régulièrement une sauvegarde. Le fichier est alors chez toi et survit à tout nettoyage.',
   },
   storage: {

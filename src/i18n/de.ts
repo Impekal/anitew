@@ -502,15 +502,9 @@ export const de = {
       Deshalb steht der Grund vor der Anleitung. Ein „Installiere die App!“
       ohne Grund wäre die Aufforderung, die D-015 ausschließt.
     */
-    heading: 'Auf den Startbildschirm',
-    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    /** Seitentitel und Angebot auf jedem Gerät (Nutzer 1.12.2026, Angebot statt Sperre, wie AKIYES). */
     app: 'App installieren',
     why: 'Im Browser räumt iOS den Speicher einer Seite auf, die sieben Tage lang nicht benutzt wurde — mit ihm deine Trainingsgeschichte. Vom Startbildschirm aus passiert das nicht.',
-    steps: [
-      'Unten in der Leiste auf das Teilen-Zeichen tippen.',
-      '„Zum Home-Bildschirm“ wählen.',
-      'ANITEW von dort starten.',
-    ],
     // Der zweite Weg, und er gilt immer: Die Datei gehört dir.
     orBackup: 'Wer das nicht will, sollte regelmäßig eine Sicherung speichern. Die Datei liegt dann bei dir und überlebt jedes Aufräumen.',
   },

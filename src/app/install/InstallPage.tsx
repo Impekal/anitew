@@ -27,6 +27,18 @@ function detectDevice(): InstallDevice {
   return 'windows'
 }
 
+/**
+ * iPhone/iPad, aber nicht Safari (wie AKIYES, Meldung 23.11.2026): Aus DuckDuckGo, Chrome, Firefox …
+ * auf den Home-Bildschirm gelegt, öffnet die App mit Adressleiste. Das kann keine Seite ändern, aber
+ * sie kann es vorher sagen und den Weg kurz machen.
+ */
+export function iosOutsideSafari(ua: string = navigator.userAgent): boolean {
+  const apple = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (!apple) return false
+  const safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|Instagram|FBAN|FBAV|DuckDuckGo\/|Ddg\/|YaBrowser\//.test(ua)
+  return !safari
+}
+
 export function InstallPage({ language, why }: {
   language: string
   /** Auf iPhone/iPad: der Grund (Safari räumt nach sieben Tagen ohne Benutzung auf). */
@@ -37,6 +49,8 @@ export function InstallPage({ language, why }: {
   // Auf iPhone/iPad gibt es nur den Weg über Safari – die Schritte stehen dort gleich da.
   const [showSteps, setShowSteps] = useState(() => detectDevice() === 'iphone')
   const [installed, setInstalled] = useState(false)
+  const [outsideSafari] = useState(() => iosOutsideSafari())
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     const onInstalled = () => {
@@ -66,6 +80,26 @@ export function InstallPage({ language, why }: {
 
   return (
     <div className="privacy install-page">
+      {outsideSafari && (
+        <div className="install-gate-steps install-safari" role="note">
+          <h2>{copy.safariTitle}</h2>
+          <p>{copy.safariText}</p>
+          <div className="install-gate-actions">
+            <button
+              type="button"
+              className="install-gate-primary install-copy"
+              onClick={() => {
+                void navigator.clipboard
+                  ?.writeText(`${window.location.origin}/`)
+                  .then(() => setCopied(true))
+                  .catch(() => setCopied(false))
+              }}
+            >
+              {copied ? copy.copied : copy.copyAddress}
+            </button>
+          </div>
+        </div>
+      )}
       <p className="privacy-lead">{why?.lead ?? copy.lead}</p>
       <p className="install-gate-time">{copy.time}</p>
       <label className="install-gate-device">

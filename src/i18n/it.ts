@@ -319,15 +319,9 @@ export const it: Dictionary = {
     honest: 'Cosa succede comunque: perché l’app arrivi sul tuo dispositivo, viene caricata una volta. Il fornitore che la consegna vede ciò che vede ogni server web. Dopo, ANITEW gira senza rete.',
   },
   install: {
-    heading: 'Sulla schermata iniziale',
     /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
     app: 'Installa l’app',
     why: 'Nel browser iOS ripulisce la memoria di un sito non usato per sette giorni — e con essa la tua storia di allenamento. Avviato dalla schermata iniziale, questo non succede.',
-    steps: [
-      'Tocca l’icona di condivisione nella barra in basso.',
-      'Scegli «Aggiungi a schermata Home».',
-      'Avvia ANITEW da lì.',
-    ],
     orBackup: 'Chi non vuole, dovrebbe salvare regolarmente un backup. Il file resta allora da te e sopravvive a ogni pulizia.',
   },
   storage: {

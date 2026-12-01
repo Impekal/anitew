@@ -1049,6 +1049,7 @@ export function App() {
     return name === undefined ? line : `${dictionary.onboarding.hello} ${name}. ${line}`
   }, [dictionary, today, profile])
 
+  const installWhy = advice.kind === 'ios' ? { lead: dictionary.install.why, backup: dictionary.install.orBackup } : undefined
   if (!ready || !profileReady) return null
 
   /*
@@ -1066,6 +1067,7 @@ export function App() {
         chooseTraining={chooseTraining}
         trainable={trainable}
         trainingSaveFailed={trainingSaveFailed}
+        install={advice.kind === 'none' ? undefined : { label: dictionary.install.app, why: installWhy }}
         onDone={(answers, firstMemory) => {
           void (async () => {
             if (firstMemory !== undefined) {
@@ -1383,11 +1385,11 @@ export function App() {
       ...(advice.kind !== 'none'
         ? {
             install: {
-              title: advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app,
+              title: dictionary.install.app,
               body: (
                 <InstallPageMount
                   language={language}
-                  why={advice.kind === 'ios' ? { lead: dictionary.install.why, backup: dictionary.install.orBackup } : undefined}
+                  why={installWhy}
                 />
               ),
             },
@@ -1891,7 +1893,7 @@ export function App() {
       )}
 
       {tab === 'me' && (
-        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} install={advice.kind === 'none' ? undefined : advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app} openPage={openPage} />
+        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} install={advice.kind === 'none' ? undefined : dictionary.install.app} openPage={openPage} />
       )}
 
       {/* Das Menü ist ein eigenes Fenster; die Leiste darf seine unteren Einträge nicht verdecken. */}
@@ -2049,7 +2051,7 @@ export function App() {
               {advice.kind !== 'none' && (
                 <button type="button" className="drawer-item" onClick={() => openPage('install')}>
                   <MenuIcon kind="install" />
-                  <span>{advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app}</span>
+                  <span>{dictionary.install.app}</span>
                 </button>
               )}
               <button type="button" className="drawer-item" onClick={() => openPage('privacy')}>
