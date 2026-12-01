@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { visit } from './helpers.ts'
+import { visit, visitCourseReader } from './helpers.ts'
 
 /**
  * Vier feste Bereiche und ein anpassbares „Heute“ (Nutzer 30.11.2026: „die Kurse nicht so sehr
@@ -164,4 +164,26 @@ test('die geöffnete Einführung hakt den zweiten Schritt ab', async ({ page }) 
   await page.locator('.course-introduction').getByRole('button', { name: 'Einführung ansehen', exact: true }).click()
   await tabs(page).getByRole('button', { name: 'Heute', exact: true }).click()
   await expect(page.locator('.first-step-done')).toContainText('Einführung mit deinem Coach')
+})
+
+test('nach einem Kurs geht es direkt weiter – zur nächsten Stufe oder zum nächsten Kurs', async ({ page }) => {
+  // Nutzer 1.12.2026: „es soll möglich sein, nach einem Kurs direkt mit dem nächsten zu machen“.
+  await visitCourseReader(page)
+  await tabs(page).getByRole('button', { name: 'Kurse', exact: true }).click()
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await page.getByRole('button', { name: 'Vorlage ausblenden und üben', exact: true }).click()
+  await page.getByLabel('Deine Antwort', { exact: true }).fill('Krankenversicherungsbeitrag')
+  await page.getByRole('button', { name: 'Mit der Vorlage vergleichen', exact: true }).click()
+  for (const checkbox of await page.locator('.course-check input').all()) await checkbox.check()
+  await page.getByRole('button', { name: 'Übung abschließen', exact: true }).click()
+
+  await expect(page.getByRole('button', { name: 'Weiter: „Lange Wörter sicher behalten“ · 2 · Neues Beispiel', exact: true })).toBeVisible()
+  const next = page.getByRole('button', { name: /^Nächster Kurs: „/ })
+  await expect(next).toBeVisible()
+  const title = (await next.textContent())!.replace(/^Nächster Kurs: „|“$/g, '')
+  await next.click()
+  await expect(page.locator('.course-lesson h3')).toContainText(title)
+  await expect(page.getByRole('button', { name: 'Zur Kursübersicht', exact: true })).toBeVisible()
+  // Die Markierung zieht mit: „Hier warst du“ steht jetzt beim neuen Kurs.
+  await expect(page.locator('.course-here-mark')).toContainText('Hier warst du')
 })

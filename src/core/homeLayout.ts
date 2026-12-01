@@ -11,7 +11,7 @@ export type HomeTab = (typeof HOME_TABS)[number]
  * einfügen, entfernen, ordnen können“). Die Leiste „Learning Memory“ ersetzt die frühere
  * Kurskarte; ein gespeichertes 'course' wird zu 'memoryBar'.
  */
-export const HOME_CARDS = ['memoryBar', 'today', 'pulse', 'start', 'history', 'progress', 'projection', 'tip', 'habits', 'palace', 'memories'] as const
+export const HOME_CARDS = ['memoryBar', 'today', 'pulse', 'start', 'history', 'progress', 'projection', 'tip', 'habits', 'palace', 'memories', 'install'] as const
 export type HomeCard = (typeof HOME_CARDS)[number]
 
 export const HOME_LAYOUT_KEY = 'home.layout.v1'

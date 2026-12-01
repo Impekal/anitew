@@ -48,6 +48,12 @@ export function MeTabMount(props: ComponentProps<typeof Me>) {
   return <Suspense fallback={null}><Me {...props} /></Suspense>
 }
 
+const Install = lazy(async () => ({ default: (await import('./install/InstallPage.tsx')).InstallPage }))
+
+export function InstallPageMount(props: ComponentProps<typeof Install>) {
+  return <Suspense fallback={null}><Install {...props} /></Suspense>
+}
+
 const Bar = lazy(async () => ({ default: (await import('./HomeTodayCards.tsx')).MemoryBar }))
 
 export function MemoryBarMount(props: ComponentProps<typeof Bar>) {

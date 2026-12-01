@@ -141,6 +141,8 @@ window.addEventListener('popstate', (event) => {
   const shouldReturnToCore = coreReturnArmed || document.querySelector('.app.page') !== null
   coreReturnArmed = false
   if (!shouldReturnToCore) return
+  // Seiten aus einer „Heute“-Karte oder dem Tab „Ich“ führen zurück in ihren Bereich, nicht ins Menü.
+  if (document.documentElement.dataset.pageOrigin === 'home') return
 
   // React's popstate handler closes the page in the same event turn. Wait for
   // that commit before opening Core again. Two frames also cover Safari/PWA,

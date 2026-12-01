@@ -368,7 +368,9 @@ describe('die eigenen Seiten neben der App (Runde 3)', () => {
   })
 
   it('verlinkt genau die Adressen, die auch ausgenommen sind', () => {
-    for (const source of ['src/main.tsx', 'src/app/install/InstallGate.tsx']) {
+    // Die vorgeschaltete Installationsseite gibt es seit 1.12.2026 nicht mehr (Angebot statt Sperre);
+    // Impressum und Datenschutz verlinkt weiter die Fußzeile aus main.tsx.
+    for (const source of ['src/main.tsx']) {
       const text = textOf(source)
       for (const href of text.matchAll(/href="(\/[a-z]+)\.html"/gu)) {
         const ohneEndung = href[1] as string

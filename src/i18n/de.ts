@@ -503,6 +503,8 @@ export const de = {
       ohne Grund wäre die Aufforderung, die D-015 ausschließt.
     */
     heading: 'Auf den Startbildschirm',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'App installieren',
     why: 'Im Browser räumt iOS den Speicher einer Seite auf, die sieben Tage lang nicht benutzt wurde — mit ihm deine Trainingsgeschichte. Vom Startbildschirm aus passiert das nicht.',
     steps: [
       'Unten in der Leiste auf das Teilen-Zeichen tippen.',

@@ -338,43 +338,20 @@ function renderApp(): void {
   ensureLegalFooter()
 }
 
-function isStandalone(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (navigator as { standalone?: boolean }).standalone === true
-  )
-}
-
-function browserContinuationAccepted(): boolean {
-  try {
-    return window.sessionStorage.getItem('anitew.install-gate.continue.v1') === '1'
-  } catch {
-    return false
-  }
-}
-
-function shouldShowInstallGate(): boolean {
-  const forced = new URL(window.location.href).searchParams.get('installGate') === '1'
-  if (forced) return true
-  if (navigator.webdriver === true) return false
-  if (isStandalone()) return false
-  return !browserContinuationAccepted()
-}
+/*
+ * Kein Sperrbildschirm mehr vor der App (Nutzer 1.12.2026: „App-Installieren muss nicht so sein, als
+ * würde das die Seite sperren … nach der gleichen Logik wie bei AKIYES“). Die App öffnet sofort; das
+ * Installieren ist ein Angebot in der App (Heute-Karte, Ich, Menü). Chromium reicht sein eigenes
+ * Installationsangebot nur einmal und früh herein – es wird hier gleich beim Start aufbewahrt, damit
+ * der Knopf auf der Installationsseite später wirklich mit einem Klick installiert.
+ */
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault()
+  ;(window as { anitewInstallPrompt?: Event }).anitewInstallPrompt = event
+})
 
 function renderEntry(): void {
-  if (!shouldShowInstallGate()) {
-    renderApp()
-    return
-  }
-  void import('./app/install/InstallGate.tsx')
-    .then(({ InstallGate }) => {
-      root.render(
-        <StrictMode>
-          <InstallGate onContinue={renderApp} />
-        </StrictMode>,
-      )
-    })
-    .catch(renderApp)
+  renderApp()
 }
 
 const oauthReturn = new URL(window.location.href).searchParams.has('googleOAuth')

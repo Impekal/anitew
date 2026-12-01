@@ -23,12 +23,13 @@ test('sagt auf dem iPhone, warum der Startbildschirm zählt', async ({ browser }
   await context.close()
 })
 
-test('schweigt im normalen automatisierten Android- und Desktop-Pfad', async ({ page }) => {
+test('warnt außerhalb von iOS nicht vor dem Speicherverlust – das Angebot heißt dort schlicht „App installieren“', async ({ page }) => {
   await visit(page)
   await expect(startButton(page)).toBeVisible()
   await page.locator('button.hamburger').click()
   await expect(page.locator('.drawer')).toBeVisible()
   await expect(page.getByText('Auf den Startbildschirm', { exact: true })).toHaveCount(0)
+  await expect(page.locator('.drawer-item', { hasText: 'App installieren' })).toBeVisible()
 })
 
 test('hält den ersten Bildschirm auch auf dem iPhone frei (D-011/G-2)', async ({ browser }) => {
@@ -42,64 +43,55 @@ test('hält den ersten Bildschirm auch auf dem iPhone frei (D-011/G-2)', async (
   await context.close()
 })
 
-test('blockiert den Browser bis zur bewussten Installationsentscheidung', async ({ page }) => {
+/*
+ * Nutzer 1.12.2026: „App-Installieren muss nicht so sein, als würde das die Seite sperren … nach der
+ * gleichen Logik wie bei AKIYES“. Kein Sperrbildschirm mehr vor der App; das Installieren ist ein
+ * Angebot in der App – auf Heute, unter Ich und im Menü –, das verschwindet, sobald sie installiert ist.
+ */
+test('öffnet die App direkt – kein Sperrbildschirm vor dem Start', async ({ page }) => {
   await page.goto('/?installGate=1')
-
-  await expect(page.getByRole('heading', { name: 'ANITEW als App installieren' })).toBeVisible()
-  // Das Gate rendert vor useLanguage; `<html lang>` muss trotzdem zur
-  // angezeigten Fassung passen (hier Deutsch, siehe den englischen Fall unten).
-  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
-  await expect(page.getByText('Meist weniger als eine Minute.')).toBeVisible()
-  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'App installieren' })).toBeVisible()
-  await expect(
-    page.getByRole('button', { name: 'Nicht installieren, im Browser fortfahren' }),
-  ).toBeVisible()
-
-  await expect(page.getByRole('link', { name: 'Impressum' })).toHaveAttribute(
-    'href',
-    '/impressum.html',
-  )
-  await expect(page.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute(
-    'href',
-    '/datenschutz.html',
-  )
-  await expect(page.locator('.onboarding, .challenge')).toHaveCount(0)
-
-  await page.getByRole('button', { name: 'Nicht installieren, im Browser fortfahren' }).click()
+  await expect(page.locator('.onboarding, .challenge, .arrival').first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'ANITEW als App installieren' })).toHaveCount(0)
-  await expect(page.locator('.onboarding, .challenge').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Nicht installieren, im Browser fortfahren' })).toHaveCount(0)
 })
 
-test('zeigt auf dem iPhone die echte Home-Screen-Anleitung', async ({ browser }) => {
+test('bietet das Installieren auf Heute, unter Ich und im Menü an – freiwillig', async ({ page }) => {
+  await visit(page)
+  const card = page.locator('.home-card[data-card="install"]')
+  await expect(card).toContainText('App installieren')
+  await card.getByRole('button', { name: 'Ansehen', exact: true }).click()
+  await expect(page.locator('.page-title')).toHaveText('App installieren')
+  await expect(page.getByLabel('Dein Gerät')).toBeVisible()
+  await page.getByLabel('Dein Gerät').selectOption('windows')
+  await page.getByRole('button', { name: 'App installieren', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /^Installation auf / })).toBeVisible()
+  await page.locator('.page-back').click()
+
+  await page.getByRole('navigation', { name: 'Bereiche' }).getByRole('button', { name: 'Ich', exact: true }).click()
+  await expect(page.locator('.home-link', { hasText: 'App installieren' })).toBeVisible()
+  await page.locator('button.hamburger').click()
+  await expect(page.locator('.drawer-item', { hasText: 'App installieren' })).toBeVisible()
+})
+
+test('zeigt auf dem iPhone sofort die Home-Screen-Anleitung', async ({ browser }) => {
   const context = await browser.newContext({ ...devices['iPhone 13'] })
   const page = await context.newPage()
-
-  await page.goto('/?installGate=1')
+  await visit(page)
+  await openPage(page, 'Auf den Startbildschirm')
   await expect(page.getByLabel('Dein Gerät')).toHaveValue('iphone')
-  await page.getByRole('button', { name: 'App installieren' }).click()
-
   await expect(page.getByRole('heading', { name: 'Installation auf iPhone / iPad' })).toBeVisible()
   await expect(page.getByText(/Öffne ANITEW in Safari/)).toBeVisible()
-  await expect(page.getByText(/Zum Home-Bildschirm/)).toBeVisible()
   await expect(page.getByText(/Bestätige mit „Hinzufügen“/)).toBeVisible()
-
   await context.close()
 })
 
-test('spricht das Install-Gate englisch, sagt es das auch dem Dokument', async ({ browser }) => {
-  /*
-   * index.html steht fest auf `lang="de"`, und das Gate rendert vor der App.
-   * Ein englisches Gerät bekam englische Texte unter deutschem `<html lang>`
-   * — ein Screenreader las sie mit deutscher Aussprache vor (gemessen
-   * 30.08. mit en-US). Das Gate trägt seine Sprache jetzt selbst ein.
-   */
+test('spricht die Installationsseite in der Sprache der App', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'en-US' })
   const page = await context.newPage()
-  await page.goto('/?installGate=1')
-
-  await expect(page.getByRole('heading', { name: 'Install ANITEW as an app' })).toBeVisible()
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-
+  await visit(page)
+  await page.locator('button.hamburger').click()
+  await page.locator('.drawer-item', { hasText: 'Install the app' }).click()
+  await expect(page.locator('.page-title')).toHaveText('Install the app')
+  await expect(page.getByLabel('Your device')).toBeVisible()
   await context.close()
 })

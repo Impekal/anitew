@@ -320,6 +320,8 @@ export const fr: Dictionary = {
   },
   install: {
     heading: 'Sur l’écran d’accueil',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'Installer l’app',
     why: 'Dans le navigateur, iOS vide le stockage d’un site inutilisé pendant sept jours — et avec lui ton historique d’entraînement. Lancé depuis l’écran d’accueil, cela n’arrive pas.',
     steps: [
       'Touche l’icône de partage dans la barre du bas.',

@@ -322,8 +322,8 @@ const PT: InstallGateCopy = {
  * Copy-Module, nur mit navigator statt documentElement, weil `<html lang>`
  * hier noch fest auf „de“ steht).
  */
-export function installGateCopy(): InstallGateCopy {
-  const tags = navigator.languages?.length ? navigator.languages : [navigator.language ?? 'de']
+export function installGateCopy(language?: string): InstallGateCopy {
+  const tags = language ? [language] : navigator.languages?.length ? navigator.languages : [navigator.language ?? 'de']
   for (const tag of tags) {
     const base = (tag ?? '').toLowerCase().split('-')[0]
     if (base === 'de') return DE

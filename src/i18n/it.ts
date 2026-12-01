@@ -320,6 +320,8 @@ export const it: Dictionary = {
   },
   install: {
     heading: 'Sulla schermata iniziale',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'Installa l’app',
     why: 'Nel browser iOS ripulisce la memoria di un sito non usato per sette giorni — e con essa la tua storia di allenamento. Avviato dalla schermata iniziale, questo non succede.',
     steps: [
       'Tocca l’icona di condivisione nella barra in basso.',

@@ -312,6 +312,8 @@ export const en: Dictionary = {
   },
   install: {
     heading: 'Add to the home screen',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'Install the app',
     why: 'In the browser, iOS clears the storage of a site that has not been used for seven days — and your training history with it. Started from the home screen, that does not happen.',
     steps: [
       'Tap the share icon in the bar at the bottom.',

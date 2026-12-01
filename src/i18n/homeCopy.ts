@@ -35,6 +35,8 @@ export interface HomeCopy {
   habitsNote: string
   palaceNote: string
   memoriesNote: string
+  installNote: string
+  installButton: string
   open: string
   practise: { note: string; byMethod: string; byMethodNote: string; more: string }
   me: { note: string }
@@ -50,7 +52,7 @@ const de: HomeCopy = {
   down: '{card} nach unten',
   hide: '{card} ausblenden',
   show: '{card} einblenden',
-  cards: { memoryBar: 'Learning Memory', today: 'Tagesüberblick', pulse: 'Gedächtnispuls', start: 'Startknopf', history: 'Trainingsweg', tip: 'Tagestipp', progress: 'Dein Verlauf', projection: 'Projektion', habits: 'Gewohnheiten', palace: 'Gedächtnispalast', memories: 'Eigene Erinnerungen' },
+  cards: { memoryBar: 'Learning Memory', today: 'Tagesüberblick', pulse: 'Gedächtnispuls', start: 'Startknopf', history: 'Trainingsweg', tip: 'Tagestipp', progress: 'Dein Verlauf', projection: 'Projektion', habits: 'Gewohnheiten', palace: 'Gedächtnispalast', memories: 'Eigene Erinnerungen', install: 'App installieren' },
   steps: {
     heading: 'Erste Schritte',
     note: 'In dieser Reihenfolge ist dein Fortschritt später echt messbar.',
@@ -70,6 +72,8 @@ const de: HomeCopy = {
   habitsNote: 'Schlaf, Bewegung, Bildschirmzeit und mehr – abhaken und sehen, was deinem Abruf hilft.',
   palaceNote: 'Orte anlegen und im Kopf begehen.',
   memoriesNote: 'Was du dir selbst merken willst.',
+  installNote: 'Eigenes Symbol auf dem Startbildschirm, zuverlässig offline und Erinnerungen auch bei geschlossener App. Freiwillig – im Browser geht alles genauso.',
+  installButton: 'Ansehen',
   open: 'Öffnen',
   practise: { note: 'Jederzeit – unabhängig von den Kursen.', byMethod: 'Nach Methode', byMethodNote: 'Eine Runde nur mit dieser Übung, in der oben gewählten Länge.', more: 'Mehr zum Üben' },
   me: { note: 'Dein Stand, deine Inhalte, deine Messungen.' },
@@ -85,7 +89,7 @@ const en: HomeCopy = {
   down: 'Move {card} down',
   hide: 'Hide {card}',
   show: 'Show {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Today overview', pulse: 'Memory pulse', start: 'Start button', history: 'Training path', tip: 'Daily tip', progress: 'Your progress', projection: 'Projection', habits: 'Habits', palace: 'Memory palace', memories: 'Your own memories' },
+  cards: { memoryBar: 'Learning Memory', today: 'Today overview', pulse: 'Memory pulse', start: 'Start button', history: 'Training path', tip: 'Daily tip', progress: 'Your progress', projection: 'Projection', habits: 'Habits', palace: 'Memory palace', memories: 'Your own memories', install: 'Install the app' },
   steps: {
     heading: 'First steps',
     note: 'In this order, your progress can be measured honestly later.',
@@ -105,6 +109,8 @@ const en: HomeCopy = {
   habitsNote: 'Sleep, exercise, screen time and more – tick them off and see what helps your recall.',
   palaceNote: 'Set up places and walk through them in your mind.',
   memoriesNote: 'What you want to remember yourself.',
+  installNote: 'Its own icon on the home screen, reliable offline use and reminders even when the app is closed. Optional – everything works in the browser too.',
+  installButton: 'Show me',
   open: 'Open',
   practise: { note: 'Any time – independent of the courses.', byMethod: 'By method', byMethodNote: 'A round with only this exercise, in the length chosen above.', more: 'More to practise' },
   me: { note: 'Your progress, your content, your measurements.' },
@@ -120,7 +126,7 @@ const fr: HomeCopy = {
   down: 'Descendre {card}',
   hide: 'Masquer {card}',
   show: 'Afficher {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Aperçu du jour', pulse: 'Pouls de la mémoire', start: 'Bouton de départ', history: 'Parcours', tip: 'Astuce du jour', progress: 'Ta progression', projection: 'Projection', habits: 'Habitudes', palace: 'Palais de mémoire', memories: 'Tes propres souvenirs' },
+  cards: { memoryBar: 'Learning Memory', today: 'Aperçu du jour', pulse: 'Pouls de la mémoire', start: 'Bouton de départ', history: 'Parcours', tip: 'Astuce du jour', progress: 'Ta progression', projection: 'Projection', habits: 'Habitudes', palace: 'Palais de mémoire', memories: 'Tes propres souvenirs', install: 'Installer l’app' },
   steps: {
     heading: 'Premiers pas',
     note: 'Dans cet ordre, ta progression pourra être mesurée honnêtement.',
@@ -140,6 +146,8 @@ const fr: HomeCopy = {
   habitsNote: 'Sommeil, mouvement, temps d’écran et plus – coche et vois ce qui aide ton rappel.',
   palaceNote: 'Crée des lieux et parcours-les en pensée.',
   memoriesNote: 'Ce que tu veux retenir toi-même.',
+  installNote: 'Une icône sur l’écran d’accueil, un usage hors ligne fiable et des rappels même app fermée. Facultatif – tout fonctionne aussi dans le navigateur.',
+  installButton: 'Voir',
   open: 'Ouvrir',
   practise: { note: 'À tout moment – indépendamment des cours.', byMethod: 'Par méthode', byMethodNote: 'Une séance avec seulement cet exercice, dans la durée choisie ci-dessus.', more: 'Autres entraînements' },
   me: { note: 'Ta progression, tes contenus, tes mesures.' },
@@ -155,7 +163,7 @@ const es: HomeCopy = {
   down: 'Bajar {card}',
   hide: 'Ocultar {card}',
   show: 'Mostrar {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Resumen del día', pulse: 'Pulso de la memoria', start: 'Botón de inicio', history: 'Recorrido', tip: 'Consejo del día', progress: 'Tu progreso', projection: 'Proyección', habits: 'Hábitos', palace: 'Palacio de la memoria', memories: 'Tus propios recuerdos' },
+  cards: { memoryBar: 'Learning Memory', today: 'Resumen del día', pulse: 'Pulso de la memoria', start: 'Botón de inicio', history: 'Recorrido', tip: 'Consejo del día', progress: 'Tu progreso', projection: 'Proyección', habits: 'Hábitos', palace: 'Palacio de la memoria', memories: 'Tus propios recuerdos', install: 'Instalar la app' },
   steps: {
     heading: 'Primeros pasos',
     note: 'En este orden, tu progreso se podrá medir de verdad más adelante.',
@@ -175,6 +183,8 @@ const es: HomeCopy = {
   habitsNote: 'Sueño, movimiento, tiempo de pantalla y más – márcalos y mira qué ayuda a tu recuerdo.',
   palaceNote: 'Crea lugares y recórrelos mentalmente.',
   memoriesNote: 'Lo que quieres recordar tú mismo.',
+  installNote: 'Su propio icono en la pantalla de inicio, uso sin conexión fiable y recordatorios incluso con la app cerrada. Opcional: todo funciona también en el navegador.',
+  installButton: 'Ver',
   open: 'Abrir',
   practise: { note: 'En cualquier momento – sin depender de los cursos.', byMethod: 'Por método', byMethodNote: 'Una ronda solo con este ejercicio, con la duración elegida arriba.', more: 'Más para practicar' },
   me: { note: 'Tu progreso, tus contenidos, tus mediciones.' },
@@ -190,7 +200,7 @@ const it: HomeCopy = {
   down: 'Sposta giù {card}',
   hide: 'Nascondi {card}',
   show: 'Mostra {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Panoramica del giorno', pulse: 'Polso della memoria', start: 'Pulsante di avvio', history: 'Percorso', tip: 'Consiglio del giorno', progress: 'I tuoi progressi', projection: 'Proiezione', habits: 'Abitudini', palace: 'Palazzo della memoria', memories: 'I tuoi ricordi' },
+  cards: { memoryBar: 'Learning Memory', today: 'Panoramica del giorno', pulse: 'Polso della memoria', start: 'Pulsante di avvio', history: 'Percorso', tip: 'Consiglio del giorno', progress: 'I tuoi progressi', projection: 'Proiezione', habits: 'Abitudini', palace: 'Palazzo della memoria', memories: 'I tuoi ricordi', install: 'Installa l’app' },
   steps: {
     heading: 'Primi passi',
     note: 'In quest’ordine i tuoi progressi potranno essere misurati davvero.',
@@ -210,6 +220,8 @@ const it: HomeCopy = {
   habitsNote: 'Sonno, movimento, tempo davanti allo schermo e altro – spunta e vedi cosa aiuta il tuo ricordo.',
   palaceNote: 'Crea luoghi e percorrili con la mente.',
   memoriesNote: 'Ciò che vuoi ricordare tu.',
+  installNote: 'Un’icona nella schermata iniziale, uso offline affidabile e promemoria anche ad app chiusa. Facoltativo: tutto funziona anche nel browser.',
+  installButton: 'Vedi',
   open: 'Apri',
   practise: { note: 'In qualsiasi momento – indipendentemente dai corsi.', byMethod: 'Per metodo', byMethodNote: 'Una sessione solo con questo esercizio, nella durata scelta sopra.', more: 'Altro per allenarsi' },
   me: { note: 'I tuoi progressi, i tuoi contenuti, le tue misure.' },
@@ -225,7 +237,7 @@ const pt: HomeCopy = {
   down: 'Descer {card}',
   hide: 'Ocultar {card}',
   show: 'Mostrar {card}',
-  cards: { memoryBar: 'Learning Memory', today: 'Resumo do dia', pulse: 'Pulso da memória', start: 'Botão de início', history: 'Percurso', tip: 'Dica do dia', progress: 'O teu progresso', projection: 'Projeção', habits: 'Hábitos', palace: 'Palácio da memória', memories: 'As tuas memórias' },
+  cards: { memoryBar: 'Learning Memory', today: 'Resumo do dia', pulse: 'Pulso da memória', start: 'Botão de início', history: 'Percurso', tip: 'Dica do dia', progress: 'O teu progresso', projection: 'Projeção', habits: 'Hábitos', palace: 'Palácio da memória', memories: 'As tuas memórias', install: 'Instalar a app' },
   steps: {
     heading: 'Primeiros passos',
     note: 'Nesta ordem, o teu progresso poderá ser medido a sério mais tarde.',
@@ -245,6 +257,8 @@ const pt: HomeCopy = {
   habitsNote: 'Sono, movimento, tempo de ecrã e mais – marca e vê o que ajuda a tua recordação.',
   palaceNote: 'Cria lugares e percorre-os mentalmente.',
   memoriesNote: 'O que queres memorizar tu mesmo.',
+  installNote: 'Ícone próprio no ecrã inicial, uso offline fiável e lembretes mesmo com a app fechada. Opcional – tudo funciona também no navegador.',
+  installButton: 'Ver',
   open: 'Abrir',
   practise: { note: 'A qualquer momento – independentemente dos cursos.', byMethod: 'Por método', byMethodNote: 'Uma ronda só com este exercício, na duração escolhida acima.', more: 'Mais para praticar' },
   me: { note: 'O teu progresso, os teus conteúdos, as tuas medições.' },

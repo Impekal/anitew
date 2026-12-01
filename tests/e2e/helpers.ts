@@ -231,11 +231,20 @@ export async function openPage(page: Page, label: string) {
  * mit `isVisible()` abzufragen.
  */
 export async function leavePage(page: Page) {
+  // Zurück führt dorthin, wo man herkam (1.12.2026): aus dem Menü in den Core,
+  // von Heute/Ich zurück nach Heute – dort darf sich das Menü nicht öffnen.
+  const origin = await page.evaluate(() => document.documentElement.dataset.pageOrigin)
   await page.locator('.page-back').click()
   await page.locator('.page').waitFor({ state: 'hidden' })
 
   const drawer = page.locator('.drawer')
   const veil = page.locator('.drawer-veil')
+  if (origin === 'home') {
+    await page.waitForTimeout(400)
+    await expect(drawer).toHaveCount(0)
+    await page.locator('.challenge').waitFor()
+    return
+  }
   await expect(drawer).toBeVisible({ timeout: 5_000 })
   await page.keyboard.press('Escape')
   await expect(drawer).toBeHidden()

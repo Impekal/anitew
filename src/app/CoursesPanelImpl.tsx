@@ -83,6 +83,8 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
     setStudyStage(Math.min(position.stage, availableCourseStage(position.course, completed, stages)) as CourseStage)
   }
   const baseCourse = courses.find(item => item.id === selected)
+  // Der nächste Kurs in Kapitelreihenfolge, der noch Stufen offen hat – für „Nächster Kurs“ nach dem Abschluss.
+  const nextCourse = selected === null ? undefined : positionAfter({ course: selected, stage: 3 }, chapterCourseIds, completed, stages)
   const stageCopy = courseStageUi[locale]
   const course = baseCourse && (studyStage === 2 ? {...baseCourse, ...advancedExample(locale, baseCourse.id), allowOwn:false} : studyStage === 3 ? {...baseCourse, allowOwn:true, ownCriteria:[...stageCopy.criteria]} : baseCourse)
   return <section className="courses" lang={locale} dir="ltr">
@@ -122,19 +124,24 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
         {([1,2,3] as const).map(level=><option key={level} value={level} disabled={level>availableCourseStage(course.id,completed,stages)}>{stageCopy.names[level-1]}</option>)}
       </select>
       <p className="hint">{stageCopy.hint} {availableCourseStage(course.id,completed,stages)<3 ? stageCopy.locked : ''}</p>
-      <ReadingLesson onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)} />
+      <ReadingLesson onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)}
+        next={position !== undefined && (position.course !== course.id || position.stage !== studyStage) && courses.some(item => item.id === position.course)
+          ? { label: fillHere(here.next, courses.find(item => item.id === position.course)!.title, stageCopy.names[position.stage - 1]!), go: resume }
+          : undefined}
+        nextCourse={nextCourse === undefined || nextCourse.course === position?.course ? undefined
+          : { label: fillHere(here.nextCourse, courses.find(item => item.id === nextCourse.course)?.title ?? '', ''), go: () => { remember(nextCourse); select(nextCourse.course); setStudyStage(nextCourse.stage) } }} />
     </>}
   </section>
 }
 
-const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewhere: string; back: string }> = {
-  de: { here: 'Hier warst du', resume: 'Dort weitermachen', elsewhere: 'Du warst zuletzt bei „{title}“, {stage}.', back: 'Zurück zu „{title}“' },
-  en: { here: 'You were here', resume: 'Continue there', elsewhere: 'You were last at “{title}”, {stage}.', back: 'Back to “{title}”' },
-  fr: { here: 'Tu étais ici', resume: 'Reprendre ici', elsewhere: 'Tu étais en dernier à « {title} », {stage}.', back: 'Revenir à « {title} »' },
+const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewhere: string; back: string; next: string; nextCourse: string }> = {
+  de: { here: 'Hier warst du', resume: 'Dort weitermachen', elsewhere: 'Du warst zuletzt bei „{title}“, {stage}.', back: 'Zurück zu „{title}“', next: 'Weiter: „{title}“ · {stage}', nextCourse: 'Nächster Kurs: „{title}“' },
+  en: { here: 'You were here', resume: 'Continue there', elsewhere: 'You were last at “{title}”, {stage}.', back: 'Back to “{title}”', next: 'Next: “{title}” · {stage}', nextCourse: 'Next course: “{title}”' },
+  fr: { here: 'Tu étais ici', resume: 'Reprendre ici', elsewhere: 'Tu étais en dernier à « {title} », {stage}.', back: 'Revenir à « {title} »', next: 'Suivant : « {title} » · {stage}', nextCourse: 'Cours suivant : « {title} »' },
 }
 const fillHere = (template: string, title: string, stage: string) => template.replace('{title}', title).replace('{stage}', stage)
 
-function ReadingLesson({ coach, course, locale, onBack, onWork, onComplete, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void> }) {
+function ReadingLesson({ coach, course, locale, onBack, onWork, onComplete, next, nextCourse, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void>; next?: { label: string; go: () => void }; nextCourse?: { label: string; go: () => void } }) {
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const [stage, setStage] = useState<'learn' | 'recall' | 'compare' | 'done'>('learn')
   const [answer, setAnswer] = useState('')
@@ -191,7 +198,13 @@ function ReadingLesson({ coach, course, locale, onBack, onWork, onComplete, plat
       <button type="button" className="primary" disabled={saving || checked.length !== criteria.length} onClick={() => void finish()}>{copy('Übung abschließen', 'Complete exercise')}</button>
       <p role="status">{error}</p>
     </>}
-    {stage === 'done' && <><p role="status">{copy('Übung durchgeführt und gespeichert.', 'Exercise practised and saved.')}</p><p>{course.transfer}</p>
+    {stage === 'done' && <><p role="status">{copy('Übung durchgeführt und gespeichert.', 'Exercise practised and saved.')}</p>
+      {/* Nutzer 1.12.2026: nach einem Kurs direkt weiter – ohne Umweg über die Übersicht. */}
+      {(next || nextCourse) && <div className="course-next">
+        {next && <button type="button" className="primary" onClick={next.go}>{next.label}</button>}
+        {nextCourse && <button type="button" onClick={nextCourse.go}>{nextCourse.label}</button>}
+      </div>}
+      <p>{course.transfer}</p>
       <CourseTraining id={course.id} locale={locale} onPractise={onPractise} onOpenPalace={onOpenPalace} /><p>{copy('Versuche den Abruf später erneut. Wenn er schwerfällt, kürze den Abschnitt oder kläre die unsicheren Stellen.', 'Try recalling it again later. If it is difficult, shorten the passage or clarify uncertain parts.')}</p><button type="button" onClick={() => setStage('learn')}>{copy('Noch einmal üben', 'Practise again')}</button></>}
   </article>
 }

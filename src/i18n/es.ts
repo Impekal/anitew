@@ -320,6 +320,8 @@ export const es: Dictionary = {
   },
   install: {
     heading: 'A la pantalla de inicio',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'Instalar la app',
     why: 'En el navegador, iOS limpia el almacenamiento de una página sin usar durante siete días — y con él tu historial de entrenamiento. Desde la pantalla de inicio eso no ocurre.',
     steps: [
       'Toca el icono de compartir en la barra de abajo.',

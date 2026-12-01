@@ -18,7 +18,7 @@ import './anitew-home-views.css'
 const percent = (rate: number) => Math.round(rate * 100)
 
 /** Diese Elemente zeichnet diese Datei selbst; die übrigen (Start, Verlauf …) zeichnet App. */
-const OWN: readonly HomeCard[] = ['progress', 'projection', 'habits', 'palace', 'memories']
+const OWN: readonly HomeCard[] = ['progress', 'projection', 'habits', 'palace', 'memories', 'install']
 
 /** Wochenwerte als ruhige Linie — dieselbe Akzentfarbe wie überall, kein neuer Ton. */
 function RecallLine({ weeks, projection }: { weeks: readonly WeekRecall[]; projection: RecallProjection | undefined }) {
@@ -57,6 +57,7 @@ export function HomeTodayCards({
   onChange,
   onEditing,
   onOpen,
+  installable,
 }: {
   platform: Platform
   language: string
@@ -68,7 +69,9 @@ export function HomeTodayCards({
   /** Solange die ersten Schritte stehen, führen die — die Leiste kommt danach. */
   onChange: (step: (layout: HomeLayout) => HomeLayout) => void
   onEditing: (editing: boolean) => void
-  onOpen: (page: 'habits' | 'palace' | 'memories') => void
+  onOpen: (page: 'habits' | 'palace' | 'memories' | 'install') => void
+  /** Nicht vom Startbildschirm gestartet: dann gibt es die Karte „App installieren“. */
+  installable: boolean
 }) {
   const copy = homeCopyFor(language)
   const [weeks, setWeeks] = useState<readonly WeekRecall[]>([])
@@ -81,7 +84,9 @@ export function HomeTodayCards({
     return () => { active = false }
   }, [platform, today, refreshKey])
 
-  const visible = visibleCards(layout)
+  // Installiert: Die Karte tritt zur Seite – auch aus der Anpassen-Liste (wie der Knopf bei AKIYES).
+  const visible = visibleCards(layout).filter(id => installable || id !== 'install')
+  const hiddenOffer = layout.hidden.filter(id => installable || id !== 'install')
 
   if (editing) {
     return (
@@ -103,10 +108,10 @@ export function HomeTodayCards({
             </li>
           ))}
         </ol>
-        {layout.hidden.length > 0 && <>
+        {hiddenOffer.length > 0 && <>
           <p className="hint">{copy.hiddenHint}</p>
           <div className="note-actions">
-            {layout.hidden.map(id => (
+            {hiddenOffer.map(id => (
               <button key={id} type="button" className="quiet" aria-label={fillHome(copy.show, { card: copy.cards[id] })} onClick={() => onChange(l => showCard(l, id))}>+ {copy.cards[id]}</button>
             ))}
           </div>
@@ -148,6 +153,10 @@ export function HomeTodayCards({
     memories: () => <>
       <p className="hint">{copy.memoriesNote}</p>
       <div className="note-actions"><button type="button" className="quiet" onClick={() => onOpen('memories')}>{copy.open}</button></div>
+    </>,
+    install: () => <>
+      <p className="hint">{copy.installNote}</p>
+      <div className="note-actions"><button type="button" className="quiet" onClick={() => onOpen('install')}>{copy.installButton}</button></div>
     </>,
   }
 

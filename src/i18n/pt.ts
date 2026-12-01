@@ -322,6 +322,8 @@ export const pt: Dictionary = {
   },
   install: {
     heading: 'Para o ecrã inicial',
+    /** Seitentitel und Menüeintrag außerhalb von iOS (Nutzer 1.12.2026, Angebot statt Sperre). */
+    app: 'Instalar a app',
     why: 'No navegador, o iOS limpa o armazenamento de um site sem uso durante sete dias — e com ele o teu histórico de treino. A partir do ecrã inicial isso não acontece.',
     steps: [
       'Toca no ícone de partilha na barra de baixo.',

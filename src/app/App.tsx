@@ -1,6 +1,6 @@
 import { COURSE_INTRODUCTION_SEEN_KEY, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import type { HomeTab } from '../core/homeLayout.ts'
-import { CoursesHeadingMount, FirstStepsMount, HomeTodayCardsMount, MeTabMount, MemoryBarMount, PractiseTabMount, TabBar, useHomeLayout } from './HomeTabs.tsx'
+import { CoursesHeadingMount, FirstStepsMount, HomeTodayCardsMount, InstallPageMount, MeTabMount, MemoryBarMount, PractiseTabMount, TabBar, useHomeLayout } from './HomeTabs.tsx'
 import { type ReactNode, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -253,6 +253,12 @@ export function App() {
    */
   const startseitenScroll = useRef(0)
   const openPage = useCallback((id: MenuIconKind) => {
+    /*
+     * Woher kam die Seite? Seit den Tabs (30.11.2026) öffnen Seiten auch aus „Heute“-Karten und „Ich“.
+     * Zurück führt dorthin, wo man war – ins Menü nur, wenn die Seite aus dem Menü kam
+     * (coreNavigationReturn.ts liest diese Markierung).
+     */
+    document.documentElement.dataset.pageOrigin = document.querySelector('.drawer') !== null ? 'menu' : 'home'
     startseitenScroll.current = window.scrollY
     setMenuOpen(false)
     setPageId(id)
@@ -1372,20 +1378,17 @@ export function App() {
           />
         ),
       },
-      ...(advice.kind === 'ios'
+      // Nutzer 1.12.2026 (Logik wie AKIYES): Installieren ist ein Angebot in der App, auf jedem
+      // Gerät, solange ANITEW nicht vom Startbildschirm läuft. Auf iOS bleibt der Grund vorn.
+      ...(advice.kind !== 'none'
         ? {
             install: {
-              title: dictionary.install.heading,
+              title: advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app,
               body: (
-                <div className="privacy">
-                  <p className="privacy-lead">{dictionary.install.why}</p>
-                  <ol className="privacy-points">
-                    {dictionary.install.steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                  <p className="hint">{dictionary.install.orBackup}</p>
-                </div>
+                <InstallPageMount
+                  language={language}
+                  why={advice.kind === 'ios' ? { lead: dictionary.install.why, backup: dictionary.install.orBackup } : undefined}
+                />
               ),
             },
           }
@@ -1799,6 +1802,7 @@ export function App() {
         editing={homeLayout.editing}
         onChange={homeLayout.change}
         onEditing={homeLayout.setEditing}
+        installable={advice.kind !== 'none'}
         onOpen={openPage}
       />
 
@@ -1887,7 +1891,7 @@ export function App() {
       )}
 
       {tab === 'me' && (
-        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} openPage={openPage} />
+        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} install={advice.kind === 'none' ? undefined : advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app} openPage={openPage} />
       )}
 
       {/* Das Menü ist ein eigenes Fenster; die Leiste darf seine unteren Einträge nicht verdecken. */}
@@ -2042,10 +2046,10 @@ export function App() {
                 <MenuIcon kind="reminder" />
                 <span>{dictionary.reminder.heading}</span>
               </button>
-              {advice.kind === 'ios' && (
+              {advice.kind !== 'none' && (
                 <button type="button" className="drawer-item" onClick={() => openPage('install')}>
                   <MenuIcon kind="install" />
-                  <span>{dictionary.install.heading}</span>
+                  <span>{advice.kind === 'ios' ? dictionary.install.heading : dictionary.install.app}</span>
                 </button>
               )}
               <button type="button" className="drawer-item" onClick={() => openPage('privacy')}>
