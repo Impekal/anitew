@@ -42,7 +42,7 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
    * (gemessen 25.11.2026). Jetzt werden die Cue-Nummern gezählt, zeilenweise
    * verankert, und gegen die Cues des Mediums gehalten.
    */
-  const grenze=asset.recallBoundary??asset.cues[16].start
+  const grenze=asset.recallBoundary??asset.cues[15].start
   expect([...vtt.matchAll(/^(\d+)$/gm)].map(treffer=>Number(treffer[1])))
    .toEqual(asset.cues.flatMap((cue,index)=>cue.start>=grenze?[]:[index+1]))
   await page.getByRole('button',{name:'Für offline laden / fortsetzen',exact:true}).click()
@@ -61,11 +61,11 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   })
   expect(ratios.display).toBeCloseTo(ratios.source,2)
   await page.locator('.course-media-chapters button').nth(1).click()
-  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeCloseTo(asset.cues[8].start+.01,1)
+  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeCloseTo(asset.cues[7].start+.01,1) // Kapitel „Beispiel“ = Satz 7 (seit 1.12.2026)
   await page.locator('#course-speed').selectOption('1.5')
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.playbackRate)).toBe(1.5)
   await video.evaluate((el:HTMLVideoElement)=>el.play())
-  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(asset.cues[8].start+.1)
+  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(asset.cues[7].start+.1)
   await video.evaluate((el:HTMLVideoElement)=>el.pause())
   await video.evaluate((el:HTMLVideoElement)=>{el.currentTime=0})
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.seeking)).toBe(false)
@@ -99,7 +99,7 @@ for(const spoken of ['en','de','fr'] as const)test.describe(`${spoken} complete 
   await page.getByRole('button',{name:'Mit der Vorlage vergleichen',exact:true}).click()
   await expect(video).toHaveCount(1)
   await video.evaluate((el:HTMLVideoElement)=>el.load())
-  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeCloseTo(asset.cues[17].start+.01,1)
+  await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeCloseTo(asset.cues[16].start+.01,1) // Lösung = Satz 16
   expect(external).toEqual([])
   await context.setOffline(false)
  })

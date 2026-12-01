@@ -43,7 +43,7 @@ it('keeps distinct verified local voices and the same lesson cues',()=>{
    if(i)expect(cue.start).toBeGreaterThanOrEqual(pack.cues[i-1].end)
   }
   expect(pack.duration).toBeGreaterThanOrEqual(pack.cues.at(-1)!.end)
-  if(pack.course==='story-method')expect(pack.cues[17].start).toBeGreaterThan(pack.cues[16].end)
+  if(pack.course==='story-method')expect(pack.cues[16].start).toBeGreaterThan(pack.cues[15].end) // Lösung nach „Wenn du bereit bist …“
   else expect(pack.cues.findIndex(cue=>cue.section==='transfer')).toBeGreaterThan(pack.cues.findIndex(cue=>cue.section==='example'))
  }
 })
@@ -54,9 +54,11 @@ it('uses the approved shared French voice for every French course',()=>{
  expect(french.every(p=>p.synthesis==='qwen-french-shared')).toBe(true)
  const story=french.find(p=>p.course==='story-method')!
  expect(story.synthesis).toBe('qwen-french-shared')
- expect(story.cues[3].spokenText).toContain('mémorisation. Elle relie')
- expect(story.cues[4].spokenText).toContain('un ordre. Par exemple')
- expect(story.cues[7].spokenText).toContain('Ton objectif est de retrouver')
+ // Seit 1.12.2026 ohne Satz 1 (Selbstvorstellung) – die Sätze rücken um eins.
+ expect(story.cues.map(c=>c.spokenText??c.text).join(' ')).not.toMatch(/Je suis un coach/)
+ expect(story.cues[2].spokenText).toContain('mémorisation. Elle relie')
+ expect(story.cues[3].spokenText).toContain('un ordre. Par exemple')
+ expect(story.cues[6].spokenText).toContain('Ton objectif est de retrouver')
 })
 
 it('shares upgraded French narration across coach choices without changing other languages',()=>{

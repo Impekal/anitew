@@ -53,7 +53,7 @@ for (const language of ['de'] as const) test(`${language}: Atta and Lin use diff
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.readyState)).toBeGreaterThan(0)
  // User decision 2026-11-25 („ja raus“): seeking works like YouTube. Dragging past the
  // recall boundary must NOT start the exercise; playing into it must.
- const boundary=atta.cues[16].start
+ const boundary=atta.cues[15].start // „Wenn du bereit bist …“ (seit 1.12.2026 Satz 15)
  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=el.duration-1})
  await expect.poll(()=>audio.evaluate((el:HTMLAudioElement)=>el.seeking)).toBe(false)
  await expect(page.getByLabel('Deine Antwort',{exact:true})).toHaveCount(0)

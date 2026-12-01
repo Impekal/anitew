@@ -35,9 +35,10 @@ it('keeps all eleven story caption tracks within each actual narration and hides
     expect(cue.end).toBeLessThanOrEqual(pack.duration+.001)
     previous=cue.end
    }
-   const locked=videoCaptions(pack.cues,captions,pack.cues[16]!.start)
-   expect(locked).not.toContain(captions[17])
-   expect(videoCaptions(pack.cues,captions)).toContain(captions[17])
+   // Satz 15 = „Wenn du bereit bist …“, Satz 16 = Lösung (seit 1.12.2026 ohne Selbstvorstellung, vorher 16/17)
+   const locked=videoCaptions(pack.cues,captions,pack.cues[15]!.start)
+   expect(locked).not.toContain(captions[16])
+   expect(videoCaptions(pack.cues,captions)).toContain(captions[16])
   }
  }
 })

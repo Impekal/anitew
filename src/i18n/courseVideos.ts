@@ -22,473 +22,96 @@ export const courseVideos:CourseVideo[]=[
   {
     "course": "story-method",
     "coach": "atta",
-    "language": "en",
+    "language": "de",
+    "presentation": "lehrvideo",
     "mime": "video/mp4",
-    "src": "/course-media/video/atta-story-en-922ac048065b.mp4",
-    "bytes": 1600248,
-    "sha256": "922ac048065bb3f29dd87c310a7002e55a9ebd50013c7850c50b38c43ff5ed94",
-    "duration": 98.67999999999999,
+    "src": "/course-media/video/atta-story-method-de-lehrvideo-26ba96e2f277.mp4",
+    "bytes": 2215705,
+    "sha256": "26ba96e2f27795d372b7a121f2087984e192e36c59b8602a3f48883d26f41307",
+    "duration": 94.37,
     "cues": [
       {
         "start": 0,
-        "end": 2.72
+        "end": 2.08
       },
       {
-        "start": 2.72,
-        "end": 5.76
+        "start": 2.43,
+        "end": 4.51
       },
       {
-        "start": 5.76,
-        "end": 9
+        "start": 4.81,
+        "end": 11.87
       },
       {
-        "start": 9,
-        "end": 16.16
+        "start": 12.17,
+        "end": 19.13
       },
       {
-        "start": 16.16,
-        "end": 22.64
+        "start": 19.43,
+        "end": 21.67
       },
       {
-        "start": 22.64,
-        "end": 26.72
+        "start": 21.97,
+        "end": 28.45
       },
       {
-        "start": 26.72,
-        "end": 33.0
+        "start": 28.75,
+        "end": 32.75
       },
       {
-        "start": 33.0,
-        "end": 37.4
+        "start": 33.05,
+        "end": 36.89
       },
       {
-        "start": 37.4,
-        "end": 42.44
+        "start": 37.19,
+        "end": 41.67
       },
       {
-        "start": 42.44,
-        "end": 47.12
+        "start": 41.97,
+        "end": 46.45
       },
       {
-        "start": 47.12,
-        "end": 52.52
+        "start": 46.75,
+        "end": 52.67
       },
       {
-        "start": 52.52,
-        "end": 58.48
+        "start": 52.97,
+        "end": 56.09
       },
       {
-        "start": 58.48,
-        "end": 61.96
+        "start": 56.39,
+        "end": 60.23
       },
       {
-        "start": 61.96,
-        "end": 66.56
+        "start": 60.53,
+        "end": 62.37
       },
       {
-        "start": 66.56,
-        "end": 69.08
+        "start": 62.67,
+        "end": 66.99
       },
       {
-        "start": 69.08,
-        "end": 73.36
+        "start": 67.29,
+        "end": 70.01
       },
       {
-        "start": 73.36,
-        "end": 76.44
+        "start": 70.31,
+        "end": 73.67
       },
       {
-        "start": 76.44,
-        "end": 80.63999999999999
+        "start": 73.97,
+        "end": 79.41
       },
       {
-        "start": 80.63999999999999,
-        "end": 86.08
+        "start": 79.71,
+        "end": 85.87
       },
       {
-        "start": 86.08,
-        "end": 92.6
-      },
-      {
-        "start": 92.6,
-        "end": 98.67999999999999
+        "start": 86.17,
+        "end": 91.05
       }
     ],
-    "credits": [
-      {
-        "name": "MultiTalk",
-        "url": "https://github.com/MeiGen-AI/MultiTalk",
-        "license": "Apache-2.0"
-      },
-      {
-        "name": "Wan2.1 / city96 GGUF",
-        "url": "https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf",
-        "license": "Apache-2.0"
-      },
-      {
-        "name": "Created with WanGP",
-        "url": "https://github.com/deepbeepmeep/Wan2GP",
-        "license": "WanGP Community License 2.0 (rendering tool)"
-      },
-      {
-        "name": "Atta voice · Qwen3-TTS",
-        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-        "license": "Apache-2.0"
-      }
-    ]
-  },
-  {
-    "course": "story-method",
-    "coach": "atta",
-    "language": "de",
-    "mime": "video/mp4",
-    "presentation": "illustrated",
-    "src": "/course-media/video/atta-story-de-visual-04f09d8aa552.mp4",
-    "bytes": 1641297,
-    "sha256": "04f09d8aa5520824119183482aa7aa45c42739494cf1f28b261e8afaa7544a3e",
-    "duration": 102.6,
-    "cues": [
-      {
-        "start": 0.0,
-        "end": 2.6
-      },
-      {
-        "start": 2.6,
-        "end": 5.44
-      },
-      {
-        "start": 5.44,
-        "end": 8.64
-      },
-      {
-        "start": 8.64,
-        "end": 16.6
-      },
-      {
-        "start": 16.6,
-        "end": 24.8
-      },
-      {
-        "start": 24.8,
-        "end": 28.16
-      },
-      {
-        "start": 28.16,
-        "end": 34.96
-      },
-      {
-        "start": 34.96,
-        "end": 39.96
-      },
-      {
-        "start": 39.96,
-        "end": 45.04
-      },
-      {
-        "start": 45.04,
-        "end": 50.76
-      },
-      {
-        "start": 50.76,
-        "end": 56.32
-      },
-      {
-        "start": 56.32,
-        "end": 62.52
-      },
-      {
-        "start": 62.52,
-        "end": 65.96
-      },
-      {
-        "start": 65.96,
-        "end": 70.88
-      },
-      {
-        "start": 70.88,
-        "end": 73.0
-      },
-      {
-        "start": 73.0,
-        "end": 77.64
-      },
-      {
-        "start": 77.64,
-        "end": 80.64
-      },
-      {
-        "start": 80.64,
-        "end": 84.28
-      },
-      {
-        "start": 84.28,
-        "end": 90.96
-      },
-      {
-        "start": 90.96,
-        "end": 97.4
-      },
-      {
-        "start": 97.4,
-        "end": 102.6
-      }
-    ],
-    "captions": {
-      "es": [
-        "Bienvenido a ANITEW.",
-        "Soy un entrenador de aprendizaje generado por IA.",
-        "Hoy conocerás el método de las historias.",
-        "Es una técnica de memoria: conectas distintas informaciones en una sola historia.",
-        "Puede ayudarte a recordar un orden, como una lista de compras o las ideas de una presentación.",
-        "No sustituye la comprensión del contenido.",
-        "Primero conocerás el principio, verás un ejemplo y después lo probarás.",
-        "Tu objetivo es recordar tres palabras en el orden correcto.",
-        "Nuestro ejemplo: llave, limón, bicicleta.",
-        "Imagina primero una llave gigante que exprime un limón.",
-        "El zumo salpica una bicicleta y hace girar sus ruedas.",
-        "Una acción conecta la primera palabra con la segunda y otra conecta la segunda con la tercera.",
-        "La historia inusual es solo una ayuda para la memoria.",
-        "Lo importante es imaginar claramente las acciones.",
-        "Ahora desaparecerán las imágenes.",
-        "Haz una pausa y recuerda las tres palabras en orden.",
-        "Cuando estés listo, muestra la respuesta.",
-        "Eran: llave, limón, bicicleta.",
-        "Si falta una palabra, repasa su conexión y vuelve a intentarlo.",
-        "Para terminar, inventa una historia con otras tres palabras y recuérdalas sin mirar.",
-        "También puedes leer todo el curso y hacer los ejercicios a tu ritmo."
-      ],
-      "it": [
-        "Benvenuto su ANITEW.",
-        "Sono un tutor creato con l'intelligenza artificiale.",
-        "Oggi scoprirai il metodo delle storie.",
-        "È una tecnica di memoria: colleghi informazioni diverse in un'unica storia.",
-        "Può aiutarti a ricordare una sequenza, come una lista della spesa o i punti di un discorso.",
-        "Non sostituisce la comprensione del contenuto.",
-        "Prima scoprirai il principio, vedrai un esempio e poi proverai il metodo.",
-        "Il tuo obiettivo è ricordare tre parole nell'ordine giusto.",
-        "Il nostro esempio: chiave, limone, bicicletta.",
-        "Immagina una chiave gigante che spreme un limone.",
-        "Il succo schizza su una bicicletta e ne fa girare le ruote.",
-        "Un'azione collega la prima parola alla seconda e un'altra collega la seconda alla terza.",
-        "La storia insolita è soltanto un aiuto per la memoria.",
-        "Conta immaginare chiaramente le azioni.",
-        "Ora le immagini scompariranno.",
-        "Fai una pausa e ricorda le tre parole nell'ordine giusto.",
-        "Quando sei pronto, mostra la risposta.",
-        "Erano: chiave, limone, bicicletta.",
-        "Se manca una parola, rivedi il collegamento e riprova.",
-        "Infine, inventa una storia con altre tre parole e ricordale senza guardare.",
-        "Puoi anche leggere tutto il corso e fare gli esercizi al tuo ritmo."
-      ],
-      "pt": [
-        "Bem-vindo ao ANITEW.",
-        "Sou um orientador de aprendizagem gerado por IA.",
-        "Hoje vamos conhecer o método das histórias.",
-        "É uma técnica de memorização: ligas informações separadas numa única história.",
-        "Pode ajudar a recordar uma sequência, como uma lista de compras ou os pontos de uma apresentação.",
-        "Não substitui a compreensão do conteúdo.",
-        "Primeiro conhecerás o princípio, verás um exemplo e depois experimentarás o método.",
-        "O objetivo é recordar três palavras na ordem certa.",
-        "O nosso exemplo: chave, limão, bicicleta.",
-        "Imagina uma chave gigante a espremer um limão.",
-        "O sumo salpica uma bicicleta e faz girar as rodas.",
-        "Uma ação liga a primeira palavra à segunda e outra liga a segunda à terceira.",
-        "A história invulgar é apenas uma ajuda para a memória.",
-        "O importante é imaginar claramente as ações.",
-        "Agora as imagens vão desaparecer.",
-        "Faz uma pausa e recorda as três palavras pela ordem certa.",
-        "Quando estiveres pronto, mostra a resposta.",
-        "Eram: chave, limão, bicicleta.",
-        "Se faltar uma palavra, revê a ligação e tenta novamente.",
-        "Por fim, inventa uma história com outras três palavras e recorda-as sem olhar.",
-        "Também podes ler o curso inteiro e fazer os exercícios ao teu ritmo."
-      ],
-      "nl": [
-        "Welkom bij ANITEW.",
-        "Ik ben een door AI gemaakte leercoach.",
-        "Vandaag ontdek je de verhalenmethode.",
-        "Dit is een geheugentechniek: je verbindt losse informatie in één verhaal.",
-        "Dat kan helpen om een volgorde te onthouden, zoals een boodschappenlijst of de hoofdpunten van een presentatie.",
-        "Het vervangt niet het begrijpen van de inhoud.",
-        "Eerst leer je het principe, dan zie je een voorbeeld en probeer je het zelf.",
-        "Je doel is drie woorden in de juiste volgorde te herinneren.",
-        "Ons voorbeeld: sleutel, citroen, fiets.",
-        "Stel je eerst een enorme sleutel voor die een citroen uitperst.",
-        "Het sap spat op een fiets en laat de wielen draaien.",
-        "Eén handeling verbindt het eerste woord met het tweede; een andere het tweede met het derde.",
-        "Het ongewone verhaal is alleen een geheugensteuntje.",
-        "Het gaat erom dat je de handelingen zelf duidelijk voor je ziet.",
-        "Nu verdwijnen de beelden.",
-        "Pauzeer en noem de drie woorden in de juiste volgorde.",
-        "Toon het antwoord zodra je klaar bent.",
-        "Het waren: sleutel, citroen, fiets.",
-        "Mis je een woord, bekijk dan de verbinding opnieuw en probeer het nog eens.",
-        "Bedenk tot slot een verhaal met drie andere woorden en herinner ze zonder te kijken.",
-        "Je kunt ook de hele cursus lezen en alle oefeningen in je eigen tempo doen."
-      ],
-      "tr": [
-        "ANITEW'e hoş geldin.",
-        "Ben yapay zekâyla oluşturulmuş bir öğrenme koçuyum.",
-        "Bugün hikâye yöntemini öğreneceksin.",
-        "Bu bir hafıza tekniğidir: ayrı bilgileri tek bir hikâyede birleştirirsin.",
-        "Alışveriş listesi veya sunum başlıkları gibi bir sırayı hatırlamana yardımcı olabilir.",
-        "İçeriği anlamanın yerini tutmaz.",
-        "Önce yöntemi öğrenecek, bir örnek görecek, ardından kendin deneyeceksin.",
-        "Hedefin üç kelimeyi doğru sırayla hatırlamak.",
-        "Örneğimiz: anahtar, limon, bisiklet.",
-        "Önce dev bir anahtarın bir limonu sıktığını hayal et.",
-        "Limon suyu bir bisiklete sıçrar ve tekerleklerini döndürür.",
-        "Bir hareket ilk kelimeyi ikinciye, başka bir hareket ikinciyi üçüncüye bağlar.",
-        "Bu alışılmadık hikâye yalnızca bir hatırlama aracıdır.",
-        "Önemli olan hareketleri zihninde açıkça canlandırmandır.",
-        "Şimdi resimler kaybolacak.",
-        "Duraklat ve üç kelimeyi doğru sırayla söyle.",
-        "Hazır olduğunda yanıtı göster.",
-        "Kelimeler: anahtar, limon, bisiklet.",
-        "Bir kelime eksikse ilgili bağlantıya yeniden bak ve tekrar dene.",
-        "Son olarak başka üç kelimeyle bir hikâye kur ve bakmadan hatırla.",
-        "Kursun tamamını okuyabilir ve alıştırmaları kendi hızında yapabilirsin."
-      ],
-      "ar": [
-        "مرحبًا بك في ANITEW.",
-        "أنا مدرب تعلّم مولّد بالذكاء الاصطناعي.",
-        "سنتعرّف اليوم على طريقة القصص.",
-        "هي تقنية للتذكّر تربط معلومات منفصلة في قصة واحدة.",
-        "قد تساعدك على تذكّر ترتيب الأشياء، مثل قائمة مشتريات أو النقاط الأساسية لعرض تقديمي.",
-        "لكنها لا تغني عن فهم المحتوى.",
-        "ستتعرّف أولًا على الفكرة، ثم تشاهد مثالًا وتجرّب الطريقة بنفسك.",
-        "هدفك تذكّر ثلاث كلمات بالترتيب الصحيح.",
-        "مثالنا هو: مفتاح، ليمونة، دراجة.",
-        "تخيّل أولًا مفتاحًا ضخمًا يعصر ليمونة.",
-        "يتناثر عصير الليمون على دراجة فيجعل عجلاتها تدور.",
-        "يربط فعلٌ الكلمة الأولى بالثانية، وفعلٌ آخر يربط الثانية بالثالثة.",
-        "القصة غير المعتادة مجرد وسيلة مساعدة للتذكّر.",
-        "المهم أن تتخيّل الأفعال بوضوح بنفسك.",
-        "ستختفي الصور الآن.",
-        "توقّف مؤقتًا واذكر الكلمات الثلاث بالترتيب الصحيح.",
-        "عندما تكون مستعدًا، أظهر الإجابة.",
-        "الكلمات هي: مفتاح، ليمونة، دراجة.",
-        "إذا نسيت كلمة، راجع الرابط المتعلق بها ثم حاول مجددًا.",
-        "أخيرًا، ابتكر قصة بثلاث كلمات أخرى وتذكّرها دون النظر.",
-        "يمكنك أيضًا قراءة الدرس كاملًا وأداء التمارين بالسرعة المناسبة لك."
-      ],
-      "zh": [
-        "欢迎来到 ANITEW。",
-        "我是一位由人工智能生成的学习教练。",
-        "今天我们来了解故事记忆法。",
-        "这是一种记忆技巧：把零散的信息串成一个故事。",
-        "它可以帮助你记住顺序，例如购物清单或演讲要点。",
-        "但它不能代替对内容的理解。",
-        "你将先了解原理，再看一个例子，然后亲自尝试。",
-        "你的目标是按正确顺序回忆三个词。",
-        "我们的例子是：钥匙、柠檬、自行车。",
-        "先想象一把巨大的钥匙挤压一个柠檬。",
-        "柠檬汁溅到自行车上，让车轮转动起来。",
-        "一个动作连接第一个词和第二个词，另一个动作连接第二个词和第三个词。",
-        "这个不寻常的故事只是辅助记忆的工具。",
-        "关键是自己清晰地想象这些动作。",
-        "现在图片将会消失。",
-        "请暂停，按正确顺序说出这三个词。",
-        "准备好后再显示答案。",
-        "它们是：钥匙、柠檬、自行车。",
-        "如果忘了一个词，就再看一遍对应的联系，然后重试。",
-        "最后，用另外三个词编一个故事，再不看提示回忆这些词。",
-        "你也可以阅读整个课程，按自己的节奏完成所有练习。"
-      ],
-      "ja": [
-        "ANITEWへようこそ。",
-        "私はAIで生成された学習コーチです。",
-        "今日は物語を使った記憶法を学びます。",
-        "これは、別々の情報を一つの物語につなげる記憶の技法です。",
-        "買い物リストや発表の要点など、順序を覚えるのに役立つことがあります。",
-        "ただし、内容を理解する代わりにはなりません。",
-        "まず考え方を知り、例を見てから、自分で試してみましょう。",
-        "目標は三つの言葉を正しい順序で思い出すことです。",
-        "例は、鍵、レモン、自転車です。",
-        "まず、巨大な鍵がレモンを搾るところを想像してください。",
-        "レモンの汁が自転車にかかり、車輪を回します。",
-        "一つの動作が一番目と二番目の言葉をつなぎ、別の動作が二番目と三番目をつなぎます。",
-        "この変わった物語は、記憶を助けるためのものです。",
-        "大切なのは、動作を自分ではっきりと想像することです。",
-        "これから画像が消えます。",
-        "一時停止して、三つの言葉を正しい順序で思い出してください。",
-        "準備ができたら答えを表示しましょう。",
-        "答えは、鍵、レモン、自転車です。",
-        "忘れた言葉があれば、そのつながりをもう一度見て、再び試してください。",
-        "最後に、別の三つの言葉で物語を作り、見ずに思い出してください。",
-        "コース全体を文章で読み、自分のペースで練習することもできます。"
-      ],
-      "de": [
-        "Willkommen bei ANITEW.",
-        "Ich bin ein KI-generierter Lerncoach.",
-        "Heute geht es um die Geschichten-Methode.",
-        "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte.",
-        "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags.",
-        "Sie ersetzt nicht das Verstehen des Inhalts.",
-        "In diesem Kurs lernst du zuerst das Prinzip, siehst ein Beispiel und probierst die Methode anschließend selbst aus.",
-        "Dein Ziel: drei Begriffe in der richtigen Reihenfolge erinnern.",
-        "Unser Beispiel ist: Schlüssel, Zitrone, Fahrrad.",
-        "Zuerst stellst du dir vor, wie ein riesiger Schlüssel eine Zitrone aufdrückt.",
-        "Der Zitronensaft spritzt auf ein Fahrrad und setzt seine Räder in Bewegung.",
-        "So verbindet eine Handlung den ersten Begriff mit dem zweiten, und eine weitere den zweiten mit dem dritten.",
-        "Die ungewöhnliche Geschichte ist nur eine Merkhilfe.",
-        "Entscheidend ist, dass du dir die Handlung selbst deutlich vorstellst.",
-        "Jetzt verschwinden die Bilder.",
-        "Pausiere hier und nenne die drei Begriffe in der richtigen Reihenfolge.",
-        "Wenn du bereit bist, blende die Lösung ein.",
-        "Es waren: Schlüssel, Zitrone, Fahrrad.",
-        "Fehlt dir ein Begriff, schau dir die passende Verbindung noch einmal an und versuche es erneut.",
-        "Zum Schluss: Erfinde eine eigene Geschichte mit drei anderen Begriffen und rufe sie ohne Vorlage ab.",
-        "Du kannst den gesamten Kurs auch lesen und alle Übungen in deinem eigenen Tempo machen."
-      ],
-      "en": [
-        "Welcome to ANITEW.",
-        "I am an AI-generated learning coach.",
-        "Today we will explore the story method.",
-        "The story method is a memory technique: you connect separate pieces of information in a single story.",
-        "It can help you remember a sequence, such as a shopping list or the main points of a talk.",
-        "It does not replace understanding the material.",
-        "In this course, you will first learn the idea, see an example, and then try the method yourself.",
-        "Your goal is to recall three words in the correct order.",
-        "Our example is: key, lemon, bicycle.",
-        "First, imagine a giant key squeezing a lemon.",
-        "The lemon juice splashes onto a bicycle and makes its wheels turn.",
-        "One action connects the first word to the second, and another connects the second to the third.",
-        "The unusual story is simply a memory aid.",
-        "What matters is imagining the actions clearly for yourself.",
-        "Now the pictures will disappear.",
-        "Pause here and name the three words in the correct order.",
-        "When you are ready, reveal the answer.",
-        "The words were: key, lemon, bicycle.",
-        "If you missed a word, look at its connection again and have another try.",
-        "Finally, make up your own story with three different words and recall them without looking.",
-        "You can also read the entire course and do every exercise at your own pace."
-      ],
-      "fr": [
-        "Bienvenue sur ANITEW.",
-        "Je suis un coach pédagogique créé par intelligence artificielle.",
-        "Aujourd'hui, nous allons découvrir la méthode des histoires.",
-        "La méthode des histoires est une technique de mémorisation : elle relie plusieurs informations dans une même histoire.",
-        "Elle peut aider à retenir un ordre, par exemple une liste de courses ou les points principaux d'un exposé.",
-        "Elle ne remplace pas la compréhension du contenu.",
-        "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même.",
-        "Ton objectif : retrouver trois mots dans le bon ordre.",
-        "Voici notre exemple : clé, citron, vélo.",
-        "Imagine d'abord une clé géante qui presse un citron.",
-        "Le jus de citron éclabousse un vélo et fait tourner ses roues.",
-        "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième.",
-        "Cette histoire inhabituelle sert simplement d'aide-mémoire.",
-        "L'essentiel est de te représenter clairement les actions.",
-        "Les images vont maintenant disparaître.",
-        "Fais une pause et retrouve les trois mots dans le bon ordre.",
-        "Quand tu es prêt, affiche la réponse.",
-        "Les mots étaient : clé, citron, vélo.",
-        "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau.",
-        "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder.",
-        "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme."
-      ]
-    },
-    "recallBoundary": 77.64,
+    "recallBoundary": 67.29,
     "credits": [
       {
         "name": "ANITEW original illustrations",
@@ -496,375 +119,233 @@ export const courseVideos:CourseVideo[]=[
         "license": "Original ANITEW graphics"
       },
       {
-        "name": "Atta voice · Qwen3-TTS",
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
         "license": "Apache-2.0"
       },
       {
-        "name": "ANITEW synthetic reference · Qwen VoiceDesign",
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "9f3de33d4170a3d8b835d57758b94107eff26d17d5cca103659bd211b9e5bcaa"
+  },
+  {
+    "course": "story-method",
+    "coach": "atta",
+    "language": "en",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/atta-story-method-en-lehrvideo-8e460a3d5519.mp4",
+    "bytes": 2071191,
+    "sha256": "8e460a3d5519f26b1f784de480bae0ac314cb88f849a1fb26b2d27f6e749d667",
+    "duration": 90.82,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.68
+      },
+      {
+        "start": 2.23,
+        "end": 4.71
+      },
+      {
+        "start": 5.06,
+        "end": 11.46
+      },
+      {
+        "start": 11.81,
+        "end": 17.17
+      },
+      {
+        "start": 17.52,
+        "end": 20.48
+      },
+      {
+        "start": 20.83,
+        "end": 26.75
+      },
+      {
+        "start": 27.1,
+        "end": 30.78
+      },
+      {
+        "start": 31.13,
+        "end": 35.13
+      },
+      {
+        "start": 35.48,
+        "end": 39.08
+      },
+      {
+        "start": 39.43,
+        "end": 43.75
+      },
+      {
+        "start": 44.1,
+        "end": 49.7
+      },
+      {
+        "start": 50.05,
+        "end": 53.17
+      },
+      {
+        "start": 53.52,
+        "end": 57.04
+      },
+      {
+        "start": 57.39,
+        "end": 59.55
+      },
+      {
+        "start": 59.9,
+        "end": 63.82
+      },
+      {
+        "start": 64.18,
+        "end": 66.9
+      },
+      {
+        "start": 67.25,
+        "end": 71.09
+      },
+      {
+        "start": 71.44,
+        "end": 75.92
+      },
+      {
+        "start": 76.27,
+        "end": 82.43
+      },
+      {
+        "start": 82.78,
+        "end": 87.5
+      }
+    ],
+    "recallBoundary": 64.18,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
         "license": "Apache-2.0"
       },
       {
-        "name": "ANITEW AI coach portrait and logo animation",
-        "url": "https://github.com/Impekal/anitew",
-        "license": "Original ANITEW assets"
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
       }
     ],
-    "narrationSHA256": "74d05d37735aa85c9721a8c05cd36e5d94d2d0578ed41190e186690c91409021"
+    "narrationSHA256": "8926abd0254ff28d534dfb81876ec739e1c68d4e488a36e4af2506dba007f1e5"
   },
   {
     "course": "story-method",
     "coach": "atta",
     "language": "fr",
+    "presentation": "lehrvideo",
     "mime": "video/mp4",
-    "presentation": "illustrated",
-    "src": "/course-media/video/atta-story-fr-visual-fbec7ed69ddf.mp4",
-    "bytes": 1347751,
-    "sha256": "fbec7ed69ddf53b32a8634014500968f3cff651a51fa42d27d88e2fd24373273",
-    "duration": 85.18983333333334,
+    "src": "/course-media/video/atta-story-method-fr-lehrvideo-7cac0c5e961e.mp4",
+    "bytes": 1951764,
+    "sha256": "7cac0c5e961e89cee5639f97590fbedf6178c58b40a3d0bcc111619a0117c0e6",
+    "duration": 84.44,
     "cues": [
       {
         "start": 0,
         "end": 1.573833
       },
       {
-        "start": 2.573833666666667,
-        "end": 5.872416666666666
+        "start": 2.574,
+        "end": 5.401
       },
       {
-        "start": 6.492416666666666,
-        "end": 9.319708666666667
+        "start": 6.901,
+        "end": 12.564
       },
       {
-        "start": 10.819708666666665,
-        "end": 16.482541666666666
+        "start": 14.064,
+        "end": 19.092
       },
       {
-        "start": 17.982542000000002,
-        "end": 23.010792000000002
+        "start": 20.592,
+        "end": 22.407
       },
       {
-        "start": 24.510791333333334,
-        "end": 26.325625333333335
+        "start": 23.907,
+        "end": 29.04
       },
       {
-        "start": 27.825625333333335,
-        "end": 32.958083333333335
+        "start": 29.82,
+        "end": 32.344
       },
       {
-        "start": 33.738083333333336,
-        "end": 36.26266633333333
+        "start": 33.844,
+        "end": 36.725
       },
       {
-        "start": 37.762667,
-        "end": 40.643958
+        "start": 38.225,
+        "end": 40.346
       },
       {
-        "start": 42.14395833333333,
-        "end": 44.26408333333333
+        "start": 41.846,
+        "end": 44.279
       },
       {
-        "start": 45.76408333333333,
-        "end": 48.19800033333333
+        "start": 45.779,
+        "end": 49.64
       },
       {
-        "start": 49.69799966666667,
-        "end": 53.558416666666666
+        "start": 50.26,
+        "end": 52.9
       },
       {
-        "start": 54.17841666666667,
-        "end": 56.81841666666667
+        "start": 53.28,
+        "end": 55.643
       },
       {
-        "start": 57.19841666666667,
-        "end": 59.561416666666666
+        "start": 57.143,
+        "end": 58.386
       },
       {
-        "start": 61.061417000000006,
-        "end": 62.305
+        "start": 58.886,
+        "end": 61.366
       },
       {
-        "start": 62.80500000000001,
-        "end": 65.285
+        "start": 61.906,
+        "end": 63.826
       },
       {
-        "start": 65.825,
-        "end": 67.744167
+        "start": 65.326,
+        "end": 67.826
       },
       {
-        "start": 69.244167,
-        "end": 71.744625
+        "start": 68.386,
+        "end": 71.585
       },
       {
-        "start": 72.304625,
-        "end": 75.503375
+        "start": 73.085,
+        "end": 77.201
       },
       {
-        "start": 77.00337533333334,
-        "end": 81.11983333333333
-      },
-      {
-        "start": 82.07983333333334,
-        "end": 85.01983333333334
+        "start": 78.161,
+        "end": 81.101
       }
     ],
-    "captions": {
-      "es": [
-        "Bienvenido a ANITEW.",
-        "Soy un entrenador de aprendizaje generado por IA.",
-        "Hoy conocerás el método de las historias.",
-        "Es una técnica de memoria: conectas distintas informaciones en una sola historia.",
-        "Puede ayudarte a recordar un orden, como una lista de compras o las ideas de una presentación.",
-        "No sustituye la comprensión del contenido.",
-        "Primero conocerás el principio, verás un ejemplo y después lo probarás.",
-        "Tu objetivo es recordar tres palabras en el orden correcto.",
-        "Nuestro ejemplo: llave, limón, bicicleta.",
-        "Imagina primero una llave gigante que exprime un limón.",
-        "El zumo salpica una bicicleta y hace girar sus ruedas.",
-        "Una acción conecta la primera palabra con la segunda y otra conecta la segunda con la tercera.",
-        "La historia inusual es solo una ayuda para la memoria.",
-        "Lo importante es imaginar claramente las acciones.",
-        "Ahora desaparecerán las imágenes.",
-        "Haz una pausa y recuerda las tres palabras en orden.",
-        "Cuando estés listo, muestra la respuesta.",
-        "Eran: llave, limón, bicicleta.",
-        "Si falta una palabra, repasa su conexión y vuelve a intentarlo.",
-        "Para terminar, inventa una historia con otras tres palabras y recuérdalas sin mirar.",
-        "También puedes leer todo el curso y hacer los ejercicios a tu ritmo."
-      ],
-      "it": [
-        "Benvenuto su ANITEW.",
-        "Sono un tutor creato con l'intelligenza artificiale.",
-        "Oggi scoprirai il metodo delle storie.",
-        "È una tecnica di memoria: colleghi informazioni diverse in un'unica storia.",
-        "Può aiutarti a ricordare una sequenza, come una lista della spesa o i punti di un discorso.",
-        "Non sostituisce la comprensione del contenuto.",
-        "Prima scoprirai il principio, vedrai un esempio e poi proverai il metodo.",
-        "Il tuo obiettivo è ricordare tre parole nell'ordine giusto.",
-        "Il nostro esempio: chiave, limone, bicicletta.",
-        "Immagina una chiave gigante che spreme un limone.",
-        "Il succo schizza su una bicicletta e ne fa girare le ruote.",
-        "Un'azione collega la prima parola alla seconda e un'altra collega la seconda alla terza.",
-        "La storia insolita è soltanto un aiuto per la memoria.",
-        "Conta immaginare chiaramente le azioni.",
-        "Ora le immagini scompariranno.",
-        "Fai una pausa e ricorda le tre parole nell'ordine giusto.",
-        "Quando sei pronto, mostra la risposta.",
-        "Erano: chiave, limone, bicicletta.",
-        "Se manca una parola, rivedi il collegamento e riprova.",
-        "Infine, inventa una storia con altre tre parole e ricordale senza guardare.",
-        "Puoi anche leggere tutto il corso e fare gli esercizi al tuo ritmo."
-      ],
-      "pt": [
-        "Bem-vindo ao ANITEW.",
-        "Sou um orientador de aprendizagem gerado por IA.",
-        "Hoje vamos conhecer o método das histórias.",
-        "É uma técnica de memorização: ligas informações separadas numa única história.",
-        "Pode ajudar a recordar uma sequência, como uma lista de compras ou os pontos de uma apresentação.",
-        "Não substitui a compreensão do conteúdo.",
-        "Primeiro conhecerás o princípio, verás um exemplo e depois experimentarás o método.",
-        "O objetivo é recordar três palavras na ordem certa.",
-        "O nosso exemplo: chave, limão, bicicleta.",
-        "Imagina uma chave gigante a espremer um limão.",
-        "O sumo salpica uma bicicleta e faz girar as rodas.",
-        "Uma ação liga a primeira palavra à segunda e outra liga a segunda à terceira.",
-        "A história invulgar é apenas uma ajuda para a memória.",
-        "O importante é imaginar claramente as ações.",
-        "Agora as imagens vão desaparecer.",
-        "Faz uma pausa e recorda as três palavras pela ordem certa.",
-        "Quando estiveres pronto, mostra a resposta.",
-        "Eram: chave, limão, bicicleta.",
-        "Se faltar uma palavra, revê a ligação e tenta novamente.",
-        "Por fim, inventa uma história com outras três palavras e recorda-as sem olhar.",
-        "Também podes ler o curso inteiro e fazer os exercícios ao teu ritmo."
-      ],
-      "nl": [
-        "Welkom bij ANITEW.",
-        "Ik ben een door AI gemaakte leercoach.",
-        "Vandaag ontdek je de verhalenmethode.",
-        "Dit is een geheugentechniek: je verbindt losse informatie in één verhaal.",
-        "Dat kan helpen om een volgorde te onthouden, zoals een boodschappenlijst of de hoofdpunten van een presentatie.",
-        "Het vervangt niet het begrijpen van de inhoud.",
-        "Eerst leer je het principe, dan zie je een voorbeeld en probeer je het zelf.",
-        "Je doel is drie woorden in de juiste volgorde te herinneren.",
-        "Ons voorbeeld: sleutel, citroen, fiets.",
-        "Stel je eerst een enorme sleutel voor die een citroen uitperst.",
-        "Het sap spat op een fiets en laat de wielen draaien.",
-        "Eén handeling verbindt het eerste woord met het tweede; een andere het tweede met het derde.",
-        "Het ongewone verhaal is alleen een geheugensteuntje.",
-        "Het gaat erom dat je de handelingen zelf duidelijk voor je ziet.",
-        "Nu verdwijnen de beelden.",
-        "Pauzeer en noem de drie woorden in de juiste volgorde.",
-        "Toon het antwoord zodra je klaar bent.",
-        "Het waren: sleutel, citroen, fiets.",
-        "Mis je een woord, bekijk dan de verbinding opnieuw en probeer het nog eens.",
-        "Bedenk tot slot een verhaal met drie andere woorden en herinner ze zonder te kijken.",
-        "Je kunt ook de hele cursus lezen en alle oefeningen in je eigen tempo doen."
-      ],
-      "tr": [
-        "ANITEW'e hoş geldin.",
-        "Ben yapay zekâyla oluşturulmuş bir öğrenme koçuyum.",
-        "Bugün hikâye yöntemini öğreneceksin.",
-        "Bu bir hafıza tekniğidir: ayrı bilgileri tek bir hikâyede birleştirirsin.",
-        "Alışveriş listesi veya sunum başlıkları gibi bir sırayı hatırlamana yardımcı olabilir.",
-        "İçeriği anlamanın yerini tutmaz.",
-        "Önce yöntemi öğrenecek, bir örnek görecek, ardından kendin deneyeceksin.",
-        "Hedefin üç kelimeyi doğru sırayla hatırlamak.",
-        "Örneğimiz: anahtar, limon, bisiklet.",
-        "Önce dev bir anahtarın bir limonu sıktığını hayal et.",
-        "Limon suyu bir bisiklete sıçrar ve tekerleklerini döndürür.",
-        "Bir hareket ilk kelimeyi ikinciye, başka bir hareket ikinciyi üçüncüye bağlar.",
-        "Bu alışılmadık hikâye yalnızca bir hatırlama aracıdır.",
-        "Önemli olan hareketleri zihninde açıkça canlandırmandır.",
-        "Şimdi resimler kaybolacak.",
-        "Duraklat ve üç kelimeyi doğru sırayla söyle.",
-        "Hazır olduğunda yanıtı göster.",
-        "Kelimeler: anahtar, limon, bisiklet.",
-        "Bir kelime eksikse ilgili bağlantıya yeniden bak ve tekrar dene.",
-        "Son olarak başka üç kelimeyle bir hikâye kur ve bakmadan hatırla.",
-        "Kursun tamamını okuyabilir ve alıştırmaları kendi hızında yapabilirsin."
-      ],
-      "ar": [
-        "مرحبًا بك في ANITEW.",
-        "أنا مدرب تعلّم مولّد بالذكاء الاصطناعي.",
-        "سنتعرّف اليوم على طريقة القصص.",
-        "هي تقنية للتذكّر تربط معلومات منفصلة في قصة واحدة.",
-        "قد تساعدك على تذكّر ترتيب الأشياء، مثل قائمة مشتريات أو النقاط الأساسية لعرض تقديمي.",
-        "لكنها لا تغني عن فهم المحتوى.",
-        "ستتعرّف أولًا على الفكرة، ثم تشاهد مثالًا وتجرّب الطريقة بنفسك.",
-        "هدفك تذكّر ثلاث كلمات بالترتيب الصحيح.",
-        "مثالنا هو: مفتاح، ليمونة، دراجة.",
-        "تخيّل أولًا مفتاحًا ضخمًا يعصر ليمونة.",
-        "يتناثر عصير الليمون على دراجة فيجعل عجلاتها تدور.",
-        "يربط فعلٌ الكلمة الأولى بالثانية، وفعلٌ آخر يربط الثانية بالثالثة.",
-        "القصة غير المعتادة مجرد وسيلة مساعدة للتذكّر.",
-        "المهم أن تتخيّل الأفعال بوضوح بنفسك.",
-        "ستختفي الصور الآن.",
-        "توقّف مؤقتًا واذكر الكلمات الثلاث بالترتيب الصحيح.",
-        "عندما تكون مستعدًا، أظهر الإجابة.",
-        "الكلمات هي: مفتاح، ليمونة، دراجة.",
-        "إذا نسيت كلمة، راجع الرابط المتعلق بها ثم حاول مجددًا.",
-        "أخيرًا، ابتكر قصة بثلاث كلمات أخرى وتذكّرها دون النظر.",
-        "يمكنك أيضًا قراءة الدرس كاملًا وأداء التمارين بالسرعة المناسبة لك."
-      ],
-      "zh": [
-        "欢迎来到 ANITEW。",
-        "我是一位由人工智能生成的学习教练。",
-        "今天我们来了解故事记忆法。",
-        "这是一种记忆技巧：把零散的信息串成一个故事。",
-        "它可以帮助你记住顺序，例如购物清单或演讲要点。",
-        "但它不能代替对内容的理解。",
-        "你将先了解原理，再看一个例子，然后亲自尝试。",
-        "你的目标是按正确顺序回忆三个词。",
-        "我们的例子是：钥匙、柠檬、自行车。",
-        "先想象一把巨大的钥匙挤压一个柠檬。",
-        "柠檬汁溅到自行车上，让车轮转动起来。",
-        "一个动作连接第一个词和第二个词，另一个动作连接第二个词和第三个词。",
-        "这个不寻常的故事只是辅助记忆的工具。",
-        "关键是自己清晰地想象这些动作。",
-        "现在图片将会消失。",
-        "请暂停，按正确顺序说出这三个词。",
-        "准备好后再显示答案。",
-        "它们是：钥匙、柠檬、自行车。",
-        "如果忘了一个词，就再看一遍对应的联系，然后重试。",
-        "最后，用另外三个词编一个故事，再不看提示回忆这些词。",
-        "你也可以阅读整个课程，按自己的节奏完成所有练习。"
-      ],
-      "ja": [
-        "ANITEWへようこそ。",
-        "私はAIで生成された学習コーチです。",
-        "今日は物語を使った記憶法を学びます。",
-        "これは、別々の情報を一つの物語につなげる記憶の技法です。",
-        "買い物リストや発表の要点など、順序を覚えるのに役立つことがあります。",
-        "ただし、内容を理解する代わりにはなりません。",
-        "まず考え方を知り、例を見てから、自分で試してみましょう。",
-        "目標は三つの言葉を正しい順序で思い出すことです。",
-        "例は、鍵、レモン、自転車です。",
-        "まず、巨大な鍵がレモンを搾るところを想像してください。",
-        "レモンの汁が自転車にかかり、車輪を回します。",
-        "一つの動作が一番目と二番目の言葉をつなぎ、別の動作が二番目と三番目をつなぎます。",
-        "この変わった物語は、記憶を助けるためのものです。",
-        "大切なのは、動作を自分ではっきりと想像することです。",
-        "これから画像が消えます。",
-        "一時停止して、三つの言葉を正しい順序で思い出してください。",
-        "準備ができたら答えを表示しましょう。",
-        "答えは、鍵、レモン、自転車です。",
-        "忘れた言葉があれば、そのつながりをもう一度見て、再び試してください。",
-        "最後に、別の三つの言葉で物語を作り、見ずに思い出してください。",
-        "コース全体を文章で読み、自分のペースで練習することもできます。"
-      ],
-      "de": [
-        "Willkommen bei ANITEW.",
-        "Ich bin ein KI-generierter Lerncoach.",
-        "Heute geht es um die Geschichten-Methode.",
-        "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte.",
-        "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags.",
-        "Sie ersetzt nicht das Verstehen des Inhalts.",
-        "In diesem Kurs lernst du zuerst das Prinzip, siehst ein Beispiel und probierst die Methode anschließend selbst aus.",
-        "Dein Ziel: drei Begriffe in der richtigen Reihenfolge erinnern.",
-        "Unser Beispiel ist: Schlüssel, Zitrone, Fahrrad.",
-        "Zuerst stellst du dir vor, wie ein riesiger Schlüssel eine Zitrone aufdrückt.",
-        "Der Zitronensaft spritzt auf ein Fahrrad und setzt seine Räder in Bewegung.",
-        "So verbindet eine Handlung den ersten Begriff mit dem zweiten, und eine weitere den zweiten mit dem dritten.",
-        "Die ungewöhnliche Geschichte ist nur eine Merkhilfe.",
-        "Entscheidend ist, dass du dir die Handlung selbst deutlich vorstellst.",
-        "Jetzt verschwinden die Bilder.",
-        "Pause: Nenne die drei Begriffe in richtiger Reihenfolge.",
-        "Wenn du bereit bist, blende die Lösung ein.",
-        "Es waren: Schlüssel, Zitrone, Fahrrad.",
-        "Fehlt dir ein Begriff, schau dir die passende Verbindung noch einmal an und versuche es erneut.",
-        "Zum Schluss: Erfinde eine eigene Geschichte mit drei anderen Begriffen und rufe sie ohne Vorlage ab.",
-        "Du kannst den ganzen Kurs lesen und alle Übungen im eigenen Tempo machen."
-      ],
-      "en": [
-        "Welcome to ANITEW.",
-        "I am an AI-generated learning coach.",
-        "Today we will explore the story method.",
-        "The story method is a memory technique: you connect separate pieces of information in a single story.",
-        "It can help you remember a sequence, such as a shopping list or the main points of a talk.",
-        "It does not replace understanding the material.",
-        "In this course, you will first learn the idea, see an example, and then try the method yourself.",
-        "Your goal is to recall three words in the correct order.",
-        "Our example is: key, lemon, bicycle.",
-        "First, imagine a giant key squeezing a lemon.",
-        "The lemon juice splashes onto a bicycle and makes its wheels turn.",
-        "One action connects the first word to the second, and another connects the second to the third.",
-        "The unusual story is simply a memory aid.",
-        "What matters is imagining the actions clearly for yourself.",
-        "Now the pictures will disappear.",
-        "Pause here and name the three words in the correct order.",
-        "When you are ready, reveal the answer.",
-        "The words were: key, lemon, bicycle.",
-        "If you missed a word, look at its connection again and have another try.",
-        "Finally, make up your own story with three different words and recall them without looking.",
-        "You can also read the entire course and do every exercise at your own pace."
-      ],
-      "fr": [
-        "Bienvenue sur ANITEW.",
-        "Je suis un coach pédagogique créé par intelligence artificielle.",
-        "Aujourd'hui, nous allons découvrir la méthode des histoires.",
-        "La méthode des histoires est une technique de mémorisation. Elle relie plusieurs informations dans une même histoire.",
-        "Elle peut aider à retenir un ordre. Par exemple une liste de courses ou les points principaux d'un exposé.",
-        "Elle ne remplace pas la compréhension du contenu.",
-        "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même.",
-        "Ton objectif est de retrouver trois mots dans le bon ordre.",
-        "Voici notre exemple. clé, citron, vélo.",
-        "Imagine d'abord une clé géante qui presse un citron.",
-        "Le jus de citron éclabousse un vélo et fait tourner ses roues.",
-        "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième.",
-        "Cette histoire inhabituelle sert simplement d'aide-mémoire.",
-        "L'essentiel est de te représenter clairement les actions.",
-        "Les images vont maintenant disparaître.",
-        "Fais une pause et retrouve les trois mots dans le bon ordre.",
-        "Quand tu es prêt, affiche la réponse.",
-        "Les mots étaient : clé, citron, vélo.",
-        "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau.",
-        "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder.",
-        "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme."
-      ]
-    },
-    "recallBoundary": 65.825,
+    "recallBoundary": 61.906,
     "credits": [
       {
         "name": "ANITEW original illustrations",
@@ -872,22 +353,729 @@ export const courseVideos:CourseVideo[]=[
         "license": "Original ANITEW graphics"
       },
       {
-        "name": "Atta voice · Qwen3-TTS",
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
         "license": "Apache-2.0"
       },
       {
-        "name": "ANITEW synthetic reference · Qwen VoiceDesign",
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "64edb545b2e36df995b1a31c4643766462bcbf2357ed3387009290dca68380b8"
+  },
+  {
+    "course": "story-method",
+    "coach": "lin",
+    "language": "de",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/lin-story-method-de-lehrvideo-456892e7189e.mp4",
+    "bytes": 2259042,
+    "sha256": "456892e7189e96755c818cbb8a14bc05e8d9d230df6f7f0eeef82c33275cd297",
+    "duration": 99.78,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.92
+      },
+      {
+        "start": 1.92,
+        "end": 4.08
+      },
+      {
+        "start": 4.38,
+        "end": 11.92
+      },
+      {
+        "start": 12.22,
+        "end": 19.58
+      },
+      {
+        "start": 19.88,
+        "end": 22.92
+      },
+      {
+        "start": 23.22,
+        "end": 29.94
+      },
+      {
+        "start": 30.24,
+        "end": 34.4
+      },
+      {
+        "start": 34.7,
+        "end": 39.26
+      },
+      {
+        "start": 39.56,
+        "end": 44.36
+      },
+      {
+        "start": 44.66,
+        "end": 49.06
+      },
+      {
+        "start": 49.36,
+        "end": 55.76
+      },
+      {
+        "start": 56.06,
+        "end": 59.5
+      },
+      {
+        "start": 59.8,
+        "end": 64.04
+      },
+      {
+        "start": 64.34,
+        "end": 66.18
+      },
+      {
+        "start": 66.48,
+        "end": 70.64
+      },
+      {
+        "start": 70.94,
+        "end": 73.9
+      },
+      {
+        "start": 74.2,
+        "end": 77.8
+      },
+      {
+        "start": 78.1,
+        "end": 84.02
+      },
+      {
+        "start": 84.32,
+        "end": 91.2
+      },
+      {
+        "start": 91.5,
+        "end": 96.46
+      }
+    ],
+    "recallBoundary": 70.94,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "e753b030ff49c95b69621554729b81a0e9347b41b6e3628f8841fb1cb133f9e6"
+  },
+  {
+    "course": "story-method",
+    "coach": "lin",
+    "language": "en",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/lin-story-method-en-lehrvideo-ff3fc5270d10.mp4",
+    "bytes": 2121903,
+    "sha256": "ff3fc5270d10ff33d896156f11a3f36d7c54028cbf780a388c1ee6d443a363cc",
+    "duration": 90.371,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.671837
+      },
+      {
+        "start": 2.222,
+        "end": 4.695
+      },
+      {
+        "start": 5.045,
+        "end": 11.442
+      },
+      {
+        "start": 11.792,
+        "end": 17.144
+      },
+      {
+        "start": 17.494,
+        "end": 20.443
+      },
+      {
+        "start": 20.793,
+        "end": 26.702
+      },
+      {
+        "start": 27.052,
+        "end": 30.721
+      },
+      {
+        "start": 31.071,
+        "end": 35.065
+      },
+      {
+        "start": 35.415,
+        "end": 39.014
+      },
+      {
+        "start": 39.364,
+        "end": 43.683
+      },
+      {
+        "start": 44.033,
+        "end": 49.629
+      },
+      {
+        "start": 49.979,
+        "end": 53.09
+      },
+      {
+        "start": 53.44,
+        "end": 56.958
+      },
+      {
+        "start": 57.308,
+        "end": 59.468
+      },
+      {
+        "start": 59.818,
+        "end": 63.417
+      },
+      {
+        "start": 63.767,
+        "end": 66.483
+      },
+      {
+        "start": 66.833,
+        "end": 70.665
+      },
+      {
+        "start": 71.015,
+        "end": 75.484
+      },
+      {
+        "start": 75.834,
+        "end": 81.988
+      },
+      {
+        "start": 82.338,
+        "end": 87.051
+      }
+    ],
+    "recallBoundary": 63.767,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
         "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
         "license": "Apache-2.0"
       },
       {
-        "name": "ANITEW AI coach portrait and logo animation",
-        "url": "https://github.com/Impekal/anitew",
-        "license": "Original ANITEW assets"
+        "name": "OpenVoice V2 · MIT",
+        "url": "https://github.com/myshell-ai/OpenVoice",
+        "license": "MIT"
       }
     ],
-    "narrationSHA256": "48a63ed3842b08a99ca48366e13cc1aa507737d881468aa64a62f0d3f071900f"
+    "narrationSHA256": "624a7291b6c0ef23b3d906ca5a74eb81be742adef8f49f029ac319a63916d00d"
+  },
+  {
+    "course": "story-method",
+    "coach": "lin",
+    "language": "fr",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/lin-story-method-fr-lehrvideo-c2abd5773485.mp4",
+    "bytes": 2047229,
+    "sha256": "c2abd577348518051e912c44d92525f2898efdd47a317c9e3054e975064de093",
+    "duration": 96.6,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.44
+      },
+      {
+        "start": 2.44,
+        "end": 5.32
+      },
+      {
+        "start": 6.82,
+        "end": 13.06
+      },
+      {
+        "start": 14.56,
+        "end": 20.72
+      },
+      {
+        "start": 22.22,
+        "end": 24.62
+      },
+      {
+        "start": 26.12,
+        "end": 31.96
+      },
+      {
+        "start": 32.74,
+        "end": 35.38
+      },
+      {
+        "start": 36.88,
+        "end": 40.4
+      },
+      {
+        "start": 41.9,
+        "end": 45.26
+      },
+      {
+        "start": 46.76,
+        "end": 49.96
+      },
+      {
+        "start": 51.46,
+        "end": 56.02
+      },
+      {
+        "start": 56.64,
+        "end": 59.44
+      },
+      {
+        "start": 59.82,
+        "end": 62.94
+      },
+      {
+        "start": 64.44,
+        "end": 67.16
+      },
+      {
+        "start": 67.66,
+        "end": 70.38
+      },
+      {
+        "start": 70.92,
+        "end": 73.4
+      },
+      {
+        "start": 74.9,
+        "end": 77.94
+      },
+      {
+        "start": 78.5,
+        "end": 82.5
+      },
+      {
+        "start": 84.0,
+        "end": 89.12
+      },
+      {
+        "start": 90.08,
+        "end": 93.28
+      }
+    ],
+    "recallBoundary": 70.92,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "dca8e22853d1de127dc7d33eb7e58962605f7fe9f177f2efa2c2e9973b0ae9a4"
+  },
+  {
+    "course": "story-method",
+    "coach": "noah",
+    "language": "de",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/noah-story-method-de-lehrvideo-dd1cb444e124.mp4",
+    "bytes": 2309222,
+    "sha256": "dd1cb444e1248e3160f95002cb9a51b17a4d35b8da667561adca1fc8c760795f",
+    "duration": 98.379,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.985
+      },
+      {
+        "start": 2.335,
+        "end": 4.718
+      },
+      {
+        "start": 5.018,
+        "end": 12.022
+      },
+      {
+        "start": 12.322,
+        "end": 19.087
+      },
+      {
+        "start": 19.386,
+        "end": 22.246
+      },
+      {
+        "start": 22.547,
+        "end": 29.551
+      },
+      {
+        "start": 29.851,
+        "end": 34.144
+      },
+      {
+        "start": 34.444,
+        "end": 38.498
+      },
+      {
+        "start": 38.798,
+        "end": 43.012
+      },
+      {
+        "start": 43.312,
+        "end": 48.402
+      },
+      {
+        "start": 48.702,
+        "end": 54.988
+      },
+      {
+        "start": 55.288,
+        "end": 58.785
+      },
+      {
+        "start": 59.085,
+        "end": 63.14
+      },
+      {
+        "start": 63.44,
+        "end": 65.345
+      },
+      {
+        "start": 65.645,
+        "end": 69.699
+      },
+      {
+        "start": 69.999,
+        "end": 72.78
+      },
+      {
+        "start": 73.08,
+        "end": 77.453
+      },
+      {
+        "start": 77.753,
+        "end": 83.242
+      },
+      {
+        "start": 83.542,
+        "end": 90.067
+      },
+      {
+        "start": 90.367,
+        "end": 95.059
+      }
+    ],
+    "recallBoundary": 69.999,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "b21efa3c242a45d3047fce64c27f0fab9d2d1f7d7e7608bd3e303439d822a1e7"
+  },
+  {
+    "course": "story-method",
+    "coach": "noah",
+    "language": "en",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/noah-story-method-en-lehrvideo-a51169bd0c45.mp4",
+    "bytes": 2073567,
+    "sha256": "a51169bd0c4587a197c14751f1538e4612013cfc959dca7e41377a9a471f603b",
+    "duration": 87.14,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.68
+      },
+      {
+        "start": 2.23,
+        "end": 4.87
+      },
+      {
+        "start": 5.22,
+        "end": 11.54
+      },
+      {
+        "start": 11.89,
+        "end": 17.01
+      },
+      {
+        "start": 17.36,
+        "end": 20.4
+      },
+      {
+        "start": 20.75,
+        "end": 26.51
+      },
+      {
+        "start": 26.86,
+        "end": 30.22
+      },
+      {
+        "start": 30.57,
+        "end": 34.01
+      },
+      {
+        "start": 34.36,
+        "end": 37.56
+      },
+      {
+        "start": 37.91,
+        "end": 42.15
+      },
+      {
+        "start": 42.5,
+        "end": 48.02
+      },
+      {
+        "start": 48.37,
+        "end": 51.33
+      },
+      {
+        "start": 51.68,
+        "end": 55.6
+      },
+      {
+        "start": 55.95,
+        "end": 58.11
+      },
+      {
+        "start": 58.46,
+        "end": 61.9
+      },
+      {
+        "start": 62.26,
+        "end": 64.74
+      },
+      {
+        "start": 65.09,
+        "end": 68.37
+      },
+      {
+        "start": 68.72,
+        "end": 72.96
+      },
+      {
+        "start": 73.31,
+        "end": 78.59
+      },
+      {
+        "start": 78.94,
+        "end": 83.82
+      }
+    ],
+    "recallBoundary": 62.26,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "744f365dd77e312a30b5937daf38ba8f95843ee3dcf08e179fc5d54153abf0c0"
+  },
+  {
+    "course": "story-method",
+    "coach": "noah",
+    "language": "fr",
+    "presentation": "lehrvideo",
+    "mime": "video/mp4",
+    "src": "/course-media/video/noah-story-method-fr-lehrvideo-16eb217eabf7.mp4",
+    "bytes": 2146986,
+    "sha256": "16eb217eabf7eacd7dc5cb5296c1e993af75b0869b842c07c708194cc152efeb",
+    "duration": 102.84,
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.589875
+      },
+      {
+        "start": 2.59,
+        "end": 6.011
+      },
+      {
+        "start": 7.511,
+        "end": 14.041
+      },
+      {
+        "start": 15.541,
+        "end": 21.513
+      },
+      {
+        "start": 23.013,
+        "end": 25.956
+      },
+      {
+        "start": 27.456,
+        "end": 33.587
+      },
+      {
+        "start": 34.367,
+        "end": 37.47
+      },
+      {
+        "start": 38.97,
+        "end": 42.789
+      },
+      {
+        "start": 44.289,
+        "end": 47.63
+      },
+      {
+        "start": 49.13,
+        "end": 52.95
+      },
+      {
+        "start": 54.45,
+        "end": 59.465
+      },
+      {
+        "start": 60.085,
+        "end": 63.825
+      },
+      {
+        "start": 64.205,
+        "end": 67.546
+      },
+      {
+        "start": 69.046,
+        "end": 71.352
+      },
+      {
+        "start": 71.852,
+        "end": 75.273
+      },
+      {
+        "start": 75.813,
+        "end": 78.278
+      },
+      {
+        "start": 79.778,
+        "end": 83.199
+      },
+      {
+        "start": 83.759,
+        "end": 88.455
+      },
+      {
+        "start": 89.955,
+        "end": 94.731
+      },
+      {
+        "start": 95.691,
+        "end": 99.511
+      }
+    ],
+    "recallBoundary": 75.813,
+    "credits": [
+      {
+        "name": "ANITEW original illustrations",
+        "url": "https://github.com/Impekal/anitew",
+        "license": "Original ANITEW graphics"
+      },
+      {
+        "name": "Coach greeting animation · SoulX-FlashHead Pro · Apache 2.0",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Qwen3-TTS · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "Synthetic voice reference · Qwen VoiceDesign · Apache 2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "license": "Apache-2.0"
+      }
+    ],
+    "narrationSHA256": "7425986d487176c9943eda95dbcdbf239b9a6922d2ad89b95ff0adca200bdc2e"
   },
   {
     "course": "active-recall",

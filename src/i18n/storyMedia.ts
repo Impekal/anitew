@@ -10,11 +10,6 @@ export const storyMedia = {
           "text": "Willkommen bei ANITEW."
         },
         {
-          "start": 1.8325170068027212,
-          "end": 3.7365532879818595,
-          "text": "Ich bin ein KI-generierter Lerncoach."
-        },
-        {
           "start": 4.036553287981859,
           "end": 6.033469387755102,
           "text": "Heute geht es um die Geschichten-Methode."
@@ -119,11 +114,6 @@ export const storyMedia = {
           "start": 0.0,
           "end": 1.3350113378684807,
           "text": "Welcome to ANITEW."
-        },
-        {
-          "start": 1.6350113378684807,
-          "end": 3.864126984126984,
-          "text": "I am an AI-generated learning coach."
         },
         {
           "start": 4.164126984126984,
@@ -232,11 +222,6 @@ export const storyMedia = {
           "text": "Bienvenue sur ANITEW."
         },
         {
-          "start": 2.5803401360544216,
-          "end": 7.305600907029478,
-          "text": "Je suis un coach pédagogique créé par intelligence artificielle."
-        },
-        {
           "start": 7.605600907029478,
           "end": 11.43108843537415,
           "text": "Aujourd'hui, nous allons découvrir la méthode des histoires."
@@ -337,7 +322,6 @@ export const storyMedia = {
   "subtitles": {
     "es": [
       "Bienvenido a ANITEW.",
-      "Soy un entrenador de aprendizaje generado por IA.",
       "Hoy conocerás el método de las historias.",
       "Es una técnica de memoria: conectas distintas informaciones en una sola historia.",
       "Puede ayudarte a recordar un orden, como una lista de compras o las ideas de una presentación.",
@@ -360,7 +344,6 @@ export const storyMedia = {
     ],
     "it": [
       "Benvenuto su ANITEW.",
-      "Sono un tutor creato con l'intelligenza artificiale.",
       "Oggi scoprirai il metodo delle storie.",
       "È una tecnica di memoria: colleghi informazioni diverse in un'unica storia.",
       "Può aiutarti a ricordare una sequenza, come una lista della spesa o i punti di un discorso.",
@@ -383,7 +366,6 @@ export const storyMedia = {
     ],
     "pt": [
       "Bem-vindo ao ANITEW.",
-      "Sou um orientador de aprendizagem gerado por IA.",
       "Hoje vamos conhecer o método das histórias.",
       "É uma técnica de memorização: ligas informações separadas numa única história.",
       "Pode ajudar a recordar uma sequência, como uma lista de compras ou os pontos de uma apresentação.",
@@ -406,7 +388,6 @@ export const storyMedia = {
     ],
     "nl": [
       "Welkom bij ANITEW.",
-      "Ik ben een door AI gemaakte leercoach.",
       "Vandaag ontdek je de verhalenmethode.",
       "Dit is een geheugentechniek: je verbindt losse informatie in één verhaal.",
       "Dat kan helpen om een volgorde te onthouden, zoals een boodschappenlijst of de hoofdpunten van een presentatie.",
@@ -429,7 +410,6 @@ export const storyMedia = {
     ],
     "tr": [
       "ANITEW'e hoş geldin.",
-      "Ben yapay zekâyla oluşturulmuş bir öğrenme koçuyum.",
       "Bugün hikâye yöntemini öğreneceksin.",
       "Bu bir hafıza tekniğidir: ayrı bilgileri tek bir hikâyede birleştirirsin.",
       "Alışveriş listesi veya sunum başlıkları gibi bir sırayı hatırlamana yardımcı olabilir.",
@@ -452,7 +432,6 @@ export const storyMedia = {
     ],
     "ar": [
       "مرحبًا بك في ANITEW.",
-      "أنا مدرب تعلّم مولّد بالذكاء الاصطناعي.",
       "سنتعرّف اليوم على طريقة القصص.",
       "هي تقنية للتذكّر تربط معلومات منفصلة في قصة واحدة.",
       "قد تساعدك على تذكّر ترتيب الأشياء، مثل قائمة مشتريات أو النقاط الأساسية لعرض تقديمي.",
@@ -475,7 +454,6 @@ export const storyMedia = {
     ],
     "zh": [
       "欢迎来到 ANITEW。",
-      "我是一位由人工智能生成的学习教练。",
       "今天我们来了解故事记忆法。",
       "这是一种记忆技巧：把零散的信息串成一个故事。",
       "它可以帮助你记住顺序，例如购物清单或演讲要点。",
@@ -498,7 +476,6 @@ export const storyMedia = {
     ],
     "ja": [
       "ANITEWへようこそ。",
-      "私はAIで生成された学習コーチです。",
       "今日は物語を使った記憶法を学びます。",
       "これは、別々の情報を一つの物語につなげる記憶の技法です。",
       "買い物リストや発表の要点など、順序を覚えるのに役立つことがあります。",
@@ -521,7 +498,6 @@ export const storyMedia = {
     ],
     "de": [
       "Willkommen bei ANITEW.",
-      "Ich bin ein KI-generierter Lerncoach.",
       "Heute geht es um die Geschichten-Methode.",
       "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte.",
       "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags.",
@@ -544,7 +520,6 @@ export const storyMedia = {
     ],
     "en": [
       "Welcome to ANITEW.",
-      "I am an AI-generated learning coach.",
       "Today we will explore the story method.",
       "The story method is a memory technique: you connect separate pieces of information in a single story.",
       "It can help you remember a sequence, such as a shopping list or the main points of a talk.",
@@ -567,7 +542,6 @@ export const storyMedia = {
     ],
     "fr": [
       "Bienvenue sur ANITEW.",
-      "Je suis un coach pédagogique créé par intelligence artificielle.",
       "Aujourd'hui, nous allons découvrir la méthode des histoires.",
       "La méthode des histoires est une technique de mémorisation : elle relie plusieurs informations dans une même histoire.",
       "Elle peut aider à retenir un ordre, par exemple une liste de courses ou les points principaux d'un exposé.",

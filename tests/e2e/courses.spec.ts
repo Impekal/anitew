@@ -274,7 +274,7 @@ test('story narration has independent language, persistent speed and the same re
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.seekable.length ? element.seekable.end(0) : 0)).toBeGreaterThan(60)
   // User decision 2026-11-25 („ja raus“): seeking works like YouTube. Dragging past the
   // solution boundary must NOT start recall; playback running into it must.
-  const boundary=courseNarration('story-method','fr','atta')!.cues[16].start
+  const boundary=courseNarration('story-method','fr','atta')!.cues[15].start // „Quand tu es prêt …“ (seit 1.12.2026 Satz 15)
   await audio.evaluate((element:HTMLAudioElement)=>{element.currentTime=element.duration-1})
   await expect.poll(()=>audio.evaluate((element:HTMLAudioElement)=>element.seeking)).toBe(false)
   await expect(page.getByLabel('Your answer',{exact:true})).toHaveCount(0)

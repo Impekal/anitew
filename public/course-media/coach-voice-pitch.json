@@ -109,10 +109,10 @@
       "coach": "atta",
       "course": "story-method",
       "language": "de",
-      "src": "/course-media/library/atta-story-method-de-e89c47dbe154.m4a",
-      "sha256": "e89c47dbe1541d53d71d970196c7736356de2f450fade5ce91260ea5a53adb6e",
-      "medianF0Hz": 90.4,
-      "voicedFrames": 3267
+      "src": "/course-media/library/atta-story-method-de-9f3de33d4170.m4a",
+      "sha256": "9f3de33d4170a3d8b835d57758b94107eff26d17d5cca103659bd211b9e5bcaa",
+      "medianF0Hz": 89.9,
+      "voicedFrames": 3182
     },
     {
       "voice": "atta",
@@ -229,10 +229,10 @@
       "coach": "lin",
       "course": "story-method",
       "language": "de",
-      "src": "/course-media/library/lin-story-method-de-0e95092b83b8.m4a",
-      "sha256": "0e95092b83b8cfed745afc0f1eb4e7619f88c0e6bd584cda1322106657b7c7fe",
-      "medianF0Hz": 98.8,
-      "voicedFrames": 3084
+      "src": "/course-media/library/lin-story-method-de-e753b030ff49.m4a",
+      "sha256": "e753b030ff49c95b69621554729b81a0e9347b41b6e3628f8841fb1cb133f9e6",
+      "medianF0Hz": 99.4,
+      "voicedFrames": 3033
     },
     {
       "voice": "lin",
@@ -259,30 +259,30 @@
       "coach": "atta",
       "course": "story-method",
       "language": "en",
-      "src": "/course-media/library/atta-story-method-en-7cf4f466c541.m4a",
-      "sha256": "7cf4f466c541435219f0b2e109751f9861b0ae0eb48d91cd0c9f53ee4efb71ad",
+      "src": "/course-media/library/atta-story-method-en-8926abd0254f.m4a",
+      "sha256": "8926abd0254ff28d534dfb81876ec739e1c68d4e488a36e4af2506dba007f1e5",
       "medianF0Hz": 90.4,
-      "voicedFrames": 2992
+      "voicedFrames": 2872
     },
     {
       "voice": "noah",
       "coach": "noah",
       "course": "story-method",
       "language": "en",
-      "src": "/course-media/library/noah-story-method-en-75183e698836.m4a",
-      "sha256": "75183e69883603de0f25b3d3a83d8da40aa409db2568a8bb5a5788d224578d40",
-      "medianF0Hz": 99.4,
-      "voicedFrames": 2780
+      "src": "/course-media/library/noah-story-method-en-744f365dd77e.m4a",
+      "sha256": "744f365dd77e312a30b5937daf38ba8f95843ee3dcf08e179fc5d54153abf0c0",
+      "medianF0Hz": 100,
+      "voicedFrames": 2678
     },
     {
       "voice": "atta",
       "coach": "atta",
       "course": "story-method",
       "language": "fr",
-      "src": "/course-media/library/atta-story-method-fr-48a63ed3842b.m4a",
-      "sha256": "48a63ed3842b08a99ca48366e13cc1aa507737d881468aa64a62f0d3f071900f",
-      "medianF0Hz": 87,
-      "voicedFrames": 2673
+      "src": "/course-media/library/atta-story-method-fr-64edb545b2e3.m4a",
+      "sha256": "64edb545b2e36df995b1a31c4643766462bcbf2357ed3387009290dca68380b8",
+      "medianF0Hz": 86.5,
+      "voicedFrames": 2545
     },
     {
       "voice": "atta",
@@ -619,10 +619,10 @@
       "coach": "lin",
       "course": "story-method",
       "language": "en",
-      "src": "/course-media/library/lin-story-method-en-25fcfa006adf.m4a",
-      "sha256": "25fcfa006adf33ca61bcc48a1fe67b0762d0cc89f70c3ffdaaa331b13ba5ddb6",
+      "src": "/course-media/library/lin-story-method-en-624a7291b6c0.m4a",
+      "sha256": "624a7291b6c0ef23b3d906ca5a74eb81be742adef8f49f029ac319a63916d00d",
       "medianF0Hz": 101.9,
-      "voicedFrames": 2897
+      "voicedFrames": 2790
     },
     {
       "voice": "lin",
@@ -739,10 +739,10 @@
       "coach": "lin",
       "course": "story-method",
       "language": "fr",
-      "src": "/course-media/library/lin-story-method-fr-bf746af30ab6.m4a",
-      "sha256": "bf746af30ab6a8fbba1caec59dd680e03c2767ba6719ed9d67ec89d9eedf5882",
-      "medianF0Hz": 93,
-      "voicedFrames": 2730
+      "src": "/course-media/library/lin-story-method-fr-dca8e22853d1.m4a",
+      "sha256": "dca8e22853d1de127dc7d33eb7e58962605f7fe9f177f2efa2c2e9973b0ae9a4",
+      "medianF0Hz": 93.6,
+      "voicedFrames": 2593
     },
     {
       "voice": "lin",
@@ -949,10 +949,10 @@
       "coach": "noah",
       "course": "story-method",
       "language": "de",
-      "src": "/course-media/library/noah-story-method-de-8c54a9520e1d.m4a",
-      "sha256": "8c54a9520e1db545cc11c95a9c63fa64dfb08bf5a1f63504a4090a454cceffe0",
-      "medianF0Hz": 104.6,
-      "voicedFrames": 3090
+      "src": "/course-media/library/noah-story-method-de-b21efa3c242a.m4a",
+      "sha256": "b21efa3c242a45d3047fce64c27f0fab9d2d1f7d7e7608bd3e303439d822a1e7",
+      "medianF0Hz": 105.3,
+      "voicedFrames": 3005
     },
     {
       "voice": "noah",
@@ -1069,10 +1069,10 @@
       "coach": "noah",
       "course": "story-method",
       "language": "fr",
-      "src": "/course-media/library/noah-story-method-fr-44954b103a07.m4a",
-      "sha256": "44954b103a07992900a0768a6dec3bc8ebb4a976ecada14060be54f1d8c36678",
+      "src": "/course-media/library/noah-story-method-fr-7425986d4871.m4a",
+      "sha256": "7425986d487176c9943eda95dbcdbf239b9a6922d2ad89b95ff0adca200bdc2e",
       "medianF0Hz": 99.4,
-      "voicedFrames": 2647
+      "voicedFrames": 2519
     },
     {
       "voice": "noah",

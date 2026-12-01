@@ -800,7 +800,7 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "atta",
     "language": "de",
-    "duration": 94.21008333333333,
+    "duration": 91.35,
     "cues": [
       {
         "start": 0,
@@ -808,109 +808,104 @@ export const courseNarrations:CourseNarration[]=[
         "text": "Willkommen bei ANITEW."
       },
       {
-        "start": 2.4300000000000006,
-        "end": 4.99,
-        "text": "Ich bin ein KI-generierter Lerncoach."
-      },
-      {
-        "start": 5.289999999999999,
-        "end": 7.369999999999999,
+        "start": 2.43,
+        "end": 4.51,
         "text": "Heute geht es um die Geschichten-Methode."
       },
       {
-        "start": 7.67,
-        "end": 14.730041666666667,
+        "start": 4.81,
+        "end": 11.87,
         "text": "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte."
       },
       {
-        "start": 15.030041666666666,
-        "end": 21.990083333333335,
+        "start": 12.17,
+        "end": 19.13,
         "text": "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags."
       },
       {
-        "start": 22.290083333333335,
-        "end": 24.530083333333337,
+        "start": 19.43,
+        "end": 21.67,
         "text": "Sie ersetzt nicht das Verstehen des Inhalts."
       },
       {
-        "start": 24.830083333333334,
-        "end": 31.310083333333335,
+        "start": 21.97,
+        "end": 28.45,
         "text": "In diesem Kurs lernst du zuerst das Prinzip, siehst ein Beispiel und probierst die Methode anschließend selbst aus."
       },
       {
-        "start": 31.610083333333336,
-        "end": 35.610083333333336,
+        "start": 28.75,
+        "end": 32.75,
         "text": "Dein Ziel: drei Begriffe in der richtigen Reihenfolge erinnern."
       },
       {
-        "start": 35.91008333333333,
-        "end": 39.75008333333333,
+        "start": 33.05,
+        "end": 36.89,
         "text": "Unser Beispiel ist: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 40.05008333333333,
-        "end": 44.53008333333333,
+        "start": 37.19,
+        "end": 41.67,
         "text": "Zuerst stellst du dir vor, wie ein riesiger Schlüssel eine Zitrone aufdrückt."
       },
       {
-        "start": 44.830083333333334,
-        "end": 49.31008333333333,
+        "start": 41.97,
+        "end": 46.45,
         "text": "Der Zitronensaft spritzt auf ein Fahrrad und setzt seine Räder in Bewegung."
       },
       {
-        "start": 49.610083333333336,
-        "end": 55.53008333333334,
+        "start": 46.75,
+        "end": 52.67,
         "text": "So verbindet eine Handlung den ersten Begriff mit dem zweiten, und eine weitere den zweiten mit dem dritten."
       },
       {
-        "start": 55.830083333333334,
-        "end": 58.95008333333333,
+        "start": 52.97,
+        "end": 56.09,
         "text": "Die ungewöhnliche Geschichte ist nur eine Merkhilfe."
       },
       {
-        "start": 59.250083333333336,
-        "end": 63.09008333333333,
+        "start": 56.39,
+        "end": 60.23,
         "text": "Entscheidend ist, dass du dir die Handlung selbst deutlich vorstellst."
       },
       {
-        "start": 63.39008333333334,
-        "end": 65.23008333333333,
+        "start": 60.53,
+        "end": 62.37,
         "text": "Jetzt verschwinden die Bilder."
       },
       {
-        "start": 65.53008333333332,
-        "end": 69.85008333333332,
+        "start": 62.67,
+        "end": 66.99,
         "text": "Pausiere hier und nenne die drei Begriffe in der richtigen Reihenfolge."
       },
       {
-        "start": 70.15008333333333,
-        "end": 72.87008333333333,
+        "start": 67.29,
+        "end": 70.01,
         "text": "Wenn du bereit bist, blende die Lösung ein."
       },
       {
-        "start": 73.17008333333332,
-        "end": 76.53008333333332,
+        "start": 70.31,
+        "end": 73.67,
         "text": "Es waren: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 76.83008333333332,
-        "end": 82.27008333333332,
+        "start": 73.97,
+        "end": 79.41,
         "text": "Fehlt dir ein Begriff, schau dir die passende Verbindung noch einmal an und versuche es erneut."
       },
       {
-        "start": 82.57008333333332,
-        "end": 88.73008333333331,
+        "start": 79.71,
+        "end": 85.87,
         "text": "Zum Schluss: Erfinde eine eigene Geschichte mit drei anderen Begriffen und rufe sie ohne Vorlage ab."
       },
       {
-        "start": 89.03008333333331,
-        "end": 93.9100833333333,
+        "start": 86.17,
+        "end": 91.05,
         "text": "Du kannst den gesamten Kurs auch lesen und alle Übungen in deinem eigenen Tempo machen."
       }
     ],
-    "src": "/course-media/library/atta-story-method-de-e89c47dbe154.m4a",
-    "bytes": 1174395,
-    "sha256": "e89c47dbe1541d53d71d970196c7736356de2f450fade5ce91260ea5a53adb6e",
+    "src": "/course-media/library/atta-story-method-de-9f3de33d4170.m4a",
+    "bytes": 1088277,
+    "sha256": "9f3de33d4170a3d8b835d57758b94107eff26d17d5cca103659bd211b9e5bcaa",
     "synthesis": "qwen-own-name"
   },
   {
@@ -1884,7 +1879,7 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "lin",
     "language": "de",
-    "duration": 98.54004166666667,
+    "duration": 96.76,
     "cues": [
       {
         "start": 0,
@@ -1893,109 +1888,103 @@ export const courseNarrations:CourseNarration[]=[
       },
       {
         "start": 1.92,
-        "end": 3.4,
-        "text": "Ich bin ein KI-generierter Lerncoach.",
-        "spokenText": "Ich bin ein KI-Coach."
-      },
-      {
-        "start": 3.6999999999999997,
-        "end": 5.859999999999999,
+        "end": 4.08,
         "text": "Heute geht es um die Geschichten-Methode."
       },
       {
-        "start": 6.16,
-        "end": 13.7,
+        "start": 4.38,
+        "end": 11.92,
         "text": "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte."
       },
       {
-        "start": 14.0,
-        "end": 21.36,
+        "start": 12.22,
+        "end": 19.58,
         "text": "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags."
       },
       {
-        "start": 21.66,
-        "end": 24.7,
+        "start": 19.88,
+        "end": 22.92,
         "text": "Sie ersetzt nicht das Verstehen des Inhalts."
       },
       {
-        "start": 25.0,
-        "end": 31.720000000000006,
+        "start": 23.22,
+        "end": 29.94,
         "text": "In diesem Kurs lernst du zuerst das Prinzip, siehst ein Beispiel und probierst die Methode anschließend selbst aus."
       },
       {
-        "start": 32.02,
-        "end": 36.18,
+        "start": 30.24,
+        "end": 34.4,
         "text": "Dein Ziel: drei Begriffe in der richtigen Reihenfolge erinnern."
       },
       {
-        "start": 36.48,
-        "end": 41.04,
+        "start": 34.7,
+        "end": 39.26,
         "text": "Unser Beispiel ist: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 41.339999999999996,
-        "end": 46.13999999999999,
+        "start": 39.56,
+        "end": 44.36,
         "text": "Zuerst stellst du dir vor, wie ein riesiger Schlüssel eine Zitrone aufdrückt."
       },
       {
-        "start": 46.440000000000005,
-        "end": 50.839999999999996,
+        "start": 44.66,
+        "end": 49.06,
         "text": "Der Zitronensaft spritzt auf ein Fahrrad und setzt seine Räder in Bewegung."
       },
       {
-        "start": 51.14000000000001,
-        "end": 57.54,
+        "start": 49.36,
+        "end": 55.76,
         "text": "So verbindet eine Handlung den ersten Begriff mit dem zweiten, und eine weitere den zweiten mit dem dritten."
       },
       {
-        "start": 57.84000000000001,
-        "end": 61.28000000000001,
+        "start": 56.06,
+        "end": 59.5,
         "text": "Die ungewöhnliche Geschichte ist nur eine Merkhilfe."
       },
       {
-        "start": 61.580000000000005,
-        "end": 65.82000000000001,
+        "start": 59.8,
+        "end": 64.04,
         "text": "Entscheidend ist, dass du dir die Handlung selbst deutlich vorstellst."
       },
       {
-        "start": 66.12,
-        "end": 67.96000000000001,
+        "start": 64.34,
+        "end": 66.18,
         "text": "Jetzt verschwinden die Bilder."
       },
       {
-        "start": 68.26,
-        "end": 72.42,
+        "start": 66.48,
+        "end": 70.64,
         "text": "Pausiere hier und nenne die drei Begriffe in der richtigen Reihenfolge."
       },
       {
-        "start": 72.72,
-        "end": 75.67999999999999,
+        "start": 70.94,
+        "end": 73.9,
         "text": "Wenn du bereit bist, blende die Lösung ein."
       },
       {
-        "start": 75.98,
-        "end": 79.58,
+        "start": 74.2,
+        "end": 77.8,
         "text": "Es waren: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 79.88000000000001,
-        "end": 85.80000000000001,
+        "start": 78.1,
+        "end": 84.02,
         "text": "Fehlt dir ein Begriff, schau dir die passende Verbindung noch einmal an und versuche es erneut."
       },
       {
-        "start": 86.10000000000001,
-        "end": 92.98004166666668,
+        "start": 84.32,
+        "end": 91.2,
         "text": "Zum Schluss: Erfinde eine eigene Geschichte mit drei anderen Begriffen und rufe sie ohne Vorlage ab."
       },
       {
-        "start": 93.28004166666668,
-        "end": 98.24004166666667,
+        "start": 91.5,
+        "end": 96.46,
         "text": "Du kannst den gesamten Kurs auch lesen und alle Übungen in deinem eigenen Tempo machen."
       }
     ],
-    "src": "/course-media/library/lin-story-method-de-0e95092b83b8.m4a",
-    "bytes": 1150905,
-    "sha256": "0e95092b83b8cfed745afc0f1eb4e7619f88c0e6bd584cda1322106657b7c7fe",
+    "src": "/course-media/library/lin-story-method-de-e753b030ff49.m4a",
+    "bytes": 1092728,
+    "sha256": "e753b030ff49c95b69621554729b81a0e9347b41b6e3628f8841fb1cb133f9e6",
     "synthesis": "qwen-own-name"
   },
   {
@@ -2182,241 +2171,231 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "atta",
     "language": "en",
-    "duration": 91.00004166666666,
+    "duration": 87.85,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.68,
         "text": "Welcome to ANITEW."
       },
       {
-        "start": 2.2299999999999995,
-        "end": 5.029999999999999,
-        "text": "I am an AI-generated learning coach."
-      },
-      {
-        "start": 5.379999999999999,
-        "end": 7.8599999999999985,
+        "start": 2.23,
+        "end": 4.71,
         "text": "Today we will explore the story method."
       },
       {
-        "start": 8.209999999999999,
-        "end": 14.61,
+        "start": 5.06,
+        "end": 11.46,
         "text": "The story method is a memory technique: you connect separate pieces of information in a single story."
       },
       {
-        "start": 14.959999999999999,
-        "end": 20.319999999999997,
+        "start": 11.81,
+        "end": 17.17,
         "text": "It can help you remember a sequence, such as a shopping list or the main points of a talk."
       },
       {
-        "start": 20.669999999999998,
-        "end": 23.63,
+        "start": 17.52,
+        "end": 20.48,
         "text": "It does not replace understanding the material."
       },
       {
-        "start": 23.98,
-        "end": 29.9,
+        "start": 20.83,
+        "end": 26.75,
         "text": "In this course, you will first learn the idea, see an example, and then try the method yourself."
       },
       {
-        "start": 30.25,
-        "end": 33.93004166666667,
+        "start": 27.1,
+        "end": 30.78,
         "text": "Your goal is to recall three words in the correct order."
       },
       {
-        "start": 34.28004166666667,
-        "end": 38.28004166666667,
+        "start": 31.13,
+        "end": 35.13,
         "text": "Our example is: key, lemon, bicycle."
       },
       {
-        "start": 38.63004166666667,
-        "end": 42.23004166666667,
+        "start": 35.48,
+        "end": 39.08,
         "text": "First, imagine a giant key squeezing a lemon."
       },
       {
-        "start": 42.58004166666667,
-        "end": 46.900041666666674,
+        "start": 39.43,
+        "end": 43.75,
         "text": "The lemon juice splashes onto a bicycle and makes its wheels turn."
       },
       {
-        "start": 47.250041666666675,
-        "end": 52.85004166666668,
+        "start": 44.1,
+        "end": 49.7,
         "text": "One action connects the first word to the second, and another connects the second to the third."
       },
       {
-        "start": 53.20004166666668,
-        "end": 56.320041666666675,
+        "start": 50.05,
+        "end": 53.17,
         "text": "The unusual story is simply a memory aid."
       },
       {
-        "start": 56.67004166666668,
-        "end": 60.19004166666668,
+        "start": 53.52,
+        "end": 57.04,
         "text": "What matters is imagining the actions clearly for yourself."
       },
       {
-        "start": 60.54004166666668,
-        "end": 62.70004166666668,
+        "start": 57.39,
+        "end": 59.55,
         "text": "Now the pictures will disappear."
       },
       {
-        "start": 63.05004166666668,
-        "end": 66.97004166666667,
+        "start": 59.9,
+        "end": 63.82,
         "text": "Pause here and name the three words in the correct order."
       },
       {
-        "start": 67.33004166666667,
-        "end": 70.05004166666667,
+        "start": 64.18,
+        "end": 66.9,
         "text": "When you are ready, reveal the answer."
       },
       {
-        "start": 70.40004166666667,
-        "end": 74.24004166666667,
+        "start": 67.25,
+        "end": 71.09,
         "text": "The words were: key, lemon, bicycle."
       },
       {
-        "start": 74.59004166666666,
-        "end": 79.07004166666667,
+        "start": 71.44,
+        "end": 75.92,
         "text": "If you missed a word, look at its connection again and have another try."
       },
       {
-        "start": 79.42004166666666,
-        "end": 85.58004166666666,
+        "start": 76.27,
+        "end": 82.43,
         "text": "Finally, make up your own story with three different words and recall them without looking."
       },
       {
-        "start": 85.93004166666665,
-        "end": 90.65004166666665,
+        "start": 82.78,
+        "end": 87.5,
         "text": "You can also read the entire course and do every exercise at your own pace."
       }
     ],
-    "src": "/course-media/library/atta-story-method-en-7cf4f466c541.m4a",
-    "bytes": 1071788,
-    "sha256": "7cf4f466c541435219f0b2e109751f9861b0ae0eb48d91cd0c9f53ee4efb71ad",
+    "src": "/course-media/library/atta-story-method-en-8926abd0254f.m4a",
+    "bytes": 984099,
+    "sha256": "8926abd0254ff28d534dfb81876ec739e1c68d4e488a36e4af2506dba007f1e5",
     "synthesis": "qwen-own-name"
   },
   {
     "course": "story-method",
     "coach": "noah",
     "language": "en",
-    "duration": 86.80999999999999,
+    "duration": 83.82,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.68,
         "text": "Welcome to ANITEW."
       },
       {
         "start": 2.23,
         "end": 4.87,
-        "text": "I am an AI-generated learning coach."
-      },
-      {
-        "start": 5.22,
-        "end": 7.859999999999999,
         "text": "Today we will explore the story method."
       },
       {
-        "start": 8.209999999999999,
-        "end": 14.53,
+        "start": 5.22,
+        "end": 11.54,
         "text": "The story method is a memory technique: you connect separate pieces of information in a single story."
       },
       {
-        "start": 14.879999999999999,
-        "end": 20.0,
+        "start": 11.89,
+        "end": 17.01,
         "text": "It can help you remember a sequence, such as a shopping list or the main points of a talk."
       },
       {
-        "start": 20.35,
-        "end": 23.39,
+        "start": 17.36,
+        "end": 20.4,
         "text": "It does not replace understanding the material."
       },
       {
-        "start": 23.740000000000002,
-        "end": 29.5,
+        "start": 20.75,
+        "end": 26.51,
         "text": "In this course, you will first learn the idea, see an example, and then try the method yourself."
       },
       {
-        "start": 29.85,
-        "end": 33.21,
+        "start": 26.86,
+        "end": 30.22,
         "text": "Your goal is to recall three words in the correct order."
       },
       {
-        "start": 33.56,
-        "end": 37.0,
+        "start": 30.57,
+        "end": 34.01,
         "text": "Our example is: key, lemon, bicycle."
       },
       {
-        "start": 37.35,
-        "end": 40.550000000000004,
+        "start": 34.36,
+        "end": 37.56,
         "text": "First, imagine a giant key squeezing a lemon."
       },
       {
-        "start": 40.900000000000006,
-        "end": 45.14000000000001,
+        "start": 37.91,
+        "end": 42.15,
         "text": "The lemon juice splashes onto a bicycle and makes its wheels turn."
       },
       {
-        "start": 45.49000000000001,
-        "end": 51.010000000000005,
+        "start": 42.5,
+        "end": 48.02,
         "text": "One action connects the first word to the second, and another connects the second to the third."
       },
       {
-        "start": 51.36000000000001,
-        "end": 54.32000000000001,
+        "start": 48.37,
+        "end": 51.33,
         "text": "The unusual story is simply a memory aid."
       },
       {
-        "start": 54.67000000000001,
-        "end": 58.59000000000001,
+        "start": 51.68,
+        "end": 55.6,
         "text": "What matters is imagining the actions clearly for yourself."
       },
       {
-        "start": 58.94000000000001,
-        "end": 61.10000000000001,
+        "start": 55.95,
+        "end": 58.11,
         "text": "Now the pictures will disappear."
       },
       {
-        "start": 61.45000000000001,
-        "end": 64.89000000000001,
+        "start": 58.46,
+        "end": 61.9,
         "text": "Pause here and name the three words in the correct order."
       },
       {
-        "start": 65.25000000000001,
-        "end": 67.73000000000002,
+        "start": 62.26,
+        "end": 64.74,
         "text": "When you are ready, reveal the answer."
       },
       {
-        "start": 68.08000000000001,
-        "end": 71.36000000000001,
+        "start": 65.09,
+        "end": 68.37,
         "text": "The words were: key, lemon, bicycle."
       },
       {
-        "start": 71.71000000000001,
-        "end": 75.95,
+        "start": 68.72,
+        "end": 72.96,
         "text": "If you missed a word, look at its connection again and have another try."
       },
       {
-        "start": 76.3,
-        "end": 81.58,
+        "start": 73.31,
+        "end": 78.59,
         "text": "Finally, make up your own story with three different words and recall them without looking."
       },
       {
-        "start": 81.92999999999999,
-        "end": 86.80999999999999,
+        "start": 78.94,
+        "end": 83.82,
         "text": "You can also read the entire course and do every exercise at your own pace."
       }
     ],
-    "src": "/course-media/library/noah-story-method-en-75183e698836.m4a",
-    "bytes": 1009759,
-    "sha256": "75183e69883603de0f25b3d3a83d8da40aa409db2568a8bb5a5788d224578d40",
+    "src": "/course-media/library/noah-story-method-en-744f365dd77e.m4a",
+    "bytes": 980897,
+    "sha256": "744f365dd77e312a30b5937daf38ba8f95843ee3dcf08e179fc5d54153abf0c0",
     "synthesis": "qwen-own-name"
   },
   {
     "course": "story-method",
     "coach": "atta",
     "language": "fr",
-    "duration": 85.18983333333334,
+    "duration": 81.271,
     "cues": [
       {
         "start": 0,
@@ -2425,129 +2404,123 @@ export const courseNarrations:CourseNarration[]=[
         "spokenText": "Bienvenue sur ANITEW."
       },
       {
-        "start": 2.573833666666667,
-        "end": 5.872416666666666,
-        "text": "Je suis un coach pédagogique créé par intelligence artificielle.",
-        "spokenText": "Je suis un coach pédagogique créé par intelligence artificielle."
-      },
-      {
-        "start": 6.492416666666666,
-        "end": 9.319708666666667,
+        "start": 2.574,
+        "end": 5.401,
         "text": "Aujourd'hui, nous allons découvrir la méthode des histoires.",
         "spokenText": "Aujourd'hui, nous allons découvrir la méthode des histoires."
       },
       {
-        "start": 10.819708666666665,
-        "end": 16.482541666666666,
+        "start": 6.901,
+        "end": 12.564,
         "text": "La méthode des histoires est une technique de mémorisation : elle relie plusieurs informations dans une même histoire.",
         "spokenText": "La méthode des histoires est une technique de mémorisation. Elle relie plusieurs informations dans une même histoire."
       },
       {
-        "start": 17.982542000000002,
-        "end": 23.010792000000002,
+        "start": 14.064,
+        "end": 19.092,
         "text": "Elle peut aider à retenir un ordre, par exemple une liste de courses ou les points principaux d'un exposé.",
         "spokenText": "Elle peut aider à retenir un ordre. Par exemple une liste de courses ou les points principaux d'un exposé."
       },
       {
-        "start": 24.510791333333334,
-        "end": 26.325625333333335,
+        "start": 20.592,
+        "end": 22.407,
         "text": "Elle ne remplace pas la compréhension du contenu.",
         "spokenText": "Elle ne remplace pas la compréhension du contenu."
       },
       {
-        "start": 27.825625333333335,
-        "end": 32.958083333333335,
+        "start": 23.907,
+        "end": 29.04,
         "text": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même.",
         "spokenText": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même."
       },
       {
-        "start": 33.738083333333336,
-        "end": 36.26266633333333,
+        "start": 29.82,
+        "end": 32.344,
         "text": "Ton objectif : retrouver trois mots dans le bon ordre.",
         "spokenText": "Ton objectif est de retrouver trois mots dans le bon ordre."
       },
       {
-        "start": 37.762667,
-        "end": 40.643958,
+        "start": 33.844,
+        "end": 36.725,
         "text": "Voici notre exemple : clé, citron, vélo.",
         "spokenText": "Voici notre exemple. clé, citron, vélo."
       },
       {
-        "start": 42.14395833333333,
-        "end": 44.26408333333333,
+        "start": 38.225,
+        "end": 40.346,
         "text": "Imagine d'abord une clé géante qui presse un citron.",
         "spokenText": "Imagine d'abord une clé géante qui presse un citron."
       },
       {
-        "start": 45.76408333333333,
-        "end": 48.19800033333333,
+        "start": 41.846,
+        "end": 44.279,
         "text": "Le jus de citron éclabousse un vélo et fait tourner ses roues.",
         "spokenText": "Le jus de citron éclabousse un vélo et fait tourner ses roues."
       },
       {
-        "start": 49.69799966666667,
-        "end": 53.558416666666666,
+        "start": 45.779,
+        "end": 49.64,
         "text": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième.",
         "spokenText": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième."
       },
       {
-        "start": 54.17841666666667,
-        "end": 56.81841666666667,
+        "start": 50.26,
+        "end": 52.9,
         "text": "Cette histoire inhabituelle sert simplement d'aide-mémoire.",
         "spokenText": "Cette histoire inhabituelle sert simplement d'aide-mémoire."
       },
       {
-        "start": 57.19841666666667,
-        "end": 59.561416666666666,
+        "start": 53.28,
+        "end": 55.643,
         "text": "L'essentiel est de te représenter clairement les actions.",
         "spokenText": "L'essentiel est de te représenter clairement les actions."
       },
       {
-        "start": 61.061417000000006,
-        "end": 62.305,
+        "start": 57.143,
+        "end": 58.386,
         "text": "Les images vont maintenant disparaître.",
         "spokenText": "Les images vont maintenant disparaître."
       },
       {
-        "start": 62.80500000000001,
-        "end": 65.285,
+        "start": 58.886,
+        "end": 61.366,
         "text": "Fais une pause et retrouve les trois mots dans le bon ordre.",
         "spokenText": "Fais une pause et retrouve les trois mots dans le bon ordre."
       },
       {
-        "start": 65.825,
-        "end": 67.744167,
+        "start": 61.906,
+        "end": 63.826,
         "text": "Quand tu es prêt, affiche la réponse.",
         "spokenText": "Quand tu es prêt, affiche la réponse."
       },
       {
-        "start": 69.244167,
-        "end": 71.744625,
+        "start": 65.326,
+        "end": 67.826,
         "text": "Les mots étaient : clé, citron, vélo.",
         "spokenText": "Les mots étaient : clé, citron, vélo."
       },
       {
-        "start": 72.304625,
-        "end": 75.503375,
+        "start": 68.386,
+        "end": 71.585,
         "text": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau.",
         "spokenText": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau."
       },
       {
-        "start": 77.00337533333334,
-        "end": 81.11983333333333,
+        "start": 73.085,
+        "end": 77.201,
         "text": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder.",
         "spokenText": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder."
       },
       {
-        "start": 82.07983333333334,
-        "end": 85.01983333333334,
+        "start": 78.161,
+        "end": 81.101,
         "text": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme.",
         "spokenText": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme."
       }
     ],
-    "src": "/course-media/library/atta-story-method-fr-48a63ed3842b.m4a",
-    "bytes": 987995,
-    "sha256": "48a63ed3842b08a99ca48366e13cc1aa507737d881468aa64a62f0d3f071900f",
+    "src": "/course-media/library/atta-story-method-fr-64edb545b2e3.m4a",
+    "bytes": 900466,
+    "sha256": "64edb545b2e36df995b1a31c4643766462bcbf2357ed3387009290dca68380b8",
     "synthesis": "qwen-french-shared"
   },
   {
@@ -5613,117 +5586,112 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "lin",
     "language": "en",
-    "duration": 90.5492970521542,
+    "duration": 87.401,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.6718367346938776,
         "text": "Welcome to ANITEW."
       },
       {
-        "start": 2.221859410430839,
-        "end": 5.019863945578232,
-        "text": "I am an AI-generated learning coach."
-      },
-      {
-        "start": 5.36984126984127,
-        "end": 7.842766439909296,
+        "start": 2.222,
+        "end": 4.695,
         "text": "Today we will explore the story method."
       },
       {
-        "start": 8.192743764172334,
-        "end": 14.589841269841267,
+        "start": 5.045,
+        "end": 11.442,
         "text": "The story method is a memory technique: you connect separate pieces of information in a single story."
       },
       {
-        "start": 14.939818594104306,
-        "end": 20.29201814058957,
+        "start": 11.792,
+        "end": 17.144,
         "text": "It can help you remember a sequence, such as a shopping list or the main points of a talk."
       },
       {
-        "start": 20.641995464852606,
-        "end": 23.59092970521542,
+        "start": 17.494,
+        "end": 20.443,
         "text": "It does not replace understanding the material."
       },
       {
-        "start": 23.940907029478456,
-        "end": 29.850385487528342,
+        "start": 20.793,
+        "end": 26.702,
         "text": "In this course, you will first learn the idea, see an example, and then try the method yourself."
       },
       {
-        "start": 30.20036281179138,
-        "end": 33.86911564625849,
+        "start": 27.052,
+        "end": 30.721,
         "text": "Your goal is to recall three words in the correct order."
       },
       {
-        "start": 34.21909297052153,
-        "end": 38.21292517006802,
+        "start": 31.071,
+        "end": 35.065,
         "text": "Our example is: key, lemon, bicycle."
       },
       {
-        "start": 38.562902494331055,
-        "end": 42.161995464852595,
+        "start": 35.415,
+        "end": 39.014,
         "text": "First, imagine a giant key squeezing a lemon."
       },
       {
-        "start": 42.51197278911563,
-        "end": 46.83088435374148,
+        "start": 39.364,
+        "end": 43.683,
         "text": "The lemon juice splashes onto a bicycle and makes its wheels turn."
       },
       {
-        "start": 47.18086167800452,
-        "end": 52.7768707482993,
+        "start": 44.033,
+        "end": 49.629,
         "text": "One action connects the first word to the second, and another connects the second to the third."
       },
       {
-        "start": 53.12684807256234,
-        "end": 56.23832199546483,
+        "start": 49.979,
+        "end": 53.09,
         "text": "The unusual story is simply a memory aid."
       },
       {
-        "start": 56.58829931972787,
-        "end": 60.10612244897957,
+        "start": 53.44,
+        "end": 56.958,
         "text": "What matters is imagining the actions clearly for yourself."
       },
       {
-        "start": 60.456099773242606,
-        "end": 62.61555555555553,
+        "start": 57.308,
+        "end": 59.468,
         "text": "Now the pictures will disappear."
       },
       {
-        "start": 62.96553287981857,
-        "end": 66.56462585034011,
+        "start": 59.818,
+        "end": 63.417,
         "text": "Pause here and name the three words in the correct order."
       },
       {
-        "start": 66.91460317460314,
-        "end": 69.6313378684807,
+        "start": 63.767,
+        "end": 66.483,
         "text": "When you are ready, reveal the answer."
       },
       {
-        "start": 69.98131519274374,
-        "end": 73.81260770975054,
+        "start": 66.833,
+        "end": 70.665,
         "text": "The words were: key, lemon, bicycle."
       },
       {
-        "start": 74.16258503401357,
-        "end": 78.63242630385484,
+        "start": 71.015,
+        "end": 75.484,
         "text": "If you missed a word, look at its connection again and have another try."
       },
       {
-        "start": 78.98240362811788,
-        "end": 85.13569160997729,
+        "start": 75.834,
+        "end": 81.988,
         "text": "Finally, make up your own story with three different words and recall them without looking."
       },
       {
-        "start": 85.48566893424032,
-        "end": 90.19931972789112,
+        "start": 82.338,
+        "end": 87.051,
         "text": "You can also read the entire course and do every exercise at your own pace."
       }
     ],
-    "src": "/course-media/library/lin-story-method-en-25fcfa006adf.m4a",
-    "bytes": 1008633,
-    "sha256": "25fcfa006adf33ca61bcc48a1fe67b0762d0cc89f70c3ffdaaa331b13ba5ddb6",
+    "src": "/course-media/library/lin-story-method-en-624a7291b6c0.m4a",
+    "bytes": 1013485,
+    "sha256": "624a7291b6c0ef23b3d906ca5a74eb81be742adef8f49f029ac319a63916d00d",
     "synthesis": "qwen-openvoice"
   },
   {
@@ -6707,138 +6675,132 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "lin",
     "language": "fr",
-    "duration": 97.26000000000002,
+    "duration": 93.28,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.44,
         "text": "Bienvenue sur ANITEW.",
         "spokenText": "Bienvenue sur ANITEW."
       },
       {
         "start": 2.44,
-        "end": 5.8,
-        "text": "Je suis un coach pédagogique créé par intelligence artificielle.",
-        "spokenText": "Je suis un coach pédagogique créé par intelligence artificielle."
-      },
-      {
-        "start": 6.42,
-        "end": 9.3,
+        "end": 5.32,
         "text": "Aujourd'hui, nous allons découvrir la méthode des histoires.",
         "spokenText": "Aujourd'hui, nous allons découvrir la méthode des histoires."
       },
       {
-        "start": 10.8,
-        "end": 17.04,
+        "start": 6.82,
+        "end": 13.06,
         "text": "La méthode des histoires est une technique de mémorisation : elle relie plusieurs informations dans une même histoire.",
         "spokenText": "La méthode des histoires est une technique de mémorisation. Elle relie plusieurs informations dans une même histoire."
       },
       {
-        "start": 18.54,
-        "end": 24.7,
+        "start": 14.56,
+        "end": 20.72,
         "text": "Elle peut aider à retenir un ordre, par exemple une liste de courses ou les points principaux d'un exposé.",
         "spokenText": "Elle peut aider à retenir un ordre. Par exemple une liste de courses ou les points principaux d'un exposé."
       },
       {
-        "start": 26.2,
-        "end": 28.599999999999998,
+        "start": 22.22,
+        "end": 24.62,
         "text": "Elle ne remplace pas la compréhension du contenu.",
         "spokenText": "Elle ne remplace pas la compréhension du contenu."
       },
       {
-        "start": 30.099999999999998,
-        "end": 35.94,
+        "start": 26.12,
+        "end": 31.96,
         "text": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même.",
         "spokenText": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même."
       },
       {
-        "start": 36.72,
-        "end": 39.36,
+        "start": 32.74,
+        "end": 35.38,
         "text": "Ton objectif : retrouver trois mots dans le bon ordre.",
         "spokenText": "Ton objectif est de retrouver trois mots dans le bon ordre."
       },
       {
-        "start": 40.86,
-        "end": 44.38,
+        "start": 36.88,
+        "end": 40.4,
         "text": "Voici notre exemple : clé, citron, vélo.",
         "spokenText": "Voici notre exemple. clé, citron, vélo."
       },
       {
-        "start": 45.88,
-        "end": 49.24,
+        "start": 41.9,
+        "end": 45.26,
         "text": "Imagine d'abord une clé géante qui presse un citron.",
         "spokenText": "Imagine d'abord une clé géante qui presse un citron."
       },
       {
-        "start": 50.74,
-        "end": 53.940000000000005,
+        "start": 46.76,
+        "end": 49.96,
         "text": "Le jus de citron éclabousse un vélo et fait tourner ses roues.",
         "spokenText": "Le jus de citron éclabousse un vélo et fait tourner ses roues."
       },
       {
-        "start": 55.440000000000005,
-        "end": 60.00000000000001,
+        "start": 51.46,
+        "end": 56.02,
         "text": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième.",
         "spokenText": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième."
       },
       {
-        "start": 60.620000000000005,
-        "end": 63.42,
+        "start": 56.64,
+        "end": 59.44,
         "text": "Cette histoire inhabituelle sert simplement d'aide-mémoire.",
         "spokenText": "Cette histoire inhabituelle sert simplement d'aide-mémoire."
       },
       {
-        "start": 63.800000000000004,
-        "end": 66.92,
+        "start": 59.82,
+        "end": 62.94,
         "text": "L'essentiel est de te représenter clairement les actions.",
         "spokenText": "L'essentiel est de te représenter clairement les actions."
       },
       {
-        "start": 68.42,
-        "end": 71.14,
+        "start": 64.44,
+        "end": 67.16,
         "text": "Les images vont maintenant disparaître.",
         "spokenText": "Les images vont maintenant disparaître."
       },
       {
-        "start": 71.64,
-        "end": 74.36,
+        "start": 67.66,
+        "end": 70.38,
         "text": "Fais une pause et retrouve les trois mots dans le bon ordre.",
         "spokenText": "Fais une pause et retrouve les trois mots dans le bon ordre."
       },
       {
-        "start": 74.9,
-        "end": 77.38000000000001,
+        "start": 70.92,
+        "end": 73.4,
         "text": "Quand tu es prêt, affiche la réponse.",
         "spokenText": "Quand tu es prêt, affiche la réponse."
       },
       {
-        "start": 78.88000000000001,
-        "end": 81.92000000000002,
+        "start": 74.9,
+        "end": 77.94,
         "text": "Les mots étaient : clé, citron, vélo.",
         "spokenText": "Les mots étaient : clé, citron, vélo."
       },
       {
-        "start": 82.48000000000002,
-        "end": 86.48000000000002,
+        "start": 78.5,
+        "end": 82.5,
         "text": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau.",
         "spokenText": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau."
       },
       {
-        "start": 87.98000000000002,
-        "end": 93.10000000000002,
+        "start": 84.0,
+        "end": 89.12,
         "text": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder.",
         "spokenText": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder."
       },
       {
-        "start": 94.06000000000002,
-        "end": 97.26000000000002,
+        "start": 90.08,
+        "end": 93.28,
         "text": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme.",
         "spokenText": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme."
       }
     ],
-    "src": "/course-media/library/lin-story-method-fr-bf746af30ab6.m4a",
-    "bytes": 941063,
-    "sha256": "bf746af30ab6a8fbba1caec59dd680e03c2767ba6719ed9d67ec89d9eedf5882",
+    "src": "/course-media/library/lin-story-method-fr-dca8e22853d1.m4a",
+    "bytes": 899936,
+    "sha256": "dca8e22853d1de127dc7d33eb7e58962605f7fe9f177f2efa2c2e9973b0ae9a4",
     "synthesis": "qwen-own-name"
   },
   {
@@ -8745,117 +8707,112 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "noah",
     "language": "de",
-    "duration": 97.74170833333328,
+    "duration": 95.059,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.985,
         "text": "Willkommen bei ANITEW."
       },
       {
         "start": 2.335,
-        "end": 4.717625,
-        "text": "Ich bin ein KI-generierter Lerncoach."
-      },
-      {
-        "start": 5.017625,
-        "end": 7.40025,
+        "end": 4.718,
         "text": "Heute geht es um die Geschichten-Methode."
       },
       {
-        "start": 7.70025,
-        "end": 14.704333333333333,
+        "start": 5.018,
+        "end": 12.022,
         "text": "Die Geschichten-Methode ist eine Merktechnik: Du verknüpfst einzelne Informationen zu einer zusammenhängenden Geschichte."
       },
       {
-        "start": 15.004333333333333,
-        "end": 21.769125,
+        "start": 12.322,
+        "end": 19.087,
         "text": "Sie kann dir helfen, eine Reihenfolge zu behalten, etwa bei einer Einkaufsliste oder den Stichpunkten eines Vortrags."
       },
       {
-        "start": 22.069125,
-        "end": 24.929125,
+        "start": 19.386,
+        "end": 22.246,
         "text": "Sie ersetzt nicht das Verstehen des Inhalts."
       },
       {
-        "start": 25.229125,
-        "end": 32.23320833333333,
+        "start": 22.547,
+        "end": 29.551,
         "text": "In diesem Kurs lernst du zuerst das Prinzip, siehst ein Beispiel und probierst die Methode anschließend selbst aus."
       },
       {
-        "start": 32.53320833333333,
-        "end": 36.82654166666666,
+        "start": 29.851,
+        "end": 34.144,
         "text": "Dein Ziel: drei Begriffe in der richtigen Reihenfolge erinnern."
       },
       {
-        "start": 37.126541666666654,
-        "end": 41.180916666666654,
+        "start": 34.444,
+        "end": 38.498,
         "text": "Unser Beispiel ist: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 41.48091666666665,
-        "end": 45.69458333333332,
+        "start": 38.798,
+        "end": 43.012,
         "text": "Zuerst stellst du dir vor, wie ein riesiger Schlüssel eine Zitrone aufdrückt."
       },
       {
-        "start": 45.99458333333332,
-        "end": 51.084833333333314,
+        "start": 43.312,
+        "end": 48.402,
         "text": "Der Zitronensaft spritzt auf ein Fahrrad und setzt seine Räder in Bewegung."
       },
       {
-        "start": 51.38483333333331,
-        "end": 57.671041666666646,
+        "start": 48.702,
+        "end": 54.988,
         "text": "So verbindet eine Handlung den ersten Begriff mit dem zweiten, und eine weitere den zweiten mit dem dritten."
       },
       {
-        "start": 57.97104166666664,
-        "end": 61.467916666666646,
+        "start": 55.288,
+        "end": 58.785,
         "text": "Die ungewöhnliche Geschichte ist nur eine Merkhilfe."
       },
       {
-        "start": 61.76791666666664,
-        "end": 65.82229166666664,
+        "start": 59.085,
+        "end": 63.14,
         "text": "Entscheidend ist, dass du dir die Handlung selbst deutlich vorstellst."
       },
       {
-        "start": 66.12229166666664,
-        "end": 68.02774999999997,
+        "start": 63.44,
+        "end": 65.345,
         "text": "Jetzt verschwinden die Bilder."
       },
       {
-        "start": 68.32774999999997,
-        "end": 72.38212499999997,
+        "start": 65.645,
+        "end": 69.699,
         "text": "Pausiere hier und nenne die drei Begriffe in der richtigen Reihenfolge."
       },
       {
-        "start": 72.68212499999997,
-        "end": 75.4625833333333,
+        "start": 69.999,
+        "end": 72.78,
         "text": "Wenn du bereit bist, blende die Lösung ein."
       },
       {
-        "start": 75.7625833333333,
-        "end": 80.13562499999996,
+        "start": 73.08,
+        "end": 77.453,
         "text": "Es waren: Schlüssel, Zitrone, Fahrrad."
       },
       {
-        "start": 80.43562499999996,
-        "end": 85.92445833333329,
+        "start": 77.753,
+        "end": 83.242,
         "text": "Fehlt dir ein Begriff, schau dir die passende Verbindung noch einmal an und versuche es erneut."
       },
       {
-        "start": 86.22445833333329,
-        "end": 92.74995833333328,
+        "start": 83.542,
+        "end": 90.067,
         "text": "Zum Schluss: Erfinde eine eigene Geschichte mit drei anderen Begriffen und rufe sie ohne Vorlage ab."
       },
       {
-        "start": 93.04995833333328,
-        "end": 97.74170833333328,
+        "start": 90.367,
+        "end": 95.059,
         "text": "Du kannst den gesamten Kurs auch lesen und alle Übungen in deinem eigenen Tempo machen."
       }
     ],
-    "src": "/course-media/library/noah-story-method-de-8c54a9520e1d.m4a",
-    "bytes": 1158888,
-    "sha256": "8c54a9520e1db545cc11c95a9c63fa64dfb08bf5a1f63504a4090a454cceffe0",
+    "src": "/course-media/library/noah-story-method-de-b21efa3c242a.m4a",
+    "bytes": 1136638,
+    "sha256": "b21efa3c242a45d3047fce64c27f0fab9d2d1f7d7e7608bd3e303439d822a1e7",
     "synthesis": "qwen-own-name"
   },
   {
@@ -9943,138 +9900,132 @@ export const courseNarrations:CourseNarration[]=[
     "course": "story-method",
     "coach": "noah",
     "language": "fr",
-    "duration": 104.34837500000002,
+    "duration": 99.511,
     "cues": [
       {
-        "start": 0.0,
+        "start": 0,
         "end": 1.589875,
         "text": "Bienvenue sur ANITEW.",
         "spokenText": "Bienvenue sur ANITEW."
       },
       {
-        "start": 2.589875,
-        "end": 6.807708333333333,
-        "text": "Je suis un coach pédagogique créé par intelligence artificielle.",
-        "spokenText": "Je suis un coach pédagogique créé par intelligence artificielle."
-      },
-      {
-        "start": 7.427708333333333,
-        "end": 10.848708333333333,
+        "start": 2.59,
+        "end": 6.011,
         "text": "Aujourd'hui, nous allons découvrir la méthode des histoires.",
         "spokenText": "Aujourd'hui, nous allons découvrir la méthode des histoires."
       },
       {
-        "start": 12.348708333333333,
-        "end": 18.878916666666665,
+        "start": 7.511,
+        "end": 14.041,
         "text": "La méthode des histoires est une technique de mémorisation : elle relie plusieurs informations dans une même histoire.",
         "spokenText": "La méthode des histoires est une technique de mémorisation. Elle relie plusieurs informations dans une même histoire."
       },
       {
-        "start": 20.378916666666665,
-        "end": 26.350749999999998,
+        "start": 15.541,
+        "end": 21.513,
         "text": "Elle peut aider à retenir un ordre, par exemple une liste de courses ou les points principaux d'un exposé.",
         "spokenText": "Elle peut aider à retenir un ordre. Par exemple une liste de courses ou les points principaux d'un exposé."
       },
       {
-        "start": 27.850749999999998,
-        "end": 30.793875,
+        "start": 23.013,
+        "end": 25.956,
         "text": "Elle ne remplace pas la compréhension du contenu.",
         "spokenText": "Elle ne remplace pas la compréhension du contenu."
       },
       {
-        "start": 32.293875,
-        "end": 38.42525,
+        "start": 27.456,
+        "end": 33.587,
         "text": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même.",
         "spokenText": "Dans ce cours, tu découvriras le principe, tu verras un exemple, puis tu essaieras la méthode toi-même."
       },
       {
-        "start": 39.20525,
-        "end": 42.307625,
+        "start": 34.367,
+        "end": 37.47,
         "text": "Ton objectif : retrouver trois mots dans le bon ordre.",
         "spokenText": "Ton objectif est de retrouver trois mots dans le bon ordre."
       },
       {
-        "start": 43.807625,
-        "end": 47.627,
+        "start": 38.97,
+        "end": 42.789,
         "text": "Voici notre exemple : clé, citron, vélo.",
         "spokenText": "Voici notre exemple. clé, citron, vélo."
       },
       {
-        "start": 49.127,
-        "end": 52.468333333333334,
+        "start": 44.289,
+        "end": 47.63,
         "text": "Imagine d'abord une clé géante qui presse un citron.",
         "spokenText": "Imagine d'abord une clé géante qui presse un citron."
       },
       {
-        "start": 53.968333333333334,
-        "end": 57.787708333333335,
+        "start": 49.13,
+        "end": 52.95,
         "text": "Le jus de citron éclabousse un vélo et fait tourner ses roues.",
         "spokenText": "Le jus de citron éclabousse un vélo et fait tourner ses roues."
       },
       {
-        "start": 59.287708333333335,
-        "end": 64.30266666666667,
+        "start": 54.45,
+        "end": 59.465,
         "text": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième.",
         "spokenText": "Une action relie le premier mot au deuxième, puis une autre relie le deuxième au troisième."
       },
       {
-        "start": 64.92266666666667,
-        "end": 68.66237500000001,
+        "start": 60.085,
+        "end": 63.825,
         "text": "Cette histoire inhabituelle sert simplement d'aide-mémoire.",
         "spokenText": "Cette histoire inhabituelle sert simplement d'aide-mémoire."
       },
       {
-        "start": 69.042375,
-        "end": 72.38370833333335,
+        "start": 64.205,
+        "end": 67.546,
         "text": "L'essentiel est de te représenter clairement les actions.",
         "spokenText": "L'essentiel est de te représenter clairement les actions."
       },
       {
-        "start": 73.88370833333335,
-        "end": 76.18983333333334,
+        "start": 69.046,
+        "end": 71.352,
         "text": "Les images vont maintenant disparaître.",
         "spokenText": "Les images vont maintenant disparaître."
       },
       {
-        "start": 76.68983333333334,
-        "end": 80.11083333333335,
+        "start": 71.852,
+        "end": 75.273,
         "text": "Fais une pause et retrouve les trois mots dans le bon ordre.",
         "spokenText": "Fais une pause et retrouve les trois mots dans le bon ordre."
       },
       {
-        "start": 80.65083333333335,
-        "end": 83.11616666666669,
+        "start": 75.813,
+        "end": 78.278,
         "text": "Quand tu es prêt, affiche la réponse.",
         "spokenText": "Quand tu es prêt, affiche la réponse."
       },
       {
-        "start": 84.61616666666669,
-        "end": 88.03716666666669,
+        "start": 79.778,
+        "end": 83.199,
         "text": "Les mots étaient : clé, citron, vélo.",
         "spokenText": "Les mots étaient : clé, citron, vélo."
       },
       {
-        "start": 88.5971666666667,
-        "end": 93.29320833333337,
+        "start": 83.759,
+        "end": 88.455,
         "text": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau.",
         "spokenText": "Si tu as oublié un mot, revois le lien correspondant et essaie à nouveau."
       },
       {
-        "start": 94.79320833333337,
-        "end": 99.56900000000003,
+        "start": 89.955,
+        "end": 94.731,
         "text": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder.",
         "spokenText": "Pour terminer, invente une histoire avec trois autres mots, puis retrouve-les sans regarder."
       },
       {
-        "start": 100.52900000000002,
-        "end": 104.34837500000002,
+        "start": 95.691,
+        "end": 99.511,
         "text": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme.",
         "spokenText": "Tu peux aussi lire tout le cours et faire chaque exercice à ton rythme."
       }
     ],
-    "src": "/course-media/library/noah-story-method-fr-44954b103a07.m4a",
-    "bytes": 997258,
-    "sha256": "44954b103a07992900a0768a6dec3bc8ebb4a976ecada14060be54f1d8c36678",
+    "src": "/course-media/library/noah-story-method-fr-7425986d4871.m4a",
+    "bytes": 940051,
+    "sha256": "7425986d487176c9943eda95dbcdbf239b9a6922d2ad89b95ff0adca200bdc2e",
     "synthesis": "qwen-own-name"
   },
   {

@@ -9,7 +9,7 @@ it('defaults primary languages to their narration and all others to English',()=
   for(const language of SUPPORTED_LANGUAGES){
     expect(spokenLanguage(language,'auto')).toBe(language==='de'||language==='fr'?language:'en')
     for(const audio of ['de','en','fr'] as const)expect(spokenLanguage(language,audio)).toBe(audio)
-    expect(storyMedia.subtitles[language]).toHaveLength(21)
+    expect(storyMedia.subtitles[language]).toHaveLength(20) // seit 1.12.2026 ohne die Selbstvorstellung des Coachs
   }
 })
 it('rejects invalid saved media preferences',()=>{
@@ -19,13 +19,13 @@ it('rejects invalid saved media preferences',()=>{
 it('keeps local media, cue order and subtitles consistent',()=>{
   for(const pack of Object.values(storyMedia.packs)){
     expect(pack.src).toMatch(/^\/course-media\/story\/(de|en|fr)\.m4a$/)
-    expect(pack.cues).toHaveLength(21)
+    expect(pack.cues).toHaveLength(20)
     for(const [index,cue] of pack.cues.entries()){
       expect(cue.end).toBeGreaterThan(cue.start)
       expect(cueAt(pack.cues,cue.start)).toBe(index)
       if(index)expect(cue.start).toBeGreaterThanOrEqual(pack.cues[index-1].end)
     }
-    expect(pack.cues[17].start-pack.cues[16].start).toBeGreaterThan(1)
+    expect(pack.cues[16].start-pack.cues[15].start).toBeGreaterThan(1)
     expect(cueAt(pack.cues,-1)).toBe(-1)
   }
 })

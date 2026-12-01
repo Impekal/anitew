@@ -6,33 +6,41 @@ import {courseNarration} from '../../src/i18n/courseNarrations.ts'
 import {videoCaptions} from '../../src/core/courses/captions.ts'
 import {storyMedia} from '../../src/i18n/storyMedia.ts'
 import {libraryCaptions} from '../../src/i18n/courseCaptions.ts'
-it('retains the complete Atta English video alongside approved French illustrations',()=>{
- expect(courseVideos).toHaveLength(120) // 3 story-method videos + 117 lesson videos (88 on 2026-11-26, Lin fr 11 on 2026-11-27, 2 new courses × 9 on 2026-11-30)
- const video=courseVideo('story-method','en','atta')!
- expect(video).toBeDefined()
- expect(video.src).toMatch(/^\/course-media\/video\/atta-story-en-[a-f0-9]+\.mp4$/)
- const bytes=readFileSync(`public${video.src}`)
- expect(bytes.length).toBe(video.bytes)
- expect(createHash('sha256').update(bytes).digest('hex')).toBe(video.sha256)
- expect(video.credits.some(c=>c.name==='Created with WanGP')).toBe(true)
- for(const coach of ['noah','lin','atta'] as const)expect(courseVideo('story-method','de',coach)?.presentation).toBe('illustrated')
- expect(courseVideo('story-method','en','lin')).toBeUndefined()
-})
-it('uses the edited timeline for all 21 captions and keeps answers after the exercise',()=>{
- const video=courseVideo('story-method','en','atta')!
- const narration=courseNarration('story-method','en','atta')!
- expect(video.cues).toHaveLength(narration.cues.length)
- expect(video.duration).toBeGreaterThan(narration.duration)
- expect(video.cues[16].start).toBeGreaterThan(narration.cues[16].start)
- for(const [i,cue] of video.cues.entries()){
-  expect(cue.end).toBeGreaterThan(cue.start)
-  if(i)expect(cue.start).toBeGreaterThanOrEqual(video.cues[i-1].end)
+// Nutzer 1.12.2026: Kurs 8 (Geschichten-Methode) bekommt eigene Lehrvideos wie alle anderen Kurse –
+// jeder Coach begrüßt selbst nur mit „Willkommen bei ANITEW“, die Selbstvorstellung gehört in die Einführung.
+// Sie ersetzen die drei alten Geschichtenfilme (ein Atta-Film je Sprache für alle Coaches).
+it('gives the story method its own lesson video per coach and language, without the old films',()=>{
+ expect(courseVideos).toHaveLength(126) // 9 story-method + 117 lesson videos of the other 13 courses
+ expect(courseVideos.some(v=>v.course==='story-method'&&v.presentation!=='lehrvideo')).toBe(false)
+ for(const language of ['de','en','fr'] as const)for(const coach of ['atta','lin','noah'] as const){
+  const v=courseVideo('story-method',language,coach)!
+  expect(v,`story-method/${language}/${coach}`).toBeDefined()
+  expect([v.coach,v.presentation]).toEqual([coach,'lehrvideo'])
+  expect(v.src).toMatch(new RegExp(`^/course-media/video/${coach}-story-method-${language}-lehrvideo-[a-f0-9]{12}\\.mp4$`))
+  const n=courseNarration('story-method',language,coach)!
+  expect(v.narrationSHA256).toBe(n.sha256)
+  expect(n.cues).toHaveLength(20)
+  expect(n.cues.map(c=>c.spokenText??c.text).join(' ')).not.toMatch(/Ich bin ein KI|I am an AI|Je suis un coach/)
+  const bytes=readFileSync(`public${v.src}`)
+  expect(bytes.length).toBe(v.bytes)
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
+  expect(v.captions).toBeUndefined()
+  expect(v.cues.map(c=>[c.start,c.end])).toEqual(n.cues.map(c=>[Math.round(c.start*1e6)/1e6,Math.round(c.end*1e6)/1e6]))
+  expect(v.duration).toBeGreaterThan(n.duration)
+  expect(v.credits.some(c=>c.name.includes('SoulX-FlashHead'))).toBe(true)
  }
- expect(video.cues.at(-1)!.end).toBe(video.duration)
- for(const captions of Object.values(storyMedia.subtitles)){
-  const gated=videoCaptions(video.cues,captions,video.cues[16].start)
-  expect(gated).toContain(captions[15].replaceAll('&','&amp;'))
-  expect(gated).not.toContain(captions[17])
+})
+it('keeps answers hidden until release in every story caption track',()=>{
+ for(const language of ['de','en','fr'] as const)for(const coach of ['atta','lin','noah'] as const){
+  const video=courseVideo('story-method',language,coach)!
+  // Satz 14 = „Pausiere hier …“, Satz 15 = „Wenn du bereit bist …“, Satz 16 = Lösung
+  expect(video.recallBoundary).toBe(video.cues[15].start)
+  for(const captions of Object.values(storyMedia.subtitles)){
+   expect(captions).toHaveLength(video.cues.length)
+   const gated=videoCaptions(video.cues,captions,video.recallBoundary)
+   expect(gated).toContain(captions[14].replaceAll('&','&amp;'))
+   expect(gated).not.toContain(captions[16])
+  }
  }
 })
 
@@ -41,7 +49,7 @@ it('uses the edited timeline for all 21 captions and keeps answers after the exe
 // Lin has an own French voice, so every course/language/coach combination has its own video.
 const KURSE=['active-recall','interleaved-practice','keyword-method','long-words','major-digits','meaningful-groups','method-of-loci','names-faces','number-images','self-explanation','spaced-practice','text-meaning','text-verbatim'] as const
 it('ships one lesson video per course, language and coach – each built from that coach’s own narration',()=>{
- const videos=courseVideos.filter(v=>v.presentation==='lehrvideo')
+ const videos=courseVideos.filter(v=>v.presentation==='lehrvideo'&&v.course!=='story-method')
  expect(videos).toHaveLength(117)
  for(const course of KURSE)for(const language of ['de','en','fr'] as const)for(const coach of ['atta','lin','noah'] as const){
   const v=courseVideo(course,language,coach)
@@ -66,18 +74,6 @@ it('ships one lesson video per course, language and coach – each built from th
  expect(courseVideo('active-recall','de',null)).toBeUndefined()
 })
 
-it('keeps DE/FR first courses local with complete captions and a gate before answers',()=>{
- for(const lang of ['de','fr'] as const){
-  const v=courseVideo('story-method',lang,'atta')!
-  expect(v.cues).toHaveLength(21)
-  expect(Object.keys(v.captions!)).toHaveLength(11)
-  for(const lines of Object.values(v.captions!))expect(lines).toHaveLength(21)
-  expect(v.recallBoundary).toBeLessThan(v.cues[17].start)
-  const bytes=readFileSync(`public${v.src}`)
-  expect(bytes.length).toBe(v.bytes)
-  expect(createHash('sha256').update(bytes).digest('hex')).toBe(v.sha256)
- }
-})
 
 // Videos bake their narration in, so a re-rendered track leaves them stale in
 // silence: the app never touches the narration package while a video plays.

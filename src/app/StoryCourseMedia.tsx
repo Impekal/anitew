@@ -61,11 +61,14 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
   const baseCaptions=library?translated??library[spoken].cues.map(cue=>cue.text):storyMedia.subtitles[language]
   const audioCaptions=subtitleLanguage===spoken&&narration?baseCaptions.map((text,index)=>narration.cues[index]?.spokenText??text):baseCaptions
   const captions=playbackCaptions(audioCaptions,playingVideo?videoAsset?.captions?.[subtitleLanguage]:undefined)
-  const exampleIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='example'):8
-  const stopIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='transfer'):16
-  const recallIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='recall'):16
+  // Geschichten-Methode ohne Abschnittsnamen: Satz 7 = „Unser Beispiel ist …“, Satz 15 = „Wenn du bereit
+  // bist, blende die Lösung ein“, Satz 16 = Lösung. Seit 1.12.2026 ohne die Selbstvorstellung des Coachs
+  // (gehört in die Einführung) – alle Nummern eins kleiner als vorher.
+  const exampleIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='example'):7
+  const stopIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='transfer'):15
+  const recallIndex=library?library[spoken].cues.findIndex(cue=>cue.section==='recall'):15
   const instructionIndices=library?library[spoken].cues.flatMap((cue,index)=>cue.section.startsWith('step-')?[index]:[]):[]
-  const gate=playbackCues[library?exampleIndex:17].start
+  const gate=playbackCues[library?exampleIndex:16].start
   const recallBoundary=playingVideo&&videoAsset?.recallBoundary!==undefined?videoAsset.recallBoundary:playbackCues[stopIndex].start
   const vtt=enabled&&playingVideo?videoCaptions(playbackCues,captions,solution||revealed?Infinity:recallBoundary):''
   useEffect(()=>{
@@ -166,11 +169,11 @@ export function StoryCourseMedia({coach,language,platform,solution=false,onRecal
         {!solution && <button type="button" onClick={()=>{recall()}}>{t.exercise}</button>}
       </div>
       </div><div className="course-visuals">
-      {!playingVideo && !library && ((safeCue>=0&&safeCue<=2) || (solution&&safeCue>=19)) && <figure className="course-coach-presence" style={{margin:'0 auto 16px',textAlign:'center'}}>
+      {!playingVideo && !library && ((safeCue>=0&&safeCue<=1) || (solution&&safeCue>=18)) && <figure className="course-coach-presence" style={{margin:'0 auto 16px',textAlign:'center'}}>
         <img src={`/coaches/${coach??'atta'}.webp`} width="200" height="240" style={{maxWidth:'100%',objectFit:'contain',borderRadius:16}} alt={`${courseCoachCopy[locale].names[coach??'atta']} · ${courseCoachCopy[locale].portrait}`} />
         <figcaption>{courseCoachCopy[locale].names[coach??'atta']} · {courseCoachCopy[locale].portrait}</figcaption>
       </figure>}
-      {!playingVideo && !library && safeCue>=8 && safeCue<=13 && <svg className={`story-illustration story-step-${safeCue}`} viewBox="0 0 330 115" aria-hidden="true">
+      {!playingVideo && !library && safeCue>=7 && safeCue<=12 && <svg className={`story-illustration story-step-${safeCue+1}`} viewBox="0 0 330 115" aria-hidden="true">
         <g className="story-key" fill="none" stroke="currentColor" strokeWidth="6"><circle cx="35" cy="48" r="18"/><path d="M53 48h40v13m-14-13v13"/></g>
         <path d="M110 54h24m-8-7 8 7-8 7" fill="none" stroke="currentColor" strokeWidth="3"/>
         <ellipse cx="163" cy="53" rx="23" ry="30" fill="#d1b951" stroke="currentColor" strokeWidth="2" transform="rotate(25 163 53)"/>
