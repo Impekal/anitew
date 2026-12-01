@@ -13,6 +13,8 @@ import { courseLanguage } from '../i18n/courseUi.ts'
 import { readingCourses } from '../i18n/courses.ts'
 import { fillHome, homeCopyFor } from '../i18n/homeCopy.ts'
 
+import './anitew-home-views.css'
+
 const percent = (rate: number) => Math.round(rate * 100)
 
 /** Diese Elemente zeichnet diese Datei selbst; die übrigen (Start, Verlauf …) zeichnet App. */

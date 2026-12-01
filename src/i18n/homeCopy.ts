@@ -3,6 +3,7 @@
  * outputs/tabs-muster-2026-11-30). Lokal übersetzt; muttersprachliche Endprüfung offen.
  */
 import type { HomeCard } from '../core/homeLayout.ts'
+import { HOME_TABS_COPY } from './homeTabsCopy.ts'
 
 export interface HomeCopy {
   tabs: { today: string; courses: string; practise: string; me: string; label: string }
@@ -40,7 +41,7 @@ export interface HomeCopy {
 }
 
 const de: HomeCopy = {
-  tabs: { today: 'Heute', courses: 'Kurse', practise: 'Üben', me: 'Ich', label: 'Bereiche' },
+  tabs: HOME_TABS_COPY.de,
   customise: 'Anpassen',
   customiseDone: 'Fertig',
   customiseHint: 'Ordnen mit ↑ ↓, entfernen mit ✕, unten wieder einfügen.',
@@ -75,7 +76,7 @@ const de: HomeCopy = {
 }
 
 const en: HomeCopy = {
-  tabs: { today: 'Today', courses: 'Courses', practise: 'Practise', me: 'Me', label: 'Sections' },
+  tabs: HOME_TABS_COPY.en,
   customise: 'Customise',
   customiseDone: 'Done',
   customiseHint: 'Reorder with ↑ ↓, remove with ✕, add back below.',
@@ -110,7 +111,7 @@ const en: HomeCopy = {
 }
 
 const fr: HomeCopy = {
-  tabs: { today: 'Aujourd’hui', courses: 'Cours', practise: 'S’entraîner', me: 'Moi', label: 'Sections' },
+  tabs: HOME_TABS_COPY.fr,
   customise: 'Personnaliser',
   customiseDone: 'Terminé',
   customiseHint: 'Ordonner avec ↑ ↓, retirer avec ✕, rajouter en dessous.',
@@ -145,7 +146,7 @@ const fr: HomeCopy = {
 }
 
 const es: HomeCopy = {
-  tabs: { today: 'Hoy', courses: 'Cursos', practise: 'Practicar', me: 'Yo', label: 'Secciones' },
+  tabs: HOME_TABS_COPY.es,
   customise: 'Personalizar',
   customiseDone: 'Listo',
   customiseHint: 'Ordena con ↑ ↓, quita con ✕ y vuelve a añadir abajo.',
@@ -180,7 +181,7 @@ const es: HomeCopy = {
 }
 
 const it: HomeCopy = {
-  tabs: { today: 'Oggi', courses: 'Corsi', practise: 'Allenarsi', me: 'Io', label: 'Sezioni' },
+  tabs: HOME_TABS_COPY.it,
   customise: 'Personalizza',
   customiseDone: 'Fatto',
   customiseHint: 'Ordina con ↑ ↓, togli con ✕, aggiungi di nuovo qui sotto.',
@@ -215,7 +216,7 @@ const it: HomeCopy = {
 }
 
 const pt: HomeCopy = {
-  tabs: { today: 'Hoje', courses: 'Cursos', practise: 'Praticar', me: 'Eu', label: 'Secções' },
+  tabs: HOME_TABS_COPY.pt,
   customise: 'Personalizar',
   customiseDone: 'Concluído',
   customiseHint: 'Ordena com ↑ ↓, remove com ✕ e volta a juntar em baixo.',

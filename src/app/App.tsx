@@ -1,7 +1,6 @@
 import { COURSE_INTRODUCTION_SEEN_KEY, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import type { HomeTab } from '../core/homeLayout.ts'
-import { homeCopyFor } from '../i18n/homeCopy.ts'
-import { FirstSteps, HomeTodayCardsMount, MemoryBarMount, TabBar, useHomeLayout } from './HomeTabs.tsx'
+import { CoursesHeadingMount, FirstStepsMount, HomeTodayCardsMount, MeTabMount, MemoryBarMount, PractiseTabMount, TabBar, useHomeLayout } from './HomeTabs.tsx'
 import { type ReactNode, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -1467,7 +1466,6 @@ export function App() {
 
   const seconds = Math.ceil(MODES[mode].seconds * 1.25)
   const label = `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, '0')}`
-  const home = homeCopyFor(language)
   /*
    * „Erste Schritte“ stehen, bis gemessen, die Einführung geöffnet und ein Kurs
    * gemacht ist. Solange die Anfangsmessung offen ist, trägt diese Karte ihre
@@ -1592,7 +1590,7 @@ export function App() {
 
       {tab === 'today' && (<>
       {firstSteps && (
-        <FirstSteps
+        <FirstStepsMount
           language={language}
           measureTitle={dictionary.benchmark.invite}
           measureWhy={dictionary.benchmark.inviteNote}
@@ -1863,7 +1861,7 @@ export function App() {
 
       {tab === 'courses' && (
         <section className="page-body home-courses" aria-labelledby="home-courses-heading">
-          <h2 id="home-courses-heading" className="home-section-title">{home.tabs.courses}</h2>
+          <CoursesHeadingMount language={language} />
           <CoursesPanel
             key={courseToOpen ?? 'list'}
             dictionary={dictionary}
@@ -1878,74 +1876,19 @@ export function App() {
         </section>
       )}
 
-      {tab === 'practise' && (<>
-        <h2 className="home-section-title">{home.tabs.practise}</h2>
-        <p className="hint">{home.practise.note}</p>
-        {challenge}
-        <section className="note" aria-labelledby="practise-method-heading">
-          <h2 id="practise-method-heading">{home.practise.byMethod}</h2>
-          <p className="hint">{home.practise.byMethodNote}</p>
-          <div className="note-actions">
-            {(['words', 'numbers', 'faces', 'palace', 'people', 'math'] as const).map(id => (
-              <button key={id} type="button" className="quiet" onClick={() => start({ onlyModule: id, mode })}>
-                {(dictionary.profile.modules as Record<string, string>)[id]}
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className="note home-list" aria-labelledby="practise-more-heading">
-          <h2 id="practise-more-heading">{home.practise.more}</h2>
-          <button type="button" className="home-link" onClick={() => openPage('palace')}>
-            <MenuIcon kind="palace" />
-            <span>{dictionary.palace.heading}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('contents')}>
-            <MenuIcon kind="contents" />
-            <span>{dictionary.own.heading}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('brainCare')}>
-            <MenuIcon kind="brainCare" />
-            <span>{brainCareHeading(language)}</span>
-          </button>
-        </section>
-      </>)}
+      {tab === 'practise' && (
+        <PractiseTabMount
+          language={language}
+          dictionary={dictionary}
+          challenge={challenge}
+          onMethod={id => start({ onlyModule: id, mode })}
+          openPage={openPage}
+        />
+      )}
 
-      {tab === 'me' && (<>
-        <h2 className="home-section-title">{home.tabs.me}</h2>
-        <p className="hint">{home.me.note}</p>
-        <section className="note home-list" aria-label={home.tabs.me}>
-          <button type="button" className="home-link" onClick={() => openPage('memories')}>
-            <MenuIcon kind="memories" />
-            <span>{dictionary.memory.heading}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('benchmark')}>
-            <MenuIcon kind="benchmark" />
-            <span>{dictionary.benchmark.heading}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('habits')}>
-            <MenuIcon kind="habits" />
-            <span>{habitsHeading(language)}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('profile')}>
-            <MenuIcon kind="profile" />
-            <span>{dictionary.profile.heading}</span>
-          </button>
-          {achievementsOf(achievementInput).length > 0 && (
-            <button type="button" className="home-link" onClick={() => openPage('reached')}>
-              <MenuIcon kind="reached" />
-              <span>{dictionary.achievements.heading}</span>
-            </button>
-          )}
-          <button type="button" className="home-link" onClick={() => openPage('coach')}>
-            <MenuIcon kind="coach" />
-            <span>{dictionary.coach.heading}</span>
-          </button>
-          <button type="button" className="home-link" onClick={() => openPage('about')}>
-            <MenuIcon kind="about" />
-            <span>{dictionary.onboarding.editHeading}</span>
-          </button>
-        </section>
-      </>)}
+      {tab === 'me' && (
+        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} openPage={openPage} />
+      )}
 
       {/* Das Menü ist ein eigenes Fenster; die Leiste darf seine unteren Einträge nicht verdecken. */}
       {!menuOpen && <TabBar tab={tab} language={language} onChange={chooseTab} />}
