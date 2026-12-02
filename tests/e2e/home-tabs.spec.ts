@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { visit, visitCourseReader } from './helpers.ts'
+import { openPage, visit, visitCourseReader } from './helpers.ts'
 
 /**
  * Vier feste Bereiche und ein anpassbares „Heute“ (Nutzer 30.11.2026: „die Kurse nicht so sehr
@@ -205,6 +205,32 @@ test('Zurück aus einer Lektion führt in die Kursübersicht – nicht ins Menü
   await page.getByRole('button', { name: 'Zur Kursübersicht', exact: true }).click()
   await expect(page.locator('.course-list')).toBeVisible()
   expect(await page.evaluate(() => (history.state as { course?: string } | null)?.course)).toBeUndefined()
+})
+
+test('Zurück aus einer Lektion auf der Menüseite „Lernen“ führt in deren Kursübersicht', async ({ page }) => {
+  // Nutzer 2.12.2026: auch auf „Lernen“ soll Zurück in die Kurse führen, nicht ins Menü.
+  await visitCourseReader(page)
+  await openPage(page, 'Lernen')
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await expect(page.locator('.course-lesson')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.course-list')).toBeVisible()
+  await expect(page.locator('.course-lesson')).toHaveCount(0)
+  await page.waitForTimeout(400)
+  await expect(page.locator('.page-title')).toHaveText('Lernen')
+  await expect(page.locator('.drawer')).toHaveCount(0)
+  // Ein zweites Zurück verlässt die Seite wie gewohnt ins Menü.
+  await page.goBack()
+  await expect(page.locator('.page-title')).toHaveCount(0)
+  await expect(page.locator('.drawer')).toBeVisible()
+  // Der Zurück-Knopf der Seite verlässt sie auch mit offener Lektion in einem Schritt – ohne Resteintrag.
+  await page.locator('.drawer-item', { hasText: 'Lernen' }).click()
+  await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
+  await expect(page.locator('.course-lesson')).toBeVisible()
+  await page.locator('.page-back').click()
+  await expect(page.locator('.page-title')).toHaveCount(0)
+  await expect(page.locator('.drawer')).toBeVisible()
+  expect(await page.evaluate(() => history.state as unknown)).toBeNull()
 })
 
 test('Coach und Sprache lassen sich mitten in der Lektion wechseln', async ({ page }) => {

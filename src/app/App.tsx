@@ -266,9 +266,9 @@ export function App() {
     // Der Eintrag von openPage soll nicht liegen bleiben — sonst führt die
     // nächste Zurück-Geste ins Leere. Ist er schon weg (Systemgeste), ist
     // `back` ein stiller Leerlauf auf dem Ausgangszustand.
-    if ((window.history.state as { page?: string } | null)?.page !== undefined) {
-      window.history.back()
-    }
+    // Mit offener Lektion (CoursesPanelImpl) liegt über dem Seiteneintrag noch einer – beide verlassen.
+    const state = window.history.state as { page?: string; course?: unknown } | null
+    if (state?.page !== undefined) window.history.go(state.course === undefined ? -1 : -2)
   }, [])
   /*
    * Eine geöffnete Seite fängt oben an.
@@ -300,7 +300,8 @@ export function App() {
   }, [pageId])
   useEffect(() => {
     const onPop = () => {
-      setPageId(undefined)
+      // Zurück innerhalb derselben Seite (Lektion → Kursübersicht unter „Lernen“) lässt die Seite offen.
+      setPageId((open) => (open !== undefined && (window.history.state as { page?: unknown } | null)?.page === open ? open : undefined))
       setMenuOpen(false)
     }
     window.addEventListener('popstate', onPop)
@@ -1450,7 +1451,7 @@ export function App() {
     const entry = pages[pageId]
     if (entry !== undefined) {
       return (
-        <main className="app page">
+        <main className="app page" data-page={pageId}>
           <header className="page-head">
             <button type="button" className="quiet page-back" onClick={closePage}>
               {dictionary.summary.back}

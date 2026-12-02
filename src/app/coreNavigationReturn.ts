@@ -78,12 +78,13 @@ document.addEventListener(
     if (target.closest('.page-back') === null) return
     coreReturnArmed = true
 
-    const state = window.history.state as { page?: unknown } | null
+    const state = window.history.state as { page?: unknown; course?: unknown } | null
     if (typeof state?.page !== 'string') return
 
     event.preventDefault()
     event.stopPropagation()
-    window.history.back()
+    // Eine offene Lektion auf der Seite hat einen eigenen Eintrag darüber (CoursesPanelImpl).
+    window.history.go(state.course === undefined ? -1 : -2)
   },
   true,
 )
@@ -117,6 +118,8 @@ window.addEventListener('popstate', (event) => {
    * replaceState, so Forward reuses the entry the browser already selected.
    */
   if (targetPage !== undefined) {
+    // Zurück innerhalb der offenen Seite (Lektion → Kursübersicht) ist keine Wiederherstellung.
+    if (document.querySelector(`.app.page[data-page="${targetPage}"]`) !== null) return
     coreReturnArmed = false
     window.requestAnimationFrame(() => {
       openCore()

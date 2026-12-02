@@ -55,19 +55,18 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
   }, [platform, locale])
   /*
    * Zurück (Browser, Wischgeste, Android-Taste) führt aus einer Lektion im Tab „Kurse“ in die
-   * Kursübersicht – nicht ins Menü (Nutzer 1.12.2026). Die offene Lektion trägt dafür einen eigenen
-   * Verlaufseintrag. Ohne offene Menüseite öffnet coreNavigationReturn.ts dabei kein Menü.
-   * Auf einer Menüseite (Verlaufseintrag `page`) bleibt es bei der Regel „Zurück führt ins Menü“.
+   * Kursübersicht – nicht ins Menü (Nutzer 1.12.2026), ebenso auf der Menüseite „Lernen“ (2.12.).
+   * Die offene Lektion trägt dafür einen eigenen Verlaufseintrag; auf einer Menüseite behält er deren
+   * `page`, damit App.tsx und coreNavigationReturn.ts die Seite offen lassen.
    */
   const poppedOut = useRef(false)
   useEffect(() => {
     const root = document.documentElement
     const state = window.history.state as { course?: unknown; page?: unknown } | null
-    if (typeof state?.page === 'string') return
     if (selected !== null) {
       root.dataset.courseOpen = '1'
-      if (state?.course === undefined) window.history.pushState({ course: selected }, '')
-      else if (state.course !== selected) window.history.replaceState({ course: selected }, '')
+      if (state?.course === undefined) window.history.pushState({ ...state, course: selected }, '')
+      else if (state.course !== selected) window.history.replaceState({ ...state, course: selected }, '')
       return
     }
     delete root.dataset.courseOpen
