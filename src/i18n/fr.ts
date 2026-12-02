@@ -486,13 +486,6 @@ export const fr: Dictionary = {
 
     heading: '{name} IA',
     adviceHeading: 'De tes chiffres',
-    advice: {
-      focusWeakest: 'De ce qui est revenu, le moins est resté en « {axis} ». Si tu veux, donne la priorité à ce domaine quelque temps — l’accent le propose de toute façon.',
-      smallerRounds: 'En « {module} », les manches sont réglées un cran plus petites en ce moment. Ce n’est pas une note : des manches plus petites gardent ton taux dans le couloir où la rétention grandit le mieux.',
-      largerRounds: 'En « {module} », tu portes en ce moment davantage par manche — tes dernières réponses le permettent.',
-      benchmarkDue: 'La prochaine mesure est due. Elle est la seule source pour le rappel à long terme — l’entraînement seul ne peut pas le dire.',
-      firstSteps: 'Tes chiffres ne donnent pas encore de conseil. Quelques séances, et ici s’écrira ce qu’on peut en lire — ni plus, ni moins.',
-    },
     askHeading: 'Questions libres',
     providerLabel: 'Fournisseur',
     keyPlaceholder: 'Colle ta clé ici',
@@ -502,15 +495,6 @@ export const fr: Dictionary = {
     askPlaceholder: 'Ta question à {name} …',
     askButton: 'Demander',
     thinking: '{name} réfléchit …',
-    errors: {
-      'no-key': 'Sans clé, pas de questions libres. Les indications au-dessus s’en passent.',
-      'bad-key': 'La clé n’a pas été acceptée. Vérifie-la chez le fournisseur — ou retire-la ici.',
-      forbidden: 'Le fournisseur refuse la demande malgré une clé valide — le plus souvent, le compte là-bas n’a pas l’autorisation pour ce modèle. Cela se règle chez le fournisseur, pas ici.',
-      limited: 'Le fournisseur freine en ce moment (limite de débit ou de quota). Attends un peu et réessaie — la clé va bien.',
-      offline: 'Pas de connexion au fournisseur. Plus tard — les indications au-dessus marchent sans réseau.',
-      refused: 'À cette question, le modèle ne répond pas. Posée autrement, ça marche souvent.',
-      failed: 'La réponse n’est pas arrivée. Plus tard.',
-    },
     saveFailed: 'Impossible d’enregistrer sur cet appareil. Le réglage précédent s’applique toujours.',
   },
   streak: {

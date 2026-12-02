@@ -29,6 +29,7 @@ export type MenuIconKind =
   | 'sync'
   | 'check'
   | 'settings'
+  | 'support'
 
 function Glyph({ kind }: { kind: MenuIconKind }) {
   switch (kind) {
@@ -163,6 +164,9 @@ function Glyph({ kind }: { kind: MenuIconKind }) {
           <path d="M12 13.2l3.4-3.4M12 3.2v2.7M9.4 3.2h5.2" />
         </>
       )
+    case 'support':
+      // Eine Tasse — „Einen Kaffee spendieren“, wie in AKIYES.
+      return <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5v2.5M12.5 3.5v2.5" />
     case 'settings':
       // Drei Schieberegler — Einstellungen ohne das abgegriffene Zahnrad.
       return (

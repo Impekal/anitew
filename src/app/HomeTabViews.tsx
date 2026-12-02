@@ -172,7 +172,7 @@ export function PractiseTab({ language, dictionary, challenge, onMethod, openPag
   </>
 }
 
-export function MeTab({ language, dictionary, reached, install, openPage }: { language: string; dictionary: Dictionary; reached: boolean; install?: string; openPage: (page: MenuIconKind) => void }) {
+export function MeTab({ language, dictionary, reached, install, support, openPage }: { language: string; dictionary: Dictionary; reached: boolean; install?: string; support?: string; openPage: (page: MenuIconKind) => void }) {
   const copy = homeCopyFor(language)
   const links: HomeLink[] = [
     { kind: 'memories', label: dictionary.memory.heading, onClick: () => openPage('memories') },
@@ -183,6 +183,7 @@ export function MeTab({ language, dictionary, reached, install, openPage }: { la
     { kind: 'coach', label: dictionary.coach.heading, onClick: () => openPage('coach') },
     { kind: 'about', label: dictionary.onboarding.editHeading, onClick: () => openPage('about') },
     ...(install ? [{ kind: 'install' as const, label: install, onClick: () => openPage('install') }] : []),
+    ...(support ? [{ kind: 'support' as const, label: support, onClick: () => openPage('support') }] : []),
   ]
   return <>
     <h2 className="home-section-title">{copy.tabs.me}</h2>

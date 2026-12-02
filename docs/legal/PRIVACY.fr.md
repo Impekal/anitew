@@ -228,6 +228,10 @@ L’analyse photo prend en charge Gemini, Anthropic et OpenAI. Une copie prépar
 
 Les portraits d’entraînement sont inclus localement et mis en cache pour une utilisation hors ligne. L’entraînement ne demande aucune image à Pexels ni à un autre service. Les noms et détails des scènes sont fictifs ; les sources figurent sous « Portraits et crédits photo ».
 
+**Soutenir ANITEW.** La page charge la campagne publique (objectif, avancement, liens de paiement) depuis le serveur d’ANITEW ; elle ne contient aucune donnée d’utilisateur. Le paiement se fait uniquement chez PayPal ou Stripe selon leurs conditions ; ANITEW n’apprend rien sur toi. Le nombre de rappels polis et le choix « Je soutiens déjà » restent uniquement sur cet appareil.
+
+**Administration (équipe ANITEW uniquement).** Si tu es connecté avec Google, la page « Soutenir ANITEW » vérifie si ton compte fait partie de l’équipe. Seule la valeur de contrôle SHA-256 de ton adresse Google est envoyée au serveur d’ANITEW, pas l’adresse elle-même ; rien n’est enregistré. Pour les membres de l’équipe (CEO/admin), le serveur enregistre le nom, l’adresse Google, le rôle et, par appareil, uniquement l’empreinte d’une session ; lors de la connexion, il demande à Google à qui appartient l’accès. Les entrées sont supprimées dès qu’une personne est retirée de l’administration.
+
 ## 11. Bases juridiques et durées de conservation
 
 Dans la mesure où ANITEW ne traite les données que sur ton appareil, c'est toi

@@ -488,13 +488,6 @@ export const pt: Dictionary = {
 
     heading: '{name} IA',
     adviceHeading: 'Dos teus números',
-    advice: {
-      focusWeakest: 'Do que voltou, o mínimo ficou em «{axis}». Se quiseres, dá prioridade a essa área por uns tempos — o foco propõe-na de qualquer forma.',
-      smallerRounds: 'Em «{module}» as rondas estão agora um ponto mais pequenas. Não é uma nota: rondas mais pequenas mantêm a tua taxa no corredor onde a retenção cresce melhor.',
-      largerRounds: 'Em «{module}» levas agora mais por ronda — as tuas últimas respostas permitem-no.',
-      benchmarkDue: 'A próxima medição é devida. É a única fonte para a recuperação a longo prazo — só do treino não se lê.',
-      firstSteps: 'Os teus números ainda não dão conselho. Umas sessões, e aqui estará o que se pode ler deles — nem mais, nem menos.',
-    },
     askHeading: 'Perguntas livres',
     providerLabel: 'Fornecedor',
     keyPlaceholder: 'Cola aqui a tua chave',
@@ -504,15 +497,6 @@ export const pt: Dictionary = {
     askPlaceholder: 'A tua pergunta a {name} …',
     askButton: 'Perguntar',
     thinking: '{name} está a pensar …',
-    errors: {
-      'no-key': 'Sem chave não há perguntas livres. As notas em cima passam sem ela.',
-      'bad-key': 'A chave não foi aceite. Verifica-a no fornecedor — ou retira-a aqui.',
-      forbidden: 'O fornecedor recusa o pedido apesar de uma chave válida — normalmente falta à conta lá a permissão para o modelo. Isso resolve-se no fornecedor, não aqui.',
-      limited: 'O fornecedor está a travar (limite de ritmo ou de quota). Espera um pouco e tenta de novo — a chave está bem.',
-      offline: 'Sem ligação ao fornecedor. Mais tarde — as notas em cima funcionam sem rede.',
-      refused: 'A esta pergunta o modelo não responde. Posta de outra forma, muitas vezes resulta.',
-      failed: 'A resposta não chegou. Mais tarde.',
-    },
     saveFailed: 'Não foi possível guardar neste aparelho. Continua a valer a definição anterior.',
   },
   streak: {

@@ -1,0 +1,33 @@
+/* ── ANITEW unterstützen und Verwaltung (2.12.2026, nach AKIYES) ─────────────
+   Nur vorhandene Variablen der App: --ink, --ink-soft, --line, --paper, --card,
+   --accent, --accent-ink. Monatlich ist wie in AKIYES die betonte Kachel. */
+.support { display: grid; gap: 0.9rem; }
+.support-goal { display: grid; gap: 0.3rem; }
+.support-bar { height: 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.support-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.support-goal .hint { margin: 0; }
+.support-ways { display: grid; gap: 0.6rem; }
+.support-way-title { margin: 0.4rem 0 0; font-weight: 600; color: var(--ink); }
+.support-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; }
+.support-tile { min-height: 52px; justify-content: center; }
+.support-tile.support-monatlich { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.support-coffee { min-height: 48px; }
+.support-thanks { font-weight: 600; }
+.support-foot { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.support-member { margin: 0; }
+
+.admin { display: grid; gap: 0.7rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.admin-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.admin-tabs .quiet[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.admin-campaign, .admin-add, .admin-people { display: grid; gap: 0.7rem; }
+.admin-field { display: grid; gap: 0.3rem; font-size: 0.92rem; color: var(--ink-soft); }
+.admin-field input, .admin-field select { padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.92rem; min-width: 0; }
+.admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.admin-group { display: grid; gap: 0.6rem; border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; }
+.admin-group legend { padding: 0 0.3rem; color: var(--ink); font-weight: 600; }
+.admin-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.admin-list li { display: grid; gap: 0.2rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.admin-list li > span { font-size: 0.85rem; color: var(--ink-soft); }
+.admin-list li > button { justify-self: start; }
+.admin-add h3 { margin: 0.4rem 0 0; font-size: 1rem; }

@@ -738,13 +738,6 @@ export const de = {
     */
     heading: '{name} KI',
     adviceHeading: 'Aus deinen Zahlen',
-    advice: {
-      focusWeakest: 'Von dem, was zurückkam, blieb bei „{axis}“ am wenigsten. Wenn du magst, gib diesem Bereich in nächster Zeit den Vortritt — der Schwerpunkt schlägt ihn ohnehin vor.',
-      smallerRounds: 'Bei „{module}“ sind die Runden gerade ein Stück kleiner eingestellt. Das ist keine Note: Kleinere Runden halten die Quote im Korridor, in dem Behalten am besten wächst.',
-      largerRounds: 'Bei „{module}“ trägst du gerade mehr je Runde — deine letzten Antworten geben das her.',
-      benchmarkDue: 'Die nächste Messung ist fällig. Sie ist die einzige Quelle für den langfristigen Abruf — aus dem Training allein lässt er sich nicht ablesen.',
-      firstSteps: 'Noch geben deine Zahlen keinen Rat her. Ein paar Einheiten, und hier steht, was sich daraus ablesen lässt — nicht mehr und nicht weniger.',
-    },
     askHeading: 'Freie Fragen',
     /*
       R-3 in einem Absatz: wo der Schlüssel liegt, wohin er geht, was es
@@ -764,16 +757,6 @@ export const de = {
       Jeder Fehlerfall sagt, was der Mensch tun kann — und dass die
       Hinweise oben ohne Netz und Schlüssel weiterlaufen.
     */
-    errors: {
-      'no-key': 'Ohne Schlüssel keine freien Fragen. Die Hinweise oben kommen ohne aus.',
-      'bad-key': 'Der Schlüssel wurde nicht angenommen. Prüfe ihn beim Anbieter — oder entferne ihn hier.',
-      // 403 ist kein Schlüsselproblem: Der Schlüssel gilt, darf das aber nicht.
-      forbidden: 'Der Anbieter lehnt die Anfrage trotz gültigem Schlüssel ab — meist fehlt dem Konto dort eine Berechtigung für das Modell. Das regelst du beim Anbieter, nicht hier.',
-      limited: 'Der Anbieter bremst gerade (Rate- oder Kontingentgrenze). Kurz warten und noch einmal — der Schlüssel ist in Ordnung.',
-      offline: 'Keine Verbindung zum Anbieter. Später noch einmal — die Hinweise oben funktionieren ohne Netz.',
-      refused: 'Auf diese Frage antwortet das Modell nicht. Anders gestellt klappt es oft.',
-      failed: 'Die Antwort kam nicht an. Später noch einmal.',
-    },
     // F-02 (Runde 2): Ein fehlgeschlagener Einstellungs-Schreibvorgang wird
     // gesagt — die Anzeige bleibt bei dem, was wirklich gespeichert ist.
     saveFailed: 'Konnte auf diesem Gerät nicht speichern. Es gilt weiterhin die vorherige Einstellung.',

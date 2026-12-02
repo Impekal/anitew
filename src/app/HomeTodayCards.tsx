@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 
 import type { DayKey, Platform } from '../core/index.ts'
 import { COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
@@ -9,6 +9,8 @@ import { hideCard, moveCard, showCard, visibleCards, type HomeCard, type HomeLay
 import { MIN_WEEKS_FOR_PROJECTION, projectRecall, weeklyRecall, type RecallProjection, type WeekRecall } from '../core/progression.ts'
 import { loadRecallAnswers } from '../data/habits.ts'
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
+
+const SupportAsk = lazy(async () => ({ default: (await import('./support/SupportAsk.tsx')).SupportAsk }))
 import { courseLanguage } from '../i18n/courseUi.ts'
 import { readingCourses } from '../i18n/courses.ts'
 import { fillHome, homeCopyFor } from '../i18n/homeCopy.ts'
@@ -69,7 +71,7 @@ export function HomeTodayCards({
   /** Solange die ersten Schritte stehen, führen die — die Leiste kommt danach. */
   onChange: (step: (layout: HomeLayout) => HomeLayout) => void
   onEditing: (editing: boolean) => void
-  onOpen: (page: 'habits' | 'palace' | 'memories' | 'install') => void
+  onOpen: (page: 'habits' | 'palace' | 'memories' | 'install' | 'support') => void
   /** Nicht vom Startbildschirm gestartet: dann gibt es die Karte „App installieren“. */
   installable: boolean
 }) {
@@ -162,6 +164,8 @@ export function HomeTodayCards({
 
   return (
     <>
+      {/* „ANITEW unterstützen“ – höflich, selten, nie beim ersten Öffnen (wie AKIYES). */}
+      <Suspense fallback={null}><SupportAsk onOpen={() => onOpen('support')} /></Suspense>
       {visible.filter(id => OWN.includes(id)).map(id => (
         <section key={id} className="note home-card" data-card={id} aria-label={copy.cards[id]}>
           <h2>{copy.cards[id]}</h2>

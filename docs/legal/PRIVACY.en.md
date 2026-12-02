@@ -217,6 +217,10 @@ Photo analysis supports Gemini, Anthropic and OpenAI. Only after “Analyse phot
 
 Training portraits are bundled locally and cached for offline use. Training does not request images from Pexels or another image service. Names and scene details are fictional exercise data; sources are listed under “Portraits and photo credits”.
 
+**Support ANITEW.** The page loads the public campaign (goal, progress, payment links) from ANITEW’s server; it contains no user data. Payment happens only at PayPal or Stripe under their terms; ANITEW learns nothing about you. How often ANITEW politely asked and whether you chose “I already support” stays on this device only.
+
+**Administration (ANITEW team only).** If you are signed in with Google, the “Support ANITEW” page checks whether your account belongs to the team. Only the SHA-256 check value of your Google address is sent to ANITEW’s server, not the address itself; nothing is stored. For team members (CEO/admin) the server stores name, Google address, role and, per device, only the fingerprint of a session; when signing in it asks Google who the access belongs to. Entries are deleted as soon as someone is removed from the administration.
+
 ## 11. Legal bases and storage periods
 
 Insofar as ANITEW processes data only on your device, you determine its

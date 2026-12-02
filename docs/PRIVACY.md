@@ -258,6 +258,10 @@ Unterstützt der erste Eintrag keine Fotoanalyse, stoppt sie mit einer Erklärun
 Der API-Schlüssel bleibt auf deinem Gerät. Für die Verarbeitung beim jeweiligen
 Anbieter gilt zusätzlich dessen Datenschutzerklärung.
 
+**ANITEW unterstützen.** Die Seite lädt die öffentliche Kampagne (Ziel, Stand, Zahlungslinks) von ANITEWs Server; sie enthält keine Nutzerdaten. Bezahlt wird ausschließlich bei PayPal bzw. Stripe nach deren Bedingungen; ANITEW erfährt dabei nichts über dich. Wie oft ANITEW höflich nachgefragt hat und ob du „Ich unterstütze schon“ gewählt hast, bleibt nur auf diesem Gerät.
+
+**Verwaltung (nur für das ANITEW-Team).** Bist du mit Google angemeldet, prüft die Seite „ANITEW unterstützen“, ob dein Konto zum Team gehört. Dafür geht nur der SHA-256-Prüfwert deiner Google-Adresse an ANITEWs Server, nicht die Adresse selbst; gespeichert wird dabei nichts. Für Mitglieder des Teams (CEO/Admin) speichert der Server Name, Google-Adresse, Rolle und je Gerät nur den Fingerabdruck einer Sitzung; beim Anmelden fragt er Google, wem der Zugang gehört. Einträge werden gelöscht, sobald jemand aus der Verwaltung entfernt wird.
+
 ## 11. Rechtsgrundlagen und Speicherdauer
 
 Soweit ANITEW Daten nur auf deinem Gerät verarbeitet, bestimmst du durch Nutzung,

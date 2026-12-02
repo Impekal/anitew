@@ -5,6 +5,7 @@ import type { Platform } from '../core/index.ts'
 import type { Dictionary } from '../i18n/index.ts'
 import { lessonAskCopy, type LessonAskLanguage } from './lessonAskCopy.ts'
 import { AiQualityNote } from './AiQualityNote.tsx'
+import { coachTextsFor, type CoachErrorKey } from './coachTexts.ts'
 
 /**
  * „Atta fragen“ in der Lektion (Nutzer 2.12.2026).
@@ -54,7 +55,7 @@ export function lessonQuestion(context: LessonContext, question: string): string
   return parts.join('\n')
 }
 
-export function LessonAsk({ platform, dictionary, name, context, answer, onSetup }: {
+export function LessonAsk({ platform, name, context, answer, onSetup }: {
   platform: Platform
   dictionary: Dictionary
   name: string
@@ -71,7 +72,7 @@ export function LessonAsk({ platform, dictionary, name, context, answer, onSetup
   const [withAnswer, setWithAnswer] = useState(false)
   const [busy, setBusy] = useState(false)
   const [reply, setReply] = useState<string>()
-  const [failure, setFailure] = useState<keyof Dictionary['coach']['errors']>()
+  const [failure, setFailure] = useState<CoachErrorKey>()
 
   useEffect(() => {
     if (!open) return
@@ -96,7 +97,7 @@ export function LessonAsk({ platform, dictionary, name, context, answer, onSetup
       .then(setReply)
       .catch((error: unknown) => {
         const reason = (error as { reason?: unknown })?.reason
-        setFailure(typeof reason === 'string' && reason in dictionary.coach.errors ? reason as keyof Dictionary['coach']['errors'] : 'failed')
+        setFailure(typeof reason === 'string' && reason in coachTextsFor().errors ? reason as CoachErrorKey : 'failed')
       })
       .finally(() => setBusy(false))
   }
@@ -121,7 +122,7 @@ export function LessonAsk({ platform, dictionary, name, context, answer, onSetup
       <p className="hint">{answer !== undefined && answer.trim() !== '' ? copy.noteAnswer : copy.note}</p>
       <AiQualityNote settings={platform.settings} />
       <button type="button" className="quiet" disabled={busy || !question.trim()} onClick={ask}>{busy ? put(copy.thinking) : copy.ask}</button>
-      {failure !== undefined && <p className="coach-failure" role="alert">{dictionary.coach.errors[failure]}</p>}
+      {failure !== undefined && <p className="coach-failure" role="alert">{coachTextsFor().errors[failure]}</p>}
       {reply !== undefined && <p className="coach-answer lesson-ask-reply" role="status">{reply}</p>}
     </>}
   </section>

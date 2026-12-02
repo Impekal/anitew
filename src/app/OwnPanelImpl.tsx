@@ -18,6 +18,7 @@ import { localDictationCopyForCurrentUi } from './localDictationCopy.ts'
 import { localPhotoCopyForCurrentUi } from './localPhotoCopy.ts'
 import { AiQualityNote } from './AiQualityNote.tsx'
 import './ownPhoto.css'
+import { coachTextsFor } from './coachTexts.ts'
 
 /*
  * M6 ist ein tiefer Arbeitsbereich, kein Kaltstart-Inhalt. Die beiden großen
@@ -272,7 +273,7 @@ export function OwnPanel({
       case 'offline':
       case 'refused':
       case 'failed':
-        return dictionary.coach.errors[photoAnalysisState]
+        return coachTextsFor().errors[photoAnalysisState]
     }
   })()
 

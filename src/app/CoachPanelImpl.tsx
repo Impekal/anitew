@@ -23,6 +23,7 @@ import type { Dictionary } from '../i18n/index.ts'
 import { CoachKeyGuideSteps, guideLanguage, guideText, recommendation } from './CoachKeyGuide.tsx'
 import { coachPanelCopy } from './coachPanelCopy.ts'
 import { AiQualityNote } from './AiQualityNote.tsx'
+import { coachTextsFor } from './coachTexts.ts'
 
 
 export function CoachPanelImpl({
@@ -106,7 +107,7 @@ export function CoachPanelImpl({
   }
 
   const line = (entry: Advice): string => {
-    const template = texts.advice[entry.id]
+    const template = coachTextsFor().advice[entry.id]
     const moduleLabel =
       entry.moduleId === undefined
         ? ''
@@ -221,7 +222,7 @@ export function CoachPanelImpl({
           </div>
         )}
         {attempt && <p className="coach-attempt" role="status">{attempt}</p>}
-        {failure !== undefined && <p className="coach-failure">{texts.errors[failure]}</p>}
+        {failure !== undefined && <p className="coach-failure">{coachTextsFor().errors[failure]}</p>}
         {answer !== undefined && <p className="coach-answer">{answer}</p>}
 
         <ol className="coach-keys" aria-label={texts.keyOrder}>

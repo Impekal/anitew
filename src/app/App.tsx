@@ -106,6 +106,8 @@ import { OnboardingScreen } from './onboarding/OnboardingScreen.tsx'
 import { CoursesPanel } from './CoursesPanel.tsx'
 import { isStandalone } from './standalone.ts'
 import { withCoachName } from './coachName.ts'
+import { SupportPanel } from './support/SupportPanel.tsx'
+import { supportHeading } from './support/supportHeading.ts'
 import { COACH_SETTINGS_KEY, aiCoachName } from '../core/courses/coaches.ts'
 import { PalacePanel } from './PalacePanel.tsx'
 import { ProfilePanel } from './ProfilePanel.tsx'
@@ -1228,6 +1230,10 @@ export function App() {
           )
         })(),
       },
+      support: {
+        title: supportHeading(language),
+        body: <SupportPanel platform={platform} />,
+      },
       coach: {
         title: dictionary.coach.heading,
         body: (
@@ -1900,7 +1906,7 @@ export function App() {
       )}
 
       {tab === 'me' && (
-        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} install={advice.kind === 'none' ? undefined : dictionary.install.app} openPage={openPage} />
+        <MeTabMount language={language} dictionary={dictionary} reached={achievementsOf(achievementInput).length > 0} install={advice.kind === 'none' ? undefined : dictionary.install.app} support={supportHeading(language)} openPage={openPage} />
       )}
 
       {/* Das Menü ist ein eigenes Fenster; die Leiste darf seine unteren Einträge nicht verdecken. */}

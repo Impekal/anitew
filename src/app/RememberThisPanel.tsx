@@ -26,6 +26,7 @@ import { loadCoachKeys } from '../platform/web/coachKeys.ts'
 import { AiQualityNote } from './AiQualityNote.tsx'
 import type { Dictionary } from '../i18n/index.ts'
 import './memoryDeadline.css'
+import { coachTextsFor } from './coachTexts.ts'
 
 /**
  * „Etwas merken“ (D-036).
@@ -329,7 +330,7 @@ export function RememberThisPanel({
       {aiProvider !== undefined && <AiQualityNote settings={platform.settings} />}
       {aiBusy && <p className="hint remember-aibusy">{texts.aiBusy}</p>}
       {aiFailure !== undefined && (
-        <p className="coach-failure remember-failure">{dictionary.coach.errors[aiFailure]}</p>
+        <p className="coach-failure remember-failure">{coachTextsFor().errors[aiFailure]}</p>
       )}
 
       {suggestions !== undefined && suggestions.nodes.length === 0 && (

@@ -478,13 +478,6 @@ export const en: Dictionary = {
 
     heading: '{name} AI',
     adviceHeading: 'From your numbers',
-    advice: {
-      focusWeakest: 'Of what came back, the least stayed in “{axis}”. If you like, give that area priority for a while — the focus suggests it anyway.',
-      smallerRounds: 'Rounds in “{module}” are set one piece smaller right now. That is not a grade: smaller rounds keep your rate in the corridor where retention grows best.',
-      largerRounds: 'You are carrying more per round in “{module}” right now — your recent answers support it.',
-      benchmarkDue: 'The next measurement is due. It is the only source for long-term recall — training alone cannot tell.',
-      firstSteps: 'Your numbers do not support advice yet. A few sessions, and this space will say what can be read from them — no more, no less.',
-    },
     askHeading: 'Free questions',
     providerLabel: 'Provider',
     keyPlaceholder: 'Paste your key here',
@@ -494,15 +487,6 @@ export const en: Dictionary = {
     askPlaceholder: 'Your question for {name} …',
     askButton: 'Ask',
     thinking: '{name} is thinking …',
-    errors: {
-      'no-key': 'No free questions without a key. The notes above work without one.',
-      'bad-key': 'The key was not accepted. Check it with the provider — or remove it here.',
-      forbidden: 'The provider rejects the request despite a valid key — usually the account there lacks permission for the model. That is fixed with the provider, not here.',
-      limited: 'The provider is throttling right now (rate or quota limit). Wait a moment and try again — the key is fine.',
-      offline: 'No connection to the provider. Try again later — the notes above work offline.',
-      refused: 'The model will not answer this question. Rephrased, it often works.',
-      failed: 'The answer did not arrive. Try again later.',
-    },
     saveFailed: 'Could not save on this device. The previous setting still applies.',
   },
   streak: {

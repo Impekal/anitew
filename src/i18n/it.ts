@@ -486,13 +486,6 @@ export const it: Dictionary = {
 
     heading: '{name} IA',
     adviceHeading: 'Dai tuoi numeri',
-    advice: {
-      focusWeakest: 'Di ciò che è tornato, il meno è rimasto in «{axis}». Se vuoi, dai a quell’area la precedenza per un po’ — il focus la propone comunque.',
-      smallerRounds: 'In «{module}» i turni sono ora impostati un gradino più piccoli. Non è un voto: turni più piccoli tengono la tua quota nel corridoio dove la ritenzione cresce meglio.',
-      largerRounds: 'In «{module}» porti ora di più per turno — le tue ultime risposte lo permettono.',
-      benchmarkDue: 'La prossima misurazione è dovuta. È l’unica fonte per il richiamo a lungo termine — dal solo allenamento non si legge.',
-      firstSteps: 'I tuoi numeri non danno ancora un consiglio. Qualche sessione, e qui starà ciò che se ne può leggere — né più, né meno.',
-    },
     askHeading: 'Domande libere',
     providerLabel: 'Fornitore',
     keyPlaceholder: 'Incolla qui la tua chiave',
@@ -502,15 +495,6 @@ export const it: Dictionary = {
     askPlaceholder: 'La tua domanda a {name} …',
     askButton: 'Chiedere',
     thinking: '{name} sta pensando …',
-    errors: {
-      'no-key': 'Senza chiave niente domande libere. Le note sopra ne fanno a meno.',
-      'bad-key': 'La chiave non è stata accettata. Verificala dal fornitore — o toglila qui.',
-      forbidden: 'Il fornitore rifiuta la richiesta nonostante una chiave valida — di solito all’account lì manca il permesso per il modello. Si sistema dal fornitore, non qui.',
-      limited: 'Il fornitore sta frenando (limite di velocità o di quota). Aspetta un po’ e riprova — la chiave va bene.',
-      offline: 'Nessuna connessione al fornitore. Più tardi — le note sopra funzionano senza rete.',
-      refused: 'A questa domanda il modello non risponde. Posta diversamente, spesso funziona.',
-      failed: 'La risposta non è arrivata. Più tardi.',
-    },
     saveFailed: 'Impossibile salvare su questo dispositivo. Vale ancora l’impostazione precedente.',
   },
   streak: {
