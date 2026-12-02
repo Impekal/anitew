@@ -2018,6 +2018,8 @@ body::before {
 
 /* ── Das Menü: Knopf, Schublade, Seiten ───────────────────────────────── */
 
+.search-open { margin-left: auto; min-width: 48px; min-height: 48px; padding: 0; display: grid; place-items: center; }
+.search-open svg { width: 22px; height: 22px; }
 .brand-row {
   display: flex;
   align-items: flex-start;

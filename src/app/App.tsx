@@ -108,6 +108,7 @@ import { isStandalone } from './standalone.ts'
 import { withCoachName } from './coachName.ts'
 import { SupportPanel } from './support/SupportPanel.tsx'
 import { supportHeading } from './support/supportHeading.ts'
+import { SearchMount, searchLabel } from './search/SearchMount.tsx'
 import { COACH_SETTINGS_KEY, aiCoachName } from '../core/courses/coaches.ts'
 import { PalacePanel } from './PalacePanel.tsx'
 import { ProfilePanel } from './ProfilePanel.tsx'
@@ -163,6 +164,8 @@ export function App() {
   } = useLanguage(platform)
   // Der KI-Coach heißt wie der gewählte Kurs-Coach („Atta KI“, Nutzer 2.12.2026).
   const [coachName, setCoachName] = useState('Atta')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
   const dictionary = useMemo(() => withCoachName(baseDictionary, coachName), [baseDictionary, coachName])
   /*
    * Worin trainiert wird, ist nicht dasselbe wie worin die App spricht (L7).
@@ -305,6 +308,18 @@ export function App() {
     }
     window.scrollTo(0, startseitenScroll.current)
   }, [pageId])
+  useEffect(() => {
+    // Strg/⌘+K oder „/“ öffnet die Suche (am Desktop), nicht beim Tippen in einem Feld.
+    const onKey = (event: KeyboardEvent) => {
+      const typing = event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)
+      if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
+        event.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   useEffect(() => {
     // Wer den Kurs-Coach wechselt, findet den neuen Namen beim nächsten Menü- oder Seitenwechsel.
     void platform.settings.read(COACH_SETTINGS_KEY).then((value) => setCoachName(aiCoachName(value)), () => undefined)
@@ -1468,10 +1483,14 @@ export function App() {
     if (entry !== undefined) {
       return (
         <main className="app page" data-page={pageId}>
+          {searchOpen && <SearchMount language={language} dictionary={dictionary} onClose={closeSearch}
+            onPage={(page, mark) => { openPage(page); if (mark) void import('./search/SearchDialog.tsx').then(({ markOnPage }) => markOnPage(mark)) }}
+            onCourse={(course) => { if (pageId !== undefined) closePage(); setTab('courses'); setCourseToOpen(course); window.scrollTo(0, 0) }} />}
           <header className="page-head">
             <button type="button" className="quiet page-back" onClick={closePage}>
               {dictionary.summary.back}
             </button>
+            <button type="button" className="quiet search-open" aria-label={searchLabel(language)} onClick={() => setSearchOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg></button>
           </header>
           <h1 className="page-title">{entry.title}</h1>
           <section className="page-body">{entry.body}</section>
@@ -1566,6 +1585,9 @@ export function App() {
       className={homeLayout.layout.custom && tab === 'today' ? 'app app-tabs home-custom' : 'app app-tabs'}
       style={tab === 'today' ? homeLayout.orderStyle : undefined}
     >
+      {searchOpen && <SearchMount language={language} dictionary={dictionary} onClose={closeSearch}
+        onPage={(page, mark) => { openPage(page); if (mark) void import('./search/SearchDialog.tsx').then(({ markOnPage }) => markOnPage(mark)) }}
+        onCourse={(course) => { if (pageId !== undefined) closePage(); setTab('courses'); setCourseToOpen(course); window.scrollTo(0, 0) }} />}
       <header className="brand">
         <div className="brand-row">
           <h1>{dictionary.app.name}</h1>
@@ -1574,6 +1596,8 @@ export function App() {
             rechts, wo ihn jede App-Gewohnheit vermutet. Er öffnet die Liste
             der Seiten; der Startbildschirm selbst bleibt der eine Knopf.
           */}
+          {/* Die Suche (Nutzer 2.12.2026): jederzeit alles finden, wie in AKIYES und Ganewa. */}
+          <button type="button" className="quiet search-open" aria-label={searchLabel(language)} onClick={() => setSearchOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg></button>
           <button
             type="button"
             className="hamburger"
