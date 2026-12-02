@@ -16,6 +16,7 @@ import type { Dictionary } from '../i18n/index.ts'
 import { dictateLocally } from '../platform/web/localDictation.ts'
 import { localDictationCopyForCurrentUi } from './localDictationCopy.ts'
 import { localPhotoCopyForCurrentUi } from './localPhotoCopy.ts'
+import { AiQualityNote } from './AiQualityNote.tsx'
 import './ownPhoto.css'
 
 /*
@@ -340,6 +341,7 @@ export function OwnPanel({
           <figcaption className="own-photo-caption">
             <p className="own-photo-note">{photoTexts.note}</p>
             <p className="hint own-photo-analysis-note">{photoTexts.analyzeNote}</p>
+            <AiQualityNote settings={platform.settings} />
             <div className="own-source-actions">
               <button
                 type="button"

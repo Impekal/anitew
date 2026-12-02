@@ -22,6 +22,7 @@ import { checkKey, fetchModels, openRouterFree, rememberedModels, type KeyVerdic
 import type { Dictionary } from '../i18n/index.ts'
 import { CoachKeyGuideSteps, guideLanguage, guideText, recommendation } from './CoachKeyGuide.tsx'
 import { coachPanelCopy } from './coachPanelCopy.ts'
+import { AiQualityNote } from './AiQualityNote.tsx'
 
 
 export function CoachPanelImpl({
@@ -265,6 +266,7 @@ export function CoachPanelImpl({
               </div>
             </div>
 
+            <AiQualityNote providers={keys.map(entry => entry.provider)} />
             <CoachKeyGuideSteps provider={provider} coach={coachName} />
 
             {provider === 'nvidia' && (

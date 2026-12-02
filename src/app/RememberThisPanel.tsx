@@ -23,6 +23,7 @@ import {
   type CoachProvider,
 } from '../platform/web/coach.ts'
 import { loadCoachKeys } from '../platform/web/coachKeys.ts'
+import { AiQualityNote } from './AiQualityNote.tsx'
 import type { Dictionary } from '../i18n/index.ts'
 import './memoryDeadline.css'
 
@@ -325,6 +326,7 @@ export function RememberThisPanel({
           {dictionary.coach.keyOrder} {texts.aiNote.replace('{provider}', aiOrder)}
         </p>
       )}
+      {aiProvider !== undefined && <AiQualityNote settings={platform.settings} />}
       {aiBusy && <p className="hint remember-aibusy">{texts.aiBusy}</p>}
       {aiFailure !== undefined && (
         <p className="coach-failure remember-failure">{dictionary.coach.errors[aiFailure]}</p>
