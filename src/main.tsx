@@ -361,6 +361,11 @@ function shouldShowInstallGate(): boolean {
 }
 
 function renderEntry(): void {
+  // Die Anleitung zum KI-Schlüssel mit Bildern ist eine eigene Seite neben der des Anbieters – ohne Sperre.
+  if (location.search.includes('anleitung=ki-schluessel')) {
+    void import('./app/coachGuideEntry.tsx').then(({ renderCoachKeyGuide }) => renderCoachKeyGuide(root)).catch(renderApp)
+    return
+  }
   if (!shouldShowInstallGate()) return renderApp()
   void import('./app/install/InstallGate.tsx')
     .then(({ InstallGate }) => root.render(<StrictMode><InstallGate onContinue={renderApp} /></StrictMode>))

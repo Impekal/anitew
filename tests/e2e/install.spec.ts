@@ -139,3 +139,33 @@ test('lässt den Safari-Hinweis in Safari selbst weg', async ({ browser }) => {
   await expect(page.getByRole('heading', { name: 'App im Vollbild nur über Safari' })).toHaveCount(0)
   await context.close()
 })
+
+test('erkennt Android auch dann, wenn der Browser sich als „MacIntel“ mit Touch meldet', async ({ browser }) => {
+  // Gefunden 2.12.2026: Die iPad-Erkennung (MacIntel + Touch) griff vor Android und zeigte die iPhone-Anleitung.
+  const context = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36',
+    hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 },
+  })
+  await context.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' })
+  })
+  const page = await context.newPage()
+  await page.goto('/?installGate=1')
+  await expect(page.getByLabel('Dein Gerät')).toHaveValue('android')
+  await context.close()
+})
+
+test('erkennt ein iPad, das sich als Mac ausgibt', async ({ browser }) => {
+  const context = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15',
+    hasTouch: true, viewport: { width: 820, height: 1180 },
+  })
+  await context.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' })
+    Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => 5 })
+  })
+  const page = await context.newPage()
+  await page.goto('/?installGate=1')
+  await expect(page.getByLabel('Dein Gerät')).toHaveValue('iphone')
+  await context.close()
+})

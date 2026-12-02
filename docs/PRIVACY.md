@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Stand: 2026-11-13** · Backlog R4
+**Stand: 2026-12-02** · Backlog R4
 
 > Der kurze Teil zuerst: **ANITEW bleibt local-first.** Es gibt **kein Konto bei ANITEW**,
 > keine Werbung, keine externen Analyse-Dienste und keine Tracker. Training,
@@ -214,13 +214,27 @@ Für Google gelten zusätzlich Googles Datenschutzbedingungen.
 ## 10. KI-Funktionen mit eigenem API-Schlüssel
 
 Der Coach überträgt erst etwas, wenn du eigene Schlüssel hinterlegst und eine
-Frage stellst. Unterstützt werden **Gemini, Anthropic, OpenAI, Groq, OpenRouter
-und Mistral**. Du kannst mehrere Schlüssel je Anbieter speichern und ihre
+Frage stellst. Unterstützt werden **Google Gemini, OpenRouter, Groq, NVIDIA,
+ChatGPT (OpenAI) und Claude (Anthropic)**; früher gespeicherte Mistral-Schlüssel
+funktionieren weiter. Du kannst mehrere Schlüssel je Anbieter speichern und ihre
 Reihenfolge ändern. Bei Fehlern, ausgeschöpften Kontingenten, leeren Antworten
 oder Zeitüberschreitungen versucht die App den nächsten verfügbaren Eintrag.
 Frage und Zahlenkontext können dadurch an mehrere konfigurierte Anbieter gehen.
 Die Oberfläche zeigt den aktuell verwendeten Eintrag. Ein Schlüssel wird nur
 an seinen jeweiligen Anbieter übertragen, niemals an einen anderen Anbieter.
+
+Beim Speichern prüft ANITEW einen Schlüssel einmal beim jeweiligen Anbieter
+(Abfrage der Modellliste bzw. bei OpenRouter der Schlüsselauskunft, bei NVIDIA
+eine Anfrage mit einem einzigen Wort). Die Namen der verfügbaren Modelle — nie
+ein Schlüssel — werden bis zu 12 Stunden im Gerätespeicher gemerkt, damit du ein
+Modell wählen kannst oder „automatisch“ das beste genommen wird. Ist ein Modell
+abgeschaltet, ausgelastet oder ausgeschöpft, versucht ANITEW zuerst ein anderes
+Modell **desselben** Schlüssels beim selben Anbieter, erst dann den nächsten
+Eintrag. **NVIDIA** nimmt keine Anfragen direkt aus dem Browser an: Nur wenn du
+der Weiterleitung ausdrücklich zustimmst, gehen Schlüssel, Frage und
+Zahlenkontext über ANITEWs Cloudflare Worker an NVIDIA und die Antwort zurück.
+Der Worker speichert und protokolliert davon nichts; die öffentliche
+NVIDIA-Modellliste ruft er ohne Schlüssel ab.
 
 Eigene Erinnerungstexte werden nur bei einer von dir ausgelösten
 KI-Vorschlagsfunktion übertragen; dafür gilt dieselbe Ausweichfolge. Die

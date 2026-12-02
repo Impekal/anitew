@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { leavePage, openPage, pollFirstModule, startButton, visit } from './helpers.ts'
+import { leavePage, openPage, pollFirstModule, startButton, visit, answerKeyChecks } from './helpers.ts'
 
 /**
  * Der vertikale Durchstich (D-036), wie im Auftrag verlangt:
@@ -196,7 +196,8 @@ test('schlägt mit KI vor — nur mit Schlüssel, Anbieter gestubbt, bestätigt 
   await leavePage(page)
 
   // Der Schlüssel kommt dort hin, wo er hingehört: zum Coach.
-  await openPage(page, 'Coach')
+  await answerKeyChecks(page)
+  await openPage(page, 'Atta KI')
   await page.locator('.coach-key-input').fill('AIza-test-nicht-echt')
   await page.getByRole('button', { name: 'Schlüssel speichern' }).click()
   await leavePage(page)

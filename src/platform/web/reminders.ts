@@ -8,8 +8,9 @@ function notificationSupported(): boolean {
 
 function isIOS(): boolean {
   if (typeof navigator === 'undefined') return false
-  return /iPad|iPhone|iPod/u.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const ua = navigator.userAgent
+  if (/Android/u.test(ua)) return false
+  return /iPad|iPhone|iPod/u.test(ua) || (/Macintosh/u.test(ua) && navigator.maxTouchPoints > 1)
 }
 
 function standalone(): boolean {

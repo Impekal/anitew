@@ -28,6 +28,8 @@ export interface CoachRequest {
   readonly question: string
   readonly accepts?: (answer: string) => boolean
   readonly onAttempt?: (entry: { provider: string; label: string; position: number }) => void
+  /** Ein anderes Modell desselben Schlüssels übernimmt (Anzeige „Was gerade passiert“). */
+  readonly onModelSwitch?: (change: { from: string; to: string }) => void
 }
 
 /** Länger als ein Absatz soll keine Coach-Antwort sein. */

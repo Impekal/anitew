@@ -736,7 +736,7 @@ export const de = {
       den eigenen Schlüssel — und jeder Satz dazu sagt ehrlich, wohin der
       Schlüssel geht und wohin nicht (R-3).
     */
-    heading: 'Coach',
+    heading: '{name} KI',
     adviceHeading: 'Aus deinen Zahlen',
     advice: {
       focusWeakest: 'Von dem, was zurückkam, blieb bei „{axis}“ am wenigsten. Wenn du magst, gib diesem Bereich in nächster Zeit den Vortritt — der Schwerpunkt schlägt ihn ohnehin vor.',
@@ -752,31 +752,14 @@ export const de = {
       D-034 stehen fünf Anbieter zur Wahl — je mit dem Direktlink zur
       Schlüssel-Seite und dem ehrlichen Satz zu Kosten oder Grenzen.
     */
-    keyNote: 'Mit einem eigenen Schlüssel eines KI-Anbieters kannst du dem Coach freie Fragen stellen. Die Schlüssel bleiben auf diesem Gerät. Fragen und Kontext gehen bei Ausfällen der Reihe nach an die von dir eingetragenen Anbieter; jeder Schlüssel nur an seinen Anbieter. Es gibt keinen Zwischenserver. Kosten oder Grenzen regelt dein Konto dort.',
     providerLabel: 'Anbieter',
-    providers: {
-      gemini: 'Google Gemini — empfohlen',
-      anthropic: 'Anthropic (Claude)',
-      groq: 'Groq',
-      openrouter: 'OpenRouter',
-      mistral: 'Mistral',
-    },
-    keySteps: {
-      gemini: 'Mit deinem Google-Konto bei Google AI Studio anmelden, dort „Create API key“ tippen, den Schlüssel kopieren und unten einfügen. Kostenlos mit großzügigen Tagesgrenzen — darum die Empfehlung.',
-      anthropic: 'In der Anthropic-Konsole anmelden und unter „API keys“ einen Schlüssel anlegen, kopieren, unten einfügen. Braucht hinterlegtes Guthaben; jede Frage kostet wenige Cent.',
-      groq: 'Bei Groq anmelden, unter „API Keys“ einen Schlüssel anlegen, kopieren, unten einfügen. Kostenlos mit Tagesgrenzen.',
-      openrouter: 'Bei OpenRouter anmelden, unter „Keys“ einen Schlüssel anlegen, kopieren, unten einfügen. Ein Schlüssel für viele Modelle; kleines Guthaben nötig.',
-      mistral: 'In der Mistral-Konsole anmelden und unter „API keys“ einen Schlüssel anlegen, kopieren, unten einfügen. Braucht ein Konto auf „La Plateforme“ (eine kostenlose Stufe gibt es).',
-    },
-    keyLink: 'Schlüssel-Seite öffnen',
     keyPlaceholder: 'Schlüssel hier einfügen',
     keyFieldLabel: 'Dein Schlüssel',
     keySave: 'Schlüssel speichern',
     keyRemove: 'Schlüssel entfernen',
-    keyPresent: 'Ein Schlüssel ist hinterlegt.',
-    askPlaceholder: 'Deine Frage an den Coach …',
+    askPlaceholder: 'Deine Frage an {name} …',
     askButton: 'Fragen',
-    thinking: 'Der Coach überlegt …',
+    thinking: '{name} überlegt …',
     /*
       Jeder Fehlerfall sagt, was der Mensch tun kann — und dass die
       Hinweise oben ohne Netz und Schlüssel weiterlaufen.

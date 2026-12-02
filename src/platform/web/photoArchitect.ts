@@ -10,6 +10,7 @@ import {
 } from './coach.ts'
 import type { SettingsStore } from '../../core/ports.ts'
 import { loadCoachKeys } from './coachKeys.ts'
+import { modelFor } from './coachModels.ts'
 import { createWebSettings } from './settings.ts'
 
 /**
@@ -155,7 +156,7 @@ function parseOpenAi(payload: unknown): string {
     .join('')
 }
 
-function callFor(provider: VisionProvider, key: string, photo: PreparedPhoto): ProviderCall {
+function callFor(provider: VisionProvider, key: string, model: string, photo: PreparedPhoto): ProviderCall {
   const system = architectPhotoSystem()
   const question =
     'Extrahiere nur klar sichtbare, merkenswerte Informationen aus diesem Bild. Erfinde nichts.'
@@ -163,7 +164,7 @@ function callFor(provider: VisionProvider, key: string, photo: PreparedPhoto): P
   switch (provider) {
     case 'gemini':
       return {
-        url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         headers: { 'x-goog-api-key': key },
         body: {
           system_instruction: { parts: [{ text: system }] },
@@ -189,7 +190,7 @@ function callFor(provider: VisionProvider, key: string, photo: PreparedPhoto): P
           'anthropic-dangerous-direct-browser-access': 'true',
         },
         body: {
-          model: 'claude-opus-5',
+          model,
           max_tokens: COACH_MAX_TOKENS,
           system,
           messages: [
@@ -212,7 +213,7 @@ function callFor(provider: VisionProvider, key: string, photo: PreparedPhoto): P
         url: 'https://api.openai.com/v1/responses',
         headers: { authorization: `Bearer ${key}` },
         body: {
-          model: 'gpt-5.6-luna',
+          model,
           instructions: system,
           input: [
             {
@@ -236,13 +237,13 @@ function callFor(provider: VisionProvider, key: string, photo: PreparedPhoto): P
 
 /** Photos use only the first configured entry. Never silently send an image
  * to a second provider when the first cannot process it or fails. */
-export async function configuredPhotoProvider(settings: SettingsStore): Promise<{ provider: VisionProvider; key: string }> {
+export async function configuredPhotoProvider(settings: SettingsStore): Promise<{ provider: VisionProvider; key: string; model?: string }> {
   const [first] = await loadCoachKeys(settings)
   if (first === undefined) throw new PhotoArchitectError('no-key')
   if (!VISION_PROVIDERS.includes(first.provider as VisionProvider)) {
     throw new PhotoArchitectError('unsupported-provider')
   }
-  return { provider: first.provider as VisionProvider, key: first.key }
+  return { provider: first.provider as VisionProvider, key: first.key, ...(first.model ? { model: first.model } : {}) }
 }
 
 /**
@@ -251,10 +252,11 @@ export async function configuredPhotoProvider(settings: SettingsStore): Promise<
  * Anzeigen oder Speichern eines Fotos automatisch auslösen.
  */
 export async function suggestMemoriesFromPhoto(file: File): Promise<RememberSuggestions> {
-  const { provider, key } = await configuredPhotoProvider(createWebSettings())
+  const { provider, key, model } = await configuredPhotoProvider(createWebSettings())
 
   const photo = await preparePhoto(file)
-  const call = callFor(provider as VisionProvider, key.trim(), photo)
+  // Dieselbe Modellwahl wie der Coach: das gewählte Modell, sonst das beste bekannte (coachModels.ts).
+  const call = callFor(provider as VisionProvider, key.trim(), modelFor(provider, model), photo)
   let response: Response
   try {
     response = await fetch(call.url, {

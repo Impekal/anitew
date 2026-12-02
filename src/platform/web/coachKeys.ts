@@ -11,6 +11,8 @@ export interface CoachKey {
   provider: CoachProvider
   key: string
   label: string
+  /** Ausdrücklich gewähltes Modell; fehlt es, wählt der Coach automatisch (coachModels.ts). */
+  model?: string
 }
 
 /** Configuration is untrusted, including old settings. No key is ever a URL. */
@@ -19,12 +21,13 @@ export function cleanCoachKeys(value: unknown): CoachKey[] {
   const result: CoachKey[] = []
   for (const entry of value) {
     if (entry === null || typeof entry !== 'object') continue
-    const { id, provider, key, label } = entry as Partial<CoachKey>
+    const { id, provider, key, label, model } = entry as Partial<CoachKey>
     if (typeof id !== 'string' || !id || typeof key !== 'string' || !key.trim() ||
         !COACH_PROVIDERS.includes(provider as CoachProvider)) continue
     if (result.some(saved => saved.id === id.slice(0, 100) || (saved.provider === provider && saved.key === key.trim()))) continue
     result.push({ id: id.slice(0, 100), provider: provider as CoachProvider, key: key.trim(),
-      label: typeof label === 'string' ? label.replace(/[\x00-\x1f\x7f]/g, '').trim().slice(0, 60) : '' })
+      label: typeof label === 'string' ? label.replace(/[\x00-\x1f\x7f]/g, '').trim().slice(0, 60) : '',
+      ...(typeof model === 'string' && /^[\w.:/@-]{1,120}$/.test(model.trim()) ? { model: model.trim() } : {}) })
     if (result.length === MAX_COACH_KEYS) break
   }
   return result

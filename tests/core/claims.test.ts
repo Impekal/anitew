@@ -197,6 +197,7 @@ describe('die Datenschutzerklärung (R4)', () => {
       groq: 'Groq',
       openrouter: 'OpenRouter',
       mistral: 'Mistral',
+      nvidia: 'NVIDIA',
     }
     for (const id of providerIds) {
       const name = providerNames[id as string]

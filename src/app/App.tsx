@@ -105,6 +105,8 @@ import { MenuIcon, type MenuIconKind } from './MenuIcon.tsx'
 import { OnboardingScreen } from './onboarding/OnboardingScreen.tsx'
 import { CoursesPanel } from './CoursesPanel.tsx'
 import { isStandalone } from './standalone.ts'
+import { withCoachName } from './coachName.ts'
+import { COACH_SETTINGS_KEY, aiCoachName } from '../core/courses/coaches.ts'
 import { PalacePanel } from './PalacePanel.tsx'
 import { ProfilePanel } from './ProfilePanel.tsx'
 import { ReminderPanel } from './ReminderPanel.tsx'
@@ -151,12 +153,15 @@ export function App() {
   const platform = useMemo(() => createWebPlatform(), [])
   const {
     language,
-    dictionary,
+    dictionary: baseDictionary,
     translated,
     ready,
     choose,
     saveFailed: languageSaveFailed,
   } = useLanguage(platform)
+  // Der KI-Coach heißt wie der gewählte Kurs-Coach („Atta KI“, Nutzer 2.12.2026).
+  const [coachName, setCoachName] = useState('Atta')
+  const dictionary = useMemo(() => withCoachName(baseDictionary, coachName), [baseDictionary, coachName])
   /*
    * Worin trainiert wird, ist nicht dasselbe wie worin die App spricht (L7).
    * Ab hier heißt `language` die Oberfläche und `training` der Inhalt — jede
@@ -298,6 +303,10 @@ export function App() {
     }
     window.scrollTo(0, startseitenScroll.current)
   }, [pageId])
+  useEffect(() => {
+    // Wer den Kurs-Coach wechselt, findet den neuen Namen beim nächsten Menü- oder Seitenwechsel.
+    void platform.settings.read(COACH_SETTINGS_KEY).then((value) => setCoachName(aiCoachName(value)), () => undefined)
+  }, [platform, pageId, menuOpen])
   useEffect(() => {
     const onPop = () => {
       // Zurück innerhalb derselben Seite (Lektion → Kursübersicht unter „Lernen“) lässt die Seite offen.

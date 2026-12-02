@@ -16,7 +16,7 @@ import { openPage, visit } from './helpers.ts'
  * mit negativen Rändern über das Element hinausragt, zählt diese größere
  * Fläche. So darf ein Ton-Schalter klein aussehen, ohne klein zu sein.
  */
-const SEITEN = ['Coach', 'Einstellungen', 'Der Gedächtnispalast', 'Über dich'] as const
+const SEITEN = ['Atta KI', 'Einstellungen', 'Der Gedächtnispalast', 'Über dich'] as const
 
 test.use({ viewport: { width: 393, height: 852 } })
 

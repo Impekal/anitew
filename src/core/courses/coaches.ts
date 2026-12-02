@@ -31,3 +31,18 @@ export function coachPreferences(value: unknown): CoachPreferences {
 export function coachFor(course: CourseId, preferences: CoachPreferences): CoachId {
   return preferences.mode === 'global' ? preferences.global : preferences.mode === 'custom' ? preferences.courses[course] ?? DEFAULT_COACHES[course] : DEFAULT_COACHES[course]
 }
+
+/**
+ * Wie der KI-Coach heißt: wie der gewählte Kurs-Coach — „Atta KI“, „Lin KI“, „Noah KI“ (Nutzer 2.12.2026).
+ * Bei je Kurs gewählten Coaches zählt der, der die meisten Kurse begleitet; voreingestellt ist Atta.
+ */
+export function aiCoachName(value: unknown): string {
+  const preferences = coachPreferences(value)
+  const count = new Map<CoachId, number>()
+  for (const id of COURSE_IDS) {
+    const coach = coachFor(id, preferences)
+    count.set(coach, (count.get(coach) ?? 0) + 1)
+  }
+  const id = [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'atta'
+  return id[0]!.toUpperCase() + id.slice(1)
+}

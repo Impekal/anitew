@@ -19,9 +19,11 @@ type PromptHolder = { anitewInstallPrompt?: BeforeInstallPromptEvent }
 
 function detectDevice(): InstallDevice {
   const ua = navigator.userAgent.toLowerCase()
-  const ipad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
-  if (/iphone|ipad|ipod/.test(ua) || ipad) return 'iphone'
+  // Android zuerst: Manche Android-Browser melden sich als „MacIntel“ mit Touch – das ist kein iPad.
   if (ua.includes('android')) return 'android'
+  // iPadOS-Safari gibt sich als Mac aus; erkennbar nur an Mac-Kennung plus Touch.
+  const ipad = /macintosh/.test(ua) && navigator.maxTouchPoints > 1
+  if (/iphone|ipad|ipod/.test(ua) || ipad) return 'iphone'
   if (ua.includes('mac')) return 'mac'
   return 'windows'
 }
@@ -32,7 +34,7 @@ function detectDevice(): InstallDevice {
  * sie kann es vorher sagen und den Weg kurz machen.
  */
 export function iosOutsideSafari(ua: string = navigator.userAgent): boolean {
-  const apple = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const apple = !/android/i.test(ua) && (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1))
   if (!apple) return false
   const safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|Instagram|FBAN|FBAV|DuckDuckGo\/|Ddg\/|YaBrowser\//.test(ua)
   return !safari

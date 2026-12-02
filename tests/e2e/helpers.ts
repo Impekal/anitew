@@ -598,3 +598,25 @@ export async function toCourseOverview(page: Page) {
   if (await page.locator('.course-lesson').count()) await page.locator('.course-lesson > button').first().click()
   await page.locator('.course-list').waitFor()
 }
+
+/**
+ * Beim Speichern prüft der Coach einen Schlüssel einmal beim Anbieter (Modellliste, bei OpenRouter
+ * `/key`; 2.12.2026, nach AKIYES). Kein Test ruft wirklich hinaus: Diese Routen beantworten die
+ * Prüfung mit einer kleinen Liste. Nach den eigenen Routen eines Tests aufrufen — die zuletzt
+ * angemeldete Route gewinnt, Chat-Anfragen bleiben bei den Routen des Tests.
+ */
+export async function answerKeyChecks(page: Page): Promise<void> {
+  const list = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+  await page.route(/generativelanguage\.googleapis\.com\/v1beta\/models\?/, (route) =>
+    route.fulfill(list({ models: [{ name: 'models/gemini-3.6-flash', supportedGenerationMethods: ['generateContent'] }] })))
+  for (const [pattern, ids] of [
+    [/api\.groq\.com\/openai\/v1\/models$/, ['llama-3.3-70b-versatile']],
+    [/api\.openai\.com\/v1\/models$/, ['gpt-5.6-luna']],
+    [/api\.anthropic\.com\/v1\/models/, ['claude-opus-5']],
+    [/openrouter\.ai\/api\/v1\/models$/, ['openrouter/free']],
+    [/\/api\/nvidia\/models$/, ['nvidia/nemotron-3.5-lightning-30b-a3b']],
+  ] as const) {
+    await page.route(pattern, (route) => route.fulfill(list({ data: ids.map((id) => ({ id })) })))
+  }
+  await page.route(/openrouter\.ai\/api\/v1\/key$/, (route) => route.fulfill(list({ data: { label: 'test' } })))
+}

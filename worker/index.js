@@ -900,6 +900,91 @@ export class PushReminder {
   }
 }
 
+/*
+ * NVIDIA-Weiterleitung für den KI-Coach (2.12.2026, wie in AKIYES `worker/nvidia.ts`).
+ *
+ * NVIDIA beantwortet Anfragen aus dem Browser ohne CORS-Freigabe. Wer dem Coach einen eigenen
+ * NVIDIA-Schlüssel gibt und der Weiterleitung ausdrücklich zustimmt, schickt die Frage deshalb an
+ * diese Adresse; sie reicht Schlüssel und Inhalt an NVIDIA durch und die Antwort zurück. Gespeichert
+ * wird nichts, protokolliert wird nichts. Nur dieselbe Herkunft, nur ein `nvapi-`-Schlüssel, nur JSON,
+ * nur eine feste Zieladresse.
+ */
+const NVIDIA_CHAT_URL = 'https://integrate.api.nvidia.com/v1/chat/completions'
+const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models'
+const NVIDIA_MAX_BYTES = 256 * 1024
+const NVIDIA_DEADLINE_MS = 60_000
+const NVIDIA_HEADERS = {
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'content-security-policy': "sandbox; default-src 'none'",
+}
+
+function nvidiaError(status, message) {
+  return new Response(JSON.stringify({ error: { message } }), {
+    status, headers: { ...NVIDIA_HEADERS, 'content-type': 'application/json; charset=utf-8' },
+  })
+}
+
+async function nvidiaChat(request) {
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...NVIDIA_HEADERS, allow: 'POST' } })
+  const url = new URL(request.url)
+  const origin = request.headers.get('origin')
+  const site = request.headers.get('sec-fetch-site')
+  if ((origin ? origin !== url.origin : site !== 'same-origin') || (site && site !== 'same-origin')) {
+    return nvidiaError(403, 'This endpoint accepts requests from the ANITEW app only.')
+  }
+  const authorization = request.headers.get('authorization')
+  if (!authorization || !/^Bearer nvapi-[A-Za-z0-9._~+/-]{1,2048}=*$/.test(authorization)) {
+    return nvidiaError(401, 'A valid NVIDIA API key is required.')
+  }
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? '')) {
+    return nvidiaError(415, 'NVIDIA requests must be JSON.')
+  }
+  const body = await request.text().catch(() => null)
+  if (body === null || body.length === 0) return nvidiaError(400, 'NVIDIA request body is empty.')
+  if (new TextEncoder().encode(body).length > NVIDIA_MAX_BYTES) return nvidiaError(413, 'NVIDIA request too large.')
+  let response
+  try {
+    response = await fetch(NVIDIA_CHAT_URL, {
+      method: 'POST',
+      headers: { authorization, 'content-type': 'application/json', accept: 'application/json' },
+      body,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(NVIDIA_DEADLINE_MS),
+    })
+  } catch {
+    return nvidiaError(502, 'NVIDIA could not be reached.')
+  }
+  const type = response.headers.get('content-type') ?? ''
+  const isJson = /^application\/json(?:\s*;|$)/i.test(type)
+  if ((response.status >= 300 && response.status < 400) || (response.ok && !isJson)) {
+    await response.body?.cancel().catch(() => undefined)
+    return nvidiaError(502, 'NVIDIA returned an unexpected response.')
+  }
+  const headers = new Headers({ ...NVIDIA_HEADERS, 'content-type': isJson ? type : 'text/plain; charset=utf-8' })
+  const retryAfter = response.headers.get('retry-after')
+  if (retryAfter) headers.set('retry-after', retryAfter)
+  return new Response(response.body, { status: response.status, headers })
+}
+
+/** Der öffentliche NVIDIA-Modellkatalog — ohne Schlüssel, Cookies oder Nutzerdaten. */
+async function nvidiaModels(request) {
+  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { ...NVIDIA_HEADERS, allow: 'GET' } })
+  try {
+    const response = await fetch(NVIDIA_MODELS_URL, {
+      headers: { accept: 'application/json' }, redirect: 'manual', signal: AbortSignal.timeout(20_000),
+    })
+    if (!response.ok || !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') ?? '')) {
+      await response.body?.cancel().catch(() => undefined)
+      return nvidiaError(502, 'NVIDIA model catalog unavailable.')
+    }
+    return new Response(response.body, { headers: { ...NVIDIA_HEADERS, 'content-type': 'application/json; charset=utf-8' } })
+  } catch {
+    return nvidiaError(502, 'NVIDIA model catalog unavailable.')
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -918,6 +1003,8 @@ export default {
     if (url.pathname === '/push/cancel') return relayPush(request, env, 'cancel')
     if (url.pathname === '/push/pending') return relayPush(request, env, 'pending')
     if (url.pathname === '/push/unsubscribe') return relayPush(request, env, 'unsubscribe')
+    if (url.pathname === '/api/nvidia/chat/completions') return nvidiaChat(request)
+    if (url.pathname === '/api/nvidia/models') return nvidiaModels(request)
 
     return env.ASSETS.fetch(request)
   },

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { leavePage, openPage, visit } from './helpers.ts'
+import { leavePage, openPage, visit, answerKeyChecks } from './helpers.ts'
 
 /**
  * Eigene Inhalte (Backlog I · D-032 / I2 / I3).
@@ -126,7 +126,8 @@ test('Foto-Auswertung sendet erst auf Tap und speichert erst nach Memory-Bestät
   // Der normale BYOK-Weg legt den Schlüssel ab; der Foto-Pfad erfindet keinen
   // zweiten geheimen Speicher und wechselt den Anbieter nicht still.
   await visit(page)
-  await openPage(page, 'Coach')
+  await answerKeyChecks(page)
+  await openPage(page, 'Atta KI')
   await page.locator('.coach-key-input').fill('AIza-foto-test')
   await page.getByRole('button', { name: 'Schlüssel speichern' }).click()
   await leavePage(page)
