@@ -232,6 +232,14 @@ export function App() {
     setMode(suggestedMode(profile))
   }, [profileReady, profile])
 
+  // Erstes Öffnen an der neuen Adresse: gleich „Mit Google anmelden – Daten holen“ anbieten (Umzug 2.12.2026).
+  useEffect(() => {
+    if (!profileReady || profile !== undefined || location.hostname.endsWith('.workers.dev')) return
+    const notice = import('./arrivalNotice.ts')
+    void notice.then((m) => m.showArrivalNotice()).catch(() => undefined)
+    return () => void notice.then((m) => m.hideArrivalNotice()).catch(() => undefined)
+  }, [profileReady, profile])
+
   /*
    * Das Menü: ein Knopf oben, eine Seite je Punkt (D-011 auf die Auskünfte
    * angewandt — ein Ding pro Bildschirm). Die Seite ist Zustand, kein
