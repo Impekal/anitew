@@ -52,7 +52,7 @@ const MODEL_URLS: Readonly<Record<CoachProvider, string>> = {
 
 /** Namensteile, die ein Modell für das Gespräch untauglich machen (am Namen, nicht an einer Liste). */
 const UNFIT = ['embed', 'whisper', 'tts', 'audio', 'speech', 'transcribe', 'dall-e', 'imagen', 'image', 'veo',
-  'sora', 'moderation', 'rerank', 'guard', 'ocr', 'aqa', 'davinci', 'babbage', 'search-', 'live', 'robotics',
+  'sora', 'moderation', 'rerank', 'guard', 'safety', 'ocr', 'aqa', 'davinci', 'babbage', 'search-', 'live', 'robotics',
   'computer-use', 'learnlm']
 
 export function chatModel(id: string): boolean {

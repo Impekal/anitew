@@ -33,6 +33,7 @@ it('reads versions the way the providers write them', () => {
 it('keeps only chat models and puts the newest everyday model first', () => {
   expect(chatModel('text-embedding-3-large')).toBe(false)
   expect(chatModel('whisper-1')).toBe(false)
+  expect(chatModel('nvidia/nemotron-3.5-content-safety')).toBe(false)
   expect(chatModel('gemini-3.6-flash')).toBe(true)
   expect(orderModels(['gemini-2.5-pro', 'gemini-3.6-flash-preview', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-embedding-001']))
     .toEqual(['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.6-flash-preview'])
@@ -141,4 +142,15 @@ it('sends NVIDIA through the relay and OpenRouter with its free fallback', async
 it('keeps a valid chosen model on a stored key and drops a malformed one', () => {
   expect(cleanCoachKeys([{ id: 'a', provider: 'nvidia', key: 'nvapi-1', label: '', model: 'meta/llama-4:70b' }])[0]?.model).toBe('meta/llama-4:70b')
   expect(cleanCoachKeys([{ id: 'b', provider: 'groq', key: 'k', label: '', model: 'https://evil.example/?x=<y>' }])[0]?.model).toBeUndefined()
+})
+
+it('uses a stored NVIDIA key only while forwarding through ANITEW is allowed', async () => {
+  const { loadUsableCoachKeys } = await import('../../src/platform/web/coachKeys.ts')
+  const values: Record<string, unknown> = { 'coach.keys': [
+    { id: 'n', provider: 'nvidia', key: 'nvapi-1', label: '' }, { id: 'g', provider: 'gemini', key: 'g', label: '' },
+  ] }
+  const store = { read: async <T,>(key: string) => values[key] as T | undefined, write: async () => undefined, remove: async () => undefined }
+  expect((await loadUsableCoachKeys(store)).map((key) => key.provider)).toEqual(['gemini'])
+  values['coach.nvidiaRelay'] = true
+  expect((await loadUsableCoachKeys(store)).map((key) => key.provider)).toEqual(['nvidia', 'gemini'])
 })

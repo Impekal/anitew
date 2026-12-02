@@ -56,3 +56,15 @@ export async function saveCoachKeys(settings: SettingsStore, keys: readonly Coac
     settings.remove(LEGACY_COACH_KEY_SETTING),
   ]).catch(() => undefined)
 }
+
+/** Die Zustimmung zur NVIDIA-Weiterleitung über ANITEW gilt auf diesem Gerät (wie in AKIYES). */
+export const NVIDIA_RELAY_SETTING = 'coach.nvidiaRelay'
+
+/**
+ * Die Schlüssel, die der Coach wirklich benutzen darf: NVIDIA nur, solange die Weiterleitung
+ * erlaubt ist. Wer die Zustimmung zurücknimmt, schickt ab der nächsten Frage nichts mehr über ANITEW.
+ */
+export async function loadUsableCoachKeys(settings: SettingsStore): Promise<CoachKey[]> {
+  const [keys, relay] = await Promise.all([loadCoachKeys(settings), settings.read<unknown>(NVIDIA_RELAY_SETTING)])
+  return relay === true ? keys : keys.filter((key) => key.provider !== 'nvidia')
+}

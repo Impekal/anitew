@@ -19,8 +19,8 @@ export function createWebPlatform(): Platform {
   let coach: Promise<Platform['coach']> | undefined
   const loadCoach = () => coach ??= Promise.all([
     import('./coach.ts'), import('./coachKeys.ts'),
-  ]).then(([{ createWebCoach }, { loadCoachKeys }]) =>
-    createWebCoach(() => loadCoachKeys(settings)),
+  ]).then(([{ createWebCoach }, { loadUsableCoachKeys }]) =>
+    createWebCoach(() => loadUsableCoachKeys(settings)),
   ).catch(error => { coach = undefined; throw error })
   return {
     clock: createWebClock(),

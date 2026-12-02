@@ -17,14 +17,12 @@ import {
   OFFERED_COACH_PROVIDERS,
   freeToUse,
 } from '../platform/web/coach.ts'
-import { loadCoachKeys, saveCoachKeys, MAX_COACH_KEYS, type CoachKey } from '../platform/web/coachKeys.ts'
+import { loadCoachKeys, saveCoachKeys, MAX_COACH_KEYS, NVIDIA_RELAY_SETTING, type CoachKey } from '../platform/web/coachKeys.ts'
 import { checkKey, fetchModels, openRouterFree, rememberedModels, type KeyVerdict } from '../platform/web/coachModels.ts'
 import type { Dictionary } from '../i18n/index.ts'
 import { CoachKeyGuideSteps, guideLanguage, guideText, recommendation } from './CoachKeyGuide.tsx'
 import { coachPanelCopy } from './coachPanelCopy.ts'
 
-/** Die Zustimmung zur NVIDIA-Weiterleitung gilt auf diesem Gerät (wie in AKIYES). */
-const NVIDIA_RELAY_SETTING = 'coach.nvidiaRelay'
 
 export function CoachPanelImpl({
   advice,
