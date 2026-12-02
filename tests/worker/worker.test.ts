@@ -129,6 +129,25 @@ describe('der OAuth-Callback', () => {
     expect(credential).not.toContain('erneuerung')
   })
 
+  it('führt nach dem Umzug dorthin zurück, wo man sich angemeldet hat — nur zu den Adressen der App', async () => {
+    const sent: string[] = []
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      sent.push(String(init?.body ?? ''))
+      return Response.json({ access_token: 'zugriff', expires_in: 3600 })
+    }) as typeof fetch
+    const callback = (origin: string) => workerModule.fetch(new Request(`${origin}/oauth/google/callback?state=s1&code=c1`, {
+      headers: { cookie: 'anitew_google_oauth_state=s1' },
+    }), stubEnv()) as Promise<Response>
+    const fresh = await callback('https://anitew.impekal.com')
+    expect(fresh.headers.get('location')).toMatch(/^https:\/\/anitew\.impekal\.com\/\?googleOAuth=complete/)
+    expect(new URLSearchParams(sent[0]).get('redirect_uri')).toBe('https://anitew.impekal.com/oauth/google/callback')
+    const old = await callback('https://anitew.impekaltech.workers.dev')
+    expect(old.headers.get('location')).toMatch(/^https:\/\/anitew\.impekaltech\.workers\.dev\/\?googleOAuth=complete/)
+    expect(new URLSearchParams(sent[1]).get('redirect_uri')).toBe('https://anitew.impekaltech.workers.dev/oauth/google/callback')
+    const foreign = await callback('https://evil.example')
+    expect(foreign.headers.get('location')).toMatch(/^https:\/\/anitew\.impekal\.com\//)
+  })
+
   it('reicht Googles Fehlercode weiter, ohne selbst Details zu erfinden', async () => {
     const request = new Request(
       `${ORIGIN}/oauth/google/callback?state=s1&error=access_denied`,

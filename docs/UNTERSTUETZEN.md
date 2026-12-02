@@ -36,11 +36,11 @@ zwei Schritte nötig, jeder nur einmal:
    Zahlung“ → „Zu deiner Website weiterleiten“.
 
    ```
-   https://anitew.impekaltech.workers.dev/?unterstuetzt={CHECKOUT_SESSION_ID}
+   https://anitew.impekal.com/?unterstuetzt={CHECKOUT_SESSION_ID}
    ```
 
-   Die Verwaltung in der App zeigt dieselbe Adresse zum Kopieren. Nach dem Umzug
-   auf `anitew.impekal.com` zeigt sie die neue Adresse; dann die Links anpassen.
+   Die Verwaltung in der App zeigt die Adresse zum Kopieren. Sie folgt der
+   Adresse, unter der man die App gerade nutzt; die neue ist die richtige.
 
 2. **Einen eingeschränkten Stripe-Schlüssel** anlegen, der nur **Checkout
    Sessions: Lesen** darf. Der Weg im Dashboard: Entwickler → API-Schlüssel →

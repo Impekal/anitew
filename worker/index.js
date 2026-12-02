@@ -1,8 +1,20 @@
 import { ADMIN_PATH, CAMPAIGN_PATH, CONFIRM_PATH, adminRoute } from './admin.js'
 export { Verwaltung } from './admin.js'
-const APP_ORIGIN = 'https://anitew.impekaltech.workers.dev'
+/**
+ * Die Adressen der App. Seit dem Umzug (Nutzer 2.12.2026: „Anitew auf domain anitew.impekal.com
+ * übertragen“) ist `anitew.impekal.com` die Hauptadresse; die alte läuft weiter, bis alles
+ * mitgenommen ist. Google führt dorthin zurück, wo man sich angemeldet hat — nur zu diesen beiden.
+ */
+const APP_ORIGIN = 'https://anitew.impekal.com'
+const OLD_ORIGIN = 'https://anitew.impekaltech.workers.dev'
+const APP_ORIGINS = [APP_ORIGIN, OLD_ORIGIN]
+/** Die Adresse dieser Anfrage, wenn sie eine der App ist — sonst die Hauptadresse. */
+function appOrigin(request) {
+  const origin = new URL(request.url).origin
+  return APP_ORIGINS.includes(origin) ? origin : APP_ORIGIN
+}
 const CLIENT_ID = '360791045103-jvbjtv7mdatp4f5svtcfj7uabjm7jdok.apps.googleusercontent.com'
-const REDIRECT_URI = `${APP_ORIGIN}/oauth/google/callback`
+const CALLBACK_PATH = '/oauth/google/callback'
 const TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token'
 const REVOKE_ENDPOINT = 'https://oauth2.googleapis.com/revoke'
 const CREDENTIAL_COOKIE = 'anitew_google_oauth'
@@ -204,8 +216,8 @@ function clearStateCookie() {
   return `${STATE_COOKIE}=; Path=/; Max-Age=0; Secure; SameSite=Lax`
 }
 
-function appRedirect(status, detail, extraCookies = []) {
-  const destination = new URL('/', APP_ORIGIN)
+function appRedirect(origin, status, detail, extraCookies = []) {
+  const destination = new URL('/', origin)
   destination.searchParams.set('googleOAuth', status)
   if (detail) destination.searchParams.set('detail', detail)
   const headers = new Headers({
@@ -218,7 +230,7 @@ function appRedirect(status, detail, extraCookies = []) {
   return new Response(null, { status: 302, headers })
 }
 
-async function exchangeCode(code, secret) {
+async function exchangeCode(code, secret, origin) {
   const response = await fetch(TOKEN_ENDPOINT, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -226,7 +238,7 @@ async function exchangeCode(code, secret) {
       code,
       client_id: CLIENT_ID,
       client_secret: secret,
-      redirect_uri: REDIRECT_URI,
+      redirect_uri: `${origin}${CALLBACK_PATH}`,
       grant_type: 'authorization_code',
     }),
   })
@@ -257,22 +269,23 @@ async function refreshAccessToken(refreshToken, secret) {
 }
 
 async function handleCallback(request, env) {
-  if (!env.GOOGLE_CLIENT_SECRET) return appRedirect('error', 'oauth_server_not_configured')
+  const origin = appOrigin(request)
+  if (!env.GOOGLE_CLIENT_SECRET) return appRedirect(origin, 'error', 'oauth_server_not_configured')
 
   const url = new URL(request.url)
   const state = url.searchParams.get('state')
   const expectedState = cookiesOf(request).get(STATE_COOKIE)
   if (!state || !expectedState || state !== expectedState) {
-    return appRedirect('error', 'state_mismatch')
+    return appRedirect(origin, 'error', 'state_mismatch')
   }
 
   const oauthError = url.searchParams.get('error')
-  if (oauthError) return appRedirect('error', oauthError)
+  if (oauthError) return appRedirect(origin, 'error', oauthError)
   const code = url.searchParams.get('code')
-  if (!code) return appRedirect('error', 'authorization_code_missing')
+  if (!code) return appRedirect(origin, 'error', 'authorization_code_missing')
 
   try {
-    const token = await exchangeCode(code, env.GOOGLE_CLIENT_SECRET)
+    const token = await exchangeCode(code, env.GOOGLE_CLIENT_SECRET, origin)
     const expiresIn = typeof token.expires_in === 'number' ? token.expires_in : 3600
     const credential = {
       accessToken: token.access_token,
@@ -287,9 +300,9 @@ async function handleCallback(request, env) {
     const maxAge = credential.refreshToken
       ? Math.floor(SESSION_MAX_AGE_MS / 1000)
       : Math.max(60, expiresIn)
-    return appRedirect('complete', undefined, [credentialCookie(sealed, maxAge)])
+    return appRedirect(origin, 'complete', undefined, [credentialCookie(sealed, maxAge)])
   } catch (error) {
-    return appRedirect('error', error instanceof Error ? error.message : 'token_exchange_failed')
+    return appRedirect(origin, 'error', error instanceof Error ? error.message : 'token_exchange_failed')
   }
 }
 

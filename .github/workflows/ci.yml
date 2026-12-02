@@ -208,13 +208,23 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: |
           node --input-type=module <<'NODE'
-          const url = 'https://anitew.impekaltech.workers.dev/push/vapid-public'
-          const response = await fetch(url, { cache: 'no-store' })
-          const body = await response.json().catch(() => ({}))
-          if (!response.ok || typeof body.publicKey !== 'string' || body.publicKey.length < 40) {
-            throw new Error(`Production Web Push ist nicht konfiguriert (HTTP ${response.status}).`)
+          // Umzug 2.12.2026: die neue Hauptadresse und die alte, die bis zum Mitnehmen weiterläuft.
+          // Die neue darf beim ersten Mal ein paar Minuten brauchen (Zertifikat).
+          for (const host of ['anitew.impekal.com', 'anitew.impekaltech.workers.dev']) {
+            const url = `https://${host}/push/vapid-public`
+            let ok = false, status = 0
+            for (let attempt = 0; attempt < 20 && !ok; attempt += 1) {
+              if (attempt) await new Promise((resolve) => setTimeout(resolve, 15_000))
+              try {
+                const response = await fetch(url, { cache: 'no-store' })
+                const body = await response.json().catch(() => ({}))
+                status = response.status
+                ok = response.ok && typeof body.publicKey === 'string' && body.publicKey.length >= 40
+              } catch { status = 0 }
+            }
+            if (!ok) throw new Error(`Production Web Push ist unter ${host} nicht konfiguriert (HTTP ${status}).`)
+            console.log(`Production Web Push ist unter ${host} konfiguriert.`)
           }
-          console.log('Production Web Push ist konfiguriert.')
           NODE
       - name: Hinweis, wenn kein Token hinterlegt ist
         if: env.CLOUDFLARE_API_TOKEN == ''

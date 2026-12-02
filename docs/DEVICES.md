@@ -1,7 +1,8 @@
 # Gerätedurchgang — ANITEW auf echten Geräten
 
 **Stand: 2026-08-24** · Backlog P6, P8 · Produktion:
-`https://anitew.impekaltech.workers.dev`
+`https://anitew.impekal.com` (seit 2.12.2026; die alte Adresse
+`https://anitew.impekaltech.workers.dev` zeigt einen Umzugshinweis)
 
 Automatische Tests prüfen Chromium, Layout, Offlinepfade, Push-Requests und
 Worker-Konfiguration. Echte Safari-/iOS-Eigenschaften bleiben Hardwaretests.
