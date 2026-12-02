@@ -1311,6 +1311,7 @@ export function App() {
             language={language}
             platform={platform}
             onOpenPalace={() => openPage('palace')}
+            onOpenCoach={() => openPage('coach')}
             onPractise={(moduleId, laenge) => {
               /*
                * Die Übungsrunde beginnt sofort und enthält nur diese Methode
@@ -1880,6 +1881,7 @@ export function App() {
             platform={platform}
             initialCourse={courseToOpen}
             onOpenPalace={() => openPage('palace')}
+            onOpenCoach={() => openPage('coach')}
             onPractise={(moduleId, laenge) => {
               start({ onlyModule: moduleId, mode: laenge })
             }}

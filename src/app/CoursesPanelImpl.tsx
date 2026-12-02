@@ -9,6 +9,7 @@ import { CourseCoachPanel } from './CourseCoachPanel.tsx'
 import { CourseIntroduction } from './CourseIntroduction.tsx'
 import { courseChapters } from '../i18n/courseChapters.ts'
 import { StoryCourseMedia, type NarratedLesson } from './StoryCourseMedia.tsx'
+import { LessonAsk } from './LessonAsk.tsx'
 import { COURSE_STAGES_KEY, availableCourseStage, courseStages as savedStages, type CourseStage, type CourseStages } from '../core/courses/stages.ts'
 import { courseStageUi } from '../i18n/courseStageUi.ts'
 import { advancedExample } from '../i18n/courseAdvanced.ts'
@@ -19,7 +20,7 @@ import { COURSE_POSITION_KEY, cleanCoursePosition, positionAfter, type CoursePos
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
 import './courses.css'
 
-export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; initialCourse?: CourseId }) {
+export function CoursesPanelImpl({ language, platform, dictionary, onPractise, onOpenPalace, onOpenCoach, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; initialCourse?: CourseId }) {
   const locale = courseLanguage(language)
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const courses = readingCourses[locale]
@@ -168,7 +169,7 @@ export function CoursesPanelImpl({ language, platform, onPractise, onOpenPalace,
         {([1,2,3] as const).map(level=><option key={level} value={level} disabled={level>availableCourseStage(course.id,completed,stages)}>{stageCopy.names[level-1]}</option>)}
       </select>
       <p className="hint">{stageCopy.hint} {availableCourseStage(course.id,completed,stages)<3 ? stageCopy.locked : ''}</p>
-      <ReadingLesson onCoach={next => void pickCoach(course.id, next)} onPractise={onPractise} onOpenPalace={onOpenPalace} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)}
+      <ReadingLesson onCoach={next => void pickCoach(course.id, next)} onPractise={onPractise} onOpenPalace={onOpenPalace} onOpenCoach={onOpenCoach} dictionary={dictionary} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)}
         next={position !== undefined && (position.course !== course.id || position.stage !== studyStage) && courses.some(item => item.id === position.course)
           ? { label: fillHere(here.next, courses.find(item => item.id === position.course)!.title, stageCopy.names[position.stage - 1]!), go: resume }
           : undefined}
@@ -185,7 +186,7 @@ const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewher
 }
 const fillHere = (template: string, title: string, stage: string) => template.replace('{title}', title).replace('{stage}', stage)
 
-function ReadingLesson({ onCoach, coach, course, locale, onBack, onWork, onComplete, next, nextCourse, platform, language, personal, mediaAvailable, onPractise, onOpenPalace }: { onCoach: (next: CoachId) => void; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void>; next?: { label: string; go: () => void }; nextCourse?: { label: string; go: () => void } }) {
+function ReadingLesson({ onCoach, coach, course, locale, onBack, onWork, onComplete, next, nextCourse, platform, language, personal, mediaAvailable, onPractise, onOpenPalace, onOpenCoach, dictionary }: { onCoach: (next: CoachId) => void; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; dictionary: Dictionary; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void>; next?: { label: string; go: () => void }; nextCourse?: { label: string; go: () => void } }) {
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const [stage, setStage] = useState<'learn' | 'recall' | 'compare' | 'done'>('learn')
   const [answer, setAnswer] = useState('')
@@ -250,6 +251,11 @@ function ReadingLesson({ onCoach, coach, course, locale, onBack, onWork, onCompl
       </div>}
       <p>{course.transfer}</p>
       <CourseTraining id={course.id} locale={locale} onPractise={onPractise} onOpenPalace={onOpenPalace} /><p>{copy('Versuche den Abruf später erneut. Wenn er schwerfällt, kürze den Abschnitt oder kläre die unsicheren Stellen.', 'Try recalling it again later. If it is difficult, shorten the passage or clarify uncertain parts.')}</p><button type="button" onClick={() => setStage('learn')}>{copy('Noch einmal üben', 'Practise again')}</button></>}
+    {/* „Atta fragen“ (Nutzer 2.12.2026): beim Lernen, Vergleichen und danach — nicht während des Abrufs. */}
+    {stage !== 'recall' && !listening && <LessonAsk key={stage} platform={platform} dictionary={dictionary} name={(coach ?? 'atta').replace(/^./, c => c.toUpperCase())} onSetup={onOpenCoach}
+      answer={stage === 'compare' && !usingOwn ? answer : undefined}
+      context={{ title: course.title, stage: courseStages[locale][stage], purpose: narrated?.purpose ?? course.purpose, steps: narrated?.steps ?? course.steps,
+        ...(personal || usingOwn ? {} : { example: narrated?.example ?? course.example, explanation: narrated?.explanation ?? course.explanation }) }} />}
   </article>
 }
 

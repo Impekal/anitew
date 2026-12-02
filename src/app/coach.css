@@ -111,3 +111,10 @@
 .coach-key-label input { min-width: 0; width: 100%; box-sizing: border-box; }
 .coach-attempt { font-size: .85rem; overflow-wrap: anywhere; }
 
+
+/* „Atta fragen“ in der Lektion (2.12.2026): dieselben Coach-Bausteine, ruhig unter der Lektion. */
+.lesson-ask { display: grid; gap: 0.5rem; justify-items: start; margin-top: 1rem; }
+.lesson-ask h4 { margin: 0; }
+.lesson-ask .lesson-ask-question { justify-self: stretch; }
+.lesson-ask-answer { display: flex; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+.lesson-ask .coach-answer { justify-self: stretch; }
