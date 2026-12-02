@@ -44,9 +44,9 @@ export function AiQualityNote({ providers, settings }: { providers?: readonly st
   const parts = aiQualityNote().split(/(\{claude\}|\{chatgpt\})/)
   return <p className="hint ai-quality-note">
     {parts.map((part, index) => part === '{claude}'
-      ? <a key={index} href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer noopener">Claude</a>
+      ? <a key={index} href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer noopener" className="coach-key-link">Claude</a>
       : part === '{chatgpt}'
-        ? <a key={index} href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer noopener">ChatGPT</a>
+        ? <a key={index} href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer noopener" className="coach-key-link">ChatGPT</a>
         : part)}
   </p>
 }
