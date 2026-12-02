@@ -23,6 +23,10 @@ test('zeigt das Wozu, die Wege ohne Beträge und hört auf zu fragen, wer schon 
   await expect(row.getByRole('button')).toHaveText(['Einmalig', 'Monatlich', 'Jährlich'])
   await expect(page.locator('.support')).not.toContainText('€')
   await expect(page.locator('.support')).toContainText('Monatlich und jährlich jederzeit kündbar.')
+  // Stripe und das Kundenportal wie AKIYES (2.12.2026).
+  await expect(page.getByRole('group', { name: 'Mit Karte · Apple Pay · Google Pay' }).getByRole('button')).toHaveText(['Einmalig', 'Monatlich', 'Jährlich'])
+  await expect(page.locator('.support-manage-stripe')).toHaveAttribute('href', 'https://billing.stripe.com/p/login/9B67sN1qs4961uC0Rs8AE00')
+  await expect(page.locator('.support-manage-paypal')).toHaveAttribute('href', 'https://www.paypal.com/myaccount/autopay/')
 
   const popup = page.waitForEvent('popup')
   await row.getByRole('button', { name: 'Einmalig – Mit PayPal' }).click()
@@ -109,8 +113,9 @@ test('die Verwaltung: nur fürs Team, CEO ändert Links und legt Admins an', asy
   expect(saved[1]).toMatchObject({ stripePortal: 'https://billing.stripe.com/p/login/test123', stripe: { monatlich: 'https://buy.stripe.com/monat' } })
   await expect(page.locator('.support-manage-stripe')).toHaveAttribute('href', 'https://billing.stripe.com/p/login/test123')
   // Mit den Zeichen der Wege (AKIYES): Stripe zeigt Stripe, Apple Pay und Google Pay — in der Überschrift und auf der Kachel.
-  await expect(page.getByRole('group', { name: 'Mit Karte · Apple Pay · Google Pay' }).locator('.pay-logo')).toHaveCount(3)
-  await expect(page.locator('.support-stripe .pay-logo')).toHaveCount(6)
+  // Drei Stripe-Kacheln (wie AKIYES) mit je drei Zeichen, dazu die drei in der Überschrift.
+  await expect(page.getByRole('group', { name: 'Mit Karte · Apple Pay · Google Pay' }).locator('.pay-logo')).toHaveCount(9)
+  await expect(page.locator('.support-stripe .pay-logo')).toHaveCount(12)
 
   await page.getByRole('tab', { name: 'Personen' }).click()
   await expect(page.locator('.admin-list')).toContainText('Chef (du)')

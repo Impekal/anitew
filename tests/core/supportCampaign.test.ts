@@ -22,6 +22,11 @@ it('startet mit den PayPal-Links von AKIYES', () => {
   const campaign = readCampaign(STARTING_CAMPAIGN)
   expect(campaign.paypal.einmalig).toContain('hosted_button_id=MBQ823F9UDJN6')
   expect(campaign.paypal.monatlich).toContain('hosted_button_id=ERW6T4LEZE56G')
+  // Stripe und das Kundenportal wie AKIYES (2.12.2026).
+  expect(campaign.stripe.einmalig).toBe('https://buy.stripe.com/9B67sN1qs4961uC0Rs8AE00')
+  expect(campaign.stripe.monatlich).toBe('https://buy.stripe.com/00waEZ4CEfRO8X457I8AE01')
+  expect(campaign.stripe.jaehrlich).toBe('https://buy.stripe.com/4gMeVf7OQ0WUddkfMm8AE02')
+  expect(manageLinks(campaign).stripe).toBe('https://billing.stripe.com/p/login/9B67sN1qs4961uC0Rs8AE00')
 })
 
 it('zeigt ein Wort statt Betrag', () => {

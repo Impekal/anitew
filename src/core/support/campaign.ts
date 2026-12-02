@@ -48,7 +48,8 @@ const EMPTY: PaymentLinks = { monatlich: '', jaehrlich: '', einmalig: '', kaffee
 
 /**
  * Der Start (Nutzer 2.12.2026: „kannst du die gleichen Links nehmen. Aber ich ändere das später in
- * der App“): dieselben PayPal-Spendenknöpfe wie AKIYES, bis ein CEO sie in der Verwaltung ändert.
+ * der App“): dieselben PayPal-Spendenknöpfe, Stripe-Zahlungslinks und dasselbe Stripe-Kundenportal
+ * wie AKIYES, bis ein CEO sie in der Verwaltung ändert.
  */
 export const STARTING_CAMPAIGN = {
   jahr: 2026,
@@ -59,6 +60,14 @@ export const STARTING_CAMPAIGN = {
     einmalig: 'https://www.paypal.com/donate/?hosted_button_id=MBQ823F9UDJN6',
     kaffee: '',
   },
+  /** Dieselben Stripe-Zahlungslinks und dasselbe Kundenportal wie AKIYES (Nutzer 2.12.2026: „bitte übernehmen“). */
+  stripe: {
+    monatlich: 'https://buy.stripe.com/00waEZ4CEfRO8X457I8AE01',
+    jaehrlich: 'https://buy.stripe.com/4gMeVf7OQ0WUddkfMm8AE02',
+    einmalig: 'https://buy.stripe.com/9B67sN1qs4961uC0Rs8AE00',
+    kaffee: '',
+  },
+  stripePortal: 'https://billing.stripe.com/p/login/9B67sN1qs4961uC0Rs8AE00',
 } as const
 
 /** Nur `https:`-Links — eine kaputte oder fremde Angabe soll nichts öffnen können. */
