@@ -1,4 +1,4 @@
-import { ADMIN_PATH, CAMPAIGN_PATH, adminRoute } from './admin.js'
+import { ADMIN_PATH, CAMPAIGN_PATH, CONFIRM_PATH, adminRoute } from './admin.js'
 export { Verwaltung } from './admin.js'
 const APP_ORIGIN = 'https://anitew.impekaltech.workers.dev'
 const CLIENT_ID = '360791045103-jvbjtv7mdatp4f5svtcfj7uabjm7jdok.apps.googleusercontent.com'
@@ -1008,7 +1008,7 @@ export default {
     if (url.pathname === '/api/nvidia/chat/completions') return nvidiaChat(request)
     if (url.pathname === '/api/nvidia/models') return nvidiaModels(request)
     // „ANITEW unterstützen“ und die Verwaltung (CEO/Admin) — worker/admin.js.
-    if (url.pathname === CAMPAIGN_PATH || url.pathname.startsWith(ADMIN_PATH)) return adminRoute(request, env, CLIENT_ID)
+    if (url.pathname === CAMPAIGN_PATH || url.pathname === CONFIRM_PATH || url.pathname.startsWith(ADMIN_PATH)) return adminRoute(request, env, CLIENT_ID)
 
     return env.ASSETS.fetch(request)
   },

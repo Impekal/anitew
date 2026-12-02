@@ -29,8 +29,12 @@ test('zeigt das Wozu, die Wege ohne Beträge und hört auf zu fragen, wer schon 
   expect((await popup).url()).toContain('hosted_button_id=MBQ823F9UDJN6')
   await expect(page.locator('.support-thanks')).toContainText('Danke!')
 
-  await page.getByRole('button', { name: 'Ich unterstütze schon' }).click()
-  await expect(page.locator('.support-member')).toBeVisible()
+  // Das Abzeichen nur mit Beleg (wie AKIYES): kein „Ich unterstütze schon“ mehr, auf das jeder drücken könnte.
+  await expect(page.getByRole('button', { name: 'Ich unterstütze schon' })).toHaveCount(0)
+  await expect(page.locator('.support-badge')).toHaveCount(0)
+  await expect(page.locator('.support-badge-how')).toContainText('sobald Stripe eine Zahlung bestätigt')
+  // Wer zum Bezahlen ging, wird in dieser Runde nicht noch einmal gefragt.
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('anitew.support.ask') ?? '{}').count)).toBe(1)
   // Wer nicht zur Verwaltung gehört, sieht davon nichts.
   await expect(page.locator('.admin')).toHaveCount(0)
 })
@@ -96,6 +100,17 @@ test('die Verwaltung: nur fürs Team, CEO ändert Links und legt Admins an', asy
   expect(saved[0]).toMatchObject({ paypal: { kaffee: 'https://paypal.me/anitew/3' } })
   // Die neue Kaffee-Kachel steht sofort auf der Seite.
   await expect(page.locator('.support-coffee')).toHaveText('Mit PayPal')
+  // Stripe wie AKIYES: die Rücksprung-Adresse zum Eintragen und das Kundenportal.
+  await expect(page.locator('.admin-stripe-return')).toHaveText(/\/\?unterstuetzt=\{CHECKOUT_SESSION_ID\}$/)
+  await page.locator('.admin-stripe-portal').fill('https://billing.stripe.com/p/login/test123')
+  await page.locator('.admin-stripe-monatlich').fill('https://buy.stripe.com/monat')
+  await page.getByRole('button', { name: 'Speichern' }).click()
+  await expect.poll(() => saved.length).toBe(2)
+  expect(saved[1]).toMatchObject({ stripePortal: 'https://billing.stripe.com/p/login/test123', stripe: { monatlich: 'https://buy.stripe.com/monat' } })
+  await expect(page.locator('.support-manage-stripe')).toHaveAttribute('href', 'https://billing.stripe.com/p/login/test123')
+  // Mit den Zeichen der Wege (AKIYES): Stripe zeigt Stripe, Apple Pay und Google Pay — in der Überschrift und auf der Kachel.
+  await expect(page.getByRole('group', { name: 'Mit Karte · Apple Pay · Google Pay' }).locator('.pay-logo')).toHaveCount(3)
+  await expect(page.locator('.support-stripe .pay-logo')).toHaveCount(6)
 
   await page.getByRole('tab', { name: 'Personen' }).click()
   await expect(page.locator('.admin-list')).toContainText('Chef (du)')
@@ -115,3 +130,43 @@ test('steht unter „Ich“ in allen Sprachen der App', async ({ browser }) => {
   await context.close()
 })
 
+
+const SESSION = 'cs_test_a1B2c3D4e5F6g7H8'
+
+test('Stripe wie AKIYES: nach der Zahlung zurück, bestätigt, Abzeichen — die Kennung verschwindet aus der Adresse', async ({ page }) => {
+  const asked: unknown[] = []
+  await page.route('**/api/unterstuetzen/bestaetigen', async (route) => {
+    asked.push(route.request().postDataJSON())
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"kampagne":"2026"}' })
+  })
+  await visit(page)
+  await page.goto(`/?unterstuetzt=${SESSION}`)
+  await expect(page.locator('.page-title')).toHaveText('ANITEW unterstützen')
+  await expect(page.locator('.support-badge')).toHaveText('★ Unterstützer')
+  await expect(page.locator('.support-thanks')).toContainText('Danke!')
+  expect(asked).toEqual([{ sitzung: SESSION }])
+  expect(page.url()).not.toContain('unterstuetzt')
+  expect(page.url()).not.toContain(SESSION)
+  // In dieser Kampagne wird nicht mehr gefragt; das Abzeichen bleibt nach dem Neuladen.
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('anitew.support.ask') ?? '{}').joined)).toBe(true)
+  await page.reload()
+  await page.locator('.challenge').first().waitFor()
+  await openSupport(page)
+  await expect(page.locator('.support-badge')).toBeVisible()
+  expect(asked).toHaveLength(1)
+  await page.getByRole('button', { name: 'Abzeichen entfernen' }).click()
+  await expect(page.locator('.support-badge')).toHaveCount(0)
+})
+
+test('Stripe wie AKIYES: unbezahlt oder nicht eingerichtet — ehrlich gesagt, kein Abzeichen', async ({ page }) => {
+  let answer = { status: 402, body: '{"fehler":"nicht-bezahlt"}' }
+  await page.route('**/api/unterstuetzen/bestaetigen', (route) => route.fulfill({ ...answer, contentType: 'application/json' }))
+  await visit(page)
+  await page.goto(`/?unterstuetzt=${SESSION}`)
+  await expect(page.locator('.support-notice')).toContainText('Stripe hat diese Zahlung (noch) nicht bestätigt.')
+  await expect(page.locator('.support-badge')).toHaveCount(0)
+  answer = { status: 503, body: '{"fehler":"nicht-eingerichtet"}' }
+  await page.goto(`/?unterstuetzt=${SESSION}`)
+  await expect(page.locator('.support-notice')).toContainText('ANITEW kann Stripe-Zahlungen noch nicht bestätigen')
+  await expect(page.locator('.support-badge')).toHaveCount(0)
+})

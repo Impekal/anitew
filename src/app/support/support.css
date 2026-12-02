@@ -9,7 +9,8 @@
 .support-ways { display: grid; gap: 0.6rem; }
 .support-way-title { margin: 0.4rem 0 0; font-weight: 600; color: var(--ink); }
 .support-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; }
-.support-tile { min-height: 52px; justify-content: center; }
+.support-tile { min-height: 52px; justify-content: center; flex-direction: column; gap: 0.25rem; }
+.support-tile .pay-logos { margin-right: 0; }
 .support-tile.support-monatlich { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .support-coffee { min-height: 48px; }
 .support-thanks { font-weight: 600; }
@@ -31,3 +32,10 @@
 .admin-list li > span { font-size: 0.85rem; color: var(--ink-soft); }
 .admin-list li > button { justify-self: start; }
 .admin-add h3 { margin: 0.4rem 0 0; font-size: 1rem; }
+
+/* Stripe wie AKIYES (2.12.2026): Zeichen der Zahlungswege, Abzeichen mit Beleg, Abo verwalten. */
+.pay-logos { display: inline-flex; gap: 0.3rem; align-items: center; vertical-align: -0.3em; margin-right: 0.15rem; }
+.pay-logo { width: 1.15em; height: 1.15em; flex: none; }
+.support-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--accent); color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+.support-manage a { color: var(--ink); display: inline-block; min-height: 24px; }
+.admin-stripe-return { display: block; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.85rem; overflow-wrap: anywhere; user-select: all; }

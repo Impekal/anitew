@@ -5,11 +5,15 @@
  * Gemerkt wird nur auf diesem Gerät: die zuletzt geladene Kampagne (für ohne Netz), wann und wie
  * oft höflich gefragt wurde, und — nur für CEOs/Admins — die Sitzung der Verwaltung.
  */
-import { type AskState, type Campaign, readCampaign, STARTING_CAMPAIGN } from '../../core/support/campaign.ts'
+import {
+  type AskState, type Campaign, CONFIRM_PATH, type Confirmation, joined, readCampaign, RETURN_PARAM, STARTING_CAMPAIGN,
+} from '../../core/support/campaign.ts'
 
 const CAMPAIGN_CACHE = 'anitew.support.campaign'
 const ASK_STATE = 'anitew.support.ask'
 const ADMIN_SESSION = 'anitew.admin.session'
+/** Bestätigte Unterstützung: die Kampagne, in der Stripe sie bezeugt hat. */
+const MEMBER = 'anitew.support.member'
 
 function read<T>(key: string): T | undefined {
   try {
@@ -49,6 +53,53 @@ export function askState(): AskState | undefined {
 }
 export function saveAskState(state: AskState): void {
   write(ASK_STATE, state)
+}
+
+/* ------------------------------------------------- Bestätigt statt behauptet */
+
+/** Hat Stripe je eine Unterstützung von diesem Gerät bezeugt? Dann trägt man das Abzeichen. */
+export function isMember(): boolean {
+  return typeof read<string>(MEMBER) === 'string'
+}
+export function leaveMember(): void {
+  write(MEMBER, undefined)
+}
+
+/** Kommt die App gerade von einer Stripe-Zahlung zurück? */
+export function hasReturn(): boolean {
+  return new URLSearchParams(location.search).has(RETURN_PARAM)
+}
+
+/**
+ * Nach einer Stripe-Zahlung (wie AKIYES): die Kennung sofort aus der Adresse nehmen (nicht im
+ * Verlauf, nicht in einem Lesezeichen, nicht beim Teilen) und beim Worker bestätigen lassen.
+ * Bestätigt: Abzeichen und in dieser Kampagne nicht mehr fragen.
+ */
+export async function confirmReturn(): Promise<Confirmation | null> {
+  const params = new URLSearchParams(location.search)
+  const id = params.get(RETURN_PARAM)
+  if (!id) return null
+  params.delete(RETURN_PARAM)
+  const rest = params.toString()
+  try {
+    history.replaceState(history.state, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`)
+  } catch { /* egal */ }
+  try {
+    const response = await fetch(CONFIRM_PATH, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sitzung: id }),
+    })
+    const d = (await response.json().catch(() => ({}))) as { ok?: boolean; kampagne?: string; fehler?: string }
+    if (response.ok && d.ok) {
+      const kampagne = typeof d.kampagne === 'string' && d.kampagne ? d.kampagne : cachedCampaign().kampagne
+      write(MEMBER, kampagne)
+      saveAskState(joined({ ...cachedCampaign(), kampagne }, true, askState()))
+      return 'ok'
+    }
+    if (d.fehler === 'nicht-bezahlt' || d.fehler === 'nicht-eingerichtet' || d.fehler === 'verbraucht') return d.fehler
+    return 'fehler'
+  } catch {
+    return 'fehler'
+  }
 }
 
 /* ---------------------------------------------------------------- Verwaltung */

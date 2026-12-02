@@ -18,7 +18,9 @@
  *   • Der erste CEO ist das Google-Konto aus dem Geheimnis `VERWALTUNG_CEO` — nur solange es noch
  *     keinen CEO gibt. Die Adresse steht damit nirgends im Code und in keinem Bündel.
  */
-import { STARTING_CAMPAIGN, readCampaign } from '../src/core/support/campaign.ts'
+import {
+  CONFIRM_MAX, CONFIRM_PATH, CONFIRM_WINDOW_MS, STARTING_CAMPAIGN, STRIPE_SESSION, readCampaign,
+} from '../src/core/support/campaign.ts'
 
 const PEOPLE = 'personen'
 const CAMPAIGN = 'ziel'
@@ -29,6 +31,7 @@ const DEVICES = 5
 
 export const CAMPAIGN_PATH = '/api/unterstuetzen'
 export const ADMIN_PATH = '/api/verwaltung/'
+export { CONFIRM_PATH }
 
 /** Eine Google-Adresse, wie sie hier verglichen wird — oder `''`. */
 export function address(value) {
@@ -90,6 +93,8 @@ export class Verwaltung {
         return this.signIn(d)
       case 'pruefen':
         return this.check(d)
+      case 'einloesen':
+        return this.redeem(d)
     }
     const me = await this.who(d.hash)
     if (!me) return reply({ fehler: 'sitzung' }, 401)
@@ -141,6 +146,22 @@ export class Verwaltung {
     const updated = { ...me, sitzungen }
     await this.storage.put(PEOPLE, list.map((p) => (p.id === updated.id ? updated : p)))
     return reply({ ich: visible(updated) })
+  }
+
+  /**
+   * Eine bestätigte Unterstützung einlösen (wie AKIYES). Der Weg hat bei Stripe schon nachgesehen,
+   * dass die Zahlung bezahlt ist; hier wird nur gezählt, wie oft derselbe Rücksprung eingelöst
+   * wurde — gemerkt wird der Fingerabdruck der Zahlungs-Kennung, nichts über die Person. Ein paar
+   * Mal (eigene Geräte), dann nicht mehr: Ein weitergegebener Link verteilt keine Abzeichen.
+   */
+  async redeem(d) {
+    if (typeof d.h !== 'string' || !/^[0-9a-f]{64}$/.test(d.h)) return reply({ fehler: 'kennung' }, 400)
+    const key = `einloesung:${d.h}`
+    const before = (await this.storage.get(key)) ?? 0
+    if (before >= CONFIRM_MAX) return reply({ fehler: 'verbraucht' }, 409)
+    await this.storage.put(key, before + 1)
+    const campaign = await this.storage.get(CAMPAIGN)
+    return reply({ ok: true, kampagne: campaign?.kampagne ?? readCampaign(STARTING_CAMPAIGN).kampagne })
   }
 
   /** Gehört dieses Konto zum Team? Gefragt wird mit dem SHA-256 der Adresse. Gespeichert wird nichts. */
@@ -198,6 +219,34 @@ export async function googleAccount(accessToken, clientId, send = fetch) {
   }
 }
 
+/**
+ * Bei Stripe nachsehen, ob eine Checkout-Sitzung bezahlt ist — nur lesen, mit einem
+ * **eingeschränkten** Schlüssel (nur „Checkout Sessions: Lesen“), dem Geheimnis `STRIPE_SCHLUESSEL`.
+ * Ohne Antwort: `null`.
+ */
+export async function stripeSession(id, key, send = fetch) {
+  try {
+    const response = await send(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(id)}`, {
+      headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000),
+    })
+    if (!response.ok) return null
+    const d = await response.json()
+    return { status: String(d.status ?? ''), payment_status: String(d.payment_status ?? ''), created: Number(d.created) || 0 }
+  } catch {
+    return null
+  }
+}
+
+async function limited(limit, request) {
+  if (!limit) return false
+  try {
+    const { success } = await limit.limit({ key: request.headers.get('cf-connecting-ip') ?? 'ohne-adresse' })
+    return !success
+  } catch {
+    return false
+  }
+}
+
 const HEADERS = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -206,7 +255,7 @@ const HEADERS = {
 }
 
 /** Die Wege der Verwaltung und der öffentlichen Kampagne. */
-export async function adminRoute(request, env, clientId, google = googleAccount) {
+export async function adminRoute(request, env, clientId, google = googleAccount, stripe = stripeSession, now = Date.now) {
   const url = new URL(request.url)
   const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: HEADERS })
   const store = env.VERWALTUNG ? env.VERWALTUNG.get(env.VERWALTUNG.idFromName('anitew')) : null
@@ -240,6 +289,23 @@ export async function adminRoute(request, env, clientId, google = googleAccount)
       return null
     }
   }
+  // Eine Unterstützung bestätigen — ohne Anmeldung, aber begrenzt und nur mit Stripes Wort.
+  if (url.pathname === CONFIRM_PATH) {
+    if (request.method !== 'POST') return json({ fehler: 'methode' }, 405)
+    if (await limited(env.BESTAETIGEN_GRENZE, request)) return json({ fehler: 'zu_oft' }, 429)
+    const key = (env.STRIPE_SCHLUESSEL ?? '').trim()
+    if (!key) return json({ fehler: 'nicht-eingerichtet' }, 503)
+    const d = await body()
+    const id = typeof d?.sitzung === 'string' ? d.sitzung.trim() : ''
+    if (!STRIPE_SESSION.test(id)) return json({ fehler: 'kennung' }, 400)
+    const payment = await stripe(id, key)
+    if (!payment) return json({ fehler: 'unbekannt' }, 404)
+    if (payment.status !== 'complete' || payment.payment_status !== 'paid') return json({ fehler: 'nicht-bezahlt' }, 402)
+    if (now() - payment.created * 1000 > CONFIRM_WINDOW_MS) return json({ fehler: 'zu-alt' }, 410)
+    const r = await ask({ aktion: 'einloesen', h: await fingerprint(`stripe:${id}`) })
+    return json(r.data, r.status)
+  }
+
   const path = url.pathname.slice(ADMIN_PATH.length).split('/')
   const ceo = (env.VERWALTUNG_CEO ?? '').split(',')
 

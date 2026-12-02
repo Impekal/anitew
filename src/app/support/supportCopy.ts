@@ -15,7 +15,6 @@ export const supportCopy = {
     "stuetz.bald": "Unterstützen wird hier bald möglich sein.",
     "stuetz.mit_paypal": "Mit PayPal",
     "stuetz.mit_stripe": "Mit Karte · Apple Pay · Google Pay",
-    "stuetz.schon": "Ich unterstütze schon",
     "stuetz.spaeter": "Später",
     "stuetz.hinweis_web": "Bezahlt wird bei PayPal bzw. Stripe – dort gelten deren Bedingungen. ANITEW erfährt nichts über dich und merkt sich nichts.",
     "stuetz.oeffnen": "Unterstützen",
@@ -25,7 +24,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Monatlich und jährlich jederzeit kündbar.",
     "stuetz.kurz": "Unterstützen",
     "stuetz.kaffee_titel": "Einen Kaffee spendieren",
-    "stuetz.text": "ANITEW ist kostenlos, ohne Werbung und ohne Tracking – deine Daten bleiben bei dir. Damit das so bleibt, braucht es jedes Jahr Geld für Server, Stimmen, Videos und die Werkzeuge, mit denen ANITEW entsteht. Jeder Beitrag hilft."
+    "stuetz.text": "ANITEW ist kostenlos, ohne Werbung und ohne Tracking – deine Daten bleiben bei dir. Damit das so bleibt, braucht es jedes Jahr Geld für Server, Stimmen, Videos und die Werkzeuge, mit denen ANITEW entsteht. Jeder Beitrag hilft.",
+    "stuetz.abzeichen_wie": "Das Abzeichen kommt von selbst, sobald Stripe eine Zahlung bestätigt – wenn Stripe dich danach zurück zu ANITEW schickt. PayPal meldet ANITEW nichts zurück, darum gibt es dort kein Abzeichen – danke trotzdem!",
+    "stuetz.abzeichen": "Unterstützer",
+    "stuetz.best_nicht_bezahlt": "Stripe hat diese Zahlung (noch) nicht bestätigt. Wenn du sie abgeschlossen hast, öffne den Link aus deiner Stripe-Quittung gleich noch einmal.",
+    "stuetz.best_nicht_eingerichtet": "Danke! ANITEW kann Stripe-Zahlungen noch nicht bestätigen, darum gibt es vorerst kein Abzeichen.",
+    "stuetz.best_verbraucht": "Diese Bestätigung wurde schon auf mehreren Geräten eingelöst.",
+    "stuetz.best_fehler": "Die Zahlung ließ sich gerade nicht prüfen (offline?). Öffne den Link aus deiner Quittung später noch einmal.",
+    "stuetz.abo_verwalten": "Abo verwalten oder kündigen:",
+    "stuetz.abo_stripe": "Karte, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (Automatische Zahlungen)",
+    "stuetz.nicht_mehr": "Abzeichen entfernen"
   },
   "en": {
     "stuetz.titel": "Support ANITEW",
@@ -38,7 +47,6 @@ export const supportCopy = {
     "stuetz.bald": "Supporting will be possible here soon.",
     "stuetz.mit_paypal": "With PayPal",
     "stuetz.mit_stripe": "With card · Apple Pay · Google Pay",
-    "stuetz.schon": "I already support",
     "stuetz.spaeter": "Later",
     "stuetz.hinweis_web": "Payment happens at PayPal or Stripe, under their terms. ANITEW learns nothing about you and keeps nothing.",
     "stuetz.oeffnen": "Support",
@@ -48,7 +56,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Monthly and yearly can be cancelled any time.",
     "stuetz.kurz": "Support",
     "stuetz.kaffee_titel": "Buy us a coffee",
-    "stuetz.text": "ANITEW is free, without ads and without tracking – your data stays with you. To keep it that way, it needs money every year for servers, voices, videos and the tools ANITEW is built with. Every contribution helps."
+    "stuetz.text": "ANITEW is free, without ads and without tracking – your data stays with you. To keep it that way, it needs money every year for servers, voices, videos and the tools ANITEW is built with. Every contribution helps.",
+    "stuetz.abzeichen_wie": "The supporter badge appears by itself once Stripe confirms a payment – when Stripe sends you back to ANITEW afterwards. PayPal doesn’t report back to ANITEW, so there’s no badge – but thank you all the same!",
+    "stuetz.abzeichen": "Supporter",
+    "stuetz.best_nicht_bezahlt": "Stripe has not confirmed this payment (yet). If you completed it, open the link from your Stripe receipt again in a moment.",
+    "stuetz.best_nicht_eingerichtet": "Thank you! ANITEW can’t confirm Stripe payments yet, so there is no badge for now.",
+    "stuetz.best_verbraucht": "This confirmation has already been used on several devices.",
+    "stuetz.best_fehler": "The payment couldn’t be checked right now (offline?). Open the link from your receipt again later.",
+    "stuetz.abo_verwalten": "Manage or cancel a subscription:",
+    "stuetz.abo_stripe": "card, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (Automatic payments)",
+    "stuetz.nicht_mehr": "Remove badge"
   },
   "fr": {
     "stuetz.titel": "Soutenir ANITEW",
@@ -61,7 +79,6 @@ export const supportCopy = {
     "stuetz.bald": "Le soutien sera bientôt possible ici.",
     "stuetz.mit_paypal": "Avec PayPal",
     "stuetz.mit_stripe": "Par carte · Apple Pay · Google Pay",
-    "stuetz.schon": "Je soutiens déjà",
     "stuetz.spaeter": "Plus tard",
     "stuetz.hinweis_web": "Le paiement se fait chez PayPal ou Stripe, selon leurs conditions. ANITEW n’apprend rien sur toi et ne garde rien.",
     "stuetz.oeffnen": "Soutenir",
@@ -71,7 +88,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Mensuel et annuel résiliables à tout moment.",
     "stuetz.kurz": "Soutenir",
     "stuetz.kaffee_titel": "Offrir un café",
-    "stuetz.text": "ANITEW est gratuit, sans publicité ni pistage – tes données restent chez toi. Pour que cela dure, il faut chaque année de l’argent pour les serveurs, les voix, les vidéos et les outils avec lesquels ANITEW est créé. Chaque contribution compte."
+    "stuetz.text": "ANITEW est gratuit, sans publicité ni pistage – tes données restent chez toi. Pour que cela dure, il faut chaque année de l’argent pour les serveurs, les voix, les vidéos et les outils avec lesquels ANITEW est créé. Chaque contribution compte.",
+    "stuetz.abzeichen_wie": "Le badge apparaît tout seul dès que Stripe confirme un paiement – quand Stripe te renvoie ensuite vers ANITEW. PayPal ne renvoie rien à ANITEW, donc pas de badge – mais merci quand même !",
+    "stuetz.abzeichen": "Soutien",
+    "stuetz.best_nicht_bezahlt": "Stripe n’a pas (encore) confirmé ce paiement. Si tu l’as terminé, rouvre dans un instant le lien de ton reçu Stripe.",
+    "stuetz.best_nicht_eingerichtet": "Merci ! ANITEW ne peut pas encore confirmer les paiements Stripe, donc pas de badge pour l’instant.",
+    "stuetz.best_verbraucht": "Cette confirmation a déjà été utilisée sur plusieurs appareils.",
+    "stuetz.best_fehler": "Le paiement n’a pas pu être vérifié (hors ligne ?). Rouvre plus tard le lien de ton reçu.",
+    "stuetz.abo_verwalten": "Gérer ou résilier un abonnement :",
+    "stuetz.abo_stripe": "carte, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (paiements automatiques)",
+    "stuetz.nicht_mehr": "Retirer le badge"
   },
   "es": {
     "stuetz.titel": "Apoyar ANITEW",
@@ -84,7 +111,6 @@ export const supportCopy = {
     "stuetz.bald": "Pronto se podrá apoyar desde aquí.",
     "stuetz.mit_paypal": "Con PayPal",
     "stuetz.mit_stripe": "Con tarjeta · Apple Pay · Google Pay",
-    "stuetz.schon": "Ya colaboro",
     "stuetz.spaeter": "Más tarde",
     "stuetz.hinweis_web": "El pago se hace en PayPal o Stripe, según sus condiciones. ANITEW no sabe nada de ti ni guarda nada.",
     "stuetz.oeffnen": "Apoyar",
@@ -94,7 +120,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Mensual y anual se pueden cancelar en cualquier momento.",
     "stuetz.kurz": "Apoyar",
     "stuetz.kaffee_titel": "Invitar a un café",
-    "stuetz.text": "ANITEW es gratuito, sin publicidad y sin rastreo: tus datos se quedan contigo. Para que siga así hace falta cada año dinero para servidores, voces, vídeos y las herramientas con las que se crea ANITEW. Cada aportación ayuda."
+    "stuetz.text": "ANITEW es gratuito, sin publicidad y sin rastreo: tus datos se quedan contigo. Para que siga así hace falta cada año dinero para servidores, voces, vídeos y las herramientas con las que se crea ANITEW. Cada aportación ayuda.",
+    "stuetz.abzeichen_wie": "La insignia aparece sola en cuanto Stripe confirma un pago, cuando Stripe te devuelve después a ANITEW. PayPal no informa a ANITEW, así que no hay insignia, ¡pero gracias igualmente!",
+    "stuetz.abzeichen": "Colaborador",
+    "stuetz.best_nicht_bezahlt": "Stripe no ha confirmado (todavía) este pago. Si lo completaste, vuelve a abrir en un momento el enlace de tu recibo de Stripe.",
+    "stuetz.best_nicht_eingerichtet": "¡Gracias! ANITEW aún no puede confirmar pagos de Stripe, así que por ahora no hay insignia.",
+    "stuetz.best_verbraucht": "Esta confirmación ya se ha usado en varios dispositivos.",
+    "stuetz.best_fehler": "No se pudo comprobar el pago ahora (¿sin conexión?). Vuelve a abrir más tarde el enlace de tu recibo.",
+    "stuetz.abo_verwalten": "Gestionar o cancelar una suscripción:",
+    "stuetz.abo_stripe": "tarjeta, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (pagos automáticos)",
+    "stuetz.nicht_mehr": "Quitar insignia"
   },
   "it": {
     "stuetz.titel": "Sostieni ANITEW",
@@ -107,7 +143,6 @@ export const supportCopy = {
     "stuetz.bald": "Presto sarà possibile sostenere da qui.",
     "stuetz.mit_paypal": "Con PayPal",
     "stuetz.mit_stripe": "Con carta · Apple Pay · Google Pay",
-    "stuetz.schon": "Sostengo già",
     "stuetz.spaeter": "Più tardi",
     "stuetz.hinweis_web": "Il pagamento avviene su PayPal o Stripe, secondo le loro condizioni. ANITEW non sa nulla di te e non conserva nulla.",
     "stuetz.oeffnen": "Sostieni",
@@ -117,7 +152,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Mensile e annuale disdicibili in qualsiasi momento.",
     "stuetz.kurz": "Sostieni",
     "stuetz.kaffee_titel": "Offrire un caffè",
-    "stuetz.text": "ANITEW è gratuito, senza pubblicità e senza tracciamento – i tuoi dati restano a te. Perché resti così servono ogni anno soldi per server, voci, video e gli strumenti con cui nasce ANITEW. Ogni contributo aiuta."
+    "stuetz.text": "ANITEW è gratuito, senza pubblicità e senza tracciamento – i tuoi dati restano a te. Perché resti così servono ogni anno soldi per server, voci, video e gli strumenti con cui nasce ANITEW. Ogni contributo aiuta.",
+    "stuetz.abzeichen_wie": "Il distintivo compare da solo appena Stripe conferma un pagamento – quando Stripe ti riporta poi ad ANITEW. PayPal non comunica nulla ad ANITEW, quindi niente distintivo – ma grazie lo stesso!",
+    "stuetz.abzeichen": "Sostenitore",
+    "stuetz.best_nicht_bezahlt": "Stripe non ha (ancora) confermato questo pagamento. Se l’hai completato, riapri tra poco il link della ricevuta Stripe.",
+    "stuetz.best_nicht_eingerichtet": "Grazie! ANITEW non può ancora confermare i pagamenti Stripe, quindi per ora niente distintivo.",
+    "stuetz.best_verbraucht": "Questa conferma è già stata usata su più dispositivi.",
+    "stuetz.best_fehler": "Non è stato possibile verificare il pagamento ora (offline?). Riapri più tardi il link della ricevuta.",
+    "stuetz.abo_verwalten": "Gestisci o disdici un abbonamento:",
+    "stuetz.abo_stripe": "carta, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (pagamenti automatici)",
+    "stuetz.nicht_mehr": "Rimuovi badge"
   },
   "pt": {
     "stuetz.titel": "Apoiar a ANITEW",
@@ -130,7 +175,6 @@ export const supportCopy = {
     "stuetz.bald": "Em breve será possível apoiar aqui.",
     "stuetz.mit_paypal": "Com PayPal",
     "stuetz.mit_stripe": "Com cartão · Apple Pay · Google Pay",
-    "stuetz.schon": "Já apoio",
     "stuetz.spaeter": "Mais tarde",
     "stuetz.hinweis_web": "O pagamento é feito no PayPal ou no Stripe, segundo as condições deles. A ANITEW não fica a saber nada sobre si e não guarda nada.",
     "stuetz.oeffnen": "Apoiar",
@@ -140,7 +184,17 @@ export const supportCopy = {
     "stuetz.kuendbar": "Mensal e anual canceláveis a qualquer momento.",
     "stuetz.kurz": "Apoiar",
     "stuetz.kaffee_titel": "Oferecer um café",
-    "stuetz.text": "A ANITEW é gratuita, sem publicidade e sem rastreio – os teus dados ficam contigo. Para continuar assim, é preciso todos os anos dinheiro para servidores, vozes, vídeos e as ferramentas com que a ANITEW é feita. Cada contributo ajuda."
+    "stuetz.text": "A ANITEW é gratuita, sem publicidade e sem rastreio – os teus dados ficam contigo. Para continuar assim, é preciso todos os anos dinheiro para servidores, vozes, vídeos e as ferramentas com que a ANITEW é feita. Cada contributo ajuda.",
+    "stuetz.abzeichen_wie": "O emblema aparece sozinho quando a Stripe confirma um pagamento – quando a Stripe te devolve depois ao ANITEW. O PayPal não informa o ANITEW, por isso não há emblema – mas obrigado na mesma!",
+    "stuetz.abzeichen": "Apoiante",
+    "stuetz.best_nicht_bezahlt": "A Stripe ainda não confirmou este pagamento. Se o concluíste, volta a abrir daqui a pouco a ligação do recibo da Stripe.",
+    "stuetz.best_nicht_eingerichtet": "Obrigado! O ANITEW ainda não consegue confirmar pagamentos Stripe, por isso por agora não há emblema.",
+    "stuetz.best_verbraucht": "Esta confirmação já foi usada em vários dispositivos.",
+    "stuetz.best_fehler": "Não foi possível verificar o pagamento agora (offline?). Volta a abrir mais tarde a ligação do recibo.",
+    "stuetz.abo_verwalten": "Gerir ou cancelar uma assinatura:",
+    "stuetz.abo_stripe": "cartão, Apple Pay, Google Pay (Stripe)",
+    "stuetz.abo_paypal": "PayPal (pagamentos automáticos)",
+    "stuetz.nicht_mehr": "Remover distintivo"
   }
 } as const
 

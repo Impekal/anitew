@@ -49,7 +49,10 @@ export const adminCopy = {
     "verw.f_google": "Die Google-Anmeldung hat nicht geklappt. Bitte noch einmal versuchen.",
     "verw.f_sitzung": "Deine Anmeldung ist abgelaufen. Bitte neu anmelden.",
     "verw.angemeldet_als": "Angemeldet als {name}",
-    "verw.wege_immer": "Die Zahlungslinks unten gelten immer — auch ohne Kampagne (Ziel 0). Solange kein Link eingetragen ist, steht in der App „Unterstützen wird hier bald möglich sein“."
+    "verw.wege_immer": "Die Zahlungslinks unten gelten immer — auch ohne Kampagne (Ziel 0). Solange kein Link eingetragen ist, steht in der App „Unterstützen wird hier bald möglich sein“.",
+    "verw.stripe_rueck": "Damit Unterstützer über Stripe ihr Abzeichen bekommen: in jedem Stripe-Zahlungslink unter „Nach der Zahlung“ → „Zu deiner Website weiterleiten“ diese Adresse eintragen — und einmal den Lese-Schlüssel hinterlegen (npx wrangler secret put STRIPE_SCHLUESSEL, siehe docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Link zum Kundenportal (Abo verwalten oder kündigen)",
+    "verw.stripe_portal_hinweis": "Stripe-Dashboard → Einstellungen → Billing → Kundenportal: einschalten, Kündigen erlauben, Login-Link kopieren (https://billing.stripe.com/p/login/…). Dann zeigt ANITEW den Unterstützern „Abo verwalten oder kündigen“. Für PayPal ist nichts nötig: Abos verwaltet man im PayPal-Konto unter „Automatische Zahlungen“, ANITEW verlinkt dorthin, sobald ein PayPal-Abo-Link eingetragen ist."
   },
   "en": {
     "verw.titel": "Administration",
@@ -96,7 +99,10 @@ export const adminCopy = {
     "verw.f_google": "Google sign-in did not work. Please try again.",
     "verw.f_sitzung": "Your sign-in has expired. Please sign in again.",
     "verw.angemeldet_als": "Signed in as {name}",
-    "verw.wege_immer": "The payment links below always apply — also without a campaign (goal 0). Without any link, the app says “Supporting will be possible here soon”."
+    "verw.wege_immer": "The payment links below always apply — also without a campaign (goal 0). Without any link, the app says “Supporting will be possible here soon”.",
+    "verw.stripe_rueck": "So that Stripe supporters get their badge: in each Stripe payment link under “After payment” → “Redirect to your website”, enter this address — and add the read-only key once (npx wrangler secret put STRIPE_SCHLUESSEL, see docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Customer portal link (manage or cancel subscriptions)",
+    "verw.stripe_portal_hinweis": "Stripe dashboard → Settings → Billing → Customer portal: turn it on, allow cancelling, copy the login link (https://billing.stripe.com/p/login/…). ANITEW then shows “Manage or cancel a subscription” to supporters. For PayPal nothing is needed: subscriptions are managed under “Automatic payments” in the PayPal account, and ANITEW links there as soon as a PayPal subscription link is set."
   },
   "fr": {
     "verw.titel": "Administration",
@@ -143,7 +149,10 @@ export const adminCopy = {
     "verw.f_google": "La connexion Google n’a pas fonctionné. Réessaie.",
     "verw.f_sitzung": "Ta connexion a expiré. Reconnecte-toi.",
     "verw.angemeldet_als": "Connecté en tant que {name}",
-    "verw.wege_immer": "Les liens de paiement ci-dessous valent toujours, même sans campagne (objectif 0). Sans lien, l'app affiche « bientôt possible »."
+    "verw.wege_immer": "Les liens de paiement ci-dessous valent toujours, même sans campagne (objectif 0). Sans lien, l'app affiche « bientôt possible ».",
+    "verw.stripe_rueck": "Pour que les soutiens Stripe reçoivent leur badge : dans chaque lien de paiement Stripe, sous « Après le paiement » → « Rediriger vers votre site », saisis cette adresse — et ajoute une fois la clé en lecture seule (npx wrangler secret put STRIPE_SCHLUESSEL, voir docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Lien du portail client (gérer ou résilier les abonnements)",
+    "verw.stripe_portal_hinweis": "Tableau de bord Stripe → Paramètres → Facturation → Portail client : activer, autoriser la résiliation, copier le lien de connexion (https://billing.stripe.com/p/login/…). ANITEW affiche alors « Gérer ou résilier un abonnement ». Pour PayPal, rien à faire : les abonnements se gèrent dans le compte PayPal sous « Paiements automatiques », et ANITEW y renvoie dès qu'un lien d'abonnement PayPal est saisi."
   },
   "es": {
     "verw.titel": "Administración",
@@ -190,7 +199,10 @@ export const adminCopy = {
     "verw.f_google": "El inicio de sesión con Google no ha funcionado. Inténtalo de nuevo.",
     "verw.f_sitzung": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
     "verw.angemeldet_als": "Sesión iniciada como {name}",
-    "verw.wege_immer": "Los enlaces de pago de abajo valen siempre, también sin campaña (objetivo 0). Sin enlace, la app dice «pronto será posible»."
+    "verw.wege_immer": "Los enlaces de pago de abajo valen siempre, también sin campaña (objetivo 0). Sin enlace, la app dice «pronto será posible».",
+    "verw.stripe_rueck": "Para que quienes apoyan con Stripe reciban su insignia: en cada enlace de pago de Stripe, en «Después del pago» → «Redirigir a tu sitio web», introduce esta dirección, y añade una vez la clave de solo lectura (npx wrangler secret put STRIPE_SCHLUESSEL, ver docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Enlace del portal de clientes (gestionar o cancelar suscripciones)",
+    "verw.stripe_portal_hinweis": "Panel de Stripe → Ajustes → Facturación → Portal de clientes: activarlo, permitir cancelar, copiar el enlace de acceso (https://billing.stripe.com/p/login/…). ANITEW mostrará entonces «Gestionar o cancelar una suscripción». Para PayPal no hace falta nada: las suscripciones se gestionan en la cuenta de PayPal, en «Pagos automáticos», y ANITEW enlaza allí en cuanto hay un enlace de suscripción de PayPal."
   },
   "it": {
     "verw.titel": "Amministrazione",
@@ -237,7 +249,10 @@ export const adminCopy = {
     "verw.f_google": "L’accesso con Google non è riuscito. Riprova.",
     "verw.f_sitzung": "La tua sessione è scaduta. Accedi di nuovo.",
     "verw.angemeldet_als": "Accesso come {name}",
-    "verw.wege_immer": "I link di pagamento qui sotto valgono sempre, anche senza campagna (obiettivo 0). Senza link, l'app mostra «presto possibile»."
+    "verw.wege_immer": "I link di pagamento qui sotto valgono sempre, anche senza campagna (obiettivo 0). Senza link, l'app mostra «presto possibile».",
+    "verw.stripe_rueck": "Perché chi sostiene con Stripe riceva il distintivo: in ogni link di pagamento Stripe, in «Dopo il pagamento» → «Reindirizza al tuo sito», inserisci questo indirizzo — e aggiungi una volta la chiave di sola lettura (npx wrangler secret put STRIPE_SCHLUESSEL, vedi docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Link al portale clienti (gestire o disdire abbonamenti)",
+    "verw.stripe_portal_hinweis": "Dashboard Stripe → Impostazioni → Fatturazione → Portale clienti: attivarlo, consentire la disdetta, copiare il link di accesso (https://billing.stripe.com/p/login/…). ANITEW mostrerà «Gestisci o disdici un abbonamento». Per PayPal non serve nulla: gli abbonamenti si gestiscono nell'account PayPal in «Pagamenti automatici» e ANITEW vi rimanda appena è inserito un link di abbonamento PayPal."
   },
   "pt": {
     "verw.titel": "Administração",
@@ -284,7 +299,10 @@ export const adminCopy = {
     "verw.f_google": "O início de sessão com o Google não funcionou. Tente novamente.",
     "verw.f_sitzung": "A sua sessão expirou. Inicie sessão novamente.",
     "verw.angemeldet_als": "Sessão iniciada como {name}",
-    "verw.wege_immer": "Os links de pagamento abaixo valem sempre, também sem campanha (objetivo 0). Sem link, a app diz «em breve possível»."
+    "verw.wege_immer": "Os links de pagamento abaixo valem sempre, também sem campanha (objetivo 0). Sem link, a app diz «em breve possível».",
+    "verw.stripe_rueck": "Para que quem apoia com Stripe receba o emblema: em cada link de pagamento Stripe, em «Após o pagamento» → «Redirecionar para o teu site», introduz este endereço — e adiciona uma vez a chave só de leitura (npx wrangler secret put STRIPE_SCHLUESSEL, ver docs/UNTERSTUETZEN.md).",
+    "verw.stripe_portal": "Link do portal do cliente (gerir ou cancelar assinaturas)",
+    "verw.stripe_portal_hinweis": "Painel do Stripe → Definições → Faturação → Portal do cliente: ativar, permitir cancelar, copiar o link de acesso (https://billing.stripe.com/p/login/…). O ANITEW mostra então «Gerir ou cancelar uma assinatura». Para o PayPal não é preciso nada: as assinaturas gerem-se na conta PayPal em «Pagamentos automáticos», e o ANITEW liga para lá assim que houver um link de assinatura PayPal."
   }
 } as const
 

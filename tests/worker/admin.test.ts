@@ -6,20 +6,22 @@ import { Verwaltung, adminRoute } from '../../worker/admin.js'
 /** Die Verwaltung (Nutzer 2.12.2026, wie AKIYES): Rollen und Regeln im Server, nicht nur in der App. */
 const ORIGIN = 'https://anitew.example'
 const CLIENT = 'client-id'
+const NOW = Date.UTC(2026, 11, 2)
 
-function setup() {
+function setup(stripe?: (id: string, key: string) => Promise<unknown>, withKey = true) {
   const map = new Map<string, unknown>()
   const storage = { get: async (k: string) => map.get(k), put: async (k: string, v: unknown) => void map.set(k, structuredClone(v)) }
   const object = new Verwaltung({ storage })
   const env = {
     VERWALTUNG_CEO: 'chef@example.org',
+    ...(withKey ? { STRIPE_SCHLUESSEL: 'rk_test_lesen' } : {}),
     VERWALTUNG: { idFromName: () => 'id', get: () => ({ fetch: (_url: string, init: RequestInit) => object.fetch(new Request('https://verwaltung/', init)) }) },
   }
   // Google sagt, wem ein Zugang gehört — hier: der Zugang IST die Adresse.
   const google = async (token: string, client: string) => (client === CLIENT && token.includes('@') ? { email: token, name: token.split('@')[0] } : null)
   const call = (path: string, init: RequestInit & { session?: string } = {}) => adminRoute(new Request(`${ORIGIN}${path}`, {
     ...init, headers: { origin: ORIGIN, 'content-type': 'application/json', ...(init.session ? { authorization: `Bearer ${init.session}` } : {}) },
-  }), env, CLIENT, google)
+  }), env, CLIENT, google, stripe, () => NOW)
   const signIn = async (email: string) => {
     const response = await call('/api/verwaltung/anmelden', { method: 'POST', body: JSON.stringify({ google: email }) })
     return { status: response.status, body: await response.json() as { sitzung?: string; ich?: { id: string; rolle: string }; fehler?: string } }
@@ -87,4 +89,44 @@ it('weist fremde Herkunft und fehlende Sitzungen ab', async () => {
     VERWALTUNG: { idFromName: () => 'id', get: () => ({ fetch: async () => new Response('{}') }) },
   }, CLIENT)
   expect(foreign.status).toBe(403)
+})
+
+/** Stripe wie AKIYES (Nutzer 2.12.2026): das Abzeichen nur mit Stripes Wort, begrenzt einlösbar. */
+const SESSION = 'cs_live_a1B2c3D4e5F6g7H8'
+const paid = { status: 'complete', payment_status: 'paid', created: NOW / 1000 - 3600 }
+const confirm = (call: ReturnType<typeof setup>['call'], sitzung: string) =>
+  call('/api/unterstuetzen/bestaetigen', { method: 'POST', body: JSON.stringify({ sitzung }) })
+
+it('bestätigt eine bezahlte Stripe-Zahlung — höchstens dreimal, und merkt sich nur einen Fingerabdruck', async () => {
+  const asked: [string, string][] = []
+  const { call, map } = setup(async (id, key) => { asked.push([id, key]); return paid })
+  for (let device = 0; device < 3; device += 1) {
+    const response = await confirm(call, SESSION)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true, kampagne: '2026' })
+  }
+  expect((await confirm(call, SESSION)).status).toBe(409)
+  expect(asked[0]).toEqual([SESSION, 'rk_test_lesen'])
+  const keys = [...map.keys()]
+  expect(keys).toHaveLength(1)
+  expect(keys[0]).toMatch(/^einloesung:[0-9a-f]{64}$/)
+  expect(JSON.stringify([...map.entries()])).not.toContain(SESSION)
+})
+
+it('gibt kein Abzeichen ohne Beleg: unbezahlt, zu alt, unbekannt, falsche Kennung, ohne Schlüssel, fremde Herkunft', async () => {
+  expect((await confirm(setup(async () => ({ ...paid, payment_status: 'unpaid' })).call, SESSION)).status).toBe(402)
+  expect((await confirm(setup(async () => ({ ...paid, status: 'open' })).call, SESSION)).status).toBe(402)
+  expect((await confirm(setup(async () => ({ ...paid, created: NOW / 1000 - 15 * 86_400 })).call, SESSION)).status).toBe(410)
+  expect((await confirm(setup(async () => null).call, SESSION)).status).toBe(404)
+  const never = setup(async () => { throw new Error('darf Stripe nicht fragen') })
+  expect((await confirm(never.call, 'pi_123')).status).toBe(400)
+  expect((await confirm(never.call, '../x')).status).toBe(400)
+  const without = await confirm(setup(async () => paid, false).call, SESSION)
+  expect(without.status).toBe(503)
+  expect(await without.json()).toEqual({ fehler: 'nicht-eingerichtet' })
+  const foreign = await adminRoute(new Request(`${ORIGIN}/api/unterstuetzen/bestaetigen`, {
+    method: 'POST', headers: { origin: 'https://evil.example' }, body: JSON.stringify({ sitzung: SESSION }),
+  }), { STRIPE_SCHLUESSEL: 'k', VERWALTUNG: { idFromName: () => 'id', get: () => ({ fetch: async () => new Response('{}') }) } }, CLIENT, undefined, async () => paid)
+  expect(foreign.status).toBe(403)
+  expect((await setup(async () => paid).call('/api/unterstuetzen/bestaetigen', { method: 'GET' })).status).toBe(405)
 })

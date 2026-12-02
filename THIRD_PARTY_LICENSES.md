@@ -26,6 +26,7 @@ läuft.
 | dexie | Apache-2.0 | IndexedDB auf dem Gerät (D-003) |
 | ts-fsrs | MIT | der Wiederholungsalgorithmus (D-004) — von Open Spaced Repetition, **ohne eigene Abhängigkeiten**, läuft vollständig auf dem Gerät |
 | workbox-* | MIT | Service Worker, von vite-plugin-pwa erzeugt |
+| Zeichen der Zahlungswege (PayPal, Stripe, Apple Pay, Google Pay) — vier SVG-Pfade in `src/app/support/PaymentLogos.tsx` | Zeichnungen CC0-1.0 (Simple Icons 16.37.0, https://simpleicons.org); die Zeichen sind Marken ihrer Inhaber und stehen nur zur Kennzeichnung des Zahlungswegs auf „ANITEW unterstützen“ (wie AKIYES, 2.12.2026) |
 
 Alles davon ist permissiv lizenziert. **Kein Copyleft im ausgelieferten
 Stand** — das ist Bedingung, weil ANITEW später als geschlossene Store-App

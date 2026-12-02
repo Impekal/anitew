@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { type Campaign, PROVIDERS, type Rhythm, readCampaign, share, stage } from '../../core/support/campaign.ts'
+import { type Campaign, PROVIDERS, type Rhythm, readCampaign, returnAddress, share, stage } from '../../core/support/campaign.ts'
 import {
   AdminError, type Person, type Role, addPerson, cachedCampaign, hasAdminSession, loadCampaign, me, people, removePerson,
   saveCampaign, signInAdmin, signOutAdmin,
@@ -113,6 +113,16 @@ function CampaignForm({ onSaved }: { onSaved: (campaign: Campaign) => void }) {
       {link(provider, 'jaehrlich', 'verw.jaehrlich_link')}
       {link(provider, 'einmalig', 'verw.einmalig_link')}
       {link(provider, 'kaffee', 'verw.kaffee_link')}
+      {/* Stripe wie AKIYES (2.12.2026): Rücksprung fürs Abzeichen und das Kundenportal zum Kündigen. */}
+      {provider === 'stripe' && <>
+        <p className="hint">{text('verw.stripe_rueck')}</p>
+        <code className="admin-stripe-return">{returnAddress(location.origin)}</code>
+        <label className="admin-field">{text('verw.stripe_portal')}
+          <input className="admin-stripe-portal" type="url" inputMode="url" placeholder="https://billing.stripe.com/p/login/…" value={campaign.stripePortal}
+            onChange={(event) => set({ stripePortal: event.target.value })} />
+        </label>
+        <p className="hint">{text('verw.stripe_portal_hinweis')}</p>
+      </>}
     </fieldset>)}
     {number('jahr', 'verw.jahr', 2000)}
     {failure && <p className="coach-failure" role="alert">{failure}</p>}

@@ -33,6 +33,12 @@ export interface Campaign {
   fragenMax: number
   /** Wann zuletzt in der Verwaltung gespeichert (ms); 0 = nie. */
   geaendert: number
+  /**
+   * Abo verwalten oder kündigen — Stripe (wie AKIYES, Nutzer 2.12.2026: „alles von AKIYES für
+   * Stripe übernehmen“): der Login-Link des Stripe-Kundenportals (`https://billing.stripe.com/p/login/…`).
+   * Kein Geheimnis: Wer ihn öffnet, bekommt von Stripe einen Anmeldelink an die eigene E-Mail. Leer: nicht angeboten.
+   */
+  stripePortal: string
 }
 
 export const DEFAULT_ASK_INTERVAL_DAYS = 30
@@ -63,6 +69,47 @@ export function safeLink(value: unknown): string {
   return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/?#][^\s]*)?$/i.test(link) ? link : ''
 }
 
+/** Nur ein Link zu Stripe selbst — nichts anderes darf als „Abo verwalten“ erscheinen. */
+export function stripePortalLink(value: unknown): string {
+  const link = safeLink(value)
+  return /^https:\/\/(?:[a-z0-9-]+\.)*stripe\.com(?:[/?#]|$)/i.test(link) ? link : ''
+}
+
+/**
+ * PayPal hat kein Portal je Händler: Gekündigt wird im eigenen PayPal-Konto unter
+ * „Automatische Zahlungen“ (wie AKIYES).
+ */
+export const PAYPAL_SUBSCRIPTIONS = 'https://www.paypal.com/myaccount/autopay/'
+
+/** Wo man ein laufendes Abo verwaltet — nur, wo es überhaupt Abos gibt. */
+export function manageLinks(campaign: Campaign): { stripe?: string; paypal?: string } {
+  const out: { stripe?: string; paypal?: string } = {}
+  if (campaign.stripePortal && (campaign.stripe.monatlich || campaign.stripe.jaehrlich)) out.stripe = campaign.stripePortal
+  if (campaign.paypal.monatlich || campaign.paypal.jaehrlich) out.paypal = PAYPAL_SUBSCRIPTIONS
+  return out
+}
+
+/**
+ * Das Abzeichen nur mit Beleg (AKIYES, 16.11.2026: „‚Ich unterstütze schon' … jeder kann einfach
+ * darauf drücken“). Ein Stripe-Zahlungslink schickt nach der Zahlung zurück in die App, mit der
+ * Kennung der Zahlung in der Adresse (`?unterstuetzt={CHECKOUT_SESSION_ID}`); der Worker fragt bei
+ * Stripe nach, ob sie bezahlt ist.
+ */
+export const RETURN_PARAM = 'unterstuetzt'
+export const CONFIRM_PATH = '/api/unterstuetzen/bestaetigen'
+/** So sieht die Kennung einer Stripe-Checkout-Sitzung aus. */
+export const STRIPE_SESSION = /^cs_(?:test|live)_[A-Za-z0-9]{10,200}$/
+/** So oft lässt sich derselbe Rücksprung einlösen (eigene Geräte). */
+export const CONFIRM_MAX = 3
+/** Nur frische Zahlungen zählen. */
+export const CONFIRM_WINDOW_MS = 14 * 24 * 60 * 60 * 1000
+export type Confirmation = 'ok' | 'nicht-bezahlt' | 'nicht-eingerichtet' | 'verbraucht' | 'fehler'
+
+/** Die Rücksprung-Adresse für Stripe-Zahlungslinks („Nach der Zahlung → Zu deiner Website weiterleiten“). */
+export function returnAddress(origin: string): string {
+  return `${origin}/?${RETURN_PARAM}={CHECKOUT_SESSION_ID}`
+}
+
 /** Was auch immer kommt — heraus kommt eine gültige Kampagne; was nicht passt, fällt auf „gibt es nicht“ zurück. */
 export function readCampaign(raw: unknown, now = new Date()): Campaign {
   const r = (raw !== null && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
@@ -90,6 +137,7 @@ export function readCampaign(raw: unknown, now = new Date()): Campaign {
     abstandTage: whole(r.abstandTage, DEFAULT_ASK_INTERVAL_DAYS, 1, 365),
     fragenMax: whole(r.fragenMax, DEFAULT_ASK_MAX, 0, 120),
     geaendert: amount(r.geaendert, 0, 1e15),
+    stripePortal: stripePortalLink(r.stripePortal),
   }
 }
 

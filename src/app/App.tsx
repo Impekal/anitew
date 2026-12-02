@@ -271,6 +271,8 @@ export function App() {
     setPageId(id)
     window.history.pushState({ page: id }, '')
   }, [])
+  // Zurück von einer Stripe-Zahlung (wie AKIYES, 2.12.2026): „Unterstützen“ öffnet sich und lässt sie bestätigen.
+  useEffect(() => { if (location.search.includes('unterstuetzt=')) openPage('support') }, [openPage])
   const closePage = useCallback(() => {
     setPageId(undefined)
     // Der Eintrag von openPage soll nicht liegen bleiben — sonst führt die

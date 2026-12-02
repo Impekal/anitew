@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest'
 
-import { STARTING_CAMPAIGN, asked, joined, readCampaign, safeLink, shouldAsk, stage } from '../../src/core/support/campaign.ts'
+import {
+  PAYPAL_SUBSCRIPTIONS, STARTING_CAMPAIGN, STRIPE_SESSION, asked, joined, manageLinks, readCampaign, returnAddress, safeLink, shouldAsk, stage, stripePortalLink,
+} from '../../src/core/support/campaign.ts'
 
 /** „ANITEW unterstützen“ (Nutzer 2.12.2026, wie AKIYES): sichere Kampagne, keine Beträge, höfliches Fragen. */
 const DAY = 86_400_000
@@ -43,4 +45,26 @@ it('fragt alle 30 Tage, höchstens sechsmal — nie mehr, wer dabei ist; neue Ka
   const next = { ...campaign, kampagne: '2027' }
   expect(shouldAsk(next, state, now)).toBe(true)
   expect(shouldAsk(next, joined(next, true, state), now)).toBe(false)
+})
+
+it('Stripe wie AKIYES: nur ein Stripe-Link darf „Abo verwalten“ sein, und nur, wo es Abos gibt', () => {
+  expect(stripePortalLink('https://billing.stripe.com/p/login/abc')).toBe('https://billing.stripe.com/p/login/abc')
+  expect(stripePortalLink('https://stripe.com/x')).toBe('https://stripe.com/x')
+  expect(stripePortalLink('https://stripe.com.evil.example/p')).toBe('')
+  expect(stripePortalLink('https://evilstripe.com/p')).toBe('')
+  expect(stripePortalLink('http://billing.stripe.com/p')).toBe('')
+  const none = readCampaign({ stripePortal: 'https://billing.stripe.com/p/login/abc', stripe: { einmalig: 'https://buy.stripe.com/a' } })
+  expect(manageLinks(none)).toEqual({})
+  const both = readCampaign({
+    stripePortal: 'https://billing.stripe.com/p/login/abc', stripe: { monatlich: 'https://buy.stripe.com/m' }, paypal: { jaehrlich: 'https://www.paypal.com/j' },
+  })
+  expect(manageLinks(both)).toEqual({ stripe: 'https://billing.stripe.com/p/login/abc', paypal: PAYPAL_SUBSCRIPTIONS })
+})
+
+it('nennt die Rücksprung-Adresse für Stripe und erkennt nur echte Kennungen', () => {
+  expect(returnAddress('https://anitew.example')).toBe('https://anitew.example/?unterstuetzt={CHECKOUT_SESSION_ID}')
+  expect(STRIPE_SESSION.test('cs_live_a1B2c3D4e5F6g7')).toBe(true)
+  expect(STRIPE_SESSION.test('cs_test_a1B2c3D4e5')).toBe(true)
+  expect(STRIPE_SESSION.test('pi_live_a1B2c3D4e5F6g7')).toBe(false)
+  expect(STRIPE_SESSION.test('cs_live_../../x')).toBe(false)
 })
