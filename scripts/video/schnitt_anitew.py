@@ -151,7 +151,16 @@ for n, l in enumerate(SPRACHEN):
 for n, l in enumerate(SPRACHEN):
     ein += ['-i', f'{out}/{FILM}-{g}.{l}.srt']; karte += ['-map', f'{1 + len(SPRACHEN) + n}']
     meta += [f'-metadata:s:s:{n}', f'language={ISO[l]}', f'-disposition:s:{n}', '0']
-run(['ffmpeg', '-y', '-loglevel', 'error', *ein, *karte, '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+# iPhone/iPad (Befund 3.12.2026: „Ton läuft aber kein Video“): Standardbereich statt Vollbereich (die Bilder
+# kommen als PNG im Vollbereich), H.264 High@4.1 und **eine** Tonspur im MP4 – die anderen Sprachen liegen als
+# eigene .m4a daneben. So wie AKIYES; `tests/core/guideVideoFormat.test.ts` prüft jede ausgelieferte Datei.
+karte = ['-map', '0:v', '-map', '1:a'] + [x for n in range(len(SPRACHEN)) for x in ('-map', str(1 + len(SPRACHEN) + n))]
+meta = ['-metadata:s:a:0', f'language={ISO[SPRACHEN[0]]}', '-metadata:s:a:0', f'title={NAME[SPRACHEN[0]]}']
+for n, l in enumerate(SPRACHEN):
+    meta += [f'-metadata:s:s:{n}', f'language={ISO[l]}', f'-disposition:s:{n}', '0']
+run(['ffmpeg', '-y', '-loglevel', 'error', *ein, *karte, '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p',
+     '-c:v', 'libx264', '-profile:v', 'high', '-level:v', '4.1', '-crf', '21', '-preset', 'slow',
+     '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
      '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', *meta, '-metadata', f'title={titel}', '-movflags', '+faststart', '-t', f'{gesamt:.3f}', f'{out}/{FILM}-{g}.mp4'])
 json.dump({'film': FILM, 'titel': titel, 'geraet': g, 'dauer': round(gesamt, 2), 'ton': SPRACHEN, 'vorgabe': SPRACHEN[0],
            'stimmen': {l: ['Atta'] for l in SPRACHEN}, 'untertitel': SPRACHEN}, open(f'{out}/{FILM}-{g}.json', 'w'), indent=1)

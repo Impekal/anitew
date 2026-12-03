@@ -124,10 +124,35 @@ export function openGuide(id: string): void {
   const voice = el('audio', { preload: 'auto' })
   root.append(voice)
 
+  /*
+   * Ersatzweg wie AKIYES (`filmVollstaendigLaden`, iPhone-Befund des Nutzers 3.12.2026: „Ton läuft
+   * aber kein Video“): Scheitert der Film beim stückweisen Laden, wird er einmal ganz geholt und
+   * dem Spieler lokal übergeben. Je Quelle nur einmal, damit kein Kreis entsteht.
+   */
+  let blobUrl: string | undefined
+  let rescued = ''
+  const rescue = async (src: string): Promise<void> => {
+    if (rescued === src || !navigator.onLine) return
+    rescued = src
+    try {
+      const response = await fetch(src, { cache: 'reload' })
+      if (response.status !== 200 || !response.headers.get('content-type')?.startsWith('video/')) return
+      const file = await response.blob()
+      if (file.size === 0 || video.dataset.src !== src) return
+      if (blobUrl !== undefined) URL.revokeObjectURL(blobUrl)
+      blobUrl = URL.createObjectURL(file)
+      video.src = blobUrl
+    } catch { /* bleibt beim Fehlerbild des Spielers */ }
+  }
+  video.addEventListener('error', () => { const src = video.dataset.src; if (src !== undefined && video.currentSrc !== blobUrl) void rescue(src) })
+
   const load = (keepTime: boolean): void => {
     const at = keepTime ? video.currentTime : 0
     const wasPlaying = keepTime && !video.paused
-    video.src = videoSrc(film.id, device)
+    const src = videoSrc(film.id, device)
+    video.dataset.src = src
+    if (blobUrl !== undefined) { URL.revokeObjectURL(blobUrl); blobUrl = undefined }
+    video.src = src
     video.replaceChildren(...langs.map((l) => el('track', { kind: 'subtitles', srclang: l, label: copy.audioName[l], src: captionSrc(film.id, device, l) })))
     const other = audioSrc(film.id, device, audio)
     video.muted = other !== undefined

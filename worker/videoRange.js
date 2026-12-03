@@ -46,5 +46,7 @@ export async function withRange(request, response) {
   }
   headers.set('content-range', `bytes ${from}-${to}/${size}`)
   headers.set('content-length', String(to - from + 1))
+  // Wie AKIYES: Teilstücke nicht zwischenspeichern und nicht umformen lassen.
+  headers.set('cache-control', 'no-store, no-transform')
   return new Response(data.slice(from, to + 1), { status: 206, headers })
 }
