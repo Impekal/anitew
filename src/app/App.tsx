@@ -1510,7 +1510,9 @@ export function App() {
     setPageId(undefined)
   }
 
-  const seconds = Math.ceil(MODES[mode].seconds * 1.25)
+  // Im großen Kreis die volle Minute der Wahl, die Spanne klein darunter wie auf den Knöpfen (Nutzer 3.12.2026:
+  // „1:00 und unten 60–120 s“). Die Antwortreserve nennt die Einheit selbst („inklusive Antwortreserve“).
+  const seconds = MODES[mode].seconds
   const label = `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, '0')}`
   /*
    * „Erste Schritte“ stehen, bis gemessen, die Einführung geöffnet und ein Kurs
@@ -1531,6 +1533,7 @@ export function App() {
         */}
         <button type="button" className="start" onClick={() => start()}>
           <span className="start-time">{label}</span>
+          <small className="start-range">{MODE_RANGES[mode]}</small>
           <span className="start-label">{dictionary.start.start}</span>
         </button>
 

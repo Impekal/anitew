@@ -8,7 +8,7 @@ import { courseLanguage, courseCopy, courseStages, type CourseLanguage } from '.
 import { CourseCoachPanel } from './CourseCoachPanel.tsx'
 import { CourseIntroduction } from './CourseIntroduction.tsx'
 import { courseChapters } from '../i18n/courseChapters.ts'
-import { StoryCourseMedia, type NarratedLesson } from './StoryCourseMedia.tsx'
+import { StoryCourseMedia, type LessonLink, type NarratedLesson } from './StoryCourseMedia.tsx'
 import { LessonAsk } from './LessonAsk.tsx'
 import { COURSE_STAGES_KEY, availableCourseStage, courseStages as savedStages, type CourseStage, type CourseStages } from '../core/courses/stages.ts'
 import { courseStageUi } from '../i18n/courseStageUi.ts'
@@ -131,6 +131,13 @@ export function CoursesPanelImpl({ language, platform, dictionary, onPractise, o
   // Der nächste Kurs in Kapitelreihenfolge, der noch Stufen offen hat – für „Nächster Kurs“ nach dem Abschluss.
   const nextCourse = selected === null ? undefined : positionAfter({ course: selected, stage: 3 }, chapterCourseIds, completed, stages)
   const stageCopy = courseStageUi[locale]
+  // Vorige/nächste Lektion im Player, in Kapitelreihenfolge (Nutzer 3.12.2026). Das Video öffnet dort in Stufe 1.
+  const order = chapterCourseIds.filter(id => courses.some(item => item.id === id))
+  const neighbour = (offset: number): LessonLink | undefined => {
+    const at = selected === null ? -1 : order.indexOf(selected)
+    const target = at < 0 ? undefined : courses.find(item => item.id === order[at + offset])
+    return target && { title: target.title, go: () => { remember({ course: target.id, stage: 1 }); select(target.id); setStudyStage(1) } }
+  }
   const course = baseCourse && (studyStage === 2 ? {...baseCourse, ...advancedExample(locale, baseCourse.id), allowOwn:false} : studyStage === 3 ? {...baseCourse, allowOwn:true, ownCriteria:[...stageCopy.criteria]} : baseCourse)
   return <section className="courses" lang={locale} dir="ltr">
     <p className="hint">{copy('Lesen, selbst abrufen, vergleichen. Die Übungen funktionieren ohne Netz. Die bisherigen Trainingslektionen bleiben verfügbar.', 'Read, recall and compare. These exercises work offline. The existing training lessons remain available.')}</p>
@@ -169,7 +176,7 @@ export function CoursesPanelImpl({ language, platform, dictionary, onPractise, o
         {([1,2,3] as const).map(level=><option key={level} value={level} disabled={level>availableCourseStage(course.id,completed,stages)}>{stageCopy.names[level-1]}</option>)}
       </select>
       <p className="hint">{stageCopy.hint} {availableCourseStage(course.id,completed,stages)<3 ? stageCopy.locked : ''}</p>
-      <ReadingLesson onCoach={next => void pickCoach(course.id, next)} onPractise={onPractise} onOpenPalace={onOpenPalace} onOpenCoach={onOpenCoach} dictionary={dictionary} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)}
+      <ReadingLesson previous={neighbour(-1)} following={neighbour(1)} onCoach={next => void pickCoach(course.id, next)} onPractise={onPractise} onOpenPalace={onOpenPalace} onOpenCoach={onOpenCoach} dictionary={dictionary} coach={coach} personal={studyStage===3} mediaAvailable={studyStage===1} platform={platform} language={language} key={`${course.id}-${locale}-${studyStage}`} course={course} locale={locale} onBack={() => select(null)} onWork={() => remember({ course: course.id, stage: studyStage })} onComplete={() => complete(course.id, studyStage)}
         next={position !== undefined && (position.course !== course.id || position.stage !== studyStage) && courses.some(item => item.id === position.course)
           ? { label: fillHere(here.next, courses.find(item => item.id === position.course)!.title, stageCopy.names[position.stage - 1]!), go: resume }
           : undefined}
@@ -186,7 +193,7 @@ const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewher
 }
 const fillHere = (template: string, title: string, stage: string) => template.replace('{title}', title).replace('{stage}', stage)
 
-function ReadingLesson({ onCoach, coach, course, locale, onBack, onWork, onComplete, next, nextCourse, platform, language, personal, mediaAvailable, onPractise, onOpenPalace, onOpenCoach, dictionary }: { onCoach: (next: CoachId) => void; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; dictionary: Dictionary; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void>; next?: { label: string; go: () => void }; nextCourse?: { label: string; go: () => void } }) {
+function ReadingLesson({ previous, following, onCoach, coach, course, locale, onBack, onWork, onComplete, next, nextCourse, platform, language, personal, mediaAvailable, onPractise, onOpenPalace, onOpenCoach, dictionary }: { previous?: LessonLink; following?: LessonLink; onCoach: (next: CoachId) => void; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; dictionary: Dictionary; coach:CoachId|null; personal:boolean; mediaAvailable:boolean; platform: Platform; language: Language; course: ReadingCourse; locale: CourseLanguage; onBack: () => void; onWork: () => void; onComplete: () => Promise<void>; next?: { label: string; go: () => void }; nextCourse?: { label: string; go: () => void } }) {
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
   const [stage, setStage] = useState<'learn' | 'recall' | 'compare' | 'done'>('learn')
   const [answer, setAnswer] = useState('')
@@ -212,7 +219,7 @@ function ReadingLesson({ onCoach, coach, course, locale, onBack, onWork, onCompl
   return <article className="course-lesson">
     <button type="button" onClick={onBack}>{copy('Zur Kursübersicht', 'Back to courses')}</button>
     <h3 ref={heading} tabIndex={-1}>{course.title} · {courseStages[locale][stage]}</h3>
-    {mediaAvailable && !usingOwn && (stage === 'learn' || stage === 'compare') && <StoryCourseMedia coach={coach} onCoach={onCoach} onMaterial={stage==='learn'?setNarrated:undefined} onPresentation={setListening} courseId={course.id} courseTitle={course.title} key={stage} platform={platform} language={language} solution={stage === 'compare'} onRecall={material => {setNarrated(material);setAnswer('');setChecked([]);setStage('recall')}} />}
+    {mediaAvailable && !usingOwn && (stage === 'learn' || stage === 'compare') && <StoryCourseMedia previous={previous} next={following} coach={coach} onCoach={onCoach} onMaterial={stage==='learn'?setNarrated:undefined} onPresentation={setListening} courseId={course.id} courseTitle={course.title} key={stage} platform={platform} language={language} solution={stage === 'compare'} onRecall={material => {setNarrated(material);setAnswer('');setChecked([]);setStage('recall')}} />}
     {stage === 'learn' && !listening && <>
       <h4>{copy('Was ist das und wozu dient es?', 'What is it for?')}</h4><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.purpose ?? course.purpose}</p>
       <h4>{copy('Grenzen und Voraussetzungen', 'Limits and prerequisites')}</h4><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.limit ?? course.limit}</p>

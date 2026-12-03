@@ -16,11 +16,21 @@ import { courseLibraryMedia } from '../i18n/courseLibraryMedia.ts'
 import { CourseIllustration, CourseStepIllustration } from './CourseIllustration.tsx'
 import { CourseDownload } from './CourseDownload.tsx'
 import type { CourseId } from '../core/courses/progress.ts'
-import { courseLanguage } from '../i18n/courseUi.ts'
+import { courseLanguage, type CourseLanguage } from '../i18n/courseUi.ts'
+import { playNextOnArrival, readAutoplay, takePlayNext, useCourseFullscreen, writeAutoplay } from './courseFullscreen.ts'
+
+/** Nachbarlektion für „Vorige“/„Nächste“ (Nutzer 3.12.2026). */
+export interface LessonLink { title:string; go:()=>void }
+
+const NAV_COPY:Record<CourseLanguage,{previous:string;next:string;previousShort:string;nextShort:string;autoplay:string;autoplayHint:string;full:string;leave:string;portrait:string;landscape:string;tap:string}>={
+  de:{previous:'Vorige Lektion',next:'Nächste Lektion',previousShort:'Vorige',nextShort:'Nächste',autoplay:'Autoplay',autoplayHint:'Spielt nach einer Lektion gleich die nächste – ohne Übung dazwischen.',full:'Vollbild',leave:'Vollbild beenden',portrait:'Hochformat',landscape:'Querformat',tap:'Weiter abspielen'},
+  en:{previous:'Previous lesson',next:'Next lesson',previousShort:'Previous',nextShort:'Next',autoplay:'Autoplay',autoplayHint:'Plays the next lesson right after this one – without the exercise in between.',full:'Full screen',leave:'Exit full screen',portrait:'Portrait',landscape:'Landscape',tap:'Keep playing'},
+  fr:{previous:'Leçon précédente',next:'Leçon suivante',previousShort:'Précédente',nextShort:'Suivante',autoplay:'Lecture auto',autoplayHint:'Lit la leçon suivante juste après celle-ci – sans l’exercice entre les deux.',full:'Plein écran',leave:'Quitter le plein écran',portrait:'Portrait',landscape:'Paysage',tap:'Continuer la lecture'},
+}
 
 export interface NarratedLesson { example:string;prompt:string;language:Language;textLanguage:Language;purpose:string;limit:string;steps:string[];explanation:string }
 
-export function StoryCourseMedia({coach,onCoach,language,platform,solution=false,onRecall,courseId,courseTitle,onMaterial,onPresentation}:{coach:CoachId|null;onCoach?:(next:CoachId)=>void;onMaterial?:(material:NarratedLesson|undefined)=>void;onPresentation:(enabled:boolean)=>void;language:Language;platform:Platform;solution?:boolean;onRecall:(material?:NarratedLesson)=>void;courseId:CourseId;courseTitle:string}) {
+export function StoryCourseMedia({coach,onCoach,language,platform,solution=false,onRecall,courseId,courseTitle,onMaterial,onPresentation,previous,next}:{previous?:LessonLink;next?:LessonLink;coach:CoachId|null;onCoach?:(next:CoachId)=>void;onMaterial?:(material:NarratedLesson|undefined)=>void;onPresentation:(enabled:boolean)=>void;language:Language;platform:Platform;solution?:boolean;onRecall:(material?:NarratedLesson)=>void;courseId:CourseId;courseTitle:string}) {
   const locale=courseLanguage(language)
   const t={...courseMediaUi[locale],title:courseTitle}
   const [preferences,setPreferences]=useState(()=>mediaPreferences(null))
@@ -56,6 +66,10 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
   const downloadAsset=audio.kind==='missing'?undefined:audio.download
   const voiceName=courseCoachCopy[locale].names[(playingVideo?videoAsset?.coach:undefined)??narration?.coach??'noah']
   const mediaSrc=audio.kind==='missing'?undefined:audio.src
+  const nav=NAV_COPY[locale]
+  const [autoplay,setAutoplay]=useState(readAutoplay)
+  const [tapToPlay,setTapToPlay]=useState(false)
+  const stage=useCourseFullscreen(player,playingVideo&&enabled)
   const translated=courseId!=='story-method'?libraryCaptions(courseId,spoken,language):undefined
   const subtitleLanguage=library?(translated?language:spoken):language
   const baseCaptions=library?translated??library[spoken].cues.map(cue=>cue.text):storyMedia.subtitles[language]
@@ -70,14 +84,14 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
   const instructionIndices=library?library[spoken].cues.flatMap((cue,index)=>cue.section.startsWith('step-')?[index]:[]):[]
   const gate=playbackCues[library?exampleIndex:16].start
   const recallBoundary=playingVideo&&videoAsset?.recallBoundary!==undefined?videoAsset.recallBoundary:playbackCues[stopIndex].start
-  const vtt=enabled&&playingVideo?videoCaptions(playbackCues,captions,solution||revealed?Infinity:recallBoundary):''
+  const vtt=enabled&&playingVideo?videoCaptions(playbackCues,captions,solution||revealed||autoplay?Infinity:recallBoundary):''
   useEffect(()=>{
     if(!vtt){setCaptionSource('');return}
     const url=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));setCaptionSource(url)
     return()=>URL.revokeObjectURL(url)
   },[vtt])
   const cue=cueAt(playbackCues,time)
-  const safeCue=!solution && !revealed && cue>=stopIndex ? -1 : cue
+  const safeCue=!solution && !revealed && !autoplay && cue>=stopIndex ? -1 : cue
   useEffect(()=>{
     let active=true
     void platform.settings.read(MEDIA_SETTINGS_KEY).then(value=>{if(active){const saved=mediaPreferences(value);setPreferences(saved);setEnabled(saved.view==='listen')}}).catch(()=>{if(active){setEnabled(true);setError(t.saveFailed)}}).finally(()=>{if(active)setReady(true)})
@@ -93,6 +107,23 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
     player.current?.pause();setShowIntro(false);setTime(0);setPreferences(next);setSaving(true);setError('')
     try {await platform.settings.write(MEDIA_SETTINGS_KEY,next)} catch {setError(t.saveFailed)} finally {setSaving(false)}
   }
+  // Über „Nächste“ oder Autoplay hierher gekommen: gleich weiterspielen. Verweigert der Browser das
+  // ohne Fingertipp (iPhone), steht ein großer Knopf im Bild.
+  useEffect(()=>{
+    if(!ready)return
+    if(!takePlayNext()||!enabled||!mediaSrc)return
+    void player.current?.play().catch(()=>setTapToPlay(true))
+  },[ready,enabled,mediaSrc])
+  function go(link:LessonLink|undefined){
+    if(!link)return
+    const media=player.current
+    if(media&&!media.paused&&!media.ended)playNextOnArrival()
+    media?.pause();link.go()
+  }
+  function ended(){
+    if(autoplay&&next){playNextOnArrival();next.go();return}
+    stage.showControls()
+  }
   function material():NarratedLesson|undefined {
     if(!library)return undefined
     const cues=library[spoken].cues
@@ -104,8 +135,11 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
     if(enabled)onMaterial?.(material())
     return()=>onPresentation(false)
   },[enabled,spoken,language,courseId,onMaterial,onPresentation])
-  function recall() { setShowIntro(false);player.current?.pause();onRecall(material()) }
+  function recall() { setShowIntro(false);player.current?.pause();stage.release();onRecall(material()) }
   function startPlayback() {
+    setTapToPlay(false)
+    if(playingVideo)stage.enterOnPhone()
+    stage.hideLater()
     if(playingVideo&&courseId!=='story-method'&&!solution&&!introDone.current&&(player.current?.currentTime??0)<.1){
       introDone.current=true;player.current?.pause();platform.sound.play('start');setShowIntro(true);return
     }
@@ -119,7 +153,8 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
     const element=player.current
     if(!element)return
     const now=element.currentTime
-    if(!solution && lastTime.current<recallBoundary && now>=recallBoundary){
+    // Autoplay: keine Übung dazwischen – die Lektion läuft durch bis zum Ende (Nutzer 3.12.2026).
+    if(!solution && !autoplay && lastTime.current<recallBoundary && now>=recallBoundary){
       lastTime.current=now;element.pause();recall();return
     }
     lastTime.current=now
@@ -164,12 +199,20 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
       {videoAsset && <><label htmlFor="course-format">{vt.format}</label><select id="course-format" disabled={saving} value={playingVideo?'video':'audio'} onChange={e=>void save({...preferences,video:e.target.value==='video'})}><option value="audio">{vt.audio}</option><option value="video">{vt.video}</option></select></>}
       {downloadAsset && <CourseDownload key={`download-${downloadAsset.src}`} asset={downloadAsset} locale={locale} />}
       {library && language!==subtitleLanguage && <p className="hint">The translated subtitles for this audio track are being prepared. Its original spoken text is shown here.</p>}
-      <div className={`course-playback${playingVideo?' has-video':''}`}><div className="course-screen">
+      <div className={`course-playback${playingVideo?' has-video':''}${stage.full?' course-fullscreen':''}${stage.rotated?' is-rotated':''}${stage.full&&!stage.controls?' controls-hidden':''}`} onPointerDown={stage.reveal} onPointerMove={stage.reveal}><div className="course-screen">
       {showIntro && <LessonIntro onDone={finishIntro} />}
-      <MediaElement style={showIntro?{display:'none'}:undefined} {...(playingVideo&&coach&&videoAsset?.presentation===undefined?{poster:`/coaches/${coach}.webp`}:{})} key={`player-${mediaSrc}`} ref={element=>{player.current=element}} controls playsInline crossOrigin="anonymous" preload="none" src={mediaSrc} aria-label={t.title} onError={()=>setError(playingVideo?vt.failed:t.failed)} onTimeUpdate={sync} onSeeking={jump} onSeeked={jump} onPlay={startPlayback} onLoadedMetadata={()=>{
+      <MediaElement style={showIntro?{display:'none'}:undefined} {...(playingVideo&&coach&&videoAsset?.presentation===undefined?{poster:`/coaches/${coach}.webp`}:{})} key={`player-${mediaSrc}`} ref={element=>{player.current=element}} controls={!stage.full||stage.controls} playsInline crossOrigin="anonymous" preload="none" src={mediaSrc} aria-label={t.title} onError={()=>setError(playingVideo?vt.failed:t.failed)} onTimeUpdate={sync} onSeeking={jump} onSeeked={jump} onPlay={startPlayback} onPause={stage.showControls} onEnded={ended} onLoadedMetadata={()=>{
         if(player.current instanceof HTMLVideoElement && player.current.videoWidth>0 && player.current.videoHeight>0){player.current.style.aspectRatio=`${player.current.videoWidth} / ${player.current.videoHeight}`}
         if(player.current){player.current.playbackRate=preferences.speed;player.current.preservesPitch=true;if(solution){player.current.currentTime=gate+.01;setTime(gate+.01)}}
       }}>{playingVideo&&captionSource&&<track key={captionSource} kind="captions" src={captionSource} srcLang={subtitleLanguage} label={subtitleLanguage.toUpperCase()} default />}</MediaElement>
+      {tapToPlay && <button type="button" className="primary course-tap-play" onClick={()=>{setTapToPlay(false);void player.current?.play().catch(()=>setTapToPlay(true))}}>▶ {nav.tap}</button>}
+      {playingVideo && <div className="course-stage-bar" role="group" aria-label={t.title}>
+        <button type="button" className="course-stage-previous" disabled={!previous} aria-label={previous?`${nav.previous}: ${previous.title}`:nav.previous} title={previous?.title} onClick={()=>go(previous)}>‹ {nav.previousShort}</button>
+        <button type="button" className="course-stage-next" disabled={!next} aria-label={next?`${nav.next}: ${next.title}`:nav.next} title={next?.title} onClick={()=>go(next)}>{nav.nextShort} ›</button>
+        <label className="course-autoplay" title={nav.autoplayHint}><input type="checkbox" role="switch" checked={autoplay} onChange={e=>{setAutoplay(e.target.checked);writeAutoplay(e.target.checked)}} /> {nav.autoplay}</label>
+        {stage.full && <button type="button" className="course-stage-orientation" onClick={stage.toggleOrientation}>{stage.landscape?nav.portrait:nav.landscape}</button>}
+        <button type="button" className="course-stage-full" aria-pressed={stage.full} onClick={()=>stage.full?stage.exit():stage.enter()}>{stage.full?nav.leave:nav.full}</button>
+      </div>}
       <div className="course-media-chapters">
         <button type="button" onClick={()=>seek(0)}>{t.intro}</button>
         <button type="button" onClick={()=>seek(exampleIndex)}>{t.example}</button>

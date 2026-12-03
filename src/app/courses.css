@@ -79,3 +79,35 @@
 .course-resume h3 { margin:.2rem 0 .3rem; }
 .course-here-mark { color:var(--an-gold,#c2a564); font-weight:600; }
 .course-next { display:flex; flex-wrap:wrap; gap:.6rem; margin:.6rem 0 1rem; }
+
+/* Vorige/Nächste, Autoplay, Vollbild unter dem Kursvideo (Nutzer 3.12.2026). */
+.course-stage-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; align-items:center; max-width:32rem; margin:.25rem auto .75rem; }
+.course-stage-bar button { min-height:44px; margin:0; padding-inline:.6rem; }
+.course-stage-bar .course-autoplay { display:flex; align-items:center; justify-content:center; gap:.45rem; min-height:44px; margin:0; }
+.course-stage-bar .course-autoplay input { accent-color:var(--an-gold,#c2a564); width:1.2rem; height:1.2rem; margin:0; flex:none; vertical-align:middle; }
+.course-tap-play { display:block; margin:.5rem auto; }
+
+/*
+ * Vollbild wie bei AKIYES: Die Bühne füllt den Bildschirm, alles andere ist unsichtbar, die Seite rollt
+ * nicht, und kein Vorfahr sperrt die Bühne mit Transform/Filter/Containment in seinen Rahmen.
+ */
+html.course-fullscreen-active,html.course-fullscreen-active body { overflow:hidden !important; }
+html.course-fullscreen-active body { visibility:hidden; }
+html.course-fullscreen-active .course-playback.course-fullscreen { visibility:visible; }
+html.course-fullscreen-active :has(.course-playback.course-fullscreen) { transform:none !important; filter:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; perspective:none !important; contain:none !important; container-type:normal !important; will-change:auto !important; }
+.course-playback.course-fullscreen { position:fixed; inset:0; z-index:2147483000; display:block; margin:0; background:#080d0c; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.course-playback.course-fullscreen .course-visuals,.course-playback.course-fullscreen .course-media-chapters { display:none; }
+.course-playback.course-fullscreen .course-screen { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.course-playback.course-fullscreen video { width:100%; height:100%; max-width:none; margin:0; border-radius:0; aspect-ratio:auto !important; object-fit:contain; }
+.course-playback.course-fullscreen .course-stage-bar { position:absolute; top:max(10px,env(safe-area-inset-top)); inset-inline:10px; max-width:none; margin:0; display:flex; flex-wrap:wrap; justify-content:center; transition:opacity .25s ease; }
+.course-playback.course-fullscreen .course-tap-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0; }
+/* Hochkant gehalten, aber quer gewünscht (oder umgekehrt): die Bühne dreht sich um 90°. */
+.course-playback.course-fullscreen.is-rotated { inset:auto; top:0; left:0; width:100vh; width:100dvh; height:100vw; transform-origin:top left; transform:translateX(100vw) rotate(90deg); }
+/* Nur das Bild, bis man tippt. Unsichtbare Knöpfe sind nicht drückbar. */
+.course-playback.controls-hidden .course-stage-bar { opacity:0; pointer-events:none; }
+.course-playback.controls-hidden .course-stage-bar * { pointer-events:none; }
+.course-playback.controls-hidden { cursor:none; }
+@media (prefers-reduced-motion:reduce) { .course-playback.course-fullscreen .course-stage-bar { transition:none; } }
+/* Über dem dunklen Bild gut lesbar – mit den vorhandenen Farben der App. */
+.course-playback.course-fullscreen .course-stage-bar :is(button,.course-autoplay) { background:var(--card); color:var(--ink); border-color:var(--line); }
+.course-playback.course-fullscreen .course-stage-bar .course-autoplay { padding-inline:.7rem; border:1px solid var(--line); border-radius:999px; }
