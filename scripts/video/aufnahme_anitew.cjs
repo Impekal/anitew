@@ -32,7 +32,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
    * ist erteilt, eine Nachfrage erscheint nicht im Bild.
    */
   const kamera = FILM.kamera ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-video-capture=${FILM.kamera(W)}`] : []
-  const b = await chromium.launch({ ...(process.env.RREADER_CHROMIUM ? { executablePath: process.env.RREADER_CHROMIUM } : {}), args: kamera })
+  const b = await chromium.launch({ ...(FILM.chrome ? { channel: 'chrome' } : {}), args: kamera })
   const ctx = await b.newContext({ locale: 'de-DE', viewport: G.viewport, deviceScaleFactor: G.deviceScaleFactor, isMobile: G.isMobile, hasTouch: G.hasTouch, serviceWorkers: 'block', ...(G.ua ? { userAgent: G.ua } : {}), ...(FILM.kamera ? { permissions: ['camera'] } : {}), ...(FILM.rechte ? { permissions: FILM.rechte } : {}) })
   const p = await ctx.newPage()
   await p.addInitScript(({ maus, alsWebseite }) => {
@@ -185,7 +185,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
       await fingerSpur(G.viewport.height * 0.75, G.viewport.height * 0.3, Math.min(ms, 1200))
       if (MAUS) await p.mouse.move(G.viewport.width * 0.5, G.viewport.height * 0.6, { steps: 15 })
       await p.evaluate(({ px, ms }) => new Promise((fertig) => {
-        const el = document.querySelector('main') || document.scrollingElement
+        const m = document.querySelector('main'); const el = m && m.scrollHeight > m.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(m).overflowY) ? m : document.scrollingElement
         const start = el.scrollTop, t0 = performance.now()
         const schritt = (t) => {
           const a = Math.min(1, (t - t0) / ms)
