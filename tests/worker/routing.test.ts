@@ -15,7 +15,7 @@ it('leitet jede Worker-Adresse wirklich an den Worker', () => {
   const worker = readFileSync('worker/index.js', 'utf8')
   const paths = [...worker.matchAll(/url\.pathname === '(\/[^']+)'/g)].map((match) => match[1]!)
     .filter((path) => !['/schedule', '/cancel', '/pending', '/unsubscribe'].includes(path))
-  paths.push('/api/unterstuetzen', '/api/verwaltung/anmelden', '/api/verwaltung/personen/abc')
+  paths.push('/videos/palast/palast-handy.mp4', '/api/unterstuetzen', '/api/verwaltung/anmelden', '/api/verwaltung/personen/abc')
   expect(paths).toContain('/api/nvidia/chat/completions')
   const covered = (path: string) => patterns.some((pattern) => {
     const regex = new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`)

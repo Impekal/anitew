@@ -1,3 +1,4 @@
+import { assetRequest, withRange } from './videoRange.js'
 import { ADMIN_PATH, CAMPAIGN_PATH, CONFIRM_PATH, adminRoute } from './admin.js'
 export { Verwaltung } from './admin.js'
 /**
@@ -1023,6 +1024,8 @@ export default {
     // „ANITEW unterstützen“ und die Verwaltung (CEO/Admin) — worker/admin.js.
     if (url.pathname === CAMPAIGN_PATH || url.pathname === CONFIRM_PATH || url.pathname.startsWith(ADMIN_PATH)) return adminRoute(request, env, CLIENT_ID)
 
+    // Anleitungsvideos: stückweise, damit Safari sie abspielt und Springen geht (videoRange.js).
+    if (url.pathname.startsWith('/videos/')) return withRange(request, await env.ASSETS.fetch(assetRequest(request)))
     return env.ASSETS.fetch(request)
   },
 }

@@ -19,7 +19,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/verwaltung/*"]
+    "run_worker_first": ["/videos/*", "/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/verwaltung/*"]
   },
   "durable_objects": {
     "bindings": [
