@@ -20,7 +20,7 @@ sys.path.insert(0, str(PILOT))
 spec = importlib.util.spec_from_file_location('schluss', PILOT / 'baue-abschlussbild.py')
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 B, KB, TS = S.B, S.KB, S.TS
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 AUS = W / 'abspann'; AUS.mkdir(parents=True, exist_ok=True)
 SIG = AUS / 'signatur.wav'
@@ -29,10 +29,16 @@ subprocess.run([str(PILOT / 'venv/bin/python'), str(PILOT / 'erzeuge-tonsignatur
 assert SIG.read_bytes() == KURS_SIG.read_bytes(), 'Tonsignatur weicht von der Kursfassung ab'
 
 sig_s = len(TS.lies_wav(SIG)) / TS.RATE
-STAND = 1.4
+STAND = 4.1   # Signatur + Stand: Motto (ab 1,0 s) und „Powered by Impekal“ (ab 4,0 s) werden gesprochen
 bilder = math.ceil((sig_s + STAND) * B.FPS)
 laenge = bilder / B.FPS
 ADRESSE = 'anitew.impekal.com'
+MOTTO = 'Memory is a skill, not a gift.'   # Tagline der App, englisch wie das Bild
+POWERED = 'powered by Impekal'
+# Store-Plaketten unter dem Logo (Nutzer 3.12.2026), aus `plaketten.cjs`.
+PLAK = AUS / 'plaketten.png'
+subprocess.run(['node', str(Path(__file__).with_name('plaketten.cjs')), str(PLAK)], check=True, capture_output=True)
+plak = Image.open(PLAK).convert('RGBA')
 
 stumm = AUS / 'abspann-stumm.mp4'
 p = subprocess.Popen([S.FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{B.W}x{B.H}', '-r', str(B.FPS),
@@ -42,9 +48,17 @@ for n in range(bilder):
     t = n / B.FPS
     im = S.schlussbild(t, laenge)
     d = ImageDraw.Draw(im)
-    # Die Adresse taucht nach dem Zeichen auf (0,9 s) und blendet mit dem Bild aus.
-    e = max(0.0, min(1.0, (t - .9) / .6)) * min(1.0, max(0.0, (laenge - t) / .4))
-    B.beschriften(d, B.W / 2, B.H / 2 + 225, ADRESSE, 30, B.MESSING, B.LEICHT, sperr=.12, deckkraft=e * .78)
+    aus = min(1.0, max(0.0, (laenge - t) / .4))
+    ein = lambda ab: max(0.0, min(1.0, (t - ab) / .6)) * aus
+    # Motto unter der Wortmarke (ab 1,0 s, zugleich gesprochen), dann Adresse, Plaketten, ganz unten „powered by“.
+    B.beschriften(d, B.W / 2, B.H / 2 + 212, MOTTO, 40, B.TINTE, B.LEICHT, deckkraft=ein(1.0) * .92)
+    B.beschriften(d, B.W / 2, B.H / 2 + 270, ADRESSE, 28, B.MESSING, B.LEICHT, sperr=.12, deckkraft=ein(1.6) * .78)
+    ep = ein(2.0)
+    if ep > 0:
+        schicht = plak.copy()
+        schicht.putalpha(schicht.getchannel('A').point(lambda a: int(a * ep)))
+        im.paste(schicht, (int(B.W / 2 - plak.width / 2), int(B.H / 2 + 312 + (1 - ep) * 14)), schicht)
+    B.beschriften(d, B.W / 2, B.H - 42, POWERED, 20, B.TINTE, B.LEICHT, sperr=.08, deckkraft=ein(3.9) * .5)
     p.stdin.write(im.tobytes())
 p.stdin.close()
 assert p.wait() == 0
@@ -55,6 +69,6 @@ subprocess.run([S.FF, '-v', 'error', '-y', '-i', str(stumm), '-i', str(SIG), '-f
 subprocess.run([S.FF, '-v', 'error', '-y', '-i', str(ziel.with_suffix('.mov')), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', str(ziel)], check=True)
 stumm.unlink()
 json.dump({'sekunden': round(laenge, 3), 'signaturSekunden': round(sig_s, 3), 'adresse': ADRESSE,
-           'signaturBitgleichMitKurs': True, 'bild': 'coach-pilot/baue-abschlussbild.py: schlussbild()'},
+           'signaturBitgleichMitKurs': True, 'plaketten': ['App Store', 'Google Play'], 'motto': MOTTO, 'powered': POWERED, 'sprechen': {'a1': 1.0, 'a2': 4.0}, 'bild': 'coach-pilot/baue-abschlussbild.py: schlussbild()'},
           open(AUS / 'abspann.json', 'w'), indent=1)
 print('Abspann', round(laenge, 2), 's')

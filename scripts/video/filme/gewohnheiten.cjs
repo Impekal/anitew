@@ -9,7 +9,7 @@ const ins = async ({ p, warte }, loc, ms = 1000) => {
 
 module.exports = {
   id: 'gewohnheiten',
-  titel: 'Gewohnheiten fürs Gedächtnis',
+  titel: 'Habits for memory',
   // Wie auf einem Handy, das noch nicht gefragt wurde: Der Testbrowser meldet Benachrichtigungen sonst als
   // „abgeschaltet“, und oben stünde ein Hinweis, den ein echtes Gerät nicht zeigt.
   vorbereiten: async (p) => {
@@ -18,82 +18,89 @@ module.exports = {
   abschnitte: [
     {
       key: 'g1',
+      en: 'Under: Habits for memory, you find small tools around remembering. Open the menu and tap it.',
       de: 'Unter: Gewohnheiten fürs Gedächtnis, findest du kleine Werkzeuge rund ums Behalten. Öffne das Menü und tippe darauf.',
-      bild: { oben: 'Gewohnheiten', titel: 'Kleine Werkzeuge', zeile: 'Menü → Gewohnheiten fürs Gedächtnis' },
+      bild: { oben: 'Habits', titel: 'Small tools', zeile: 'Menu → Habits for memory' },
       tun: async ({ p, warte, tippe }) => {
         await warte(2200)
         await tippe(p.locator('.hamburger').first())
         await warte(1800)
-        await tippe(p.locator('button, a', { hasText: /Gewohnheiten fürs/ }).first())
+        await tippe(p.locator('button, a', { hasText: /Habits for memory/ }).first())
       },
     },
     {
       key: 'g2',
+      en: 'Each tool says how well it is established. Sleep is well established: tap how you slept last night.',
       de: 'Bei jedem Werkzeug steht, wie gut es belegt ist. Schlaf ist gut belegt: Tippe an, wie du letzte Nacht geschlafen hast.',
-      bild: { oben: 'Schlaf', titel: 'Gut belegt', zeile: 'Ein Tipp: gut, mittel, schlecht.' },
+      bild: { oben: 'Sleep', titel: 'Well established', zeile: 'One tap: well, so-so, badly.' },
       tun: async (h) => {
-        const gut = h.p.getByRole('group', { name: /geschlafen/ }).getByRole('button', { name: 'gut' })
+        const gut = h.p.getByRole('group', { name: /sleep last night/ }).getByRole('button', { name: 'well' })
         await ins(h, gut, 1600)
         await h.tippe(gut)
       },
     },
     {
       key: 'g3',
+      en: 'Did you move today? Again, one tap is enough. It is optional and only for your own comparison.',
       de: 'Hast du dich heute bewegt? Auch hier genügt ein Tipp. Es ist freiwillig und nur für deinen eigenen Vergleich.',
-      bild: { oben: 'Bewegung', titel: 'Heute bewegt?', zeile: 'Freiwillig, nur für dich.' },
+      bild: { oben: 'Exercise', titel: 'Did you move today?', zeile: 'Optional, just for you.' },
       tun: async (h) => {
-        const ja = h.p.getByRole('group', { name: /bewegt/ }).getByRole('button', { name: 'ja' })
+        const ja = h.p.getByRole('group', { name: /move today/ }).getByRole('button', { name: 'yes' })
         await ins(h, ja, 1400)
         await h.tippe(ja)
       },
     },
     {
       key: 'g4',
+      en: 'Breathe calmly: choose a length and tap Start. Four seconds in, six seconds out. Follow the circle.',
       de: 'Ruhig atmen: Wähle eine Dauer und tippe auf Starten. Vier Sekunden ein, sechs Sekunden aus. Folge dem Kreis.',
-      bild: { oben: 'Ruhig atmen', titel: 'Folge dem Kreis', zeile: '4 Sekunden ein, 6 aus.' },
+      bild: { oben: 'Breathe calmly', titel: 'Follow the circle', zeile: '4 seconds in, 6 out.' },
       tun: async (h) => {
-        const zwei = h.p.locator('.habit-breath').getByRole('button', { name: '2 Min' })
+        const zwei = h.p.locator('.habit-breath').getByRole('button', { name: '2 min' })
         await ins(h, h.p.locator('.habit-breath'), 1400)
         await h.tippe(zwei)
         await h.warte(700)
-        await h.tippe(h.p.locator('.habit-breath').getByRole('button', { name: 'Starten' }))
+        await h.tippe(h.p.locator('.habit-breath').getByRole('button', { name: 'Start' }))
         await h.warte(6500)
       },
     },
     {
       key: 'g5',
+      en: 'Your phone measures screen time, not the app. Enter what your phone shows, and your daily limit.',
       de: 'Die Bildschirmzeit liest dein Handy, nicht die App. Trag hier ein, was dein Handy anzeigt, und deinen Rahmen pro Tag.',
-      bild: { oben: 'Bildschirmzeit', titel: 'Du trägst ein', zeile: 'Das System misst, du notierst.' },
+      bild: { oben: 'Screen time', titel: 'You enter it', zeile: 'The system measures, you note it.' },
       tun: async (h) => {
         const { p, warte, tippe } = h
-        const std = p.getByLabel('Heute laut Bildschirmzeit: Std')
+        const std = p.getByLabel('Today according to Screen Time: h')
         await ins(h, p.locator('.habit-screen'), 1400)
         await tippe(std); await std.pressSequentially('2', { delay: 120 })
-        const min = p.getByLabel('Heute laut Bildschirmzeit: Min')
+        const min = p.getByLabel('Today according to Screen Time: min')
         await tippe(min); await min.pressSequentially('40', { delay: 120 })
-        const rahmen = p.getByLabel(/Dein Rahmen pro Tag: Std/)
+        const rahmen = p.getByLabel(/Your daily limit: h/)
         await tippe(rahmen); await rahmen.pressSequentially('2', { delay: 120 })
         await rahmen.blur()
         await warte(500)
-        await tippe(p.locator('.habit-screen').getByRole('button', { name: 'Eintragen' }))
+        await tippe(p.locator('.habit-screen').getByRole('button', { name: 'Save' }))
       },
     },
     {
       key: 'g6',
+      en: 'At the top, the app compares what you still knew in training the next day, split by such days.',
       de: 'Ganz oben vergleicht die App, was du im Training am Tag danach noch wusstest, getrennt nach solchen Tagen.',
-      bild: { oben: 'Dein Vergleich', titel: 'Was am Tag danach bleibt', zeile: 'Schlaf, Bewegung, Bildschirm.' },
+      bild: { oben: 'Your comparison', titel: 'What stays the next day', zeile: 'Sleep, exercise, screen.' },
       tun: async (h) => {
         const vergleich = h.p.locator('.habit-compare')
         await ins(h, vergleich, 1600)
-        await h.tippe(vergleich.getByRole('button', { name: 'Bewegung' }))
+        await h.tippe(vergleich.getByRole('button', { name: 'Exercise' }))
         await h.warte(1200)
-        await h.tippe(vergleich.getByRole('button', { name: 'Schlaf' }))
+        await h.tippe(vergleich.getByRole('button', { name: 'Sleep' }))
       },
     },
     {
       key: 'g7',
+      en: 'It only shows numbers from ten days on each side; before that they would be chance. No streaks, no points, and everything stays on your device.',
       de: 'Zahlen zeigt sie erst ab zehn Tagen je Seite, vorher wären sie Zufall. Keine Serien, keine Punkte, und alles bleibt auf deinem Gerät.',
-      bild: { oben: 'Ehrlich', titel: 'Erst ab zehn Tagen', zeile: 'Alles bleibt auf deinem Gerät.' },
+      bild: { oben: 'Honest', titel: 'Only from ten days', zeile: 'Everything stays on your device.' },
       tun: async ({ warte }) => { await warte(2500) },
     },
   ],

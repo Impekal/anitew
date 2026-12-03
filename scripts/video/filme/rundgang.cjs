@@ -9,12 +9,13 @@ const tab = async (h, name) => {
 
 module.exports = {
   id: 'rundgang',
-  titel: 'Rundgang',
+  titel: 'Tour',
   abschnitte: [
     {
       key: 'r1',
+      en: 'A short tour. Under Today, you see your first steps and your mission for the day, adapted to what is due.',
       de: 'Ein kurzer Rundgang. Unter Heute siehst du deine ersten Schritte und deine Mission für den Tag, angepasst an das, was gerade ansteht.',
-      bild: { oben: 'Rundgang', titel: 'Heute', zeile: 'Erste Schritte und deine Mission.' },
+      bild: { oben: 'Tour', titel: 'Today', zeile: 'First steps and your mission.' },
       tun: async (h) => {
         await h.warte(3500)
         await h.langsamRollen(520, 2600)
@@ -22,36 +23,40 @@ module.exports = {
     },
     {
       key: 'r2',
+      en: 'Under Courses, you learn the methods: first have them explained, then recall yourself, then compare.',
       de: 'Unter Kurse lernst du die Methoden: erst erklären lassen, dann selbst abrufen, dann vergleichen.',
-      bild: { oben: 'Kurse', titel: 'Methoden lernen', zeile: 'Erklären, abrufen, vergleichen.' },
+      bild: { oben: 'Courses', titel: 'Learn the methods', zeile: 'Explain, recall, compare.' },
       tun: async (h) => {
-        await tab(h, 'Kurse')
+        await tab(h, 'Courses')
         await h.langsamRollen(420, 2400)
       },
     },
     {
       key: 'r3',
+      en: 'Under Practise, you train any time: choose how much time you have, or practise just one method.',
       de: 'Unter Üben trainierst du jederzeit: Wähle, wie viel Zeit du hast, oder übe nur eine Methode.',
-      bild: { oben: 'Üben', titel: 'Jederzeit trainieren', zeile: 'Zeit wählen, Methode wählen.' },
+      bild: { oben: 'Practise', titel: 'Train any time', zeile: 'Choose time, choose method.' },
       tun: async (h) => {
-        await tab(h, 'Üben')
+        await tab(h, 'Practise')
         await h.warte(1200)
         await h.langsamRollen(520, 2600)
       },
     },
     {
       key: 'r4',
+      en: 'Under Me is what belongs to you: your memory, your measurement, your habits and your coach.',
       de: 'Unter Ich liegt, was zu dir gehört: dein Gedächtnis, deine Messung, deine Gewohnheiten und dein Coach.',
-      bild: { oben: 'Ich', titel: 'Was zu dir gehört', zeile: 'Gedächtnis, Messung, Coach.' },
+      bild: { oben: 'Me', titel: 'What belongs to you', zeile: 'Memory, measurement, coach.' },
       tun: async (h) => {
-        await tab(h, 'Ich')
+        await tab(h, 'Me')
         await h.warte(2000)
       },
     },
     {
       key: 'r5',
+      en: 'Top right, the menu opens with every area, and next to it the magnifier for search.',
       de: 'Oben rechts öffnet sich das Menü mit allen Bereichen, daneben die Lupe für die Suche.',
-      bild: { oben: 'Menü und Suche', titel: 'Alles an einem Ort', zeile: 'Oben rechts.' },
+      bild: { oben: 'Menu and search', titel: 'Everything in one place', zeile: 'Top right.' },
       tun: async (h) => {
         await h.hervorheben(h.p.locator('.search-open').first(), 1200)
         await h.tippe(h.p.locator('.hamburger').first())
@@ -61,12 +66,13 @@ module.exports = {
     },
     {
       key: 'r6',
+      en: 'Every area has its own short film. Enjoy remembering.',
       de: 'Zu jedem Bereich gibt es einen eigenen kurzen Film. Viel Freude beim Behalten.',
-      bild: { oben: 'Weiter', titel: 'Ein Film je Bereich', zeile: 'Viel Freude beim Behalten.' },
+      bild: { oben: 'Next', titel: 'One film per area', zeile: 'Enjoy remembering.' },
       tun: async (h) => {
-        await h.tippe(h.p.getByRole('button', { name: /Menü schließen/i }).first())
+        await h.tippe(h.p.getByRole('button', { name: /Close menu/i }).first())
         await h.warte(1500)
-        await tab(h, 'Heute')
+        await tab(h, 'Today')
         await h.warte(1500)
       },
     },

@@ -9,17 +9,18 @@ let datei = ''
 
 module.exports = {
   id: 'sicherung',
-  titel: 'Sicherung und Google Drive',
+  titel: 'Backup and Google Drive',
   abschnitte: [
     {
       key: 's1',
+      en: 'Everything you practise lives only on your device. So that nothing gets lost, open the menu and tap: Backup.',
       de: 'Alles, was du übst, liegt nur auf deinem Gerät. Damit nichts verloren geht, öffne das Menü und tippe auf: Sicherung.',
-      bild: { oben: 'Sicherung', titel: 'Nur auf deinem Gerät', zeile: 'Menü → Sicherung' },
+      bild: { oben: 'Backup', titel: 'Only on your device', zeile: 'Menu → Backup' },
       tun: async ({ p, warte, tippe }) => {
         await warte(2200)
         await tippe(p.locator('.hamburger').first())
         await warte(1800)
-        const k = p.locator('button', { hasText: /^Sicherung$/ }).first()
+        const k = p.locator('button', { hasText: /^Backup$/ }).first()
         await k.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
         await warte(1000)
         await tippe(k)
@@ -27,12 +28,13 @@ module.exports = {
     },
     {
       key: 's2',
+      en: 'Tap: Save a backup. Put the file where you will find it again, in your cloud or in your email.',
       de: 'Tippe auf: Sicherung speichern. Leg die Datei dorthin, wo du sie wiederfindest, in deine Cloud oder in deine Mails.',
-      bild: { oben: 'Speichern', titel: 'Eine Datei', zeile: 'In deine Cloud, in deine Mails.' },
+      bild: { oben: 'Save', titel: 'One file', zeile: 'In your cloud, in your email.' },
       tun: async (h) => {
         const { p, warte, tippe } = h
         await warte(1200)
-        const knopf = p.getByRole('button', { name: 'Sicherung speichern' })
+        const knopf = p.getByRole('button', { name: 'Save a backup' })
         await h.hervorheben(knopf, 1400)
         const [dl] = await Promise.all([p.waitForEvent('download'), tippe(knopf)])
         datei = path.join(os.tmpdir(), `anitew-film-${Date.now()}-${dl.suggestedFilename()}`)
@@ -41,12 +43,13 @@ module.exports = {
     },
     {
       key: 's3',
+      en: 'On a new device, tap: Load a backup, and choose the file. What is there stays; it is merged, not replaced.',
       de: 'Auf einem neuen Gerät tippst du auf: Sicherung einlesen, und wählst die Datei. Vorhandenes bleibt, es wird zusammengeführt, nicht ersetzt.',
-      bild: { oben: 'Einlesen', titel: 'Zusammengeführt', zeile: 'Vorhandenes bleibt.' },
+      bild: { oben: 'Load', titel: 'Merged', zeile: 'What is there stays.' },
       tun: async (h) => {
         const { p, warte, tippe } = h
         await warte(1500)
-        const knopf = p.getByRole('button', { name: 'Sicherung einlesen' })
+        const knopf = p.getByRole('button', { name: 'Load a backup' })
         const [wahl] = await Promise.all([p.waitForEvent('filechooser'), tippe(knopf)])
         await warte(900)
         await wahl.setFiles(datei)
@@ -54,13 +57,14 @@ module.exports = {
     },
     {
       key: 's4',
+      en: 'Google Drive is more convenient. Under: Sync, you sign in with Google once.',
       de: 'Bequemer geht es mit Google Drive. Unter: Synchronisieren, meldest du dich einmal mit Google an.',
-      bild: { oben: 'Google Drive', titel: 'Einmal anmelden', zeile: 'Menü → Synchronisieren' },
+      bild: { oben: 'Google Drive', titel: 'Sign in once', zeile: 'Menu → Sync / Sign out' },
       tun: async ({ p, warte, tippe }) => {
         await warte(1500)
-        await tippe(p.getByRole('button', { name: 'Zurück' }).first())
+        await tippe(p.getByRole('button', { name: 'Back' }).first())
         await warte(1300)
-        const k = p.locator('button', { hasText: /Synchronisieren/ }).first()
+        const k = p.locator('button', { hasText: /Sync \/ Sign out/ }).first()
         await k.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
         await warte(1000)
         await tippe(k)
@@ -68,8 +72,9 @@ module.exports = {
     },
     {
       key: 's5',
+      en: 'Your data then lives in your own Google Drive, in a folder of its own. The app syncs and merges the state of your devices.',
       de: 'Deine Daten liegen dann in deinem eigenen Google Drive, in einem eigenen Ordner. Die App gleicht ab und führt die Stände deiner Geräte zusammen.',
-      bild: { oben: 'Dein Drive', titel: 'Dein eigener Ordner', zeile: 'Alle Geräte, ein Stand.' },
+      bild: { oben: 'Your Drive', titel: 'Your own folder', zeile: 'All devices, one state.' },
       tun: async (h) => {
         await h.warte(1500)
         await h.hervorheben(h.p.locator('.sync-run'), 2200)

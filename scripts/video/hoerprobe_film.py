@@ -7,13 +7,16 @@ PILOT = Path(__file__).resolve().parents[3] / 'coach-pilot'
 os.environ['HF_HOME'] = str(PILOT / 'whisper-hf-cache'); os.environ['HF_HUB_OFFLINE'] = '1'
 from faster_whisper import WhisperModel
 m = WhisperModel('small', device='cpu', compute_type='int8', download_root=str(PILOT / 'whisper-models'), cpu_threads=4)
-M = W / FILM / 'out' / f'{FILM}-handy.mp4'
-# Nur bis zum Abspann: Über der Tonsignatur erfindet Whisper sonst Sätze („Untertitel im Auftrag des ZDF“).
-dauer = json.loads((W / FILM / 'out' / f'{FILM}-handy.json').read_text())['dauer']
-ende = dauer - json.loads((W / 'abspann/abspann.json').read_text())['sekunden'] + 0.3
-ist = ' '.join(t.text for t in m.transcribe(str(M), language='de', beam_size=5, clip_timestamps=[0, ende])[0])
-texte = json.loads((W / FILM / 'ton/texte.json').read_text())['de']
+dauer = json.loads((W / FILM / 'out' / f'{FILM}-handy.json').read_text())
+ende = dauer['dauer'] - json.loads((W / 'abspann/abspann.json').read_text())['sekunden'] + 0.3
+texte = json.loads((W / FILM / 'ton/texte.json').read_text())
 n = lambda s: re.sub(r'[^\w]+', ' ', unicodedata.normalize('NFKC', s.lower())).strip()
-q = round(difflib.SequenceMatcher(None, n(' '.join(texte.values())), n(ist)).ratio(), 3)
-(W / FILM / 'out/hoerprobe.json').write_text(json.dumps({'wortlautGesamt': q, 'gehoert': ist}, ensure_ascii=False))
-print('Wortlaut', q)
+erg = {}
+for l in dauer['ton']:
+    # Nur bis zum Abspann: Über der Tonsignatur erfindet Whisper sonst Sätze.
+    wav = W / FILM / 'out' / f'handy-ton-{l}.wav'
+    ist = ' '.join(t.text for t in m.transcribe(str(wav), language=l, beam_size=5, clip_timestamps=[0, ende])[0])
+    q = round(difflib.SequenceMatcher(None, n(' '.join(texte[l].values())), n(ist)).ratio(), 3)
+    erg[l] = {'wortlaut': q, 'gehoert': ist}
+    print('Wortlaut', l, q)
+(W / FILM / 'out/hoerprobe.json').write_text(json.dumps(erg, ensure_ascii=False))

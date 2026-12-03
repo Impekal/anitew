@@ -19,7 +19,13 @@ F = f'{W}/{FILM}'
 L = json.load(open(f'{HIER}/layout.json'))[g]
 A = json.load(open(f'{F}/aufnahme-{g}.json'))
 TON = f'{F}/ton'
-texte = json.load(open(f'{TON}/texte.json'))['de']
+alle_texte = json.load(open(f'{TON}/texte.json'))
+# Englisch ist die Vorgabe (Nutzer 3.12.2026: „Videos sind auch per Default in Englisch“), Deutsch die zweite Spur.
+SPRACHEN = [l for l in ('en', 'de') if os.path.exists(f'{TON}/dauer-{l}.json') and l in alle_texte]
+ABTON = f'{W}/abspann/ton'
+abtexte = json.load(open(f'{ABTON}/texte.json'))
+ISO = {'en': 'eng', 'de': 'deu'}
+NAME = {'en': 'English — Atta', 'de': 'Deutsch — Atta'}
 out = f'{F}/out'; os.makedirs(out, exist_ok=True)
 FPS = 30
 z = A['zeiten']; t0 = z[0]
@@ -77,21 +83,27 @@ run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/{g}-haupt.mp4', '-i', A
 abspann_start = T - X
 gesamt = abspann_start + AB_DAUER
 
-# 4) Ton
+# 4) Ton je Sprache: jede Ansage an ihrer Stelle; im Abspann Motto (ab 1,0 s) und leiser „Powered by
+#    Impekal“ (ab 4,0 s, immer englisch, −8 dB wie bei AKIYES), darunter die Tonsignatur.
 zeit = {k: start[k] + 0.25 for k in keys}
-ain, af = [], []
-for i, k in enumerate(keys):
-    ain += ['-i', f'{TON}/de/{k}.wav']
-    ms = int(zeit[k] * 1000)
-    af.append(f'[{i}]aresample=48000,adelay={ms}|{ms},apad[a{i}]')
-ain += ['-i', ABSPANN]
-ms = int(abspann_start * 1000)
-# Abstand Stimme → Signatur wie im bestätigten Kursschluss (gemessen 3.12.: Kurs 11,3 dB, Film ohne Ausgleich 15,6 dB).
-af.append(f'[{len(keys)}:a]aresample=48000,aformat=channel_layouts=mono,volume=4.3dB,adelay={ms}|{ms},apad[a{len(keys)}]')
-# Die Stimme auf −16 LUFS; die Tonsignatur behält ihren eigenen, bestätigten Pegel relativ zur Stimme wie im Kurs.
-af.append(''.join(f'[a{i}]' for i in range(len(keys))) + f'amix=inputs={len(keys)}:normalize=0:duration=longest,atrim=0:{gesamt:.3f},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[stimme]')
-af.append(f'[stimme][a{len(keys)}]amix=inputs=2:normalize=0:duration=first,atrim=0:{gesamt:.3f}[ton]')
-run(['ffmpeg', '-y', '-loglevel', 'error', *ain, '-filter_complex', ';'.join(af), '-map', '[ton]', '-ar', '48000', '-ac', '1', f'{out}/{g}-ton-de.wav'])
+AB = json.load(open(f'{W}/abspann/abspann.json'))['sprechen']
+for l in SPRACHEN:
+    ain, af = [], []
+    spuren = [(f'{TON}/{l}/{k}.wav', zeit[k], 1.0) for k in keys]
+    spuren += [(f'{ABTON}/{l}/a1.wav', abspann_start + AB['a1'], 1.0), (f'{ABTON}/en/a2.wav', abspann_start + AB['a2'], 0.4)]
+    for i, (datei, t, vol) in enumerate(spuren):
+        ain += ['-i', datei]
+        ms = int(t * 1000)
+        af.append(f'[{i}]aresample=48000,volume={vol},adelay={ms}|{ms},apad[a{i}]')
+    n = len(spuren)
+    ain += ['-i', ABSPANN]
+    ms = int(abspann_start * 1000)
+    # Abstand Stimme → Signatur wie im bestätigten Kursschluss (gemessen 3.12.: Kurs 11,3 dB).
+    af.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=mono,volume=4.3dB,adelay={ms}|{ms},apad[a{n}]')
+    af.append(''.join(f'[a{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,atrim=0:{gesamt:.3f},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[stimme]')
+    af.append(f'[stimme][a{n}]amix=inputs=2:normalize=0:duration=first,atrim=0:{gesamt:.3f}[ton]')
+    run(['ffmpeg', '-y', '-loglevel', 'error', *ain, '-filter_complex', ';'.join(af), '-map', '[ton]', '-ar', '48000', '-ac', '1', f'{out}/{g}-ton-{l}.wav'])
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/{g}-ton-{l}.wav', '-ar', '24000', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', f'{out}/{FILM}-{g}.{l}.m4a'])
 
 
 # 5) Untertitel
@@ -100,21 +112,30 @@ def ts(t, sep):
     return f'{int(h_):02d}:{int(m_):02d}:{s_:06.3f}'.replace('.', sep)
 
 
-srt, vtt = [], ['WEBVTT', '']
-for i, k in enumerate(keys):
-    a = zeit[k]
-    b = min((zeit[keys[i + 1]] - 0.15) if i + 1 < len(keys) else abspann_start, a + 12)
-    srt += [str(i + 1), f'{ts(a, ",")} --> {ts(b, ",")}', texte[k], '']
-    vtt += [f'{ts(a, ".")} --> {ts(b, ".")}', texte[k], '']
-open(f'{out}/{FILM}-{g}.de.srt', 'w').write('\n'.join(srt))
-open(f'{out}/{FILM}-{g}.de.vtt', 'w').write('\n'.join(vtt))
+zeilen = keys + ['a1', 'a2']
+zt = dict(zeit, a1=abspann_start + AB['a1'], a2=abspann_start + AB['a2'])
+for l in SPRACHEN:
+    tx = dict(alle_texte[l], a1=abtexte[l]['a1'], a2=abtexte['en']['a2'])
+    srt, vtt = [], ['WEBVTT', '']
+    for i, k in enumerate(zeilen):
+        a = zt[k]
+        b = min((zt[zeilen[i + 1]] - 0.15) if i + 1 < len(zeilen) else gesamt - 0.2, a + 12)
+        srt += [str(i + 1), f'{ts(a, ",")} --> {ts(b, ",")}', tx[k], '']
+        vtt += [f'{ts(a, ".")} --> {ts(b, ".")}', tx[k], '']
+    open(f'{out}/{FILM}-{g}.{l}.srt', 'w').write('\n'.join(srt))
+    open(f'{out}/{FILM}-{g}.{l}.vtt', 'w').write('\n'.join(vtt))
 
 # 6) Zusammen
 titel = json.loads(subprocess.run(['node', '-e', f"process.stdout.write(JSON.stringify(require('{HIER}/filme/{FILM}.cjs').titel))"], capture_output=True, text=True).stdout)
-run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/{g}-bild.mp4', '-i', f'{out}/{g}-ton-de.wav', '-i', f'{out}/{FILM}-{g}.de.srt',
-     '-map', '0:v', '-map', '1:a', '-map', '2', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
-     '-c:s', 'mov_text', '-metadata:s:a:0', 'language=deu', '-metadata:s:s:0', 'language=deu', '-metadata', f'title={titel}',
-     '-movflags', '+faststart', '-t', f'{gesamt:.3f}', f'{out}/{FILM}-{g}.mp4'])
-json.dump({'film': FILM, 'titel': titel, 'geraet': g, 'dauer': round(gesamt, 2), 'ton': ['de'], 'stimmen': {'de': ['Atta']}, 'untertitel': ['de']},
-          open(f'{out}/{FILM}-{g}.json', 'w'), indent=1)
-print(FILM, g, 'fertig', round(gesamt, 1), 's')
+ein, karte, meta = ['-i', f'{out}/{g}-bild.mp4'], ['-map', '0:v'], []
+for n, l in enumerate(SPRACHEN):
+    ein += ['-i', f'{out}/{g}-ton-{l}.wav']; karte += ['-map', f'{1 + n}:a']
+    meta += [f'-metadata:s:a:{n}', f'language={ISO[l]}', f'-metadata:s:a:{n}', f'title={NAME[l]}', f'-disposition:a:{n}', 'default' if n == 0 else '0']
+for n, l in enumerate(SPRACHEN):
+    ein += ['-i', f'{out}/{FILM}-{g}.{l}.srt']; karte += ['-map', f'{1 + len(SPRACHEN) + n}']
+    meta += [f'-metadata:s:s:{n}', f'language={ISO[l]}', f'-disposition:s:{n}', '0']
+run(['ffmpeg', '-y', '-loglevel', 'error', *ein, *karte, '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+     '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', *meta, '-metadata', f'title={titel}', '-movflags', '+faststart', '-t', f'{gesamt:.3f}', f'{out}/{FILM}-{g}.mp4'])
+json.dump({'film': FILM, 'titel': titel, 'geraet': g, 'dauer': round(gesamt, 2), 'ton': SPRACHEN, 'vorgabe': SPRACHEN[0],
+           'stimmen': {l: ['Atta'] for l in SPRACHEN}, 'untertitel': SPRACHEN}, open(f'{out}/{FILM}-{g}.json', 'w'), indent=1)
+print(FILM, g, 'fertig', round(gesamt, 1), 's', 'Ton:', ','.join(SPRACHEN))

@@ -1,7 +1,11 @@
 """
 **Vertonen mit Atta** — die Ansagen eines Anleitungsfilms in Attas bestätigter Stimme.
 
-    work/coach-pilot/qwen-venv/bin/python vertonen_atta.py <arbeitsordner> <film> [de]
+    work/coach-pilot/qwen-venv/bin/python vertonen_atta.py <arbeitsordner> <film> en|de
+
+Englisch ist die Vorgabe der Videos (Nutzer 3.12.2026); Deutsch ist eine zweite Tonspur.
+Englisch nutzt dieselbe Kette wie die ausgelieferten englischen Atta-Kurse (`render-approved-v3-en.py`:
+Referenz atta-de.wav, Sprache English, temperature .7); die Tonlage wird gegen Attas englische Kurssätze gemessen.
 
 Dieselbe Kette wie die ausgelieferten Kurse (`coach-pilot/render-heute-satz.py`):
 Qwen3-TTS Base mit Attas freigegebener Referenz `approved-coach-voices/atta-de.wav`
@@ -32,7 +36,8 @@ REF_TEXT = ('Willkommen. Eine gute Geschichte verbindet einzelne Begriffe. '
 MODELL = 'mlx-community/Qwen3-TTS-12Hz-1.7B-Base-6bit'
 SEEDS = (20261203, 20261204, 20261205)
 VERGLEICHSKURS = 'interleaved-practice'
-assert SPRACHE == 'de', 'Muster: nur Deutsch (Atta Englisch/Französisch folgen mit eigener Kette)'
+assert SPRACHE in ('de', 'en'), 'Atta: Deutsch und Englisch (Französisch hat eine eigene Referenz)'
+SPRACHCODE = {'de': 'German', 'en': 'English'}[SPRACHE]
 assert hashlib.sha256(REF.read_bytes()).hexdigest() == REF_SHA, 'atta-de.wav verändert — nicht die freigegebene Stimme'
 
 # Messwerkzeuge der Kurse wiederverwenden (gleiches Verfahren, nicht nachgebaut).
@@ -43,6 +48,7 @@ texte = json.loads(subprocess.run(['node', str(HIER / 'texte.cjs'), FILM], captu
 TON = W / FILM / 'ton'
 (TON / SPRACHE).mkdir(parents=True, exist_ok=True)
 (TON / 'texte.json').write_text(json.dumps(texte, ensure_ascii=False, indent=1))
+BERICHT = TON / ('vertonung.json' if SPRACHE == 'de' else f'vertonung-{SPRACHE}.json')
 
 huelle = heute.huelle(VERGLEICHSKURS, SPRACHE, von=2.0, bis=12.0)
 print('Hülle Atta', VERGLEICHSKURS, huelle['untenHz'], '–', huelle['obenHz'], 'Hz,', huelle['anzahl'], 'Sätze', flush=True)
@@ -68,7 +74,7 @@ def norm(s):
 
 def sprich(text, seed, ziel):
     mx.random.seed(seed)
-    stuecke = list(modell.generate(text=text, lang_code='German', ref_audio=str(REF), ref_text=REF_TEXT,
+    stuecke = list(modell.generate(text=text, lang_code=SPRACHCODE, ref_audio=str(REF), ref_text=REF_TEXT,
                                    max_tokens=1200, temperature=.7))
     a = np.concatenate([np.asarray(c.audio).reshape(-1) for c in stuecke])
     assert stuecke[0].sample_rate == 24000 and np.isfinite(a).all()
@@ -79,7 +85,7 @@ def sprich(text, seed, ziel):
 
 bericht, dauer = {}, {}
 # Schon geprüfte Ansagen mit gleichem Text bleiben (abgenommenes Muster nicht neu würfeln).
-alt_bericht = json.loads((TON / 'vertonung.json').read_text())['ansagen'] if (TON / 'vertonung.json').exists() else {}
+alt_bericht = json.loads(BERICHT.read_text())['ansagen'] if BERICHT.exists() else {}
 for key, text in texte[SPRACHE].items():
     vorher = alt_bericht.get(key)
     if vorher and vorher['text'] == text and (TON / SPRACHE / f'{key}.wav').exists() \
@@ -113,8 +119,13 @@ for key, text in texte[SPRACHE].items():
                         sha256=hashlib.sha256((TON / SPRACHE / f'{key}.wav').read_bytes()).hexdigest())
 
 (TON / f'dauer-{SPRACHE}.json').write_text(json.dumps(dauer | {'name': 'Atta'}, ensure_ascii=False, indent=1))
-(TON / 'dauer.json').write_text(json.dumps(dauer, indent=1))
-(TON / 'vertonung.json').write_text(json.dumps(dict(
+# Die Aufnahme wartet je Abschnitt auf die längste Sprache — so passt jede Tonspur in ihren Abschnitt.
+alle = {}
+for d in TON.glob('dauer-*.json'):
+    for k, v in json.loads(d.read_text()).items():
+        if k != 'name': alle[k] = max(alle.get(k, 0), v)
+(TON / 'dauer.json').write_text(json.dumps(alle, indent=1))
+BERICHT.write_text(json.dumps(dict(
     coach='atta', sprache=SPRACHE, modell=MODELL, referenz=str(REF), referenzSHA256=REF_SHA,
     huelle={k: huelle[k] for k in ('untenHz', 'obenHz', 'medianHz', 'anzahl')}, vergleichskurs=VERGLEICHSKURS,
     zeitdehnung=False, pegelkorrektur=False, piper=False, ansagen=bericht), ensure_ascii=False, indent=1))

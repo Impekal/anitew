@@ -33,7 +33,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
    */
   const kamera = FILM.kamera ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-video-capture=${FILM.kamera(W)}`] : []
   const b = await chromium.launch({ ...(FILM.chrome ? { channel: 'chrome' } : {}), args: kamera })
-  const ctx = await b.newContext({ locale: 'de-DE', viewport: G.viewport, deviceScaleFactor: G.deviceScaleFactor, isMobile: G.isMobile, hasTouch: G.hasTouch, serviceWorkers: 'block', ...(G.ua ? { userAgent: G.ua } : {}), ...(FILM.kamera ? { permissions: ['camera'] } : {}), ...(FILM.rechte ? { permissions: FILM.rechte } : {}) })
+  const ctx = await b.newContext({ locale: FILM.oberflaeche === 'de' ? 'de-DE' : 'en-US', viewport: G.viewport, deviceScaleFactor: G.deviceScaleFactor, isMobile: G.isMobile, hasTouch: G.hasTouch, serviceWorkers: 'block', ...(G.ua ? { userAgent: G.ua } : {}), ...(FILM.kamera ? { permissions: ['camera'] } : {}), ...(FILM.rechte ? { permissions: FILM.rechte } : {}) })
   const p = await ctx.newPage()
   await p.addInitScript(({ maus, alsWebseite }) => {
     window.__maus = maus
@@ -116,7 +116,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
   await p.locator('.arrival, .challenge').first().waitFor()
   if (await p.locator('.arrival').count()) await p.locator('.arrival .quiet').click()
   await warte(1500)
-  const ueberspringen = p.getByRole('button', { name: /Einführung überspringen/ })
+  const ueberspringen = p.getByRole('button', { name: /Einführung überspringen|Skip/ })
   if (await ueberspringen.count()) await ueberspringen.first().click()
   await warte(2500)
   const cdp = await ctx.newCDPSession(p)

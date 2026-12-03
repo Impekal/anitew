@@ -1,15 +1,17 @@
 /**
- * **Suche** — die Lupe oben, häufig Gesuchtes, Suchbegriff eintippen, Treffer öffnen.
+ * **Search** — die Lupe oben, häufig Gesuchtes, Suchbegriff eintippen, Treffer öffnen.
+ * Englisch ist die Vorgabe (Bild, Bildtexte, Ton); Deutsch ist zweite Tonspur und Untertitel.
  * Beispieldaten: ein frischer Browser. Die Suche läuft im Gerät (kein Netzaufruf in `src/app/search`).
  */
 module.exports = {
   id: 'suche',
-  titel: 'Suche',
+  titel: 'Search',
   abschnitte: [
     {
       key: 'u1',
+      en: 'Top right, next to the menu, is the magnifier. Tap it, and search opens, from any page.',
       de: 'Oben rechts, neben dem Menü, ist die Lupe. Tippe darauf, und die Suche öffnet sich, von jeder Seite aus.',
-      bild: { oben: 'Suche', titel: 'Die Lupe oben', zeile: 'Von jeder Seite aus.' },
+      bild: { oben: 'Search', titel: 'The magnifier on top', zeile: 'From any page.' },
       tun: async (h) => {
         await h.warte(2000)
         await h.hervorheben(h.p.locator('.search-open').first(), 1400)
@@ -18,28 +20,31 @@ module.exports = {
     },
     {
       key: 'u2',
+      en: 'Below, you see what people often search for. Or type what you are looking for, for example: palace.',
       de: 'Darunter steht, was oft gesucht wird. Oder tippe ein, was du suchst, zum Beispiel: Palast.',
-      bild: { oben: 'Eintippen', titel: 'Was suchst du?', zeile: 'Seiten, Kurse, Fragen, Erinnerungen.' },
+      bild: { oben: 'Type', titel: 'What are you looking for?', zeile: 'Pages, courses, questions, memories.' },
       tun: async ({ p, warte }) => {
         await warte(2600)
-        await p.locator('.search-input').pressSequentially('Palast', { delay: 140 })
+        await p.locator('.search-input').pressSequentially('palace', { delay: 140 })
       },
     },
     {
       key: 'u3',
+      en: 'The app finds pages, help, and answers to questions. Tap a result, and you are there.',
       de: 'Die App findet Seiten, Hilfe und Antworten auf Fragen. Tippe auf einen Treffer, und du bist da.',
-      bild: { oben: 'Treffer', titel: 'Ein Tipp, und du bist da', zeile: 'Seiten, Hilfe, Fragen.' },
+      bild: { oben: 'Results', titel: 'One tap, and you are there', zeile: 'Pages, help, questions.' },
       tun: async (h) => {
         await h.warte(2400)
-        const treffer = h.p.locator('.search-row', { hasText: 'Der Gedächtnispalast' }).first()
+        const treffer = h.p.locator('.search-row', { hasText: /memory palace/i }).first()
         await h.hervorheben(treffer, 1300)
         await h.tippe(treffer)
       },
     },
     {
       key: 'u4',
+      en: 'Search runs on your device. What you type never leaves it.',
       de: 'Gesucht wird auf deinem Gerät. Was du eintippst, verlässt es nicht.',
-      bild: { oben: 'Privat', titel: 'Auf deinem Gerät', zeile: 'Nichts verlässt es.' },
+      bild: { oben: 'Private', titel: 'On your device', zeile: 'Nothing leaves it.' },
       tun: async ({ warte }) => { await warte(2000) },
     },
   ],
