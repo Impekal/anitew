@@ -1555,7 +1555,8 @@ body::before {
   gap: 0.6rem;
 }
 
-.own-palace input {
+.own-palace input,
+.own-palace .own-walk-length select {
   flex: 1;
   min-width: 0;
   padding: 0.55rem 0.75rem;

@@ -9,6 +9,7 @@ import {
   type Platform,
   isOwnPalace,
 } from '../core/index.ts'
+import { walkLengthsFor, type WalkLength } from '../core/content/palace.ts'
 import { createOwnPalace, removeOwnPalace, saveOwnPalace } from '../data/palace.ts'
 import { scheduleDriveSync } from './driveSync.ts'
 import { ownPalaceCopyFor } from '../i18n/ownPalaceCopy.ts'
@@ -178,6 +179,7 @@ function PalaceEditor({
    */
   const [nextStation, setNextStation] = useState(() => nextFor(palace))
   const [focusStation, setFocusStation] = useState<number>()
+  const [walkLength, setWalkLength] = useState<WalkLength>(palace?.walkLength ?? 5)
   const [failed, setFailed] = useState(false)
 
   /** Jede Änderung nimmt die Bestätigung wieder weg — sie gilt dem Stand, der steht. */
@@ -205,6 +207,7 @@ function PalaceEditor({
     setName(palace?.name ?? '')
     setStations(freshStations(palace))
     setNextStation(nextFor(palace))
+    setWalkLength(palace?.walkLength ?? 5)
   }
 
   /*
@@ -213,7 +216,10 @@ function PalaceEditor({
    * Speichern greift. Die echte Kennung vergibt `createOwnPalace`, und zwar
    * aus einem Zähler, der nur nach vorn geht.
    */
-  const draft: OwnPalace = { id: palace?.id ?? 'own', name, stations, nextStation }
+  // Eine Wahl, die der Palast nicht mehr hergibt (Orte entfernt), fällt auf „alle“ zurück.
+  const lengths = walkLengthsFor(stations.length)
+  const chosenLength: WalkLength = lengths.includes(walkLength) ? walkLength : lengths.includes('all') ? 'all' : 5
+  const draft: OwnPalace = { id: palace?.id ?? 'own', name, stations, nextStation, ...(chosenLength === 5 ? {} : { walkLength: chosenLength }) }
   const valid = isOwnPalace(draft)
 
   const save = () => {
@@ -223,7 +229,7 @@ function PalaceEditor({
       if (ok) onSaved()
     }
     if (palace === undefined) {
-      void createOwnPalace(name, stations.map((station) => station.label))
+      void createOwnPalace(name, stations.map((station) => station.label), chosenLength)
         .then((created) => done(created !== undefined))
         .catch(() => done(false))
         .finally(onChange)
@@ -321,6 +327,30 @@ function PalaceEditor({
           {o.ownAddStation}
         </button>
       </div>
+
+      {/* Orte pro Gang, je Palast (Nutzer 3.12.2026: „Selbst wählen, je Palast“). Ab Werk fünf. */}
+      {lengths.length > 1 && (
+        <>
+          <label className="own-field own-walk-length">
+            <span>{o.walkLength}</span>
+            <select
+              value={String(chosenLength)}
+              onChange={(event) => {
+                const value = event.target.value
+                setWalkLength(value === 'all' ? 'all' : (Number(value) as WalkLength))
+                touch()
+              }}
+            >
+              {lengths.map((length) => (
+                <option key={length} value={String(length)}>
+                  {length === 'all' ? o.walkLengthAll.replace('{n}', String(stations.length)) : length}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="hint">{o.walkLengthHint}</p>
+        </>
+      )}
 
       <div className="note-actions">
         <button type="button" className="quiet" disabled={!valid} onClick={save}>

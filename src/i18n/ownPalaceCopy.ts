@@ -47,6 +47,13 @@ export interface OwnPalaceCopy {
   readonly ownFailed: string
   readonly ownFull: string
   readonly ownRule: string
+  /** Orte pro Gang (3.12.2026). */
+  readonly walkLength: string
+  readonly walkLengthAll: string
+  readonly walkLengthHint: string
+  /** Im Training, wenn der ganze Gang nicht in die Einheit passt. {shown} {all} {mode} */
+  readonly walkCut: string
+  readonly walkCutLongest: string
 }
 
 const DE: OwnPalaceCopy = {
@@ -66,6 +73,11 @@ const DE: OwnPalaceCopy = {
   ownFailed: 'Das hat nicht geklappt. Es wurde nichts verändert.',
   ownFull: 'Acht Paläste sind genug. Mehr, und man kommt in keinem mehr richtig an.',
   ownRule: 'Mindestens fünf Orte, alle verschieden, keiner leer — und ein Name für den Palast.',
+  walkLength: 'Orte pro Gang',
+  walkLengthAll: 'alle ({n})',
+  walkLengthHint: 'So viele Orte geht ein Übungsgang ab, der Reihe nach. Ist die Einheit zu kurz, nimmt sie so viele, wie hineinpassen.',
+  walkCut: 'Heute {shown} von {all} Orten. Für den ganzen Gang: {mode} wählen.',
+  walkCutLongest: 'Heute {shown} von {all} Orten – mehr passt in keine Einheit.',
 }
 
 const EN: OwnPalaceCopy = {
@@ -85,6 +97,11 @@ const EN: OwnPalaceCopy = {
   ownFailed: 'That did not go through. Nothing was changed.',
   ownFull: 'Eight palaces are enough. More, and you never really arrive in any of them.',
   ownRule: 'At least five places, all different, none empty — and a name for the palace.',
+  walkLength: 'Places per walk',
+  walkLengthAll: 'all ({n})',
+  walkLengthHint: 'A practice walk goes through this many places, in order. If the session is too short, it takes as many as fit.',
+  walkCut: 'Today {shown} of {all} places. For the whole walk: choose {mode}.',
+  walkCutLongest: 'Today {shown} of {all} places – no session holds more.',
 }
 
 const FR: OwnPalaceCopy = {
@@ -104,6 +121,11 @@ const FR: OwnPalaceCopy = {
   ownFailed: 'Cela n’a pas abouti. Rien n’a été modifié.',
   ownFull: 'Huit palais suffisent. Au-delà, on n’arrive plus vraiment dans aucun.',
   ownRule: 'Au moins cinq lieux, tous différents, aucun vide — et un nom pour le palais.',
+  walkLength: 'Lieux par parcours',
+  walkLengthAll: 'tous ({n})',
+  walkLengthHint: 'Un parcours d’entraînement passe par autant de lieux, dans l’ordre. Si la séance est trop courte, elle en prend autant qu’il en tient.',
+  walkCut: 'Aujourd’hui {shown} lieux sur {all}. Pour le parcours entier : choisis {mode}.',
+  walkCutLongest: 'Aujourd’hui {shown} lieux sur {all} – aucune séance n’en contient plus.',
 }
 
 const ES: OwnPalaceCopy = {
@@ -123,6 +145,11 @@ const ES: OwnPalaceCopy = {
   ownFailed: 'No salió. No se cambió nada.',
   ownFull: 'Ocho palacios bastan. Con más, ya no llegas de verdad a ninguno.',
   ownRule: 'Al menos cinco lugares, todos distintos, ninguno vacío — y un nombre para el palacio.',
+  walkLength: 'Lugares por recorrido',
+  walkLengthAll: 'todos ({n})',
+  walkLengthHint: 'Un recorrido de práctica pasa por tantos lugares, en orden. Si la sesión es demasiado corta, toma los que quepan.',
+  walkCut: 'Hoy {shown} de {all} lugares. Para el recorrido entero: elige {mode}.',
+  walkCutLongest: 'Hoy {shown} de {all} lugares – ninguna sesión admite más.',
 }
 
 const IT: OwnPalaceCopy = {
@@ -142,6 +169,11 @@ const IT: OwnPalaceCopy = {
   ownFailed: 'Non è andata. Non è stato cambiato nulla.',
   ownFull: 'Otto palazzi bastano. Con di più, non arrivi più davvero in nessuno.',
   ownRule: 'Almeno cinque luoghi, tutti diversi, nessuno vuoto — e un nome per il palazzo.',
+  walkLength: 'Luoghi per giro',
+  walkLengthAll: 'tutti ({n})',
+  walkLengthHint: 'Un giro di esercizio passa per tanti luoghi, in ordine. Se la sessione è troppo breve, ne prende quanti ci stanno.',
+  walkCut: 'Oggi {shown} luoghi su {all}. Per il giro intero: scegli {mode}.',
+  walkCutLongest: 'Oggi {shown} luoghi su {all} – nessuna sessione ne contiene di più.',
 }
 
 const PT: OwnPalaceCopy = {
@@ -161,6 +193,11 @@ const PT: OwnPalaceCopy = {
   ownFailed: 'Não resultou. Nada foi alterado.',
   ownFull: 'Oito palácios chegam. Com mais, já não chegas de verdade a nenhum.',
   ownRule: 'Pelo menos cinco lugares, todos diferentes, nenhum vazio — e um nome para o palácio.',
+  walkLength: 'Lugares por volta',
+  walkLengthAll: 'todos ({n})',
+  walkLengthHint: 'Uma volta de treino passa por tantos lugares, por ordem. Se a sessão for curta demais, leva os que couberem.',
+  walkCut: 'Hoje {shown} de {all} lugares. Para a volta inteira: escolhe {mode}.',
+  walkCutLongest: 'Hoje {shown} de {all} lugares – nenhuma sessão leva mais.',
 }
 
 const COPY: Record<string, OwnPalaceCopy> = { de: DE, en: EN, fr: FR, es: ES, it: IT, pt: PT }

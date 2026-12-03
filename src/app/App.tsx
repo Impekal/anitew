@@ -784,6 +784,7 @@ export function App() {
             ...own.map((palace) => ({
               id: palace.id,
               stationIds: palace.stations.map((station) => station.id),
+              ...(palace.walkLength === undefined ? {} : { walkLength: palace.walkLength }),
             })),
           ]),
           /*

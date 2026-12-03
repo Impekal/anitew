@@ -243,15 +243,41 @@ export function walkStations(walk: string): readonly string[] {
  * dem der dritte Ort entfernt wurde, hat die Kennungen 1, 2, 4, 5, 6 — und
  * sein erster Gang geht genau diese ab.
  */
-export function walkWindows(stationIds: readonly number[]): readonly (readonly number[])[] {
+export function walkWindows(
+  stationIds: readonly number[],
+  size: number = STATIONS_PER_WALK,
+): readonly (readonly number[])[] {
   if (stationIds.length < STATIONS_PER_WALK) return []
+  // Länger als der Palast geht nicht: Dann ist der Gang der ganze Palast.
+  const length = Math.min(Math.max(STATIONS_PER_WALK, size), stationIds.length)
   const windows: number[][] = []
-  const last = stationIds.length - STATIONS_PER_WALK
-  for (let start = 0; start < last; start += STATIONS_PER_WALK) {
-    windows.push(stationIds.slice(start, start + STATIONS_PER_WALK))
+  const last = stationIds.length - length
+  for (let start = 0; start < last; start += length) {
+    windows.push(stationIds.slice(start, start + length))
   }
-  windows.push(stationIds.slice(last, last + STATIONS_PER_WALK))
+  windows.push(stationIds.slice(last, last + length))
   return windows
+}
+
+/**
+ * Wie viele Orte ein Gang durch diesen Palast abgeht (Nutzer 3.12.2026: „Selbst wählen, je Palast“).
+ * Ab Werk fünf; `'all'` heißt der ganze Palast. Die Zeit der Einheit begrenzt es weiter (Planer).
+ */
+export type WalkLength = 5 | 10 | 15 | 20 | 'all'
+export const WALK_LENGTHS: readonly WalkLength[] = [5, 10, 15, 20, 'all']
+
+export function isWalkLength(value: unknown): value is WalkLength {
+  return value === 'all' || (typeof value === 'number' && (WALK_LENGTHS as readonly unknown[]).includes(value))
+}
+
+/** Die Gang-Längen, die ein Palast mit so vielen Orten hergibt — „alle“ nur, wenn es mehr als fünf sind. */
+export function walkLengthsFor(stationCount: number): readonly WalkLength[] {
+  return WALK_LENGTHS.filter((length) => length === 'all' ? stationCount > STATIONS_PER_WALK : length < stationCount || length === STATIONS_PER_WALK)
+}
+
+export function walkSize(length: WalkLength | undefined, stationCount: number): number {
+  if (length === undefined) return STATIONS_PER_WALK
+  return length === 'all' ? stationCount : Math.min(length, stationCount)
 }
 
 export function walkOf(item: string): string {
@@ -306,6 +332,8 @@ export interface PalaceSpec {
   id: PalaceId
   /** Bei eingebauten Wegen leer — deren Stationen stehen in `STATIONS`. */
   stationIds: readonly number[]
+  /** Orte je Gang; fehlt es, sind es fünf. */
+  walkLength?: WalkLength
 }
 
 const READY_SPECS: readonly PalaceSpec[] = BUILT_IN_PALACES.map((id) => ({
@@ -330,7 +358,7 @@ export function walkPool(
   const wheel = palaces.length === 0 ? READY_SPECS : palaces
   return Array.from({ length: count }, (_, index) => {
     const spec = wheel[index % wheel.length] as PalaceSpec
-    const windows = walkWindows(spec.stationIds)
+    const windows = walkWindows(spec.stationIds, walkSize(spec.walkLength, spec.stationIds.length))
     if (windows.length === 0) return walkId(spec.id, base + index)
     const round = Math.floor(index / wheel.length)
     return walkId(spec.id, base + index, windows[round % windows.length] as readonly number[])
@@ -367,6 +395,8 @@ export interface OwnPalace {
   stations: readonly OwnStation[]
   /** Die nächste zu vergebende Ortsnummer. Sie geht nur nach vorn. */
   nextStation: number
+  /** Orte je Gang (3.12.2026). Fehlt es, sind es fünf wie bisher. */
+  walkLength?: WalkLength
 }
 
 export const LABEL_MAX = 24
@@ -384,6 +414,8 @@ export function isOwnPalace(value: unknown): value is OwnPalace {
   const stations = candidate['stations']
   if (!Array.isArray(stations)) return false
   if (stations.length < OWN_MIN_STATIONS) return false
+
+  if (candidate['walkLength'] !== undefined && !isWalkLength(candidate['walkLength'])) return false
 
   const next = candidate['nextStation']
   if (typeof next !== 'number' || !Number.isInteger(next) || next < 2) return false

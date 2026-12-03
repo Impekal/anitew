@@ -20,6 +20,7 @@ import {
   ownPalaceId,
 } from '../core/index.ts'
 
+import type { WalkLength } from '../core/content/palace.ts'
 import { db } from './db.ts'
 
 /** Der alte Schlüssel: genau ein Palast, ohne Kennung. */
@@ -50,6 +51,7 @@ function cleaned(palace: OwnPalace): OwnPalace {
     name: palace.name.trim(),
     stations: palace.stations.map((station) => ({ id: station.id, label: station.label.trim() })),
     nextStation: palace.nextStation,
+    ...(palace.walkLength === undefined || palace.walkLength === 5 ? {} : { walkLength: palace.walkLength }),
   }
 }
 
@@ -173,6 +175,7 @@ function isStore(value: unknown): value is OwnPalaceStore {
 export async function createOwnPalace(
   name: string,
   labels: readonly string[],
+  walkLength?: WalkLength,
 ): Promise<OwnPalace | undefined> {
   const store = await loadStore()
   if (store.palaces.length >= OWN_MAX_PALACES) return undefined
@@ -182,6 +185,7 @@ export async function createOwnPalace(
     name,
     stations: stationsFromLabels(labels),
     nextStation: labels.length + 1,
+    ...(walkLength === undefined || walkLength === 5 ? {} : { walkLength }),
   }
   if (!isOwnPalace(palace)) return undefined
 

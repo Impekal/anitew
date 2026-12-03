@@ -29,7 +29,7 @@ import {
   memorySubjectOf,
   memoryTargetOf,
 } from '../memory/missionComposer.ts'
-import { objectFor, walkOf, walkPlacements } from '../content/palace.ts'
+import { STATIONS_PER_WALK, objectFor, walkOf, walkPlacements } from '../content/palace.ts'
 import type { Language } from '../language.ts'
 import { reversed } from '../content/spans.ts'
 import { twinChoices, twinShown } from '../content/twins.ts'
@@ -581,7 +581,20 @@ export interface BlockPlan {
   seconds: number
   /** Die Wörter dieser Runde. Beim Abruf das, was gesucht wird. */
   items: readonly string[]
+  /**
+   * Nur beim Palast: Der Gang hat mehr Orte, als in diese Einheit passen. Hier steht, wie viele es
+   * wären — der Bildschirm sagt dann, wie viel Zeit der ganze Gang braucht.
+   */
+  fullWalk?: number
+  /** Die kürzeste Einheit, in die der ganze Gang passt — oder keine, wenn selbst die längste zu kurz ist. */
+  fullWalkMode?: TrainingMode
 }
+
+/**
+ * Sekunden je Ort beim Abruf eines Gangs. Geeicht auf den bekannten Fall: Im Sechzig-Sekunden-Modus
+ * bleiben einem Gang mit fünf Orten zwanzig Sekunden für fünf Fragen (gemessen 3.12.2026).
+ */
+export const RECALL_SECONDS_PER_PLACE = 4
 
 export interface SessionPlan {
   mode: TrainingMode
@@ -887,6 +900,13 @@ export function planSession(input: PlanInput): SessionPlan {
     (teachesPalace || teachesNumbers || encodingLesson !== undefined ? TEACH_SECONDS : 0) +
     (teachesMethod ? TEACH_SECONDS : 0)
   const roundBudgets = share(learnSeconds - teachSeconds, rounds)
+  /*
+   * Ein langer Gang (3.12.2026: Orte pro Gang je Palast) nimmt sich die Sekunden der folgenden
+   * Runden dazu, statt über die Einheit hinauszulaufen. Diese Runden entfallen dann.
+   */
+  const merged = new Set<number>()
+  // Den Hinweis auf mehr Zeit nur, wenn in der ganzen Einheit kein einziger ganzer Gang Platz hatte.
+  let wholeWalkSeen = false
   const blocks: BlockPlan[] = []
 
   /*
@@ -1008,6 +1028,7 @@ export function planSession(input: PlanInput): SessionPlan {
 
   let previousModuleId: ModuleId | undefined
   for (let round = 1; round <= rounds; round++) {
+    if (merged.has(round)) continue
     /*
      * Der Vorratsfilter oben sah den Vorrat **vor** der Einheit — ein
      * endlicher Vorrat (Zwillinge, Eigenes · D-032) kann aber mitten in
@@ -1051,7 +1072,7 @@ export function planSession(input: PlanInput): SessionPlan {
     const pool = remaining.get(moduleId) as string[]
     const used = taken.get(moduleId) as number
 
-    const roundSeconds = roundBudgets[round - 1] as number
+    let roundSeconds = roundBudgets[round - 1] as number
 
     /*
      * Eine Runde Missionen ist **genau eine Szene** (H1).
@@ -1084,8 +1105,10 @@ export function planSession(input: PlanInput): SessionPlan {
      */
     const bodenStuecke =
       moduleId === 'numbers' && (input.numberDigits ?? 0) > MAX_DIGITS ? 1 : MIN_ITEMS_PER_ROUND
+    let fullWalk: number | undefined
+    let fullWalkMode: TrainingMode | undefined
     const items = scene
-      ? sceneItemsOf(moduleId, pool[used] as string)
+      ? fitWalk(sceneItemsOf(moduleId, pool[used] as string))
       : pool.slice(
           used,
           used +
@@ -1093,6 +1116,32 @@ export function planSession(input: PlanInput): SessionPlan {
               ? promptsForRound(roundSeconds, pool.length - used, delta)
               : itemsForRound(roundSeconds, pool.length - used, delta, takt, bodenStuecke)),
         )
+    function fitWalk(walk: readonly string[]): readonly string[] {
+      if (moduleId !== 'palace' || walk.length <= STATIONS_PER_WALK) return walk
+      const need = (places: number) => places * (takt + RECALL_SECONDS_PER_PLACE)
+      // Folgende Runden dazunehmen, bis der ganze Gang passt oder keine mehr übrig ist.
+      for (let next = round + 1; next <= rounds && need(walk.length) > roundSeconds; next++) {
+        if (merged.has(next)) break
+        merged.add(next)
+        roundSeconds += roundBudgets[next - 1] as number
+      }
+      const fits = Math.max(STATIONS_PER_WALK, Math.floor(roundSeconds / (takt + RECALL_SECONDS_PER_PLACE)))
+      if (fits >= walk.length) {
+        wholeWalkSeen = true
+        return walk
+      }
+      // Der Weg bleibt der Reihe nach; es fehlt nur sein Ende.
+      if (!wholeWalkSeen) {
+        fullWalk = walk.length
+        // Mit demselben Takt gerechnet wie hier, und mit dem größten Wiedersehensanteil.
+        fullWalkMode = (['emergency', 'short', 'daily', 'extended'] as const).find((mode) => {
+          const total = MODES[mode].seconds
+          const learn = total - Math.max(MIN_REVIEW_SECONDS, Math.round(total * REVIEW_SHARE)) - TEACH_SECONDS
+          return Math.floor(learn / (takt + RECALL_SECONDS_PER_PLACE)) >= walk.length
+        })
+      }
+      return walk.slice(0, fits)
+    }
     taken.set(moduleId, used + (scene ? 1 : items.length))
     /*
      * Ein Modul, das auf Sicht fragt (D7), hat keinen Einprägeblock: Zeigen
@@ -1109,6 +1158,8 @@ export function planSession(input: PlanInput): SessionPlan {
         round,
         seconds: encodeSeconds,
         items,
+        ...(fullWalk === undefined ? {} : { fullWalk }),
+        ...(fullWalkMode === undefined ? {} : { fullWalkMode }),
       })
     }
     blocks.push({

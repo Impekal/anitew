@@ -38,6 +38,9 @@ import {
   walkFor,
   walkOf,
 } from '../../core/index.ts'
+import { placementId } from '../../core/content/palace.ts'
+import type { TrainingMode } from '../../core/modes.ts'
+import { ownPalaceCopyFor } from '../../i18n/ownPalaceCopy.ts'
 import type { RoundResult, SessionProgress } from '../../data/sessions.ts'
 import { lessonCopyFor } from '../../i18n/lessonCopy.ts'
 import type { Dictionary } from '../../i18n/index.ts'
@@ -365,6 +368,9 @@ function RunningSession({
         <Walk
           dictionary={dictionary}
           walk={walkOf(block.items[0] ?? '')}
+          items={block.items}
+          fullWalk={block.fullWalk}
+          fullWalkMode={block.fullWalkMode}
           language={state.plan.language}
           own={own}
         />
@@ -1168,17 +1174,27 @@ function PalaceLesson({ dictionary, onDone }: { dictionary: Dictionary; onDone: 
 function Walk({
   dictionary,
   walk,
+  items,
+  fullWalk,
+  fullWalkMode,
   language,
   own,
 }: {
   dictionary: Dictionary
   walk: string
+  items: readonly string[]
+  fullWalk?: number
+  fullWalkMode?: TrainingMode
   language: string
   own?: readonly OwnPalace[]
 }) {
   const t = dictionary.palace
   const palace = palaceOf(walk)
-  const placements = walkFor(walk, language as Language)
+  // Nur die Orte, die in diese Einheit passen (3.12.2026: Orte pro Gang) – der Reihe nach.
+  const trained = new Set(items)
+  const placements = walkFor(walk, language as Language).filter((placement) => trained.has(placementId(walk, placement.station)))
+  const copy = ownPalaceCopyFor(document.documentElement.lang || language)
+  const cut = fullWalk === undefined ? undefined : copy.walkCut
   // Der Palast dieses Gangs — bei den eingebauten Wegen bleibt es `undefined`,
   // und die Schilder kommen wie bisher aus `i18n`.
   const ownPalace = own === undefined ? undefined : ownPalaceFor(walk, own)
@@ -1189,6 +1205,14 @@ function Walk({
       <p className="scene-person">
         {t.walkLead} {palaceName(palace, dictionary, ownPalace)}
       </p>
+      {cut !== undefined && (
+        <p className="hint walk-cut">
+          {(fullWalkMode === undefined ? copy.walkCutLongest : cut)
+            .replace('{shown}', String(placements.length))
+            .replace('{all}', String(fullWalk))
+            .replace('{mode}', fullWalkMode === undefined ? '' : dictionary.start.modes[fullWalkMode])}
+        </p>
+      )}
       <dl className="scene-facts">
         {placements.map((placement, index) => (
           <div key={placement.station}>

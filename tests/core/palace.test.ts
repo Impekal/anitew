@@ -24,6 +24,9 @@ import {
   placementId,
   walkStations,
   walkWindows,
+  walkLengthsFor,
+  WALK_LENGTHS,
+  type WalkLength,
   planSession,
   sceneItemsOf,
   stationOf,
@@ -560,5 +563,53 @@ describe('einen Ort aus der Mitte entfernen (R5)', () => {
   it('bleibt bei fünf Stationen, auch mit Lücken', () => {
     const pool = walkPool('seed', 4, [{ id: 'own2', stationIds: [1, 2, 4, 5, 6, 9, 10, 11, 12, 13] }])
     for (const walk of pool) expect(walkStations(walk)).toHaveLength(STATIONS_PER_WALK)
+  })
+})
+
+describe('Orte pro Gang, je Palast (Nutzer 3.12.2026)', () => {
+  const ids = Array.from({ length: 20 }, (_, index) => index + 1)
+  const plan = (mode: 'emergency' | 'short' | 'daily' | 'extended', walkLength: WalkLength) =>
+    planSession({ ...base, mode, palaceTaught: true, modules: ['palace'], pools: pools(walkPool('lang', 30, [{ id: 'own', stationIds: ids, walkLength }])) })
+  const encodes = (p: ReturnType<typeof plan>) => p.blocks.filter((block) => block.kind === 'encode')
+
+  it('ab Werk bleibt alles wie bisher: fünf Orte je Gang', () => {
+    for (const block of encodes(plan('daily', 5))) expect(block.items).toHaveLength(STATIONS_PER_WALK)
+  })
+
+  it('geht in fünf Minuten den ganzen 20-Orte-Gang ab, der Reihe nach, und hält die Zeit auf die Sekunde', () => {
+    const p = plan('daily', 20)
+    const first = encodes(p)[0]!
+    expect(first.items.map((item) => item.split('#')[1])).toEqual(ids.map((id) => `own${id}`))
+    expect(first.fullWalk).toBeUndefined()
+    // Die Einheit selbst rechnet mit Antwortreserve (`totalSeconds`, schon vor dieser Änderung so).
+    expect(p.blocks.reduce((sum, block) => sum + block.seconds, 0)).toBe(p.totalSeconds)
+    for (const block of p.blocks) expect(block.seconds).toBeGreaterThan(0)
+  })
+
+  it('in sechzig Sekunden nimmt er so viele Orte, wie hineinpassen, und sagt, welche Zeit der ganze Gang braucht', () => {
+    const [block] = encodes(plan('emergency', 20))
+    expect(block!.items).toHaveLength(STATIONS_PER_WALK)
+    expect(block!.fullWalk).toBe(20)
+    expect(block!.fullWalkMode).toBe('daily')
+  })
+
+  it('lässt keine Runde mit negativer Zeit zurück, in keiner Einheit und bei keiner Wahl', () => {
+    for (const mode of ['emergency', 'short', 'daily', 'extended'] as const) {
+      for (const length of WALK_LENGTHS) {
+        const p = plan(mode, length)
+        for (const block of p.blocks) expect(block.seconds).toBeGreaterThan(0)
+        expect(p.blocks.reduce((sum, block) => sum + block.seconds, 0)).toBe(p.totalSeconds)
+      }
+    }
+  })
+
+  it('bietet nur an, was der Palast hergibt, und merkt sich die Wahl gültig', () => {
+    expect(walkLengthsFor(5)).toEqual([5])
+    expect(walkLengthsFor(12)).toEqual([5, 10, 'all'])
+    expect(walkLengthsFor(21)).toEqual([5, 10, 15, 20, 'all'])
+    const own = { id: 'own', name: 'Küche', stations: ids.map((id) => ({ id, label: `Ort ${id}` })), nextStation: 21 }
+    expect(isOwnPalace({ ...own, walkLength: 20 })).toBe(true)
+    expect(isOwnPalace({ ...own, walkLength: 'all' })).toBe(true)
+    expect(isOwnPalace({ ...own, walkLength: 7 })).toBe(false)
   })
 })
