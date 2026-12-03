@@ -44,9 +44,12 @@ export const STATIONS: Readonly<Record<BuiltInPalaceId, readonly string[]>> = {
  */
 export const STATIONS_PER_WALK = 5
 
-/** Ein Palast unter fünf Orten ist keiner; über zwanzig geht keiner mehr ab. */
+/**
+ * Ein Palast unter fünf Orten ist keiner. Nach oben gibt es keine Grenze (Nutzer 3.12.2026: „Das sollte so
+ * lang sein wie man will. Allein in der Küche kann jemand 20 Referenzpunkte haben“). Ein Gang bleibt bei
+ * fünf Orten; ein langer Palast gibt dafür mehr verschiedene Gänge (siehe `walkWindows`).
+ */
 export const OWN_MIN_STATIONS = 5
-export const OWN_MAX_STATIONS = 20
 
 /**
  * Wie viele eigene Paläste.
@@ -380,7 +383,7 @@ export function isOwnPalace(value: unknown): value is OwnPalace {
   if (typeof candidate['name'] !== 'string' || candidate['name'].trim() === '') return false
   const stations = candidate['stations']
   if (!Array.isArray(stations)) return false
-  if (stations.length < OWN_MIN_STATIONS || stations.length > OWN_MAX_STATIONS) return false
+  if (stations.length < OWN_MIN_STATIONS) return false
 
   const next = candidate['nextStation']
   if (typeof next !== 'number' || !Number.isInteger(next) || next < 2) return false

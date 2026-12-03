@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react'
 import {
   LABEL_MAX,
   OWN_MAX_PALACES,
-  OWN_MAX_STATIONS,
   OWN_MIN_STATIONS,
   type OwnPalace,
   type OwnStation,
@@ -178,6 +177,7 @@ function PalaceEditor({
    * entfernt und erneut anhängt, bekommt eine neue Nummer, keine recycelte.
    */
   const [nextStation, setNextStation] = useState(() => nextFor(palace))
+  const [focusStation, setFocusStation] = useState<number>()
   const [failed, setFailed] = useState(false)
 
   /** Jede Änderung nimmt die Bestätigung wieder weg — sie gilt dem Stand, der steht. */
@@ -268,6 +268,13 @@ function PalaceEditor({
               maxLength={LABEL_MAX}
               placeholder={o.ownStationPlaceholder}
               aria-label={`${o.ownStation} ${index + 1}`}
+              ref={(element) => {
+                if (element !== null && station.id === focusStation) {
+                  setFocusStation(undefined)
+                  element.focus()
+                  element.scrollIntoView({ block: 'center', behavior: 'smooth' })
+                }
+              }}
               onChange={(event) => {
                 const next = [...stations]
                 next[index] = { ...station, label: event.target.value }
@@ -299,21 +306,21 @@ function PalaceEditor({
         ))}
       </ol>
 
-      {stations.length < OWN_MAX_STATIONS && (
-        <div className="note-actions own-station-actions">
-          <button
-            type="button"
-            className="quiet"
-            onClick={() => {
-              setStations([...stations, { id: nextStation, label: '' }])
-              setNextStation(nextStation + 1)
-              touch()
-            }}
-          >
-            {o.ownAddStation}
-          </button>
-        </div>
-      )}
+      {/* So viele Orte, wie man will (Nutzer 3.12.2026). Der neue Ort bekommt gleich den Cursor. */}
+      <div className="note-actions own-station-actions">
+        <button
+          type="button"
+          className="quiet"
+          onClick={() => {
+            setStations([...stations, { id: nextStation, label: '' }])
+            setFocusStation(nextStation)
+            setNextStation(nextStation + 1)
+            touch()
+          }}
+        >
+          {o.ownAddStation}
+        </button>
+      </div>
 
       <div className="note-actions">
         <button type="button" className="quiet" disabled={!valid} onClick={save}>

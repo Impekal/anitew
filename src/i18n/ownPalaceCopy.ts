@@ -50,7 +50,7 @@ export interface OwnPalaceCopy {
 }
 
 const DE: OwnPalaceCopy = {
-  ownIntro: 'Ein Palast ist ein Ort, den du blind durchgehen kannst — deine Wohnung, dein Büro, das Haus deiner Eltern. Du kannst dir mehrere anlegen, bis zu acht. In jedem markierst du mindestens fünf Orte, immer in derselben Richtung. Ein Gang nimmt sich davon fünf, nie den ganzen Palast auf einmal.',
+  ownIntro: 'Ein Palast ist ein Ort, den du blind durchgehen kannst — deine Wohnung, dein Büro, das Haus deiner Eltern. Du kannst dir mehrere anlegen, bis zu acht. In jedem markierst du mindestens fünf Orte – so viele du willst, allein in der Küche können es zwanzig sein –, immer in derselben Richtung. Ein Gang nimmt sich davon fünf; ein längerer Palast gibt dafür mehr verschiedene Gänge.',
   ownName: 'Wie heißt der Palast?',
   ownNamePlaceholder: 'Meine Wohnung',
   ownStation: 'Station',
@@ -59,7 +59,7 @@ const DE: OwnPalaceCopy = {
   ownCreate: 'Palast anlegen',
   ownCancel: 'Abbrechen',
   ownAdd: 'Weiteren Palast anlegen',
-  ownAddStation: 'Ort anhängen',
+  ownAddStation: '+ Weiteren Ort anhängen',
   ownRemoveStation: 'Ort entfernen',
   ownDiscard: 'Palast verwerfen',
   ownSaved: 'Gemerkt. Er kommt ab jetzt im Training vor.',
@@ -69,7 +69,7 @@ const DE: OwnPalaceCopy = {
 }
 
 const EN: OwnPalaceCopy = {
-  ownIntro: 'A palace is a place you could walk through blind — your flat, your office, your parents’ house. You can lay out several, up to eight. In each you mark at least five places, always in the same direction. A walk takes five of them, never the whole palace at once.',
+  ownIntro: 'A palace is a place you could walk through blind — your flat, your office, your parents’ house. You can lay out several, up to eight. In each you mark at least five places – as many as you like, the kitchen alone can hold twenty – always in the same direction. A walk takes five of them; a longer palace gives you more different walks.',
   ownName: 'What is the palace called?',
   ownNamePlaceholder: 'My flat',
   ownStation: 'Stop',
@@ -78,7 +78,7 @@ const EN: OwnPalaceCopy = {
   ownCreate: 'Lay out the palace',
   ownCancel: 'Cancel',
   ownAdd: 'Lay out another palace',
-  ownAddStation: 'Append a place',
+  ownAddStation: '+ Append another place',
   ownRemoveStation: 'Remove this place',
   ownDiscard: 'Discard the palace',
   ownSaved: 'Kept. It appears in training from now on.',
@@ -88,7 +88,7 @@ const EN: OwnPalaceCopy = {
 }
 
 const FR: OwnPalaceCopy = {
-  ownIntro: 'Un palais est un lieu que tu pourrais parcourir les yeux fermés — ton appartement, ton bureau, la maison de tes parents. Tu peux en créer plusieurs, jusqu’à huit. Dans chacun tu marques au moins cinq lieux, toujours dans le même sens. Un parcours en prend cinq, jamais tout le palais d’un coup.',
+  ownIntro: 'Un palais est un lieu que tu pourrais parcourir les yeux fermés — ton appartement, ton bureau, la maison de tes parents. Tu peux en créer plusieurs, jusqu’à huit. Dans chacun tu marques au moins cinq lieux – autant que tu veux, la cuisine seule peut en compter vingt –, toujours dans le même sens. Un parcours en prend cinq ; un palais plus long donne plus de parcours différents.',
   ownName: 'Comment s’appelle le palais ?',
   ownNamePlaceholder: 'Mon logement',
   ownStation: 'Étape',
@@ -97,7 +97,7 @@ const FR: OwnPalaceCopy = {
   ownCreate: 'Créer le palais',
   ownCancel: 'Annuler',
   ownAdd: 'Créer un autre palais',
-  ownAddStation: 'Ajouter un lieu',
+  ownAddStation: '+ Ajouter un autre lieu',
   ownRemoveStation: 'Retirer ce lieu',
   ownDiscard: 'Abandonner le palais',
   ownSaved: 'Gardé. Il apparaît désormais à l’entraînement.',
@@ -107,7 +107,7 @@ const FR: OwnPalaceCopy = {
 }
 
 const ES: OwnPalaceCopy = {
-  ownIntro: 'Un palacio es un lugar que podrías recorrer a ciegas — tu casa, tu oficina, la casa de tus padres. Puedes crear varios, hasta ocho. En cada uno marcas al menos cinco lugares, siempre en la misma dirección. Un recorrido toma cinco, nunca el palacio entero de una vez.',
+  ownIntro: 'Un palacio es un lugar que podrías recorrer a ciegas — tu casa, tu oficina, la casa de tus padres. Puedes crear varios, hasta ocho. En cada uno marcas al menos cinco lugares – tantos como quieras, solo la cocina puede tener veinte –, siempre en la misma dirección. Un recorrido toma cinco; un palacio más largo da más recorridos distintos.',
   ownName: '¿Cómo se llama el palacio?',
   ownNamePlaceholder: 'Mi casa',
   ownStation: 'Parada',
@@ -116,7 +116,7 @@ const ES: OwnPalaceCopy = {
   ownCreate: 'Crear el palacio',
   ownCancel: 'Cancelar',
   ownAdd: 'Crear otro palacio',
-  ownAddStation: 'Añadir un lugar',
+  ownAddStation: '+ Añadir otro lugar',
   ownRemoveStation: 'Quitar este lugar',
   ownDiscard: 'Descartar el palacio',
   ownSaved: 'Guardado. A partir de ahora aparece en el entrenamiento.',
@@ -126,7 +126,7 @@ const ES: OwnPalaceCopy = {
 }
 
 const IT: OwnPalaceCopy = {
-  ownIntro: 'Un palazzo è un luogo che potresti percorrere a occhi chiusi — casa tua, il tuo ufficio, la casa dei tuoi genitori. Puoi crearne più d’uno, fino a otto. In ognuno segni almeno cinque luoghi, sempre nella stessa direzione. Un giro ne prende cinque, mai tutto il palazzo in una volta.',
+  ownIntro: 'Un palazzo è un luogo che potresti percorrere a occhi chiusi — casa tua, il tuo ufficio, la casa dei tuoi genitori. Puoi crearne più d’uno, fino a otto. In ognuno segni almeno cinque luoghi – quanti ne vuoi, la sola cucina può averne venti –, sempre nella stessa direzione. Un giro ne prende cinque; un palazzo più lungo dà più giri diversi.',
   ownName: 'Come si chiama il palazzo?',
   ownNamePlaceholder: 'Casa mia',
   ownStation: 'Tappa',
@@ -135,7 +135,7 @@ const IT: OwnPalaceCopy = {
   ownCreate: 'Creare il palazzo',
   ownCancel: 'Annullare',
   ownAdd: 'Creare un altro palazzo',
-  ownAddStation: 'Aggiungere un luogo',
+  ownAddStation: '+ Aggiungere un altro luogo',
   ownRemoveStation: 'Togliere questo luogo',
   ownDiscard: 'Scartare il palazzo',
   ownSaved: 'Tenuto. Da adesso compare nell’allenamento.',
@@ -145,7 +145,7 @@ const IT: OwnPalaceCopy = {
 }
 
 const PT: OwnPalaceCopy = {
-  ownIntro: 'Um palácio é um lugar que consegues percorrer às cegas — a tua casa, o teu escritório, a casa dos teus pais. Podes criar vários, até oito. Em cada um marcas pelo menos cinco lugares, sempre na mesma direção. Uma volta leva cinco, nunca o palácio inteiro de uma vez.',
+  ownIntro: 'Um palácio é um lugar que consegues percorrer às cegas — a tua casa, o teu escritório, a casa dos teus pais. Podes criar vários, até oito. Em cada um marcas pelo menos cinco lugares – quantos quiseres, só a cozinha pode ter vinte –, sempre na mesma direção. Uma volta leva cinco; um palácio mais longo dá mais voltas diferentes.',
   ownName: 'Como se chama o palácio?',
   ownNamePlaceholder: 'A minha casa',
   ownStation: 'Paragem',
@@ -154,7 +154,7 @@ const PT: OwnPalaceCopy = {
   ownCreate: 'Criar o palácio',
   ownCancel: 'Cancelar',
   ownAdd: 'Criar outro palácio',
-  ownAddStation: 'Acrescentar um lugar',
+  ownAddStation: '+ Acrescentar outro lugar',
   ownRemoveStation: 'Retirar este lugar',
   ownDiscard: 'Descartar o palácio',
   ownSaved: 'Guardado. A partir de agora aparece no treino.',

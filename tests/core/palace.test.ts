@@ -4,7 +4,6 @@ import {
   LABEL_MAX,
   MIN_SECONDS_FOR_TEACHING,
   BUILT_IN_PALACES,
-  OWN_MAX_STATIONS,
   OWN_MIN_STATIONS,
   type OwnStation,
   READY_PALACES,
@@ -401,12 +400,20 @@ describe('mehrere Paläste und längere Wege (G3)', () => {
     nextStation: count + 1,
   })
 
-  it('nimmt mehr als fünf Orte an — aber nicht weniger und nicht beliebig viele', () => {
+  it('nimmt so viele Orte an, wie man will — aber nicht weniger als fünf (Nutzer 3.12.2026)', () => {
     expect(isOwnPalace(long(OWN_MIN_STATIONS))).toBe(true)
     expect(isOwnPalace(long(12))).toBe(true)
-    expect(isOwnPalace(long(OWN_MAX_STATIONS))).toBe(true)
+    // Früher war bei zwanzig Schluss; allein eine Küche kann zwanzig Orte haben.
+    expect(isOwnPalace(long(21))).toBe(true)
+    expect(isOwnPalace(long(120))).toBe(true)
     expect(isOwnPalace(long(OWN_MIN_STATIONS - 1))).toBe(false)
-    expect(isOwnPalace(long(OWN_MAX_STATIONS + 1))).toBe(false)
+  })
+
+  it('macht aus einem langen Palast viele Gänge zu je fünf Orten, keiner ausgelassen', () => {
+    const ids = Array.from({ length: 23 }, (_, index) => index + 1)
+    const windows = walkWindows(ids)
+    expect(windows.every((window) => window.length === STATIONS_PER_WALK)).toBe(true)
+    expect(new Set(windows.flat())).toEqual(new Set(ids))
   })
 
   it('lässt die Kennung eines bestehenden Gangs unverändert', () => {
