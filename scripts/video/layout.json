@@ -1,0 +1,5 @@
+{
+ "handy":  { "x": 330, "y": 66, "w": 412, "h": 937, "status": 44, "rand": 16, "radius": 52, "text": "rechts", "textX": 900 },
+ "tablet": { "x": 250, "y": 78, "w": 620, "h": 920, "status": 28, "rand": 22, "radius": 26, "text": "rechts", "textX": 1010 },
+ "laptop": { "x": 336, "y": 190, "w": 1248, "h": 780, "status": 0, "rand": 20, "radius": 12, "text": "oben" }
+}
