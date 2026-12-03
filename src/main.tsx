@@ -353,10 +353,12 @@ window.addEventListener('beforeinstallprompt', (event) => {
 // Die alte Adresse (Umzug 2.12.2026): Hinweis auf anitew.impekal.com, keine Einladung zum Installieren mehr hier.
 const oldHost = location.hostname.endsWith('.workers.dev') || location.search.includes('umzugHinweis=1')
 if (oldHost) void import('./app/moveNotice.ts').then(({ showMoveNotice }) => showMoveNotice()).catch(() => undefined)
+// Anleitungsvideos (▶ an den Seiten, geteilte Links ?anleitung=videos): eigener Chunk, nach dem ersten Bild.
+setTimeout(() => void import('./app/guides/guideInject.ts').then(({ startGuides }) => startGuides()).catch(() => undefined), 0)
 
 function shouldShowInstallGate(): boolean {
   if (location.search.includes('installGate=1')) return true
-  if (oldHost) return false
+  if (oldHost || location.search.includes('anleitung=videos')) return false
   if (navigator.webdriver || isStandalone()) return false
   try {
     return sessionStorage.getItem('anitew.install-gate.continue.v1') !== '1'
