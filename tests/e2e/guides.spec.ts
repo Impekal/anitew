@@ -9,6 +9,8 @@ test('▶ neben „Der Gedächtnispalast“ öffnet den Film mit Ton in der Spra
   await page.locator('button', { hasText: /Gedächtnispalast/ }).first().click()
   const play = page.locator('h1.page-title .guide-play')
   await expect(play).toBeVisible()
+  // Gemessen wird, wenn die Seite fertig aufgegangen ist (endliche Animationen; das Pulsieren läuft endlos).
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))))
   const box = (await play.boundingBox())!
   expect(box.height).toBeGreaterThanOrEqual(44)
   await play.click()

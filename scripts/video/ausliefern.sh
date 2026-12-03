@@ -11,7 +11,8 @@ for FILM in "$@"; do
   for g in handy tablet laptop; do
     [[ -f $W/$FILM/out/$FILM-$g.mp4 ]] || continue
     for f in $W/$FILM/out/$FILM-$g.mp4 $W/$FILM/out/$FILM-$g.{de,fr}.m4a $W/$FILM/out/$FILM-$g.{en,de,fr}.vtt; do
-      [[ -f $f ]] || { echo "FEHLT: $f"; exit 1 }
+      # Eine Sprache, die es (noch) nicht gibt, fehlt einfach — das Verzeichnis lässt sie dann weg.
+      [[ -f $f ]] || { echo "  (nicht da: ${f:t})"; continue }
       size=$(stat -f %z $f)
       (( size < 26214400 )) || { echo "ZU GROSS (>25 MiB): $f"; exit 1 }
       cp $f $REPO/public/videos/$FILM/
@@ -19,3 +20,17 @@ for FILM in "$@"; do
   done
   echo "$FILM: $(du -sh $REPO/public/videos/$FILM | cut -f1)"
 done
+# Verzeichnis für die App: je ausgelieferter Film die Geräte und Tonsprachen (en steckt im MP4).
+python3 - $REPO/public/videos <<'PY'
+import json, os, sys
+root = sys.argv[1]; index = {}
+for film in sorted(os.listdir(root)):
+    d = os.path.join(root, film)
+    if not os.path.isdir(d): continue
+    devices = [g for g in ('handy', 'tablet', 'laptop') if os.path.exists(f'{d}/{film}-{g}.mp4')]
+    # Eine Sprache zählt nur, wenn sie auf jedem Gerät da ist (Ton und Untertitel).
+    audio = ['en'] + [l for l in ('de', 'fr') if devices and all(os.path.exists(f'{d}/{film}-{g}.{l}.m4a') and os.path.exists(f'{d}/{film}-{g}.{l}.vtt') for g in devices)]
+    if devices: index[film] = {'devices': devices, 'audio': audio}
+json.dump(index, open(f'{root}/index.json', 'w'), indent=1)
+print('index.json:', {k: (v['devices'], v['audio']) for k, v in index.items()})
+PY

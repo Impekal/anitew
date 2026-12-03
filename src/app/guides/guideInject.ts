@@ -3,7 +3,7 @@
  * die Hilfe den Eintrag „Anleitungsvideos“. Läuft als eigener Chunk nach dem ersten Bild; beobachtet
  * die Seite, statt jede Seite einzeln umzubauen — so bleibt das Startbündel unverändert klein.
  */
-import { filmForPage } from './guideCatalog.ts'
+import { deliveredFilms, filmForPage, isDelivered, setDelivered, type GuideIndex } from './guideCatalog.ts'
 import { guideCopy } from './guideCopy.ts'
 import { ensureGuideStyle, guideButton, openGuide, openGuideList } from './guidePlayer.ts'
 
@@ -18,7 +18,7 @@ function decorate(): void {
   const film = page ? filmForPage(page.dataset.page ?? '') : undefined
   if (title && film && title.querySelector('.guide-play') === null) title.append(guideButton(film.id))
   // Die Hilfe bekommt oben den Weg zu allen Filmen.
-  if (page?.dataset.page === 'help') {
+  if (page?.dataset.page === 'help' && deliveredFilms().length > 0) {
     const body = page.querySelector('.page-body')
     if (body && body.querySelector('.guide-entry') === null) {
       const copy = guideCopy(language())
@@ -32,13 +32,18 @@ function decorate(): void {
   }
   // Der Reiter „Kurse“ hat seine eigene Überschrift.
   const courses = document.getElementById('home-courses-heading')
-  if (courses && courses.querySelector('.guide-play') === null) courses.append(guideButton('kurse'))
+  if (courses && isDelivered('kurse') && courses.querySelector('.guide-play') === null) courses.append(guideButton('kurse'))
   // Die Suche: ▶ in der Suchleiste.
   const searchBar = document.querySelector('.search-dialog .search-bar')
-  if (searchBar && searchBar.querySelector('.guide-play') === null) searchBar.insertBefore(guideButton('suche'), searchBar.lastElementChild)
+  if (searchBar && isDelivered('suche') && searchBar.querySelector('.guide-play') === null) searchBar.insertBefore(guideButton('suche'), searchBar.lastElementChild)
 }
 
-export function startGuides(): void {
+export async function startGuides(): Promise<void> {
+  // Ohne Verzeichnis (offline, noch nichts ausgeliefert) gibt es kein ▶ — keines, das ins Leere führt.
+  try {
+    const response = await fetch('/videos/index.json', { cache: 'no-cache' })
+    if (response.ok) setDelivered((await response.json()) as GuideIndex)
+  } catch { /* dann eben keine */ }
   ensureGuideStyle()
   decorate()
   new MutationObserver(() => decorate()).observe(document.body, { childList: true, subtree: true })

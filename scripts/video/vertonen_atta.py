@@ -36,8 +36,14 @@ REF_TEXT = ('Willkommen. Eine gute Geschichte verbindet einzelne Begriffe. '
 MODELL = 'mlx-community/Qwen3-TTS-12Hz-1.7B-Base-6bit'
 SEEDS = (20261203, 20261204, 20261205)
 VERGLEICHSKURS = 'interleaved-practice'
-assert SPRACHE in ('de', 'en'), 'Atta: Deutsch und Englisch (Französisch hat eine eigene Referenz)'
-SPRACHCODE = {'de': 'German', 'en': 'English'}[SPRACHE]
+assert SPRACHE in ('de', 'en', 'fr'), 'Atta: Deutsch, Englisch, Französisch'
+SPRACHCODE = {'de': 'German', 'en': 'English', 'fr': 'French'}[SPRACHE]
+if SPRACHE == 'fr':
+    # Französisch: Attas eigene Referenz, vom Nutzer am 22.11.2026 gewählt (wie baue-kursanfang-muster.py).
+    REF = PILOT.parents[1] / 'outputs/fr-atta-stimme-2026-11-22/atta-fr-tief-ruhig-1.wav'
+    REF_SHA = hashlib.sha256(REF.read_bytes()).hexdigest()
+    REF_TEXT = ('Vérifie leur sens et leur prononciation avant de les travailler. '
+                'Clarifie le sens du mot entier. Repère des éléments connus et explique leur rôle.')
 assert hashlib.sha256(REF.read_bytes()).hexdigest() == REF_SHA, 'atta-de.wav verändert — nicht die freigegebene Stimme'
 
 # Messwerkzeuge der Kurse wiederverwenden (gleiches Verfahren, nicht nachgebaut).
@@ -100,7 +106,7 @@ for key, text in texte[SPRACHE].items():
         hz, _ = heute.f0(heute.pcm(ziel))
         teile, _ = ohr.transcribe(str(ziel), language=SPRACHE, beam_size=5)
         gehoert = ' '.join(t.text.strip() for t in teile).strip()
-        q = difflib.SequenceMatcher(None, norm(text), norm(gehoert)).ratio()
+        q = difflib.SequenceMatcher(None, norm(text), norm(gehoert), autojunk=False).ratio()
         in_huelle = hz is not None and huelle['untenHz'] <= hz <= huelle['obenHz']
         wuerfe.append(dict(seed=seed, sekunden=round(sek, 2), hz=hz, inHuelle=in_huelle, wortlaut=round(q, 3), gehoert=gehoert))
         print(f'  {key} seed {seed}: {sek:.1f}s {hz} Hz {"✓" if in_huelle else "✗"} Wortlaut {q:.2f}', flush=True)

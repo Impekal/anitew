@@ -34,6 +34,7 @@ module.exports = {
       key: 'p1',
       en: 'The memory palace hangs new things on places you already know. Open the menu, top right, and tap: The memory palace.',
       de: 'Der Gedächtnispalast hängt neue Dinge an Orte, die du schon kennst. Öffne oben rechts das Menü und tippe auf: Der Gedächtnispalast.',
+      fr: 'Le palais de mémoire accroche de nouvelles choses à des lieux que tu connais déjà. Ouvre le menu en haut à droite et touche : Le palais de mémoire.',
       bild: { oben: 'Memory palace', titel: 'Places you already know', zeile: 'Menu → The memory palace' },
       tun: async ({ p, warte, tippe }) => {
         await warte(2200)
@@ -46,6 +47,7 @@ module.exports = {
       key: 'p2',
       en: 'Give your palace a name. Best is a place you can walk through blindfolded, for example your flat.',
       de: 'Gib deinem Palast einen Namen. Am besten ein Ort, den du blind durchgehen kannst, zum Beispiel deine Wohnung.',
+      fr: 'Donne un nom à ton palais. Le mieux, c’est un lieu que tu peux parcourir les yeux fermés, par exemple ton logement.',
       bild: { oben: 'Your palace', titel: 'A name', zeile: 'For example: My flat' },
       tun: async ({ p, warte, tippe }) => {
         await warte(1500)
@@ -58,6 +60,7 @@ module.exports = {
       key: 'p3',
       en: 'Then five places, always in the same direction: front door, coat rack, kitchen, sofa, balcony.',
       de: 'Dann fünf Orte, immer in derselben Richtung: Wohnungstür, Garderobe, Küche, Sofa, Balkon.',
+      fr: 'Ensuite cinq lieux, toujours dans le même sens : la porte d’entrée, le portemanteau, la cuisine, le canapé, le balcon.',
       bild: { oben: 'Five places', titel: 'Always the same direction', zeile: 'Door, coat rack, kitchen, sofa, balcony' },
       tun: async ({ p, warte, tippe }) => {
         const felder = p.locator('.own-palace input')
@@ -75,6 +78,7 @@ module.exports = {
       key: 'p3b',
       en: 'You can append as many places as you like. With: places per walk, you decide how many of them a practice walk goes through.',
       de: 'Du kannst beliebig viele Orte anhängen. Bei: Orte pro Gang, legst du fest, wie viele davon ein Übungsgang abgeht.',
+      fr: 'Tu peux ajouter autant de lieux que tu veux. Avec : lieux par parcours, tu choisis combien d’entre eux un parcours d’entraînement traverse.',
       bild: { oben: 'More places', titel: 'Places per walk', zeile: 'How many a walk goes through.' },
       tun: async (h) => {
         const { p, warte, tippe } = h
@@ -98,6 +102,7 @@ module.exports = {
       key: 'p4',
       en: 'Tap: Lay out the palace. From now on, your palace appears in training.',
       de: 'Tippe auf: Palast anlegen. Ab jetzt kommt dein Palast im Training vor.',
+      fr: 'Touche : Créer le palais. Désormais, ton palais apparaît à l’entraînement.',
       bild: { oben: 'Done', titel: 'Lay out the palace', zeile: 'From now on in training.' },
       tun: async (h) => {
         const knopf = h.p.getByRole('button', { name: 'Lay out the palace' })
@@ -111,13 +116,15 @@ module.exports = {
       key: 'p5',
       en: 'To practise: close the menu, tap Practise at the bottom, and under: By method, tap Palace.',
       de: 'Zum Üben: Schließe das Menü, tippe unten auf Üben, und bei: Nach Methode, auf Palast.',
+      fr: 'Pour t’entraîner : ferme le menu, touche S’entraîner en bas, puis, sous : Par méthode, touche Palais.',
       bild: { oben: 'Practise', titel: 'A round of palace', zeile: 'Practise → By method → Palace' },
       tun: async ({ p, warte, tippe, langsamRollen }) => {
         await warte(900)
         await tippe(p.getByRole('button', { name: 'Back' }).first())
         await warte(1100)
-        await tippe(p.getByRole('button', { name: /Close menu/i }).first())
-        await warte(1300)
+        // Am Handy führt „Back“ zurück ins Menü, am Laptop gleich zur Seite — nur schließen, wenn es offen ist.
+        const zu = p.getByRole('button', { name: /Close menu/i }).first()
+        if (await zu.isVisible().catch(() => false)) { await tippe(zu); await warte(1300) }
         await tippe(p.locator('.home-tab', { hasText: 'Practise' }).first())
         await warte(1300)
         const palast = p.locator('button', { hasText: /^Palace$/ }).first()
@@ -132,6 +139,7 @@ module.exports = {
       key: 'p6',
       en: 'The first time, the app explains the technique. You have to build the image, not read it. Then: Continue to training.',
       de: 'Beim ersten Mal erklärt dir die App die Technik. Das Bild musst du bauen, nicht lesen. Dann: Weiter ins Training.',
+      fr: 'La première fois, l’application t’explique la technique. L’image, tu dois la construire, pas la lire. Puis : Continuer vers l’entraînement.',
       bild: { oben: 'The technique', titel: 'Build, don’t read', zeile: 'Huge, in the way, absurd.' },
       tun: async ({ p, warte, tippe }) => {
         const weiter = p.getByRole('button', { name: 'Continue to training' })
@@ -146,6 +154,7 @@ module.exports = {
       key: 'p7',
       en: 'Now there is one thing at each stop. Walk the route in your head and see each thing lying there: huge, in the way, impossible to miss.',
       de: 'Jetzt liegt an jeder Station ein Ding. Geh den Weg im Kopf ab und sieh jedes Ding dort liegen: zu groß, im Weg, unübersehbar.',
+      fr: 'Maintenant, il y a une chose à chaque étape. Parcours le trajet dans ta tête et vois chaque chose posée là : énorme, encombrante, impossible à manquer.',
       bild: { oben: 'The walk', titel: 'One thing per place', zeile: 'See it lying there.' },
       tun: async ({ p, warte }) => {
         await p.locator('.walk').waitFor()
@@ -159,6 +168,7 @@ module.exports = {
       key: 'p8',
       en: 'The app gives you time to take it in. In this film, we skip ahead. Then it asks, stop by stop: What was lying here?',
       de: 'Zum Einprägen lässt dir die App Zeit. Im Film springen wir vor. Dann fragt sie Station für Station: Was lag hier?',
+      fr: 'L’application te laisse le temps de mémoriser. Dans ce film, nous avançons. Ensuite, elle demande, étape par étape : qu’y avait-il ici ?',
       bild: { oben: 'Walk it again', titel: 'What was lying here?', zeile: 'Stop by stop.' },
       tun: async ({ p, warte }) => {
         await warte(3500)
@@ -174,6 +184,7 @@ module.exports = {
       key: 'p9',
       en: 'Write down the thing and tap: Done. That is how you walk the whole route once more.',
       de: 'Schreib das Ding hin und tippe auf: Fertig. So gehst du den ganzen Weg noch einmal ab.',
+      fr: 'Écris la chose et touche : Terminé. C’est ainsi que tu parcours encore une fois tout le trajet.',
       bild: { oben: 'Recall', titel: 'Write it, tap Done', zeile: 'The whole route, once more.' },
       tun: async (h) => { await antworte(h, 5) },
     },
@@ -181,6 +192,7 @@ module.exports = {
       key: 'p10',
       en: 'A round has several walks, each with new things. What comes back after days, the app counts as a reunion.',
       de: 'Eine Runde hat mehrere Gänge, jeder mit neuen Dingen. Was nach Tagen wiederkommt, zählt die App als Wiedersehen.',
+      fr: 'Une séance compte plusieurs parcours, chacun avec de nouvelles choses. Ce qui revient après des jours, l’application le compte comme des retrouvailles.',
       bild: { oben: 'Keep going', titel: 'Walk by walk', zeile: 'What comes back is counted.' },
       tun: async ({ warte }) => { await warte(2500) },
     },

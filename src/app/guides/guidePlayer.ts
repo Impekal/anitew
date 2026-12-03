@@ -4,8 +4,8 @@
  * Knöpfe `quiet`, Auswahlfelder wie `.language`). Jedes Bedienelement mindestens 44 px hoch.
  */
 import {
-  GUIDE_AUDIO, GUIDE_FILMS, audioSrc, captionSrc, defaultAudio, deviceFor, filmById, guessDevice,
-  shareLink, titleOf, videoSrc, type GuideAudio, type GuideDevice, type GuideFilm,
+  audioFor, audioSrc, deliveredFilms, captionSrc, defaultAudio, deviceFor, filmById, guessDevice,
+  isDelivered, shareLink, titleOf, videoSrc, type GuideAudio, type GuideDevice, type GuideFilm,
 } from './guideCatalog.ts'
 import { guideCopy } from './guideCopy.ts'
 
@@ -94,7 +94,7 @@ export function openGuideList(): void {
   const root = overlay()
   root.setAttribute('aria-label', copy.videos)
   const list = el('div', { className: 'guide-list' })
-  for (const film of GUIDE_FILMS) {
+  for (const film of deliveredFilms()) {
     const button = el('button', { type: 'button', className: 'quiet guide-item' }, el('span', { textContent: '▶', ariaHidden: 'true' }), titleOf(film, language()))
     button.dataset.film = film.id
     button.addEventListener('click', () => openGuide(film.id))
@@ -106,11 +106,13 @@ export function openGuideList(): void {
 /** Ein Film im Spieler. Englisch ist die Vorgabe; die Sprache der App gewinnt, wenn es sie gibt. */
 export function openGuide(id: string): void {
   const film = filmById(id)
-  if (film === undefined) return
+  if (film === undefined || !isDelivered(id)) return
   const lang = language()
   const copy = guideCopy(lang)
   const prefs = readPrefs()
-  let audio: GuideAudio = prefs.audio ?? defaultAudio(lang)
+  // Nur Sprachen, die für diesen Film ausgeliefert sind (Englisch steckt immer im MP4).
+  const langs = audioFor(film.id).length > 0 ? audioFor(film.id) : (['en'] as const)
+  let audio: GuideAudio = prefs.audio !== undefined && langs.includes(prefs.audio) ? prefs.audio : defaultAudio(lang, langs)
   let captions: GuideAudio | 'off' = prefs.captions ?? 'off'
   let speed = prefs.speed ?? 1
   const wanted = prefs.device ?? guessDevice(matchMedia('(pointer: fine)').matches, Math.min(innerWidth, innerHeight))
@@ -126,7 +128,7 @@ export function openGuide(id: string): void {
     const at = keepTime ? video.currentTime : 0
     const wasPlaying = keepTime && !video.paused
     video.src = videoSrc(film.id, device)
-    video.replaceChildren(...GUIDE_AUDIO.map((l) => el('track', { kind: 'subtitles', srclang: l, label: copy.audioName[l], src: captionSrc(film.id, device, l) })))
+    video.replaceChildren(...langs.map((l) => el('track', { kind: 'subtitles', srclang: l, label: copy.audioName[l], src: captionSrc(film.id, device, l) })))
     const other = audioSrc(film.id, device, audio)
     video.muted = other !== undefined
     if (other !== undefined) voice.src = other; else voice.removeAttribute('src')
@@ -151,12 +153,13 @@ export function openGuide(id: string): void {
   video.addEventListener('timeupdate', () => { if (Math.abs(voice.currentTime - video.currentTime) > 0.4) follow() })
 
   const save = (): void => writePrefs({ audio, captions, speed, device })
-  const index = GUIDE_FILMS.findIndex((f) => f.id === film.id)
-  const neighbour = (step: number): GuideFilm | undefined => GUIDE_FILMS[index + step]
+  const films = deliveredFilms()
+  const index = films.findIndex((f) => f.id === film.id)
+  const neighbour = (step: number): GuideFilm | undefined => (index < 0 ? undefined : films[index + step])
 
   const controls = el('div', { className: 'guide-row' },
-    select(copy.audio, audio, GUIDE_AUDIO.map((l) => [l, copy.audioName[l]] as [GuideAudio, string]), (v) => { audio = v; save(); load(true) }, 'guide-audio'),
-    select(copy.captions, captions, [['off', copy.off], ...GUIDE_AUDIO.map((l) => [l, copy.audioName[l].split(' —')[0] ?? l] as [GuideAudio, string])], (v) => { captions = v; save(); applyCaptions() }, 'guide-captions'),
+    select(copy.audio, audio, langs.map((l) => [l, copy.audioName[l]] as [GuideAudio, string]), (v) => { audio = v; save(); load(true) }, 'guide-audio'),
+    select(copy.captions, captions, [['off', copy.off], ...langs.map((l) => [l, copy.audioName[l].split(' —')[0] ?? l] as [GuideAudio, string])], (v) => { captions = v; save(); applyCaptions() }, 'guide-captions'),
     select(copy.speed, speed, [0.75, 1, 1.25, 1.5, 2].map((s) => [s, `${s}×`] as [number, string]), (v) => { speed = v; save(); video.playbackRate = v }, 'guide-speed'),
     select(copy.device, device, (film.devices ?? ['handy', 'tablet', 'laptop']).map((d) => [d, copy[d]] as [GuideDevice, string]), (v) => { device = v; save(); load(true) }, 'guide-device'),
   )

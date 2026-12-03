@@ -40,8 +40,23 @@ export const GUIDE_FILMS: readonly GuideFilm[] = [
 
 export const GUIDE_AUDIO: readonly GuideAudio[] = ['en', 'de', 'fr']
 
+/**
+ * Was wirklich ausgeliefert ist: `/videos/index.json` (von `scripts/video/ausliefern.sh` geschrieben),
+ * je Film die Geräte und Tonsprachen. Nur dafür gibt es ▶, Listeneintrag und Ton-Auswahl.
+ */
+export type GuideIndex = Readonly<Record<string, { readonly devices: readonly GuideDevice[]; readonly audio: readonly GuideAudio[] }>>
+
+let delivered: GuideIndex = {}
+export function setDelivered(index: GuideIndex): void { delivered = index }
+export function isDelivered(id: string): boolean { return (delivered[id]?.devices.length ?? 0) > 0 }
+export function deliveredFilms(): readonly GuideFilm[] { return GUIDE_FILMS.filter((film) => isDelivered(film.id)) }
+export function audioFor(id: string): readonly GuideAudio[] {
+  const list = delivered[id]?.audio ?? []
+  return GUIDE_AUDIO.filter((l) => list.includes(l))
+}
+
 export function filmForPage(page: string): GuideFilm | undefined {
-  return GUIDE_FILMS.find((film) => film.pages.includes(page))
+  return GUIDE_FILMS.find((film) => film.pages.includes(page) && isDelivered(film.id))
 }
 
 export function filmById(id: string): GuideFilm | undefined {
@@ -49,9 +64,9 @@ export function filmById(id: string): GuideFilm | undefined {
 }
 
 /** Englisch ist die Vorgabe; die Sprache der App gewinnt, wenn es für sie eine Tonspur gibt. */
-export function defaultAudio(appLanguage: string): GuideAudio {
+export function defaultAudio(appLanguage: string, available: readonly GuideAudio[] = GUIDE_AUDIO): GuideAudio {
   const lang = appLanguage.slice(0, 2)
-  return (GUIDE_AUDIO as readonly string[]).includes(lang) ? (lang as GuideAudio) : 'en'
+  return (available as readonly string[]).includes(lang) ? (lang as GuideAudio) : 'en'
 }
 
 export function titleOf(film: GuideFilm, appLanguage: string): string {
@@ -65,7 +80,8 @@ export function guessDevice(pointerFine: boolean, shortSide: number): GuideDevic
 }
 
 export function deviceFor(film: GuideFilm, wanted: GuideDevice): GuideDevice {
-  const allowed = film.devices ?? ['handy', 'tablet', 'laptop']
+  const there = delivered[film.id]?.devices
+  const allowed = (film.devices ?? ['handy', 'tablet', 'laptop']).filter((d) => there === undefined || there.includes(d))
   return allowed.includes(wanted) ? wanted : (allowed[0] ?? 'handy')
 }
 

@@ -9,7 +9,7 @@ module.exports = {
   id: 'abspann',
   titel: 'Abspann',
   abschnitte: [
-    { key: 'a1', en: 'Memory is a skill, not a gift.', de: 'Gedächtnis ist Technik, kein Talent.' },
-    { key: 'a2', en: 'Powered by Impekal.', de: 'Powered by Impekal.' },
+    { key: 'a1', en: 'Memory is a skill, not a gift.', de: 'Gedächtnis ist Technik, kein Talent.', fr: 'La mémoire est une technique, pas un don.' },
+    { key: 'a2', en: 'Powered by Impekal.', de: 'Powered by Impekal.', fr: 'Powered by Impekal.' },
   ],
 }

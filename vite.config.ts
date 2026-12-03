@@ -53,7 +53,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}', 'course-media/lesson-intro.mp4'],
         // Anleitungsvideos werden nie vorab gespeichert — sie kommen stückweise beim Abspielen.
-        globIgnores: ['**/fsrsOptimizerWasi-*.js', '**/wasi-worker-*.js', 'videos/**'],
+        globIgnores: ['**/fsrsOptimizerWasi-*.js', '**/wasi-worker-*.js', 'videos/**/*.{mp4,m4a,vtt}'],
         // Der kleine Push-Handler bleibt eigenes, gut prüfbares JS und wird in
         // den von Workbox erzeugten Service Worker importiert.
         importScripts: ['push-sw.js', 'course-media-sw.js'],

@@ -1,0 +1,133 @@
+{
+ "coach": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "einstellungen": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "gewohnheiten": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "installieren": {
+  "devices": [
+   "handy",
+   "tablet"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "kurse": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "messung": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "palast": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "rundgang": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "sicherung": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "suche": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "unterstuetzen": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ }
+}

@@ -61,7 +61,9 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
       })
     }
     // Frischer Browser, nichts springt dazwischen: Installieren-Sperre, Ankommens-Hinweis.
-    try { sessionStorage.setItem('anitew.install-gate.continue.v1', '1'); localStorage.setItem('anitew.arrival.fresh', '1') } catch {}
+    try { if (!alsWebseite) sessionStorage.setItem('anitew.install-gate.continue.v1', '1'); localStorage.setItem('anitew.arrival.fresh', '1') } catch {}
+    // Der Installieren-Film zeigt die Sperre, die ANITEW automatisierten Browsern sonst erspart.
+    if (alsWebseite) Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true })
     // Jeder Tipp als sanfter Kreis.
     addEventListener('pointerdown', (e) => {
       const d = document.createElement('div')
@@ -111,14 +113,19 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
   let dialogAntwort = ''
   p.on('dialog', (d) => void d.accept(dialogAntwort).catch(() => undefined))
   await p.clock.install()
-  await p.goto('http://localhost:4292/')
-  // Vor der Kamera: Ankommen still überspringen, Einführung schließen — wie jemand, der die App schon kennt.
-  await p.locator('.arrival, .challenge').first().waitFor()
-  if (await p.locator('.arrival').count()) await p.locator('.arrival .quiet').click()
-  await warte(1500)
-  const ueberspringen = p.getByRole('button', { name: /Einführung überspringen|Skip/ })
-  if (await ueberspringen.count()) await ueberspringen.first().click()
-  await warte(2500)
+  if (FILM.alsWebseite) {
+    // Erster Besuch im Browser: Die Kamera läuft schon beim Laden (Startbild, dann die Sperre).
+    await p.goto('about:blank')
+  } else {
+    await p.goto('http://localhost:4292/')
+    // Vor der Kamera: Ankommen still überspringen, Einführung schließen — wie jemand, der die App schon kennt.
+    await p.locator('.arrival, .challenge').first().waitFor()
+    if (await p.locator('.arrival').count()) await p.locator('.arrival .quiet').click()
+    await warte(1500)
+    const ueberspringen = p.getByRole('button', { name: /Einführung überspringen|Skip/ })
+    if (await ueberspringen.count()) await ueberspringen.first().click()
+    await warte(2500)
+  }
   const cdp = await ctx.newCDPSession(p)
   const zeiten = []
   let n = 0
@@ -137,6 +144,9 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
   /** Tippen am Gerät, Klicken mit sichtbarer Mausbewegung am Laptop. */
   const tippe = async (loc, opt = {}) => {
     if (!MAUS) return loc.tap(opt)
+    // Wie ein Mensch: was außerhalb des Bildes liegt, erst hereinholen, dann klicken.
+    await loc.scrollIntoViewIfNeeded().catch(() => undefined)
+    await warte(250)
     const box = await loc.boundingBox()
     const x = box.x + box.width / 2, y = box.y + box.height / 2
     await p.mouse.move(x, y, { steps: 28 })

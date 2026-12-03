@@ -21,11 +21,11 @@ A = json.load(open(f'{F}/aufnahme-{g}.json'))
 TON = f'{F}/ton'
 alle_texte = json.load(open(f'{TON}/texte.json'))
 # Englisch ist die Vorgabe (Nutzer 3.12.2026: „Videos sind auch per Default in Englisch“), Deutsch die zweite Spur.
-SPRACHEN = [l for l in ('en', 'de') if os.path.exists(f'{TON}/dauer-{l}.json') and l in alle_texte]
+SPRACHEN = [l for l in ('en', 'de', 'fr') if os.path.exists(f'{TON}/dauer-{l}.json') and l in alle_texte]
 ABTON = f'{W}/abspann/ton'
 abtexte = json.load(open(f'{ABTON}/texte.json'))
-ISO = {'en': 'eng', 'de': 'deu'}
-NAME = {'en': 'English — Atta', 'de': 'Deutsch — Atta'}
+ISO = {'en': 'eng', 'de': 'deu', 'fr': 'fra'}
+NAME = {'en': 'English — Atta', 'de': 'Deutsch — Atta', 'fr': 'Français — Atta'}
 out = f'{F}/out'; os.makedirs(out, exist_ok=True)
 FPS = 30
 z = A['zeiten']; t0 = z[0]
@@ -86,15 +86,32 @@ gesamt = abspann_start + AB_DAUER
 # 4) Ton je Sprache: jede Ansage an ihrer Stelle; im Abspann Motto (ab 1,0 s) und leiser „Powered by
 #    Impekal“ (ab 4,0 s, immer englisch, −8 dB wie bei AKIYES), darunter die Tonsignatur.
 zeit = {k: start[k] + 0.25 for k in keys}
+
+
+def tonkey(l, k):
+    """Am Laptop die Klick-Fassung, wo es eine gibt („Click …“ statt „Tap …“)."""
+    return f'{k}_laptop' if g == 'laptop' and f'{k}_laptop' in alle_texte[l] else k
+
+
 AB = json.load(open(f'{W}/abspann/abspann.json'))['sprechen']
 for l in SPRACHEN:
     ain, af = [], []
-    spuren = [(f'{TON}/{l}/{k}.wav', zeit[k], 1.0) for k in keys]
+    spuren = [(f'{TON}/{l}/{tonkey(l, k)}.wav', zeit[k], 1.0) for k in keys]
     spuren += [(f'{ABTON}/{l}/a1.wav', abspann_start + AB['a1'], 1.0), (f'{ABTON}/en/a2.wav', abspann_start + AB['a2'], 0.4)]
+    dl = json.load(open(f'{TON}/dauer-{l}.json'))
     for i, (datei, t, vol) in enumerate(spuren):
         ain += ['-i', datei]
         ms = int(t * 1000)
-        af.append(f'[{i}]aresample=48000,volume={vol},adelay={ms}|{ms},apad[a{i}]')
+        # Wie AKIYES: Eine Sprache, die erst nach der Aufnahme dazukam und länger braucht als ihr Abschnitt,
+        # spricht ihn etwas schneller (höchstens 1,15-fach); sonst liefe sie in die nächste Ansage.
+        tempo = ''
+        if i < len(keys):
+            platz = (zeit[keys[i + 1]] if i + 1 < len(keys) else abspann_start) - t - 0.12
+            lang_ = dl.get(tonkey(l, keys[i]), 0)
+            if platz > 0 and lang_ > platz:
+                tempo = f'atempo={min(1.15, lang_ / platz):.4f},'
+                print(f'  {l} {keys[i]}: {lang_:.1f}s in {platz:.1f}s → {min(1.15, lang_ / platz):.3f}x')
+        af.append(f'[{i}]aresample=48000,{tempo}volume={vol},adelay={ms}|{ms},apad[a{i}]')
     n = len(spuren)
     ain += ['-i', ABSPANN]
     ms = int(abspann_start * 1000)
@@ -115,7 +132,7 @@ def ts(t, sep):
 zeilen = keys + ['a1', 'a2']
 zt = dict(zeit, a1=abspann_start + AB['a1'], a2=abspann_start + AB['a2'])
 for l in SPRACHEN:
-    tx = dict(alle_texte[l], a1=abtexte[l]['a1'], a2=abtexte['en']['a2'])
+    tx = dict({k: alle_texte[l][tonkey(l, k)] for k in keys}, a1=abtexte[l]['a1'], a2=abtexte['en']['a2'])
     srt, vtt = [], ['WEBVTT', '']
     for i, k in enumerate(zeilen):
         a = zt[k]
