@@ -24,9 +24,6 @@ import {
   placementId,
   walkStations,
   walkWindows,
-  walkLengthsFor,
-  WALK_LENGTHS,
-  type WalkLength,
   planSession,
   sceneItemsOf,
   stationOf,
@@ -39,6 +36,7 @@ import {
   walkPool,
   wordPool,
 } from '../../src/core/index.ts'
+import { WALK_LENGTHS, walkLengthsFor, walkModeFor, type WalkLength } from '../../src/core/content/walkLength.ts'
 
 /**
  * Der Gedächtnispalast (Backlog G1, G2, G4, G6, G7).
@@ -590,7 +588,8 @@ describe('Orte pro Gang, je Palast (Nutzer 3.12.2026)', () => {
     const [block] = encodes(plan('emergency', 20))
     expect(block!.items).toHaveLength(STATIONS_PER_WALK)
     expect(block!.fullWalk).toBe(20)
-    expect(block!.fullWalkMode).toBe('daily')
+    // Der Bildschirm rechnet daraus die Einheit, die den ganzen Gang fasst (Takt 8 s je Ort).
+    expect(walkModeFor(block!.fullWalk!, block!.seconds / block!.items.length)).toBe('daily')
   })
 
   it('lässt keine Runde mit negativer Zeit zurück, in keiner Einheit und bei keiner Wahl', () => {

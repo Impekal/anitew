@@ -69,8 +69,8 @@ const ENCODE_SHARE = 0.4
  * Behalten entscheidet sich beim Abruf nach Tagen. Der Block entfällt
  * vollständig, wenn nichts fällig ist — dann gibt es nichts vorzutäuschen.
  */
-const REVIEW_SHARE = 0.15
-const MIN_REVIEW_SECONDS = 20
+export const REVIEW_SHARE = 0.15
+export const MIN_REVIEW_SECONDS = 20
 
 /**
  * Sekunden für eine Lektion (Backlog D5).
@@ -586,8 +586,6 @@ export interface BlockPlan {
    * wären — der Bildschirm sagt dann, wie viel Zeit der ganze Gang braucht.
    */
   fullWalk?: number
-  /** Die kürzeste Einheit, in die der ganze Gang passt — oder keine, wenn selbst die längste zu kurz ist. */
-  fullWalkMode?: TrainingMode
 }
 
 /**
@@ -904,7 +902,6 @@ export function planSession(input: PlanInput): SessionPlan {
    * Ein langer Gang (3.12.2026: Orte pro Gang je Palast) nimmt sich die Sekunden der folgenden
    * Runden dazu, statt über die Einheit hinauszulaufen. Diese Runden entfallen dann.
    */
-  const merged = new Set<number>()
   // Den Hinweis auf mehr Zeit nur, wenn in der ganzen Einheit kein einziger ganzer Gang Platz hatte.
   let wholeWalkSeen = false
   const blocks: BlockPlan[] = []
@@ -1028,7 +1025,7 @@ export function planSession(input: PlanInput): SessionPlan {
 
   let previousModuleId: ModuleId | undefined
   for (let round = 1; round <= rounds; round++) {
-    if (merged.has(round)) continue
+    if (!roundBudgets[round - 1]) continue
     /*
      * Der Vorratsfilter oben sah den Vorrat **vor** der Einheit — ein
      * endlicher Vorrat (Zwillinge, Eigenes · D-032) kann aber mitten in
@@ -1106,7 +1103,6 @@ export function planSession(input: PlanInput): SessionPlan {
     const bodenStuecke =
       moduleId === 'numbers' && (input.numberDigits ?? 0) > MAX_DIGITS ? 1 : MIN_ITEMS_PER_ROUND
     let fullWalk: number | undefined
-    let fullWalkMode: TrainingMode | undefined
     const items = scene
       ? fitWalk(sceneItemsOf(moduleId, pool[used] as string))
       : pool.slice(
@@ -1117,29 +1113,18 @@ export function planSession(input: PlanInput): SessionPlan {
               : itemsForRound(roundSeconds, pool.length - used, delta, takt, bodenStuecke)),
         )
     function fitWalk(walk: readonly string[]): readonly string[] {
-      if (moduleId !== 'palace' || walk.length <= STATIONS_PER_WALK) return walk
-      const need = (places: number) => places * (takt + RECALL_SECONDS_PER_PLACE)
-      // Folgende Runden dazunehmen, bis der ganze Gang passt oder keine mehr übrig ist.
-      for (let next = round + 1; next <= rounds && need(walk.length) > roundSeconds; next++) {
-        if (merged.has(next)) break
-        merged.add(next)
-        roundSeconds += roundBudgets[next - 1] as number
+      if (moduleId !== 'palace') return walk
+      const per = takt + RECALL_SECONDS_PER_PLACE
+      // Folgende Runden dazunehmen (ihr Budget wird null, sie entfallen), bis der ganze Gang passt.
+      for (let next = round; walk.length * per > roundSeconds && next < rounds; next++) {
+        roundSeconds += roundBudgets[next] as number
+        roundBudgets[next] = 0
       }
-      const fits = Math.max(STATIONS_PER_WALK, Math.floor(roundSeconds / (takt + RECALL_SECONDS_PER_PLACE)))
-      if (fits >= walk.length) {
-        wholeWalkSeen = true
-        return walk
-      }
-      // Der Weg bleibt der Reihe nach; es fehlt nur sein Ende.
-      if (!wholeWalkSeen) {
-        fullWalk = walk.length
-        // Mit demselben Takt gerechnet wie hier, und mit dem größten Wiedersehensanteil.
-        fullWalkMode = (['emergency', 'short', 'daily', 'extended'] as const).find((mode) => {
-          const total = MODES[mode].seconds
-          const learn = total - Math.max(MIN_REVIEW_SECONDS, Math.round(total * REVIEW_SHARE)) - TEACH_SECONDS
-          return Math.floor(learn / (takt + RECALL_SECONDS_PER_PLACE)) >= walk.length
-        })
-      }
+      // Der Weg bleibt der Reihe nach; passt er nicht ganz, fehlt nur sein Ende. Welche Einheit den ganzen
+      // Gang fasst, rechnet der Bildschirm (`walkModeFor`) – das hält den Start klein.
+      const fits = Math.max(STATIONS_PER_WALK, Math.floor(roundSeconds / per))
+      if (fits < walk.length && !wholeWalkSeen) fullWalk = walk.length
+      if (fits >= walk.length) wholeWalkSeen = true
       return walk.slice(0, fits)
     }
     taken.set(moduleId, used + (scene ? 1 : items.length))
@@ -1159,7 +1144,6 @@ export function planSession(input: PlanInput): SessionPlan {
         seconds: encodeSeconds,
         items,
         ...(fullWalk === undefined ? {} : { fullWalk }),
-        ...(fullWalkMode === undefined ? {} : { fullWalkMode }),
       })
     }
     blocks.push({

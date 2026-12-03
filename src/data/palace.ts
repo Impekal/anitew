@@ -51,7 +51,7 @@ function cleaned(palace: OwnPalace): OwnPalace {
     name: palace.name.trim(),
     stations: palace.stations.map((station) => ({ id: station.id, label: station.label.trim() })),
     nextStation: palace.nextStation,
-    ...(palace.walkLength === undefined || palace.walkLength === 5 ? {} : { walkLength: palace.walkLength }),
+    walkLength: palace.walkLength,
   }
 }
 
@@ -185,7 +185,7 @@ export async function createOwnPalace(
     name,
     stations: stationsFromLabels(labels),
     nextStation: labels.length + 1,
-    ...(walkLength === undefined || walkLength === 5 ? {} : { walkLength }),
+    walkLength,
   }
   if (!isOwnPalace(palace)) return undefined
 

@@ -9,7 +9,7 @@ import {
   type Platform,
   isOwnPalace,
 } from '../core/index.ts'
-import { walkLengthsFor, type WalkLength } from '../core/content/palace.ts'
+import { walkLengthsFor, type WalkLength } from '../core/content/walkLength.ts'
 import { createOwnPalace, removeOwnPalace, saveOwnPalace } from '../data/palace.ts'
 import { scheduleDriveSync } from './driveSync.ts'
 import { ownPalaceCopyFor } from '../i18n/ownPalaceCopy.ts'

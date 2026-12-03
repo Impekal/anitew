@@ -259,26 +259,9 @@ export function walkWindows(
   return windows
 }
 
-/**
- * Wie viele Orte ein Gang durch diesen Palast abgeht (Nutzer 3.12.2026: „Selbst wählen, je Palast“).
- * Ab Werk fünf; `'all'` heißt der ganze Palast. Die Zeit der Einheit begrenzt es weiter (Planer).
- */
+/** Orte je Gang (3.12.2026, „Selbst wählen, je Palast“). Ab Werk fünf; `'all'` heißt der ganze Palast. */
 export type WalkLength = 5 | 10 | 15 | 20 | 'all'
-export const WALK_LENGTHS: readonly WalkLength[] = [5, 10, 15, 20, 'all']
 
-export function isWalkLength(value: unknown): value is WalkLength {
-  return value === 'all' || (typeof value === 'number' && (WALK_LENGTHS as readonly unknown[]).includes(value))
-}
-
-/** Die Gang-Längen, die ein Palast mit so vielen Orten hergibt — „alle“ nur, wenn es mehr als fünf sind. */
-export function walkLengthsFor(stationCount: number): readonly WalkLength[] {
-  return WALK_LENGTHS.filter((length) => length === 'all' ? stationCount > STATIONS_PER_WALK : length < stationCount || length === STATIONS_PER_WALK)
-}
-
-export function walkSize(length: WalkLength | undefined, stationCount: number): number {
-  if (length === undefined) return STATIONS_PER_WALK
-  return length === 'all' ? stationCount : Math.min(length, stationCount)
-}
 
 export function walkOf(item: string): string {
   const cut = item.indexOf(STATION_SEPARATOR)
@@ -358,7 +341,7 @@ export function walkPool(
   const wheel = palaces.length === 0 ? READY_SPECS : palaces
   return Array.from({ length: count }, (_, index) => {
     const spec = wheel[index % wheel.length] as PalaceSpec
-    const windows = walkWindows(spec.stationIds, walkSize(spec.walkLength, spec.stationIds.length))
+    const windows = walkWindows(spec.stationIds, spec.walkLength === 'all' ? Infinity : spec.walkLength)
     if (windows.length === 0) return walkId(spec.id, base + index)
     const round = Math.floor(index / wheel.length)
     return walkId(spec.id, base + index, windows[round % windows.length] as readonly number[])
@@ -415,7 +398,7 @@ export function isOwnPalace(value: unknown): value is OwnPalace {
   if (!Array.isArray(stations)) return false
   if (stations.length < OWN_MIN_STATIONS) return false
 
-  if (candidate['walkLength'] !== undefined && !isWalkLength(candidate['walkLength'])) return false
+  if (![undefined, 5, 10, 15, 20, 'all'].includes(candidate['walkLength'] as WalkLength)) return false
 
   const next = candidate['nextStation']
   if (typeof next !== 'number' || !Number.isInteger(next) || next < 2) return false

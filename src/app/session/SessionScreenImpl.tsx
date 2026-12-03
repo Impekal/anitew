@@ -40,6 +40,7 @@ import {
 } from '../../core/index.ts'
 import { placementId } from '../../core/content/palace.ts'
 import type { TrainingMode } from '../../core/modes.ts'
+import { walkModeFor } from '../../core/content/walkLength.ts'
 import { ownPalaceCopyFor } from '../../i18n/ownPalaceCopy.ts'
 import type { RoundResult, SessionProgress } from '../../data/sessions.ts'
 import { lessonCopyFor } from '../../i18n/lessonCopy.ts'
@@ -370,7 +371,7 @@ function RunningSession({
           walk={walkOf(block.items[0] ?? '')}
           items={block.items}
           fullWalk={block.fullWalk}
-          fullWalkMode={block.fullWalkMode}
+          fullWalkMode={block.fullWalk === undefined ? undefined : walkModeFor(block.fullWalk, block.seconds / Math.max(1, block.items.length))}
           language={state.plan.language}
           own={own}
         />

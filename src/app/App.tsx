@@ -102,7 +102,8 @@ import { type Dictionary, isTranslated } from '../i18n/index.ts'
 import { AboutPanel } from './AboutPanel.tsx'
 import { BackupPanel } from './BackupPanel.tsx'
 import { MenuIcon, type MenuIconKind } from './MenuIcon.tsx'
-import { OnboardingScreen } from './onboarding/OnboardingScreen.tsx'
+// Das Ankommen gibt es nur beim allerersten Öffnen – nachgeladen, damit jeder andere Start kleiner bleibt (3.12.2026).
+const OnboardingScreen = lazy(async () => ({ default: (await import('./onboarding/OnboardingScreen.tsx')).OnboardingScreen }))
 import { CoursesPanel } from './CoursesPanel.tsx'
 import { isStandalone } from './standalone.ts'
 import { withCoachName } from './coachName.ts'
@@ -1094,7 +1095,7 @@ export function App() {
    */
   if (profile === undefined) {
     return (
-      <OnboardingScreen
+      <Suspense fallback={null}><OnboardingScreen
         dictionary={dictionary}
         language={language}
         training={training}
@@ -1118,7 +1119,7 @@ export function App() {
             setMode(suggestedMode(answers))
           })().catch(() => saveProfile(answers))
         }}
-      />
+      /></Suspense>
     )
   }
 
