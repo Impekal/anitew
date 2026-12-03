@@ -72,3 +72,12 @@ describe('Anleitungsvideos: nur, was ausgeliefert ist', () => {
     expect(m.deviceFor(m.filmById('palast')!, 'laptop')).toBe('handy')
   })
 })
+
+it('nur das iPhone bekommt den HLS-Stream, und nur, wenn es HLS kann (4.12.2026, wie AKIYES)', async () => {
+  const { hlsSrc, wantsHls } = await import('../../src/app/guides/guideCatalog.ts')
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
+  expect(wantsHls(iphone, true)).toBe(true)
+  expect(wantsHls(iphone, false)).toBe(false)
+  expect(wantsHls('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15', true)).toBe(false)
+  expect(hlsSrc('palast', 'handy')).toBe('/videos/palast/palast-handy-ios/film.m3u8')
+})

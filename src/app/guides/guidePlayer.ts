@@ -4,7 +4,7 @@
  * Knöpfe `quiet`, Auswahlfelder wie `.language`). Jedes Bedienelement mindestens 44 px hoch.
  */
 import {
-  audioFor, audioSrc, deliveredFilms, captionSrc, defaultAudio, deviceFor, filmById, guessDevice,
+  audioFor, audioSrc, hlsSrc, wantsHls, deliveredFilms, captionSrc, defaultAudio, deviceFor, filmById, guessDevice,
   isDelivered, shareLink, titleOf, videoSrc, type GuideAudio, type GuideDevice, type GuideFilm,
 } from './guideCatalog.ts'
 import { guideCopy } from './guideCopy.ts'
@@ -144,7 +144,28 @@ export function openGuide(id: string): void {
       video.src = blobUrl
     } catch { /* bleibt beim Fehlerbild des Spielers */ }
   }
-  video.addEventListener('error', () => { const src = video.dataset.src; if (src !== undefined && video.currentSrc !== blobUrl) void rescue(src) })
+  // iPhone: zuerst der HLS-Stream; scheitert er, die MP4 – und erst danach die ganze Datei.
+  const hls = wantsHls(navigator.userAgent, video.canPlayType('application/vnd.apple.mpegurl') !== '')
+  video.addEventListener('error', () => {
+    const src = video.dataset.src
+    if (src === undefined) return
+    if (/\.m3u8$/.test(video.currentSrc)) { video.src = src; return }
+    if (video.currentSrc !== blobUrl) void rescue(src)
+  })
+  // Wie AKIYES: Bleibt der Stream nach dem Start stehen, ohne einen Fehler zu melden, nach 12 s die MP4.
+  let stall: number | undefined
+  video.addEventListener('play', () => {
+    window.clearTimeout(stall)
+    if (!/\.m3u8$/.test(video.currentSrc)) return
+    const begin = video.currentTime
+    stall = window.setTimeout(() => {
+      const src = video.dataset.src
+      if (src !== undefined && /\.m3u8$/.test(video.currentSrc) && video.currentTime === begin) {
+        video.addEventListener('loadedmetadata', () => { video.currentTime = begin; void video.play().catch(() => undefined) }, { once: true })
+        video.src = src
+      }
+    }, 12_000)
+  })
 
   const load = (keepTime: boolean): void => {
     const at = keepTime ? video.currentTime : 0
@@ -152,7 +173,7 @@ export function openGuide(id: string): void {
     const src = videoSrc(film.id, device)
     video.dataset.src = src
     if (blobUrl !== undefined) { URL.revokeObjectURL(blobUrl); blobUrl = undefined }
-    video.src = src
+    video.src = hls ? hlsSrc(film.id, device) : src
     video.replaceChildren(...langs.map((l) => el('track', { kind: 'subtitles', srclang: l, label: copy.audioName[l], src: captionSrc(film.id, device, l) })))
     const other = audioSrc(film.id, device, audio)
     video.muted = other !== undefined

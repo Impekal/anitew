@@ -68,3 +68,12 @@ it.each(films)('%s spielt auf iPhone und iPad: H.264 High ≤ 4.1, Standardberei
   expect(info.audioTracks).toBe(1)
   expect(info.moovFirst).toBe(true)
 })
+
+it.each(films)('%s hat seinen iPhone-Stream (HLS wie AKIYES) mit vollständiger Liste', (file) => {
+  const dir = file.replace(/\.mp4$/, '-ios')
+  const playlist = readFileSync(join(dir, 'film.m3u8'), 'utf8')
+  expect(playlist).toContain('#EXT-X-ENDLIST')
+  const parts = playlist.split('\n').filter((line) => line.endsWith('.ts'))
+  expect(parts.length).toBeGreaterThan(0)
+  for (const part of parts) expect(readdirSync(dir)).toContain(part)
+})

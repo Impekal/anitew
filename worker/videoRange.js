@@ -17,9 +17,22 @@ export function assetRequest(request) {
   return new Request(request, { headers })
 }
 
+const HLS = /-ios\/(film\.m3u8|teil-\d+\.ts)$/
+
 export async function withRange(request, response) {
-  if (!MEDIA.test(new URL(request.url).pathname)) return response
+  const path = new URL(request.url).pathname
+  const hls = HLS.exec(path)
+  if (!hls && !MEDIA.test(path)) return response
   const headers = new Headers(response.headers)
+  // iPhone-Stream (wie AKIYES): richtige Typen, sonst hält Safari `.ts` für TypeScript.
+  if (hls) {
+    if (response.ok && /text\/html/i.test(headers.get('content-type') ?? '')) {
+      await response.body?.cancel().catch(() => undefined)
+      return new Response(null, { status: 404 })
+    }
+    headers.set('content-type', hls[1] === 'film.m3u8' ? 'application/vnd.apple.mpegurl' : 'video/mp2t')
+    return new Response(response.body, { status: response.status, headers })
+  }
   // Eine fehlende Datei kommt als Startseite zurück (SPA) — für ein Video ist das ein 404.
   if (response.ok && /text\/html/i.test(headers.get('content-type') ?? '')) {
     await response.body?.cancel().catch(() => undefined)

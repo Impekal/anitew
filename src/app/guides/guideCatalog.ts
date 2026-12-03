@@ -89,6 +89,16 @@ export function videoSrc(film: string, device: GuideDevice): string {
   return `/videos/${film}/${film}-${device}.mp4`
 }
 
+/** Der iPhone-Stream (HLS, wie AKIYES) zum selben Film. */
+export function hlsSrc(film: string, device: GuideDevice): string {
+  return `/videos/${film}/${film}-${device}-ios/film.m3u8`
+}
+
+/** Nur das iPhone bekommt HLS – dort spielte die MP4 nicht (Nutzer 4.12.2026), wie bei AKIYES. */
+export function wantsHls(userAgent: string, canPlayHls: boolean): boolean {
+  return canPlayHls && /iPhone/.test(userAgent)
+}
+
 export function audioSrc(film: string, device: GuideDevice, audio: GuideAudio): string | undefined {
   return audio === 'en' ? undefined : `/videos/${film}/${film}-${device}.${audio}.m4a`
 }

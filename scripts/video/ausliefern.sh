@@ -34,3 +34,5 @@ for film in sorted(os.listdir(root)):
 json.dump(index, open(f'{root}/index.json', 'w'), indent=1)
 print('index.json:', {k: (v['devices'], v['audio']) for k, v in index.items()})
 PY
+# iPhone-Streams (HLS wie AKIYES, 4.12.2026) zu jeder ausgelieferten MP4 neu erzeugen.
+node $REPO/scripts/video/iphone-streams.mjs $REPO/public/videos

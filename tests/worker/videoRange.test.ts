@@ -53,4 +53,14 @@ describe('Anleitungsvideos stückweise', () => {
     expect(response.status).toBe(206)
     expect(response.headers.get('content-range')).toBe('bytes 100-199/1000')
   })
+
+  it('liefert den iPhone-Stream mit den Typen, die Safari erwartet (wie AKIYES)', async () => {
+    const asset = (type: string) => new Response('x', { status: 200, headers: { 'content-type': type } })
+    const playlist = await withRange(new Request('https://anitew.impekal.com/videos/palast/palast-handy-ios/film.m3u8'), asset('application/octet-stream'))
+    expect(playlist.headers.get('content-type')).toBe('application/vnd.apple.mpegurl')
+    const part = await withRange(new Request('https://anitew.impekal.com/videos/palast/palast-handy-ios/teil-003.ts'), asset('video/vnd.dlna.mpeg-tts'))
+    expect(part.headers.get('content-type')).toBe('video/mp2t')
+    const missing = await withRange(new Request('https://anitew.impekal.com/videos/palast/palast-handy-ios/teil-999.ts'), asset('text/html'))
+    expect(missing.status).toBe(404)
+  })
 })
