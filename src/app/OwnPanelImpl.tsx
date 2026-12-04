@@ -32,6 +32,7 @@ const OwnMemoryMode = lazy(() =>
 const PeopleScenario = lazy(() =>
   import('./PeopleScenario.tsx').then((module) => ({ default: module.PeopleScenario })),
 )
+const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
 
 const MAX_LOCAL_PHOTO_BYTES = 15 * 1024 * 1024
 
@@ -390,6 +391,10 @@ export function OwnPanel({
           )}
         </div>
       )}
+
+      <Suspense fallback={null}>
+        <PersonCapture language={language} />
+      </Suspense>
 
       <Suspense fallback={null}>
         <PeopleScenario />

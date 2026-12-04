@@ -55,6 +55,11 @@ export interface MemoryNode {
    * Seiten (alle Knoten von vor dem 02.09.), bleibt es beim Alten.
    */
   readonly editedAt?: number
+  /**
+   * Diese Person wurde über „Person merken“ angelegt (Ausbau Schritt 1, 4.12.2026): Das Training fragt
+   * dann auch ihren **Namen** ab, vom Merkmal her (`nameCard.ts`). `detail` trägt dabei die Merkhilfe.
+   */
+  readonly learnName?: true
 }
 
 export interface MemoryEdge {
@@ -406,6 +411,8 @@ export function mergeMemoryGraph(mine: MemoryGraph, theirs: MemoryGraph): Memory
       ...(lastRecalledAt === undefined ? {} : { lastRecalledAt }),
       ...(detail === undefined ? {} : { detail }),
       ...(editedAt === undefined ? {} : { editedAt }),
+      // Einmal zum Namenlernen markiert, bleibt es auf allen Geräten so.
+      ...(existing.learnName === true || node.learnName === true ? { learnName: true as const } : {}),
     }
     const { neededByAt: _at, neededByDay: _day, neededByUpdatedAt: _updated, ...withoutDeadline } = base
     // Eine bewusst geleerte Beschreibung darf nicht aus `...existing`
@@ -493,6 +500,7 @@ export function readMemoryGraph(raw: unknown): MemoryGraph {
         neededByDay,
         neededByUpdatedAt,
         editedAt,
+        learnName,
         ...withoutDeadline
       } = node
       const validDay =
@@ -507,6 +515,7 @@ export function readMemoryGraph(raw: unknown): MemoryGraph {
           ? { neededByUpdatedAt }
           : {}),
         ...(typeof editedAt === 'number' && Number.isFinite(editedAt) ? { editedAt } : {}),
+        ...(learnName === true ? { learnName: true as const } : {}),
       }
     })
   const known = new Set(nodes.map((node) => node.id))

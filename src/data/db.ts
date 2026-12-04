@@ -94,6 +94,12 @@ export interface EventRow {
   correct?: boolean
   /** Antwortzeit in Millisekunden, gemessen mit der monotonen Uhr. */
   latencyMs?: number
+  /**
+   * Nur Namenskarten (Ausbau Schritt 1, 4.12.2026): Stufe der ersten Antwort – frei, mit Hinweis, Lösung
+   * gezeigt. Grundlage der späteren Messung nach 7 und 30 Tagen. Kein Index, also keine neue Schemaversion;
+   * alte Zeilen haben das Feld nicht und gelten dort als „nicht erfasst“.
+   */
+  stage?: 'free' | 'hint' | 'shown'
 }
 
 /**

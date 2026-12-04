@@ -16,6 +16,10 @@ import {
   splitEntries,
   splitNumberEntries,
   targetOf,
+  countsAsRecalled,
+  isNameCard,
+  readAnswer,
+  type RecallStage,
 } from '../../core/index.ts'
 import { recordOutcome } from '../../data/items.ts'
 import { applyMemoryOutcome } from '../../data/memoryStore.ts'
@@ -191,23 +195,32 @@ export function useSessionRunner(
                * Position für Position: Die Reihenfolge, in der jemandem
                * Madrid und Museum einfallen, ist keine Gedächtnisleistung.
                */
+              // Ausbau Schritt 1: Namenskarten tragen die Stufe ihrer ersten Antwort (frei · Hinweis · Lösung).
+              const read = (finalAnswers ?? answers).map((raw) => readAnswer(raw ?? ''))
+              const given = read.map((entry) => entry.answer)
               const hits =
                 block.moduleId === 'memory'
                   ? promptedSetHits(
-                      finalAnswers ?? answers,
+                      given,
                       targets,
                       block.items.map((item) => leniencyFor(block.moduleId, item)),
                       (index) => subjectOf(block.moduleId, block.items[index] ?? ''),
                     )
                   : promptedHits(
-                      finalAnswers ?? answers,
+                      given,
                       targets,
                       block.items.map((item) => leniencyFor(block.moduleId, item)),
                     )
+              // Mit Hinweis oder gezeigter Lösung zählt es für den Wiederholungsplan nicht als gewusst.
+              const known = (index: number) => countsAsRecalled(read[index]?.stage ?? 'free', hits[index] === true)
+              const stages = Object.fromEntries(
+                block.items.flatMap((item, index) => (isNameCard(item) ? [[item, read[index]?.stage ?? 'free']] : [])),
+              ) as Record<string, RecallStage>
               return {
-                correct: block.items.filter((_, index) => hits[index] === true),
-                missed: block.items.filter((_, index) => hits[index] !== true),
+                correct: block.items.filter((_, index) => known(index)),
+                missed: block.items.filter((_, index) => !known(index)),
                 extra: [] as string[],
+                ...(Object.keys(stages).length === 0 ? {} : { stages }),
               }
             })()
           : gradeRecall(

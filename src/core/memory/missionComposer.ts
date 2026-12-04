@@ -23,6 +23,7 @@
  * in keiner Beschriftung vorkommen; die Extraktion wäscht sie heraus.
  */
 
+import { nameCardScene } from './nameCard.ts'
 import { type MemoryGraph, type MemoryNode, edgesFrom, nodeById, nodesByStrength } from './memoryGraph.ts'
 
 /** Trennt Anker und Dinge in der Szenen-Kennung. */
@@ -124,6 +125,12 @@ export function composeMemoryPool(graph: MemoryGraph, maxScenes = MAX_MEMORY_SCE
   const scenes: string[] = []
   for (const subject of nodesByStrength(graph)) {
     if (scenes.length >= maxScenes) break
+    // Namenskarte zuerst (Ausbau Schritt 1): vom Merkmal zum Namen – die Richtung, die im Alltag zählt.
+    const nameCard = nameCardScene(graph, subject)
+    if (nameCard !== undefined) {
+      scenes.push(nameCard)
+      if (scenes.length >= maxScenes) break
+    }
     const connected = connectedForScene(graph, subject)
     if (connected.length === 0) continue
     scenes.push(

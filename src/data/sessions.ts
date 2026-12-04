@@ -43,6 +43,11 @@ export interface RoundResult {
   correct: string[]
   missed: string[]
   extra: string[]
+  /**
+   * Nur bei Namenskarten (Ausbau Schritt 1, 4.12.2026): wie die erste Antwort kam – frei, mit Hinweis
+   * oder erst nach der gezeigten Lösung. Ältere Einheiten haben das Feld nicht.
+   */
+  stages?: Record<string, 'free' | 'hint' | 'shown'>
 }
 
 export interface SessionProgress {
@@ -110,7 +115,7 @@ export interface SchedulerEventContext {
 export async function logRecall(
   sessionId: string,
   at: Instant,
-  result: RecallResult,
+  result: RecallResult & { stages?: Readonly<Record<string, 'free' | 'hint' | 'shown'>> },
   blockDurationMs: number,
   moduleId = 'recall',
   module?: string,
@@ -133,6 +138,7 @@ export async function logRecall(
       ...schedulerFields(item),
       itemId: item,
       kind: 'answered' as const,
+      ...(result.stages?.[item] === undefined ? {} : { stage: result.stages[item] }),
       correct: true,
       latencyMs: blockDurationMs,
     })),
@@ -144,6 +150,7 @@ export async function logRecall(
       ...schedulerFields(item),
       itemId: item,
       kind: 'answered' as const,
+      ...(result.stages?.[item] === undefined ? {} : { stage: result.stages[item] }),
       correct: false,
       latencyMs: blockDurationMs,
     })),

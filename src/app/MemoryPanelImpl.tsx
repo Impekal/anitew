@@ -46,6 +46,8 @@ import { memoryDeadlineCopyForCurrentUi } from './memoryDeadline.ts'
 const RememberThisPanel = lazy(() =>
   import('./RememberThisPanel.tsx').then((module) => ({ default: module.RememberThisPanel })),
 )
+/* „Person merken“ (Ausbau Schritt 1): ganz oben, damit es sofort zu finden ist. */
+const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
 
 /**
  * Der Memory-Bereich (D-036).
@@ -234,6 +236,10 @@ export function MemoryPanel({
   return (
     <div className="memoryzone">
       <p className="hint">{texts.intro}</p>
+
+      <Suspense fallback={null}>
+        <PersonCapture language={training} onSaved={reload} />
+      </Suspense>
 
       {graph.nodes.length === 0 ? (
         <p className="memory-empty">{texts.empty}</p>

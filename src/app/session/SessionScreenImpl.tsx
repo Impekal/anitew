@@ -37,7 +37,15 @@ import {
   twinShown,
   walkFor,
   walkOf,
+  isNameCard,
+  markAnswer,
+  memoryNodeIdOfItem,
+  nameHint,
+  type MemoryNode,
+  type RecallStage,
 } from '../../core/index.ts'
+import { loadMemoryGraph } from '../../data/memoryStore.ts'
+import { nameCardCopyFor } from '../nameCardCopy.ts'
 import { placementId } from '../../core/content/palace.ts'
 import type { TrainingMode } from '../../core/modes.ts'
 import { walkModeFor } from '../../core/content/walkLength.ts'
@@ -153,6 +161,16 @@ function RunningSession({
   onAgain: () => void
   onComplete: () => void
 }) {
+  // Namenskarten brauchen die Merkhilfe der Person – sie steht im Gedächtnis-Graph, nicht in der Kennung.
+  const [people, setPeople] = useState<ReadonlyMap<string, MemoryNode>>(new Map())
+  useEffect(() => {
+    if (!progress.plan.blocks.some((entry) => entry.items.some(isNameCard))) return
+    let active = true
+    void loadMemoryGraph().then((graph) => {
+      if (active) setPeople(new Map(graph.nodes.filter((node) => node.type === 'person').map((node) => [node.id, node])))
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [progress.plan])
   const { state, setEntries, submitPrompt, advance, leave } = useSessionRunner(
     platform,
     progress,
@@ -390,6 +408,11 @@ function RunningSession({
               <li key={item}>{memoryTargetOf(item)}</li>
             ))}
           </ul>
+          {/* Namenskarte: beim Einprägen steht die Merkhilfe dabei – das Bild entsteht jetzt, nicht erst beim Abruf. */}
+          {block.items.filter(isNameCard).map((item) => {
+            const person = people.get(memoryNodeIdOfItem(item) ?? '')
+            return person?.detail !== undefined ? <p key={item} className="hint name-mnemonic">{person.detail}</p> : null
+          })}
         </section>
       ) : block.kind === 'encode' && block.moduleId === 'gaze' ? (
         /*
@@ -600,6 +623,7 @@ function RunningSession({
           numeric={numericFor(block, state.promptIndex)}
           action={t.doneWithBlock}
           onSubmit={submitPrompt}
+          steps={nameStepsFor(block.moduleId, block.items[state.promptIndex] ?? '', people)}
         />
       ) : (
         <section className="recall">
@@ -707,6 +731,7 @@ function PromptedRecall({
   numeric,
   action,
   onSubmit,
+  steps,
 }: {
   face: string
   /** Ein Ort statt eines Gesichts — beim Palast (G6). */
@@ -741,8 +766,14 @@ function PromptedRecall({
   numeric?: boolean
   action: string
   onSubmit: (answer: string) => void
+  /**
+   * Namenskarte (Ausbau Schritt 1): erst frei, dann auf Wunsch der Hinweis, dann die Lösung. Abgegeben
+   * wird die Antwort mit ihrer Stufe (`markAnswer`), damit die Auswertung frei und gestützt trennt.
+   */
+  steps?: { hint: string; name: string; hintLabel: string; solutionLabel: string; solutionIs: string }
 }) {
   const [answer, setAnswer] = useState('')
+  const [stage, setStage] = useState<RecallStage>('free')
   const [showing, setShowing] = useState(reveal !== undefined)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -791,12 +822,20 @@ function PromptedRecall({
           ))}
         </div>
       )}
+      {steps !== undefined && (
+        <div className="name-steps">
+          {stage !== 'free' && <p className="hint name-hint" role="status">{steps.hint}</p>}
+          {stage === 'shown' && <p className="prompted-anchor name-solution">{steps.solutionIs.replace('{name}', steps.name)}</p>}
+          <div className="note-actions">
+            {stage === 'free' && (
+              <button type="button" className="quiet name-hint-open" onClick={() => setStage('hint')}>{steps.hintLabel}</button>
+            )}
       {choices === undefined && (
         <form
         className="prompted-form"
         onSubmit={(event) => {
           event.preventDefault()
-          onSubmit(answer)
+          onSubmit(steps === undefined ? answer : markAnswer(answer, stage))
         }}
       >
         <input
@@ -817,6 +856,12 @@ function PromptedRecall({
             <span className="start-label">{action}</span>
           </button>
         </form>
+      )}
+            {stage !== 'shown' && (
+              <button type="button" className="quiet name-solution-open" onClick={() => setStage('shown')}>{steps.solutionLabel}</button>
+            )}
+          </div>
+        </div>
       )}
       <p className="hint">
         {position} / {total}
@@ -863,6 +908,11 @@ function Summary({
   const total = correct.length + missed.length
   const shown = useCountUp(correct.length)
 
+  const nameCopy = nameCardCopyFor(document.documentElement.lang || language)
+  const nameStages = results.flatMap((round) =>
+    Object.entries(round.stages ?? {}).map(([item, stage]) => [item, stage, round.correct.includes(item)] as const),
+  )
+
   const reviewCorrect = revisited.flatMap((round) => round.correct)
   const reviewTotal = reviewCorrect.length + revisited.flatMap((round) => round.missed).length
 
@@ -902,6 +952,20 @@ function Summary({
             <strong>{reviewCorrect.length}</strong>
             <span> / {reviewTotal}</span>
           </p>
+        </section>
+      )}
+
+      {/* Ausbau Schritt 1: je Name, wie er kam – frei, mit Hinweis oder erst mit der Lösung. */}
+      {nameStages.length > 0 && (
+        <section className="challenge name-stages">
+          <h2>{nameCopy.stagesHeading}</h2>
+          <ul className="name-stage-list">
+            {nameStages.map(([item, stage, known]) => (
+              <li key={item} data-stage={stage}>
+                <strong>{memoryTargetOf(item)}</strong> · {stage === 'free' && !known ? nameCopy.notRecalled : nameCopy.stages[stage]}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -1285,6 +1349,15 @@ function placeOf(
  * wird, ist eine Auskunft, die dem Nutzer zusteht — und nicht bloß eine
  * Höflichkeitsfloskel.
  */
+/** Hinweis und Lösung einer Namenskarte – die Merkhilfe der Person, sonst der erste Buchstabe. */
+function nameStepsFor(moduleId: string, item: string, people: ReadonlyMap<string, MemoryNode>) {
+  if (moduleId !== 'memory' || !isNameCard(item)) return undefined
+  const copy = nameCardCopyFor(document.documentElement.lang || 'de')
+  const name = memoryTargetOf(item)
+  const person = people.get(memoryNodeIdOfItem(item) ?? '')
+  return { hint: nameHint(person, name), name, hintLabel: copy.hint, solutionLabel: copy.solution, solutionIs: copy.solutionIs }
+}
+
 function askFor(
   block: BlockPlan,
   index: number,
@@ -1292,6 +1365,11 @@ function askFor(
   language: Language,
 ): string {
   const t = dictionary.session
+  // Namenskarte (Ausbau Schritt 1): Merkmal und Ort stehen da, gefragt ist der Name.
+  if (block.moduleId === 'memory' && isNameCard(block.items[index] ?? '')) {
+    const ask = nameCardCopyFor(document.documentElement.lang || language).ask
+    return block.kind === 'review' ? `${t.reviewLead} ${ask}` : ask
+  }
   // Rückwärts gibt es nur als Sofortfrage — ein Wiedersehen hat das Modul
   // nicht (D-026), also braucht die Frage keinen Vorspann.
   if (block.moduleId === 'reverse') return t.reverseAsk
@@ -1347,7 +1425,7 @@ function placeholderFor(block: BlockPlan, index: number, dictionary: Dictionary)
   if (block.moduleId === 'reverse') return t.reversePlaceholder
   if (block.moduleId === 'gaze') return t.gazePlaceholder
   if (block.moduleId === 'palace') return dictionary.palace.placeholder
-  if (block.moduleId === 'memory') return t.memoryPlaceholder
+  if (block.moduleId === 'memory') return isNameCard(block.items[index] ?? '') ? nameCardCopyFor(document.documentElement.lang || 'de').name : t.memoryPlaceholder
   if (block.moduleId === 'people') return t.peoplePlaceholder
   if (block.moduleId === 'math') return t.mathPlaceholder
   if (block.moduleId !== 'missions') return t.promptPlaceholder
