@@ -77,3 +77,42 @@ test('eine gespeicherte Frage kommt ins Training – mit Hinweis beantwortet, z�
   await expect(stages.filter({ hasText: 'mit Hinweis' })).toHaveCount(1)
   await expect(stages.filter({ hasText: 'frei erinnert' })).toHaveCount(total - 1)
 })
+
+/* Ausbau Schritt 3 (Nutzer 4.12.2026): Kurse im richtigen Moment und der Vortrag auf den Palast. */
+test('ein Vortrag mit sechs Abschnitten kommt auf sechs Orte des eigenen Palastes', async ({ page }) => {
+  test.setTimeout(120_000)
+  await visit(page)
+  await openPage(page, 'Der Gedächtnispalast')
+  await page.getByLabel('Wie heißt der Palast?').fill('Meine Wohnung')
+  const stations = ['Tür', 'Flur', 'Küche', 'Sofa', 'Bett', 'Balkon']
+  for (const [index, label] of stations.entries()) {
+    if (index >= 5) await page.getByRole('button', { name: '+ Weiteren Ort anhängen' }).click()
+    await page.getByLabel(`Station ${index + 1}`).fill(label)
+  }
+  await page.getByRole('button', { name: 'Palast anlegen' }).click()
+  await expect(page.getByText(/Er kommt ab jetzt im Training vor/)).toBeVisible()
+  await leavePage(page)
+
+  await openPage(page, 'Eigene Inhalte')
+  await page.locator('textarea.own-input').fill('Vortrag Schlaf:\n- Warum wir schlafen\n- Schlafphasen\n- Träume\n- Schlafmangel\n- Tipps\n- Fragen')
+  await page.getByRole('button', { name: 'Abruffragen vorschlagen' }).click()
+  // Bei einer Liste schlägt ANITEW die Loci-Methode vor.
+  await expect(page.locator('.recall-technique')).toContainText('Loci-Methode')
+  await page.getByLabel('Technik').selectOption({ label: 'Loci: auf Palast „Meine Wohnung“' })
+  const rows = page.locator('.recall-suggestion')
+  await expect(rows).toHaveCount(6)
+  await expect(rows.nth(3).locator('.recall-question')).toHaveValue('Vortrag Schlaf · Ort 4: Sofa – was liegt hier?')
+  await expect(rows.nth(3).locator('.recall-answer')).toHaveValue('Schlafmangel')
+  await page.getByRole('button', { name: '6 Fragen speichern' }).click()
+  await expect(page.locator('.own-card')).toHaveCount(6)
+  await expect(page.locator('.own-list')).toContainText('Ort 6: Balkon')
+})
+
+test('der Tipp führt direkt zum passenden Kurs', async ({ page }) => {
+  await visit(page)
+  await openPage(page, 'Eigene Inhalte')
+  await page.locator('textarea.own-input').fill('Vortrag:\n- Einleitung\n- Hauptteil\n- Schluss')
+  await page.getByRole('button', { name: 'Abruffragen vorschlagen' }).click()
+  await page.getByRole('button', { name: 'Kurs dazu ansehen' }).click()
+  await expect(page.locator('.course-lesson > h3')).toContainText('Orte als Gedächtnisstützen nutzen')
+})

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { MAX_SIDE_LENGTH } from '../../src/core/index.ts'
-import { MAX_QUESTIONS, keyOf, readList, suggestRecallQuestions } from '../../src/core/content/recallQuestions.ts'
+import { MAX_QUESTIONS, keyOf, lociCards, readList, suggestRecallQuestions, techniqueFor } from '../../src/core/content/recallQuestions.ts'
 
 /** Ausbau Schritt 2 (Nutzer 4.12.2026): aus eingefügtem Text wenige Abruffragen – lokal, ohne KI. */
 describe('Abruffragen aus Text', () => {
@@ -51,5 +51,32 @@ describe('Abruffragen aus Text', () => {
   it('aus nichts wird nichts', () => {
     expect(suggestRecallQuestions('', 'de')).toEqual([])
     expect(suggestRecallQuestions('kurz', 'de')).toEqual([])
+  })
+})
+
+describe('Technik im richtigen Moment (Schritt 3)', () => {
+  it('Liste → Loci, Zahlen → Zahlbilder, sonst Geschichte', () => {
+    expect(techniqueFor(suggestRecallQuestions('Vortrag:\n- A eins\n- B zwei\n- C drei', 'de'))).toBe('method-of-loci')
+    expect(techniqueFor(suggestRecallQuestions('Die Mauer fiel im Jahr 1989 in Berlin. Sie wurde im Jahr 1961 gebaut.', 'de'))).toBe('number-images')
+    expect(techniqueFor(suggestRecallQuestions('Die Hauptstadt von Frankreich ist seit langem Paris.', 'de'))).toBe('story-method')
+  })
+
+  it('sechs Abschnitte eines Vortrags auf sechs Stationen, in Reihenfolge', () => {
+    const talk = 'Vortrag Schlaf:\n- Warum wir schlafen\n- Schlafphasen\n- Träume\n- Schlafmangel\n- Tipps\n- Fragen'
+    const stations = ['Tür', 'Flur', 'Küche', 'Sofa', 'Bett', 'Balkon', 'Bad']
+    const cards = lociCards(talk, stations, 'de')
+    expect(cards.map((card) => [card.prompt, card.answer])).toEqual([
+      ['Vortrag Schlaf · Ort 1: Tür – was liegt hier?', 'Warum wir schlafen'],
+      ['Vortrag Schlaf · Ort 2: Flur – was liegt hier?', 'Schlafphasen'],
+      ['Vortrag Schlaf · Ort 3: Küche – was liegt hier?', 'Träume'],
+      ['Vortrag Schlaf · Ort 4: Sofa – was liegt hier?', 'Schlafmangel'],
+      ['Vortrag Schlaf · Ort 5: Bett – was liegt hier?', 'Tipps'],
+      ['Vortrag Schlaf · Ort 6: Balkon – was liegt hier?', 'Fragen'],
+    ])
+  })
+
+  it('mehr Abschnitte als Stationen: nur so viele, wie Orte da sind', () => {
+    expect(lociCards('- a1\n- b2\n- c3\n- d4', ['Tür', 'Flur', 'Küche'], 'de')).toHaveLength(3)
+    expect(lociCards('Ein ganz normaler Satz ohne Liste hier drin.', ['Tür'], 'de')).toEqual([])
   })
 })

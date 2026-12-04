@@ -291,6 +291,15 @@ export function App() {
     const state = window.history.state as { page?: string; course?: unknown } | null
     if (state?.page !== undefined) window.history.go(state.course === undefined ? -1 : -2)
   }, [])
+  // Ausbau Schritt 3: Eine Seite (z. B. „Eigene Inhalte“) führt direkt zum passenden Kurs – ohne neue Props.
+  useEffect(() => {
+    const open = (event: Event) => {
+      const course = (event as CustomEvent<CourseId>).detail
+      closePage(); setTab('courses'); setCourseToOpen(course); window.scrollTo(0, 0)
+    }
+    window.addEventListener('anitew:open-course', open)
+    return () => window.removeEventListener('anitew:open-course', open)
+  }, [closePage])
   /*
    * Eine geöffnete Seite fängt oben an.
    *

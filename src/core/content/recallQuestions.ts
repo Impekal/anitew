@@ -153,3 +153,41 @@ export function suggestRecallQuestions(text: string, language: string): RecallQu
     return true
   })
 }
+
+/**
+ * Ausbau Schritt 3 (Nutzer 4.12.2026): die passende Technik im richtigen Moment. Eine Liste (Vortrag,
+ * Gliederung) → Loci-Methode; Zahlen → Zahlbilder; sonst eine Geschichte. Die Kennungen sind die der Kurse.
+ */
+export type TechniqueCourse = 'method-of-loci' | 'number-images' | 'story-method'
+
+export function techniqueFor(questions: readonly RecallQuestion[]): TechniqueCourse {
+  if (questions.some((question) => question.kind === 'list')) return 'method-of-loci'
+  const numbers = questions.filter((question) => /^\d[\d.,:]*%?$/u.test(question.answer)).length
+  return numbers > 0 && numbers * 2 >= questions.length ? 'number-images' : 'story-method'
+}
+
+const LOCI_COPY: Record<string, string> = {
+  de: '{title} · Ort {n}: {station} – was liegt hier?',
+  en: '{title} · place {n}: {station} – what is here?',
+  fr: '{title} · lieu {n} : {station} – qu’y a-t-il ici ?',
+  es: '{title} · lugar {n}: {station} – ¿qué hay aquí?',
+  it: '{title} · luogo {n}: {station} – cosa c’è qui?',
+  pt: '{title} · lugar {n}: {station} – o que está aqui?',
+}
+
+/**
+ * Loci-Methode mit eigenem Stoff: Jeder Abschnitt der Liste kommt der Reihe nach auf eine Station des
+ * Palastes. Abgefragt wird am Ort („Ort 3: Sofa – was liegt hier?“) – so geht man den Vortrag ab. Gibt es
+ * mehr Abschnitte als Stationen, bleibt der Rest draußen; die Oberfläche sagt, wie viele fehlen.
+ */
+export function lociCards(text: string, stations: readonly string[], language: string): RecallQuestion[] {
+  const list = readList(text)
+  if (list === undefined) return []
+  const template = LOCI_COPY[language.slice(0, 2)] ?? LOCI_COPY.en!
+  const title = list.title ?? copyFor(language).untitled
+  return list.items.slice(0, stations.length).map((item, index) => ({
+    kind: 'list' as const,
+    prompt: clean(template.replace('{title}', title).replace('{n}', String(index + 1)).replace('{station}', stations[index]!)),
+    answer: item,
+  }))
+}
