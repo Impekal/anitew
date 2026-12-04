@@ -112,7 +112,8 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
   // Fragt die App etwas (Ordnername …), antwortet das Drehbuch über `h.antworte`.
   let dialogAntwort = ''
   p.on('dialog', (d) => void d.accept(dialogAntwort).catch(() => undefined))
-  await p.clock.install()
+  // Feste Uhr, wo das Drehbuch es will: Der Plan zieht das Modul aus der Startzeit — so kommt immer dasselbe.
+  await p.clock.install(FILM.uhr ? { time: new Date(FILM.uhr) } : undefined)
   if (FILM.alsWebseite) {
     // Erster Besuch im Browser: Die Kamera läuft schon beim Laden (Startbild, dann die Sperre).
     await p.goto('about:blank')

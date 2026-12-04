@@ -35,6 +35,8 @@ laenge = bilder / B.FPS
 ADRESSE = 'anitew.impekal.com'
 MOTTO = 'Memory is a skill, not a gift.'   # Tagline der App, englisch wie das Bild
 POWERED = 'powered by Impekal'
+# Nutzer 4.12.2026 („3. bald“): solange ANITEW nicht in den Stores ist, steht über den Plaketten „Coming soon“.
+BALD = 'Coming soon'
 # Store-Plaketten unter dem Logo (Nutzer 3.12.2026), aus `plaketten.cjs`.
 PLAK = AUS / 'plaketten.png'
 subprocess.run(['node', str(Path(__file__).with_name('plaketten.cjs')), str(PLAK)], check=True, capture_output=True)
@@ -57,7 +59,8 @@ for n in range(bilder):
     if ep > 0:
         schicht = plak.copy()
         schicht.putalpha(schicht.getchannel('A').point(lambda a: int(a * ep)))
-        im.paste(schicht, (int(B.W / 2 - plak.width / 2), int(B.H / 2 + 312 + (1 - ep) * 14)), schicht)
+        im.paste(schicht, (int(B.W / 2 - plak.width / 2), int(B.H / 2 + 322 + (1 - ep) * 14)), schicht)
+    B.beschriften(d, B.W / 2, B.H / 2 + 312, BALD.upper(), 17, B.MESSING, B.MITTEL, sperr=.24, deckkraft=ep * .9)
     B.beschriften(d, B.W / 2, B.H - 42, POWERED, 20, B.TINTE, B.LEICHT, sperr=.08, deckkraft=ein(3.9) * .5)
     p.stdin.write(im.tobytes())
 p.stdin.close()
@@ -69,6 +72,6 @@ subprocess.run([S.FF, '-v', 'error', '-y', '-i', str(stumm), '-i', str(SIG), '-f
 subprocess.run([S.FF, '-v', 'error', '-y', '-i', str(ziel.with_suffix('.mov')), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', str(ziel)], check=True)
 stumm.unlink()
 json.dump({'sekunden': round(laenge, 3), 'signaturSekunden': round(sig_s, 3), 'adresse': ADRESSE,
-           'signaturBitgleichMitKurs': True, 'plaketten': ['App Store', 'Google Play'], 'motto': MOTTO, 'powered': POWERED, 'sprechen': {'a1': 1.0, 'a2': 4.0}, 'bild': 'coach-pilot/baue-abschlussbild.py: schlussbild()'},
+           'signaturBitgleichMitKurs': True, 'plaketten': ['App Store', 'Google Play'], 'bald': BALD, 'motto': MOTTO, 'powered': POWERED, 'sprechen': {'a1': 1.0, 'a2': 4.0}, 'bild': 'coach-pilot/baue-abschlussbild.py: schlussbild()'},
           open(AUS / 'abspann.json', 'w'), indent=1)
 print('Abspann', round(laenge, 2), 's')
