@@ -909,9 +909,11 @@ function Summary({
   const shown = useCountUp(correct.length)
 
   const nameCopy = nameCardCopyFor(document.documentElement.lang || language)
-  const nameStages = results.flatMap((round) =>
+  const stagedOf = (moduleId: string) => results.filter((round) => round.moduleId === moduleId).flatMap((round) =>
     Object.entries(round.stages ?? {}).map(([item, stage]) => [item, stage, round.correct.includes(item)] as const),
   )
+  const nameStages = stagedOf('memory')
+  const cardStages = stagedOf('facts')
 
   const reviewCorrect = revisited.flatMap((round) => round.correct)
   const reviewTotal = reviewCorrect.length + revisited.flatMap((round) => round.missed).length
@@ -963,6 +965,19 @@ function Summary({
             {nameStages.map(([item, stage, known]) => (
               <li key={item} data-stage={stage}>
                 <strong>{memoryTargetOf(item)}</strong> · {stage === 'free' && !known ? nameCopy.notRecalled : nameCopy.stages[stage]}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {cardStages.length > 0 && (
+        <section className="challenge name-stages card-stages">
+          <h2>{nameCopy.cardsHeading}</h2>
+          <ul className="name-stage-list">
+            {cardStages.map(([item, stage, known]) => (
+              <li key={item} data-stage={stage}>
+                <strong>{factAnswer(item)}</strong> · {stage === 'free' && !known ? nameCopy.notRecalled : nameCopy.stages[stage]}
               </li>
             ))}
           </ul>
@@ -1351,8 +1366,13 @@ function placeOf(
  */
 /** Hinweis und Lösung einer Namenskarte – die Merkhilfe der Person, sonst der erste Buchstabe. */
 function nameStepsFor(moduleId: string, item: string, people: ReadonlyMap<string, MemoryNode>) {
-  if (moduleId !== 'memory' || !isNameCard(item)) return undefined
   const copy = nameCardCopyFor(document.documentElement.lang || 'de')
+  // Eigene Karten (Ausbau Schritt 2): derselbe Weg – frei, dann der erste Buchstabe, dann die Lösung.
+  if (moduleId === 'facts') {
+    const answer = factAnswer(item)
+    return { hint: nameHint(undefined, answer), name: answer, hintLabel: copy.hint, solutionLabel: copy.solution, solutionIs: copy.solutionIs }
+  }
+  if (moduleId !== 'memory' || !isNameCard(item)) return undefined
   const name = memoryTargetOf(item)
   const person = people.get(memoryNodeIdOfItem(item) ?? '')
   return { hint: nameHint(person, name), name, hintLabel: copy.hint, solutionLabel: copy.solution, solutionIs: copy.solutionIs }

@@ -33,6 +33,7 @@ const PeopleScenario = lazy(() =>
   import('./PeopleScenario.tsx').then((module) => ({ default: module.PeopleScenario })),
 )
 const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
+const RecallSuggestions = lazy(() => import('./RecallSuggestions.tsx').then((module) => ({ default: module.RecallSuggestions })))
 
 const MAX_LOCAL_PHOTO_BYTES = 15 * 1024 * 1024
 
@@ -414,6 +415,22 @@ export function OwnPanel({
             {texts.save}
           </button>
         </section>
+      )}
+
+      {/* Ausbau Schritt 2: Text ohne „Frage – Antwort“ – ANITEW schlägt Abruffragen vor. */}
+      {parsed.facts.length === 0 && draft.trim().length >= 12 && (
+        <Suspense fallback={null}>
+          <RecallSuggestions
+            key={draft}
+            text={draft}
+            language={language}
+            onSave={async (facts) => {
+              await addOwnFacts(language, facts)
+              setDraft('')
+              changed()
+            }}
+          />
+        </Suspense>
       )}
 
       {parsed.rejected.length > 0 && (

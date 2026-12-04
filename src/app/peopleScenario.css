@@ -48,7 +48,8 @@
 }
 
 /* „Person merken“ (Ausbau Schritt 1): dieselbe Feldgestalt wie die Eingabe bei „Eigene Inhalte“ (.own-input). */
-.person-capture .person-input {
+.person-capture .person-input,
+.recall-suggestions .recall-input-field {
   width: 100%;
   box-sizing: border-box;
   padding: 0.55rem 0.7rem;
@@ -60,3 +61,12 @@
   font-size: 0.92rem;
   resize: vertical;
 }
+
+/* Abruffragen (Ausbau Schritt 2): Häkchen links, Frage und Antwort daneben – am Telefon untereinander. */
+.recall-suggestion-list { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.9rem; }
+.recall-suggestion { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem; align-items: start; }
+.recall-fields { display: grid; gap: 0.45rem; }
+.recall-keep { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1.1rem; }
+.recall-keep input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+/* Nur für Bildschirmleser: das Häkchen hat einen Namen, ohne dass er Platz nimmt. */
+.recall-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

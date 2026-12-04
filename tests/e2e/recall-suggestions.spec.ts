@@ -1,0 +1,79 @@
+import { expect, test, type Page } from '@playwright/test'
+
+import { leavePage, openPage, startButton, visit } from './helpers.ts'
+
+/*
+ * Ausbau Schritt 2 (Nutzer 4.12.2026): Aus eingefügtem Text werden wenige Abruffragen vorgeschlagen,
+ * der Mensch bestätigt oder ändert sie – danach laufen sie im Training wie jede eigene Karte, mit
+ * Abruf in Stufen (frei → Hinweis → Lösung).
+ */
+async function firstBlock(page: Page): Promise<{ moduleId?: string } | undefined> {
+  return page.evaluate(() => new Promise((resolve) => {
+    const open = indexedDB.open('anitew')
+    open.onsuccess = () => {
+      const request = open.result.transaction('settings').objectStore('settings').get('activeSession')
+      request.onsuccess = () => resolve((request.result?.value as { plan?: { blocks?: { moduleId?: string }[] } } | undefined)?.plan?.blocks?.[0])
+      request.onerror = () => resolve(undefined)
+    }
+    open.onerror = () => resolve(undefined)
+  }))
+}
+
+test('eine Gliederung wird zu Fragen nach der Reihenfolge – abwählen, ändern, speichern', async ({ page }) => {
+  await visit(page)
+  await openPage(page, 'Eigene Inhalte')
+  await page.locator('textarea.own-input').fill('Vortrag Klimawandel:\n- Einleitung\n- Ursachen\n- Folgen\n- Ausblick')
+  await page.getByRole('button', { name: 'Abruffragen vorschlagen' }).click()
+  const list = page.locator('.recall-suggestion')
+  await expect(list).toHaveCount(4)
+  await expect(list.nth(1).locator('.recall-question')).toHaveValue('Vortrag Klimawandel: Was kommt nach „Einleitung“?')
+  await expect(list.nth(1).locator('.recall-answer')).toHaveValue('Ursachen')
+  // Eine abwählen, eine ändern.
+  await list.nth(3).getByRole('checkbox').uncheck()
+  await list.nth(2).locator('.recall-answer').fill('Folgen für Städte')
+  await page.getByRole('button', { name: '3 Fragen speichern' }).click()
+  await expect(page.locator('.own-card')).toHaveCount(3)
+  await expect(page.locator('.own-list')).toContainText('Folgen für Städte')
+})
+
+test('eine gespeicherte Frage kommt ins Training – mit Hinweis beantwortet, zählt sie nicht als frei', async ({ page }) => {
+  test.setTimeout(300_000)
+  await visit(page)
+  await openPage(page, 'Eigene Inhalte')
+  await page.locator('textarea.own-input').fill('Die Berliner Mauer fiel am 9. November 1989. Der Bau begann im August 1961 auf Befehl der DDR-Führung. Insgesamt war die Grenzanlage rund 155 Kilometer lang.')
+  await page.getByRole('button', { name: 'Abruffragen vorschlagen' }).click()
+  await expect(page.locator('.recall-suggestion')).toHaveCount(3)
+  await page.getByRole('button', { name: '3 Fragen speichern' }).click()
+  await expect(page.locator('.own-card')).toHaveCount(3)
+  await leavePage(page)
+
+  let found = false
+  for (let attempt = 0; attempt < 60 && !found; attempt++) {
+    await page.getByRole('button', { name: '60 Sekunden' }).click()
+    await startButton(page).click()
+    await page.locator('.settle').click()
+    let block = await firstBlock(page)
+    for (let wait = 0; block === undefined && wait < 30; wait++) { await page.waitForTimeout(250); block = await firstBlock(page) }
+    if (block?.moduleId === 'facts') { found = true; break }
+    await page.locator('.session-abort').click()
+    await expect(page.locator('.challenge')).toBeVisible()
+  }
+  expect(found, 'in sechzig Anläufen kam keine Runde mit eigenen Karten').toBe(true)
+
+  await page.locator('.prompted-input').waitFor({ timeout: 60_000 })
+  const total = Number((await page.locator('.prompted > .hint').last().textContent())?.split('/')[1]?.trim())
+  for (let index = 0; index < total; index++) {
+    const question = (await page.locator('.prompted-question').textContent()) ?? ''
+    const answer = question.includes('fiel am') ? '1989' : question.includes('begann') ? '1961' : '155'
+    if (index === 0) {
+      await page.getByRole('button', { name: 'Hinweis' }).click()
+      await expect(page.locator('.name-hint')).toHaveText(`${answer[0]}…`)
+    }
+    await page.locator('.prompted-input').fill(answer)
+    await page.locator('.prompted-form .start').click()
+  }
+  const stages = page.locator('.card-stages li')
+  await expect(stages).toHaveCount(total, { timeout: 60_000 })
+  await expect(stages.filter({ hasText: 'mit Hinweis' })).toHaveCount(1)
+  await expect(stages.filter({ hasText: 'frei erinnert' })).toHaveCount(total - 1)
+})

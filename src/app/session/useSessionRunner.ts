@@ -214,7 +214,7 @@ export function useSessionRunner(
               // Mit Hinweis oder gezeigter Lösung zählt es für den Wiederholungsplan nicht als gewusst.
               const known = (index: number) => countsAsRecalled(read[index]?.stage ?? 'free', hits[index] === true)
               const stages = Object.fromEntries(
-                block.items.flatMap((item, index) => (isNameCard(item) ? [[item, read[index]?.stage ?? 'free']] : [])),
+                block.items.flatMap((item, index) => (isNameCard(item) || block.moduleId === 'facts' ? [[item, read[index]?.stage ?? 'free']] : [])),
               ) as Record<string, RecallStage>
               return {
                 correct: block.items.filter((_, index) => known(index)),

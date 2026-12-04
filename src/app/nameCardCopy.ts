@@ -24,6 +24,7 @@ export interface NameCardCopy {
   readonly stages: Readonly<Record<'free' | 'hint' | 'shown', string>>
   readonly stagesHeading: string
   readonly notRecalled: string
+  readonly cardsHeading: string
 }
 
 const DE: NameCardCopy = {
@@ -44,6 +45,7 @@ const DE: NameCardCopy = {
   hint: 'Hinweis', solution: 'Lösung zeigen', solutionIs: 'Lösung: {name}',
   stages: { free: 'frei erinnert', hint: 'mit Hinweis', shown: 'Lösung gezeigt' },
   stagesHeading: 'Namen',
+  cardsHeading: 'Eigene Karten',
   notRecalled: 'nicht erinnert',
 }
 
@@ -65,6 +67,7 @@ const EN: NameCardCopy = {
   hint: 'Hint', solution: 'Show answer', solutionIs: 'Answer: {name}',
   stages: { free: 'recalled freely', hint: 'with hint', shown: 'answer shown' },
   stagesHeading: 'Names',
+  cardsHeading: 'Your cards',
   notRecalled: 'not recalled',
 }
 
@@ -86,6 +89,7 @@ const FR: NameCardCopy = {
   hint: 'Indice', solution: 'Voir la réponse', solutionIs: 'Réponse : {name}',
   stages: { free: 'rappel libre', hint: 'avec indice', shown: 'réponse affichée' },
   stagesHeading: 'Noms',
+  cardsHeading: 'Tes cartes',
   notRecalled: 'pas retrouvé',
 }
 
@@ -107,6 +111,7 @@ const ES: NameCardCopy = {
   hint: 'Pista', solution: 'Ver respuesta', solutionIs: 'Respuesta: {name}',
   stages: { free: 'recordado libremente', hint: 'con pista', shown: 'respuesta mostrada' },
   stagesHeading: 'Nombres',
+  cardsHeading: 'Tus tarjetas',
   notRecalled: 'no recordado',
 }
 
@@ -128,6 +133,7 @@ const IT: NameCardCopy = {
   hint: 'Indizio', solution: 'Mostra risposta', solutionIs: 'Risposta: {name}',
   stages: { free: 'ricordato liberamente', hint: 'con indizio', shown: 'risposta mostrata' },
   stagesHeading: 'Nomi',
+  cardsHeading: 'Le tue schede',
   notRecalled: 'non ricordato',
 }
 
@@ -149,6 +155,7 @@ const PT: NameCardCopy = {
   hint: 'Pista', solution: 'Ver resposta', solutionIs: 'Resposta: {name}',
   stages: { free: 'lembrado livremente', hint: 'com pista', shown: 'resposta mostrada' },
   stagesHeading: 'Nomes',
+  cardsHeading: 'Os teus cartões',
   notRecalled: 'não lembrado',
 }
 
