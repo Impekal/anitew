@@ -61,15 +61,15 @@ export function PersonCapture({ language, onSaved }: { language: string; onSaved
       <p className="hint">{copy.intro}</p>
       <label className="own-field">
         <span>{copy.name}</span>
-        <input className="own-input person-name" value={name} maxLength={60} placeholder={copy.namePlaceholder} autoCapitalize="words" onChange={(event) => { setName(event.target.value); touch() }} />
+        <input className="person-input person-name" value={name} maxLength={60} placeholder={copy.namePlaceholder} autoCapitalize="words" onChange={(event) => { setName(event.target.value); touch() }} />
       </label>
       <label className="own-field">
         <span>{copy.feature}</span>
-        <input className="own-input person-feature" value={feature} maxLength={80} placeholder={copy.featurePlaceholder} onChange={(event) => { setFeature(event.target.value); touch() }} />
+        <input className="person-input person-feature" value={feature} maxLength={80} placeholder={copy.featurePlaceholder} onChange={(event) => { setFeature(event.target.value); touch() }} />
       </label>
       <label className="own-field">
         <span>{copy.place}</span>
-        <input className="own-input person-place" value={place} maxLength={80} placeholder={copy.placePlaceholder} onChange={(event) => { setPlace(event.target.value); touch() }} />
+        <input className="person-input person-place" value={place} maxLength={80} placeholder={copy.placePlaceholder} onChange={(event) => { setPlace(event.target.value); touch() }} />
       </label>
 
       {mnemonic === undefined ? (
@@ -81,7 +81,7 @@ export function PersonCapture({ language, onSaved }: { language: string; onSaved
         <>
           <label className="own-field">
             <span>{copy.mnemonic}</span>
-            <textarea className="own-input person-mnemonic" value={mnemonic} maxLength={240} rows={3} onChange={(event) => setMnemonic(event.target.value)} />
+            <textarea className="person-input person-mnemonic" value={mnemonic} maxLength={240} rows={3} onChange={(event) => setMnemonic(event.target.value)} />
           </label>
           <p className="hint">{copy.mnemonicNote}</p>
           <div className="note-actions">

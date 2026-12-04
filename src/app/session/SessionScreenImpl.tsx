@@ -830,6 +830,12 @@ function PromptedRecall({
             {stage === 'free' && (
               <button type="button" className="quiet name-hint-open" onClick={() => setStage('hint')}>{steps.hintLabel}</button>
             )}
+            {stage !== 'shown' && (
+              <button type="button" className="quiet name-solution-open" onClick={() => setStage('shown')}>{steps.solutionLabel}</button>
+            )}
+          </div>
+        </div>
+      )}
       {choices === undefined && (
         <form
         className="prompted-form"
@@ -856,12 +862,6 @@ function PromptedRecall({
             <span className="start-label">{action}</span>
           </button>
         </form>
-      )}
-            {stage !== 'shown' && (
-              <button type="button" className="quiet name-solution-open" onClick={() => setStage('shown')}>{steps.solutionLabel}</button>
-            )}
-          </div>
-        </div>
       )}
       <p className="hint">
         {position} / {total}

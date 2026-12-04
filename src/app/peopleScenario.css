@@ -46,3 +46,17 @@
     justify-self: start;
   }
 }
+
+/* „Person merken“ (Ausbau Schritt 1): dieselbe Feldgestalt wie die Eingabe bei „Eigene Inhalte“ (.own-input). */
+.person-capture .person-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
