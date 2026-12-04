@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 import type { HomeTab } from '../core/homeLayout.ts'
@@ -38,16 +38,52 @@ function tabSlot(): HTMLElement {
   return slot
 }
 
+/*
+ * Die Leiste ein- und ausklappen (Nutzer 4.12.2026: „wie die Leiste ganz oben in Dokumenten bei AKIYES“).
+ * Eingeklappt bleibt unten mittig nur ein kleiner Griff; die Wahl bleibt für dieses Gerät gespeichert.
+ */
+const COLLAPSED_KEY = 'anitew.tabs.collapsed'
+const COLLAPSE_COPY: Record<string, { hide: string; show: string }> = {
+  de: { hide: 'Menüleiste einklappen', show: 'Menüleiste ausklappen' },
+  en: { hide: 'Hide menu bar', show: 'Show menu bar' },
+  fr: { hide: 'Masquer la barre de menu', show: 'Afficher la barre de menu' },
+  es: { hide: 'Ocultar la barra de menú', show: 'Mostrar la barra de menú' },
+  it: { hide: 'Nascondi la barra dei menu', show: 'Mostra la barra dei menu' },
+  pt: { hide: 'Ocultar a barra de menu', show: 'Mostrar a barra de menu' },
+}
+function readCollapsed(): boolean {
+  try { return localStorage.getItem(COLLAPSED_KEY) === '1' } catch { return false }
+}
+
 export function TabBar({ tab, language, onChange }: { tab: HomeTab; language: string; onChange: (tab: HomeTab) => void }) {
   const copy = homeTabsFor(language)
+  const toggle = COLLAPSE_COPY[language.slice(0, 2)] ?? COLLAPSE_COPY.en!
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+  useEffect(() => {
+    document.body.classList.toggle('home-tabs-collapsed', collapsed)
+    try { localStorage.setItem(COLLAPSED_KEY, collapsed ? '1' : '0') } catch { /* gilt dann nur jetzt */ }
+    return () => document.body.classList.remove('home-tabs-collapsed')
+  }, [collapsed])
   /*
    * Direkt in <body>: Die Startseite liegt in einem Rahmen mit eigener Ebene (Leuchten,
    * Neuralfeld) — darin hängt `position: fixed` am Rahmen statt am Bildschirm.
    * Gemessen am 30.11.: die Leiste stand bei y = 4230 statt unten.
    */
   return createPortal(
-    <nav className="home-tabs" aria-label={copy.label}>
-      {ORDER.map(id => (
+    <nav className={collapsed ? 'home-tabs home-tabs-folded' : 'home-tabs'} aria-label={copy.label}>
+      <button
+        type="button"
+        className="home-tabs-grip"
+        aria-expanded={!collapsed}
+        aria-label={collapsed ? toggle.show : toggle.hide}
+        title={collapsed ? toggle.show : toggle.hide}
+        onClick={() => setCollapsed(!collapsed)}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={collapsed ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
+        </svg>
+      </button>
+      {!collapsed && ORDER.map(id => (
         <button
           key={id}
           type="button"
