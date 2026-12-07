@@ -67,7 +67,13 @@ function deadlineUrgency(item: DueItem, today: DayKey): number {
  * Zieltag und danach fällt der termingebundene Inhalt aus diesem Tagesplan —
  * „für die Präsentation“ heißt nicht „nach der Präsentation“.
  */
-export function selectDue(items: readonly DueItem[], today: DayKey, limit: number): DueItem[] {
+export function selectDue(
+  items: readonly DueItem[],
+  today: DayKey,
+  limit: number,
+  /** Ausbau Schritt 4: Eigenes (Namen, eigene Karten) geht bei gleicher Dringlichkeit vor. */
+  preferred?: (itemId: string) => boolean,
+): DueItem[] {
   if (limit <= 0) return []
   return items
     .filter((item) => {
@@ -81,6 +87,10 @@ export function selectDue(items: readonly DueItem[], today: DayKey, limit: numbe
       if (urgency !== 0) return urgency
       if (a.neededByDay !== undefined && b.neededByDay !== undefined && a.neededByDay !== b.neededByDay) {
         return a.neededByDay.localeCompare(b.neededByDay)
+      }
+      if (preferred !== undefined) {
+        const own = Number(preferred(b.itemId)) - Number(preferred(a.itemId))
+        if (own !== 0) return own
       }
       const difference = overdueBy(b.memory, today) - overdueBy(a.memory, today)
       return difference !== 0 ? difference : a.itemId.localeCompare(b.itemId)
@@ -98,4 +108,14 @@ export function selectDue(items: readonly DueItem[], today: DayKey, limit: numbe
  */
 export function dueLimitFor(seconds: number): number {
   return Math.min(12, Math.max(0, Math.floor(seconds / 3)))
+}
+
+/** Wie viel heute insgesamt fällig wäre – ohne Deckel. Für den Hinweis nach einer Pause (Schritt 4). */
+export function countDue(items: readonly DueItem[], today: DayKey): number {
+  return selectDue(items, today, Number.MAX_SAFE_INTEGER).length
+}
+
+/** Eigene Inhalte: die Module, deren Stoff der Mensch selbst mitgebracht hat. */
+export function isOwnItem(itemId: string): boolean {
+  return itemId.startsWith('memory:') || itemId.startsWith('facts:')
 }

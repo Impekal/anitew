@@ -42,6 +42,8 @@ import {
   nextStep,
   planSession,
   selectDue,
+  countDue,
+  isOwnItem,
   streakOf,
   achievementsOf,
   composeMemoryPool,
@@ -141,6 +143,7 @@ import { TodayLine } from './TodayLine.tsx'
 import { StreakLine } from './StreakLine.tsx'
 import { BenchmarkPanel } from './benchmark/BenchmarkPanel.tsx'
 import { BenchmarkScreen } from './benchmark/BenchmarkScreen.tsx'
+const TodayPreview = lazy(async () => ({ default: (await import('./TodayPreview.tsx')).TodayPreview }))
 const SessionScreen = lazy(() => import('./session/SessionScreen.tsx').then(module => ({ default: module.SessionScreen })))
 import { useLanguage } from './useLanguage.ts'
 import { useProfile } from './useProfile.ts'
@@ -600,40 +603,7 @@ export function App() {
   }, [dimensionCounts, mode, profile, training, twinsDone])
 
   const [missionPreview, setMissionPreview] = useState<DailyMissionDecision | undefined>()
-  useEffect(() => {
-    void (async () => {
-      const now = platform.clock.now()
-      const day = dayKeyOf(now, { offsetMinutes: platform.clock.offsetMinutes(now) })
-      const seconds = MODES[mode].seconds
-      const selected = selectDue(
-        await loadDue(training),
-        day,
-        dueLimitFor(Math.round(seconds * 0.15)),
-      )
-      const dueByModule: Partial<Record<ModuleId, number>> = {}
-      for (const item of selected) {
-        const moduleId = moduleOf(item.itemId) as ModuleId
-        dueByModule[moduleId] = (dueByModule[moduleId] ?? 0) + 1
-      }
-      const graph = await loadMemoryGraph()
-      const ownPool = await loadOwnPool(training)
-      const memoryAnchors = new Set(graph.edges.map((edge) => edge.from))
-      setMissionPreview(
-        composeDailyMission({
-          seconds,
-          dueByModule,
-          personalScenes: composeMemoryPool(graph).length,
-          untrainedPersonalItems:
-            graph.nodes.filter(
-              (node) => !memoryAnchors.has(node.id) && node.lastRecalledAt === undefined,
-            ).length +
-            ownPool.length,
-          dimensions: dimensionCounts,
-          interferenceErrors: (recentByModule['twins'] ?? []).filter((correct) => !correct).length,
-        }),
-      )
-    })().catch(() => setMissionPreview(undefined))
-  }, [dimensionCounts, mode, platform, recentByModule, training, systemPulse])
+  // Der Tagesschwerpunkt kommt seit Schritt 4 aus dem vorbereiteten Plan (`preparePlan`) – eine Rechnung, nicht zwei.
 
   /**
    * Eine Einheit starten — normal, oder als Übungsrunde zu einer Methode.
@@ -654,12 +624,11 @@ export function App() {
    * fünfzehn Minuten lang. Ohne diese Unterscheidung konnte der zweite Knopf
    * gar nicht starten und musste sich auf `setMode` beschränken.
    */
-  const start = useCallback((uebung?: { onlyModule?: ModuleId; mode: TrainingMode }) => {
-    // Der erste Ton der Einheit, ausgelöst vom Fingertipp — genau die Geste,
-    // die iOS verlangt, bevor eine Seite überhaupt klingen darf.
-    platform.sound.play('start')
-    const laufMode = uebung?.mode ?? mode
-    const now = platform.clock.now()
+  /*
+   * Ausbau Schritt 4 (4.12.2026): Der Plan entsteht schon vor dem Tipp auf „Beginnen“ – so kann der
+   * Startbildschirm sagen, was heute ansteht, und die Einheit ist genau die angekündigte.
+   */
+  const preparePlan = useCallback(async (laufMode: TrainingMode, now: number, onlyModule?: ModuleId) => {
     const day = dayKeyOf(now, { offsetMinutes: platform.clock.offsetMinutes(now) })
     // Der Seed macht die Einheit reproduzierbar (A11): Aus Tag, Modus und
     // Startzeit folgen genau diese Wörter in genau dieser Reihenfolge.
@@ -693,7 +662,6 @@ export function App() {
     if (mathDone.size >= 44) mathStages.push('powers')
     if (mathDone.size >= 50) mathStages.push('percent')
 
-    void (async () => {
       /*
        * Vor dem Planen wird gefragt, was heute ansteht (D8).
        *
@@ -703,10 +671,13 @@ export function App() {
        * sondern holt den Rückstand über mehrere Tage auf (C7).
        */
       const due: Partial<Record<ModuleId, string[]>> = {}
+      let dueTotal = 0
       try {
         const tracked = await loadDue(training)
         const limit = dueLimitFor(Math.round(seconds * 0.15))
-        for (const item of selectDue(tracked, day, limit)) {
+        // Schritt 4: Wie viel insgesamt fällig wäre – für den Hinweis nach einer Pause.
+        dueTotal = countDue(tracked, day)
+        for (const item of selectDue(tracked, day, limit, isOwnItem)) {
           const moduleId = moduleOf(item.itemId) as ModuleId
           const word = wordOf(item.itemId)
           /*
@@ -879,7 +850,7 @@ export function App() {
          * dieselbe Zeit passen.
          */
         pace: tempo.pace,
-        focus: uebung?.onlyModule ?? mission.focus ?? focus?.moduleId,
+        focus: onlyModule ?? mission.focus ?? focus?.moduleId,
         /*
          * Eine Übungsrunde enthält genau ein Modul. Der Planer lässt ein
          * erzwungenes Einzelmodul bewusst nicht still herausfallen — und das
@@ -887,8 +858,24 @@ export function App() {
          * einen Ersatz. Keiner der vier Vorräte kann leer sein; die Paläste
          * fallen notfalls auf die drei eingebauten zurück.
          */
-        modules: uebung?.onlyModule === undefined ? mission.modules : [uebung.onlyModule],
+        modules: onlyModule === undefined ? mission.modules : [onlyModule],
       })
+      return { plan, sessionId, day, mode: laufMode, onlyModule, dueTotal, mission }
+  }, [training, platform, taught, palaceTaught, storyTaught, linkTaught, majorMethodTaught, own, focus, peopleDone, mathDone, longestNumber, recentByModule, dimensionCounts, tempo.pace])
+  const [prepared, setPrepared] = useState<Awaited<ReturnType<typeof preparePlan>> | undefined>()
+
+  const start = useCallback((uebung?: { onlyModule?: ModuleId; mode: TrainingMode }) => {
+    // Der erste Ton der Einheit, ausgelöst vom Fingertipp — genau die Geste,
+    // die iOS verlangt, bevor eine Seite überhaupt klingen darf.
+    platform.sound.play('start')
+    const laufMode = uebung?.mode ?? mode
+    const now = platform.clock.now()
+    const day = dayKeyOf(now, { offsetMinutes: platform.clock.offsetMinutes(now) })
+    // Den vorbereiteten Plan nur einmal benutzen – ein Abbruch und Neustart bekommt eine neue Einheit.
+    const ready = prepared !== undefined && prepared.mode === laufMode && prepared.day === day && prepared.onlyModule === uebung?.onlyModule ? prepared : undefined
+    setPrepared(undefined)
+    void (async () => {
+      const { plan, sessionId } = ready ?? (await preparePlan(laufMode, now, uebung?.onlyModule))
       const progress: SessionProgress = {
         sessionId,
         plan,
@@ -901,7 +888,17 @@ export function App() {
       setRunning(progress)
       void beginSession(progress, day, now).catch(() => undefined)
     })()
-  }, [training, mode, platform, taught, palaceTaught, storyTaught, linkTaught, majorMethodTaught, own, focus, peopleDone, mathDone, longestNumber, recentByModule, dimensionCounts, tempo.pace])
+  }, [mode, platform, prepared, preparePlan])
+
+  // Den Plan für die Vorschau bereithalten: neu, sobald sich Zeit, Stand oder Seite ändern (Schritt 4).
+  useEffect(() => {
+    if (running !== undefined) return
+    let active = true
+    const timer = window.setTimeout(() => {
+      void preparePlan(mode, platform.clock.now()).then((next) => { if (active) { setPrepared(next); setMissionPreview(next.mission) } }).catch(() => setMissionPreview(undefined))
+    }, 250)
+    return () => { active = false; window.clearTimeout(timer) }
+  }, [mode, running, pageId, tab, preparePlan, platform, systemPulse])
 
   const leave = useCallback(() => {
     setRunning(undefined)
@@ -1584,6 +1581,10 @@ export function App() {
           </>
         )}
 
+        {/* Ausbau Schritt 4: was heute ansteht, aus dem Plan, den „Beginnen“ gleich startet. */}
+        {prepared !== undefined && prepared.mode === mode && (
+          <Suspense fallback={null}><TodayPreview plan={prepared.plan} dueTotal={prepared.dueTotal} dictionary={dictionary} language={language} /></Suspense>
+        )}
         <p className="hint response-time-note">{dictionary.start.answerTime}</p>
         <h2 id="challenge-heading">{dictionary.start.heading}</h2>
         <div className="modes" role="group" aria-labelledby="challenge-heading">

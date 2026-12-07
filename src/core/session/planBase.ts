@@ -869,8 +869,25 @@ export function planSession(input: PlanInput): SessionPlan {
       ? input.focus
       : undefined
   const others = focus === undefined ? learnFrom : learnFrom.filter((id) => id !== focus)
+  /*
+   * Eigenes geht vor (Ausbau Schritt 4, 4.12.2026): Steht eine Lektion an, gehört ihr weiter die erste
+   * Runde – aber ein eigener Schwerpunkt (Namen, Erinnerungen, eigene Karten) fällt nicht mehr weg, er
+   * bekommt die zweite. Sonst wartete eine heute gemerkte Person bei neuen Nutzern tagelang hinter Lektionen.
+   */
+  const lessonModule = learnFrom[offset % learnFrom.length] as ModuleId
+  const ownFocus =
+    focus === undefined && input.focus !== undefined && (input.focus === 'memory' || input.focus === 'facts') &&
+    learnFrom.includes(input.focus) && input.focus !== lessonModule
+      ? input.focus
+      : undefined
 
   const moduleForRound = (round: number): ModuleId => {
+    if (ownFocus !== undefined) {
+      if (round === 1) return lessonModule
+      if (round === 2) return ownFocus
+      const rest = learnFrom.filter((id) => id !== ownFocus)
+      return round % 2 === 0 ? ownFocus : rest[(offset + Math.floor(round / 2)) % rest.length] as ModuleId
+    }
     if (focus === undefined || others.length === 0) {
       return learnFrom[(offset + round - 1) % learnFrom.length] as ModuleId
     }
