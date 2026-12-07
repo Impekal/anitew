@@ -9,14 +9,24 @@ import { answerRecall, collectItems, openPage, startEmergency, visit } from './h
 test('speichert einen Studienbericht mit Pilot-Kennung – ohne Wörter, Antworten oder Daten', async ({ page }, testInfo) => {
   test.setTimeout(240_000)
   // Erst trainieren, damit echte Wörter und Antworten in der Datenbank stehen.
+  // Zahlen- oder Bildrunden haben keine Wörter, nach denen sich in der Datei suchen ließe: dann neu starten.
   await visit(page)
-  await startEmergency(page)
-  const learned = await collectItems(page, 8)
+  let learned: Awaited<ReturnType<typeof collectItems>> = { items: [] }
+  let words: string[] = []
+  for (let attempt = 0; attempt < 25 && words.length === 0; attempt++) {
+    await startEmergency(page)
+    learned = await collectItems(page, 8)
+    words = [...learned.items, ...(learned.scene?.values() ?? [])].filter((word) => /^\p{L}{4,}$/u.test(word))
+    if (words.length > 0) break
+    await page.locator('.session-abort').click()
+    await expect(page.locator('.challenge')).toBeVisible()
+  }
+  expect(words.length, 'in 25 Anläufen keine Runde mit Wörtern').toBeGreaterThan(0)
   await answerRecall(page, learned, 'all')
   await expect(page.getByRole('heading', { name: 'Geblieben' })).toBeVisible({ timeout: 30_000 })
   await page.getByRole('button', { name: 'Zurück' }).click()
-  const words = [...learned.items, ...(learned.scene?.values() ?? [])].filter((word) => /^\p{L}{4,}$/u.test(word))
-  expect(words.length).toBeGreaterThan(0)
+  // Erst wenn der Tag als erledigt gilt, ist die Einheit gespeichert (wie in streak.spec.ts).
+  await expect(page.locator('.streak-today')).toContainText('heute erledigt')
 
   await visit(page)
   await openPage(page, 'Sicherung')
