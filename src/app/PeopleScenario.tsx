@@ -5,6 +5,7 @@ import {
   applyRememberedSuggestions,
   peopleScenarioSuggestions,
 } from '../core/index.ts'
+import { markNamesToLearn } from '../core/memory/peopleScenario.ts'
 import { loadMemoryGraph, saveMemoryGraph } from '../data/memoryStore.ts'
 import { createWebPlatform } from '../platform/web/index.ts'
 import { scheduleDriveSync } from './driveSync.ts'
@@ -117,7 +118,10 @@ export function PeopleScenario() {
 
     void (async () => {
       const graph = await loadMemoryGraph()
-      const next = applyRememberedSuggestions(graph, suggestions, now, deadline)
+      const next = markNamesToLearn(
+        applyRememberedSuggestions(graph, suggestions, now, deadline),
+        people.map((person) => person.id),
+      )
       const newConnections = next.edges.length - graph.edges.length
       await saveMemoryGraph(next)
       platform.sound.play('remember')

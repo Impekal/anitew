@@ -9,7 +9,7 @@
  * restliche MEMORY MODE.
  */
 
-import { memoryNodeId } from './memoryGraph.ts'
+import { type MemoryGraph, memoryNodeId } from './memoryGraph.ts'
 import type { EdgeSuggestion, NodeSuggestion, RememberSuggestions } from './rememberThis.ts'
 
 export const MAX_PEOPLE_SCENARIO = 6
@@ -80,4 +80,20 @@ export function peopleScenarioSuggestions(
   }
 
   return { nodes: [...nodes.values()], edges: [...edges.values()] }
+}
+
+/**
+ * Ausbau 7.12.2026: Wer hier Menschen einträgt, will ihre Namen behalten. Die bestätigten Personen
+ * bekommen deshalb dieselbe Markierung wie bei „Person merken“ und damit Namenskarten (Gesicht → Name).
+ * Personen, die nicht im Graphen stehen (abgewählt), bleiben unberührt.
+ */
+export function markNamesToLearn(graph: MemoryGraph, personIds: readonly string[]): MemoryGraph {
+  const wanted = new Set(personIds)
+  let changed = false
+  const nodes = graph.nodes.map((node) => {
+    if (!wanted.has(node.id) || node.type !== 'person' || node.learnName === true) return node
+    changed = true
+    return { ...node, learnName: true as const }
+  })
+  return changed ? { ...graph, nodes } : graph
 }

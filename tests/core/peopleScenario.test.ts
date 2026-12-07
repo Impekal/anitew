@@ -55,3 +55,31 @@ describe('peopleScenarioSuggestions', () => {
     expect(suggestions.edges).toHaveLength((MAX_PEOPLE_SCENARIO - 1) * MAX_FACTS_PER_PERSON)
   })
 })
+
+describe('markNamesToLearn (Ausbau 7.12.2026)', () => {
+  it('gibt bestätigten Menschen aus dem Szenario Namenskarten, Merkmale bleiben Hinweis', async () => {
+    const { markNamesToLearn } = await import('../../src/core/memory/peopleScenario.ts')
+    const { applyRememberedSuggestions, createMemoryGraph } = await import('../../src/core/index.ts')
+    const { nameCardScene } = await import('../../src/core/memory/nameCard.ts')
+    const suggestions = peopleScenarioSuggestions([
+      { name: 'Lena', facts: ['rote Brille', 'Madrid'] },
+      { name: 'Tom', facts: ['Bart'] },
+    ])
+    const people = suggestions.nodes.filter((node) => node.type === 'person').map((node) => node.id)
+    const graph = markNamesToLearn(applyRememberedSuggestions(createMemoryGraph(), suggestions, 1000), people)
+    const lena = graph.nodes.find((node) => node.label === 'Lena')!
+    const tom = graph.nodes.find((node) => node.label === 'Tom')!
+    expect(lena.learnName).toBe(true)
+    expect(tom.learnName).toBe(true)
+    expect(nameCardScene(graph, lena)?.startsWith('rote Brille · Madrid')).toBe(true)
+    // Merkmale selbst werden nicht zu Namen.
+    expect(graph.nodes.filter((node) => node.type === 'fact').every((node) => node.learnName === undefined)).toBe(true)
+  })
+
+  it('lässt nicht bestätigte Personen und unveränderte Graphen in Ruhe', async () => {
+    const { markNamesToLearn } = await import('../../src/core/memory/peopleScenario.ts')
+    const { createMemoryGraph } = await import('../../src/core/index.ts')
+    const graph = createMemoryGraph()
+    expect(markNamesToLearn(graph, ['person:niemand'])).toBe(graph)
+  })
+})
