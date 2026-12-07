@@ -12,7 +12,6 @@ import {
   dayKeyOf,
   dueLimitFor,
   type ModuleId,
-  type DailyMissionDecision,
   namePool,
   READY_PALACES,
   type OwnPalace,
@@ -114,7 +113,8 @@ import { supportHeading } from './support/supportHeading.ts'
 import { SearchMount, searchLabel } from './search/SearchMount.tsx'
 import { COACH_SETTINGS_KEY, aiCoachName } from '../core/courses/coaches.ts'
 import { PalacePanel } from './PalacePanel.tsx'
-import { ProfilePanel } from './ProfilePanel.tsx'
+// „Über dich“ öffnet erst nach einem Tipp – nachgeladen, das hält den Start im Budget (Schritt 5, 7.12.2026).
+const ProfilePanel = lazy(async () => ({ default: (await import('./ProfilePanel.tsx')).ProfilePanel }))
 import { ReminderPanel } from './ReminderPanel.tsx'
 import { ResetPanel } from './ResetPanel.tsx'
 import { BrainCarePanel } from './BrainCarePanel.tsx'
@@ -143,6 +143,7 @@ import { TodayLine } from './TodayLine.tsx'
 import { StreakLine } from './StreakLine.tsx'
 import { BenchmarkPanel } from './benchmark/BenchmarkPanel.tsx'
 import { BenchmarkScreen } from './benchmark/BenchmarkScreen.tsx'
+const OwnRetention = lazy(async () => ({ default: (await import('./benchmark/OwnRetention.tsx')).OwnRetention }))
 const TodayPreview = lazy(async () => ({ default: (await import('./TodayPreview.tsx')).TodayPreview }))
 const SessionScreen = lazy(() => import('./session/SessionScreen.tsx').then(module => ({ default: module.SessionScreen })))
 import { useLanguage } from './useLanguage.ts'
@@ -602,7 +603,6 @@ export function App() {
     return { moduleId, source: measured !== undefined ? ('measured' as const) : ('goal' as const) }
   }, [dimensionCounts, mode, profile, training, twinsDone])
 
-  const [missionPreview, setMissionPreview] = useState<DailyMissionDecision | undefined>()
   // Der Tagesschwerpunkt kommt seit Schritt 4 aus dem vorbereiteten Plan (`preparePlan`) – eine Rechnung, nicht zwei.
 
   /**
@@ -865,6 +865,8 @@ export function App() {
   // `from` hält fest, aus welchem Stand der Plan entstand: Ändert sich etwas, wovon er abhängt (Takt, Paläste,
   // Lernstand …), entsteht `preparePlan` neu – und ein alter Plan wird nicht mehr gestartet (Gate 7.12.2026).
   const [prepared, setPrepared] = useState<(Awaited<ReturnType<typeof preparePlan>> & { from: typeof preparePlan }) | undefined>()
+  // Der Tagesschwerpunkt kommt aus demselben vorbereiteten Plan – eine Rechnung, ein Zustand.
+  const missionPreview = prepared?.mission
 
   const start = useCallback((uebung?: { onlyModule?: ModuleId; mode: TrainingMode }) => {
     // Der erste Ton der Einheit, ausgelöst vom Fingertipp — genau die Geste,
@@ -897,7 +899,7 @@ export function App() {
     if (running !== undefined) return
     let active = true
     const timer = window.setTimeout(() => {
-      void preparePlan(mode, platform.clock.now()).then((next) => { if (active) { setPrepared({ ...next, from: preparePlan }); setMissionPreview(next.mission) } }).catch(() => setMissionPreview(undefined))
+      void preparePlan(mode, platform.clock.now()).then((next) => { if (active) setPrepared({ ...next, from: preparePlan }) }).catch(() => undefined)
     }, 250)
     return () => { active = false; window.clearTimeout(timer) }
   }, [mode, running, pageId, tab, preparePlan, platform, systemPulse])
@@ -1210,13 +1212,13 @@ export function App() {
       profile: {
         title: dictionary.profile.heading,
         body: (
-          <ProfilePanel
+          <Suspense fallback={null}><ProfilePanel
             counts={dimensionCounts}
             trained={trainingDays}
             today={today}
             dictionary={dictionary}
             runs={runs}
-          />
+          /></Suspense>
         ),
       },
       /*
@@ -1258,6 +1260,8 @@ export function App() {
                 <p className="hint">{dictionary.benchmark.runningNote}</p>
               )}
               <BenchmarkPanel runs={runs} language={training} dictionary={dictionary} />
+              {/* Ausbau Schritt 5: eigener Stoff nach 7 und 30 Tagen – getrennt vom Benchmark. */}
+              <Suspense fallback={null}><OwnRetention language={language} now={platform.clock.now()} /></Suspense>
               {!runs.some(isComplete) && (
                 <p className="hint">{dictionary.benchmark.noneYet}</p>
               )}
