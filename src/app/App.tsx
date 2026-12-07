@@ -862,7 +862,9 @@ export function App() {
       })
       return { plan, sessionId, day, mode: laufMode, onlyModule, dueTotal, mission }
   }, [training, platform, taught, palaceTaught, storyTaught, linkTaught, majorMethodTaught, own, focus, peopleDone, mathDone, longestNumber, recentByModule, dimensionCounts, tempo.pace])
-  const [prepared, setPrepared] = useState<Awaited<ReturnType<typeof preparePlan>> | undefined>()
+  // `from` hält fest, aus welchem Stand der Plan entstand: Ändert sich etwas, wovon er abhängt (Takt, Paläste,
+  // Lernstand …), entsteht `preparePlan` neu – und ein alter Plan wird nicht mehr gestartet (Gate 7.12.2026).
+  const [prepared, setPrepared] = useState<(Awaited<ReturnType<typeof preparePlan>> & { from: typeof preparePlan }) | undefined>()
 
   const start = useCallback((uebung?: { onlyModule?: ModuleId; mode: TrainingMode }) => {
     // Der erste Ton der Einheit, ausgelöst vom Fingertipp — genau die Geste,
@@ -872,7 +874,7 @@ export function App() {
     const now = platform.clock.now()
     const day = dayKeyOf(now, { offsetMinutes: platform.clock.offsetMinutes(now) })
     // Den vorbereiteten Plan nur einmal benutzen – ein Abbruch und Neustart bekommt eine neue Einheit.
-    const ready = prepared !== undefined && prepared.mode === laufMode && prepared.day === day && prepared.onlyModule === uebung?.onlyModule ? prepared : undefined
+    const ready = prepared !== undefined && prepared.from === preparePlan && prepared.mode === laufMode && prepared.day === day && prepared.onlyModule === uebung?.onlyModule ? prepared : undefined
     setPrepared(undefined)
     void (async () => {
       const { plan, sessionId } = ready ?? (await preparePlan(laufMode, now, uebung?.onlyModule))
@@ -895,7 +897,7 @@ export function App() {
     if (running !== undefined) return
     let active = true
     const timer = window.setTimeout(() => {
-      void preparePlan(mode, platform.clock.now()).then((next) => { if (active) { setPrepared(next); setMissionPreview(next.mission) } }).catch(() => setMissionPreview(undefined))
+      void preparePlan(mode, platform.clock.now()).then((next) => { if (active) { setPrepared({ ...next, from: preparePlan }); setMissionPreview(next.mission) } }).catch(() => setMissionPreview(undefined))
     }, 250)
     return () => { active = false; window.clearTimeout(timer) }
   }, [mode, running, pageId, tab, preparePlan, platform, systemPulse])
