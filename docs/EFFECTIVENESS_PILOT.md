@@ -1,6 +1,6 @@
 # ANITEW Wirksamkeits-Pilot
 
-**Stand: 2026-08-25**
+**Stand: 2026-08-25** · Einzelheiten (Gruppen, Fallzahl, Endpunkt nach 30 Tagen, Abbrüche, Auswertung, Studienbericht) seit 7.12.2026 in `docs/STUDIENPLAN.md`.
 
 Ziel: erste seriöse Produktdaten zur Gedächtniswirkung gewinnen, ohne Marketingbehauptungen vorwegzunehmen.
 
