@@ -23,6 +23,30 @@
    "fr"
   ]
  },
+ "fakten": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "fortschritt": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
  "gewohnheiten": {
   "devices": [
    "handy",
@@ -82,6 +106,30 @@
    "fr"
   ]
  },
+ "palastplan": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "person": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
  "rundgang": {
   "devices": [
    "handy",
@@ -107,6 +155,18 @@
   ]
  },
  "suche": {
+  "devices": [
+   "handy",
+   "tablet",
+   "laptop"
+  ],
+  "audio": [
+   "en",
+   "de",
+   "fr"
+  ]
+ },
+ "tagestraining": {
   "devices": [
    "handy",
    "tablet",

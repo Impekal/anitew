@@ -23,13 +23,18 @@ export interface GuideFilm {
   readonly title: Readonly<Record<string, string>>
 }
 
-/** In der Reihenfolge der Seite „Videos“. */
+/** In der Reihenfolge der Seite „Videos“. Ausbau 7.12.2026: Tägliches Training, Palast mit Grundriss/Foto, Person merken, Fakten und Vorträge, Fortschritt. */
 export const GUIDE_FILMS: readonly GuideFilm[] = [
   { id: 'rundgang', pages: ['help'], title: { en: 'Tour', de: 'Rundgang', fr: 'Visite' } },
+  { id: 'tagestraining', pages: [], title: { en: 'Daily training', de: 'Tägliches Training', fr: 'Entraînement quotidien' } },
   { id: 'installieren', pages: ['install'], devices: ['handy', 'tablet'], title: { en: 'Install', de: 'Installieren', fr: 'Installer' } },
   { id: 'kurse', pages: [], title: { en: 'Courses', de: 'Kurse', fr: 'Cours' } },
   { id: 'palast', pages: ['palace'], title: { en: 'The memory palace', de: 'Der Gedächtnispalast', fr: 'Le palais de mémoire' } },
+  { id: 'palastplan', pages: [], title: { en: 'Palace: floor plan or photo', de: 'Palast: Grundriss oder Foto', fr: 'Palais : plan ou photo' } },
+  { id: 'person', pages: ['memories'], title: { en: 'Remember a person', de: 'Person merken', fr: 'Retenir une personne' } },
+  { id: 'fakten', pages: ['contents'], title: { en: 'Facts and talks', de: 'Fakten und Vorträge', fr: 'Faits et exposés' } },
   { id: 'messung', pages: ['benchmark'], title: { en: 'Measurement', de: 'Messung', fr: 'Mesure' } },
+  { id: 'fortschritt', pages: [], title: { en: 'Progress', de: 'Fortschritt', fr: 'Progrès' } },
   { id: 'gewohnheiten', pages: ['habits'], title: { en: 'Habits for memory', de: 'Gewohnheiten fürs Gedächtnis', fr: 'Habitudes pour la mémoire' } },
   { id: 'coach', pages: ['coach'], title: { en: 'Atta AI', de: 'Atta KI', fr: 'Atta IA' } },
   { id: 'suche', pages: [], title: { en: 'Search', de: 'Suche', fr: 'Recherche' } },

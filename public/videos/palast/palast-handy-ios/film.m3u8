@@ -14,7 +14,7 @@ teil-002.ts
 teil-003.ts
 #EXTINF:8.333333,
 teil-004.ts
-#EXTINF:7.600000,
+#EXTINF:8.333333,
 teil-005.ts
 #EXTINF:8.333333,
 teil-006.ts
@@ -28,6 +28,10 @@ teil-009.ts
 teil-010.ts
 #EXTINF:8.333333,
 teil-011.ts
-#EXTINF:3.733333,
+#EXTINF:8.333333,
 teil-012.ts
+#EXTINF:8.333333,
+teil-013.ts
+#EXTINF:5.333333,
+teil-014.ts
 #EXT-X-ENDLIST

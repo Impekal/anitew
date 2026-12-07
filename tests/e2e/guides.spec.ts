@@ -35,7 +35,8 @@ test('die Hilfe führt zu allen Videos; ein geteilter Link öffnet einen Film oh
   await page.locator('button', { hasText: /^Hilfe$/ }).first().click()
   await page.locator('.guide-entry').click()
   const liste = page.locator('.guide-overlay .guide-item')
-  await expect(liste).toHaveCount(11)
+  // 16 ausgelieferte Filme (Ausbau 7.12.2026: +Tägliches Training, Palastplan, Person, Fakten, Fortschritt).
+  await expect(liste).toHaveCount(16)
   await page.goto('/?anleitung=videos&film=suche')
   await expect(page.locator('.guide-overlay').getByRole('heading', { name: 'Suche' })).toBeVisible()
 })
