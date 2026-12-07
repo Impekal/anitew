@@ -118,5 +118,30 @@ module.exports = {
         await h.hervorheben(ueben, 1600)
       },
     },
+    {
+      key: 'k6',
+      en: 'Courses also come at the right moment: when you save a list or a talk, the app suggests the matching course.',
+      de: 'Kurse kommen auch im richtigen Moment: Wenn du eine Liste oder einen Vortrag speicherst, schlägt die App den passenden Kurs vor.',
+      fr: 'Les cours arrivent aussi au bon moment : quand tu enregistres une liste ou un exposé, l’application propose le cours adapté.',
+      bild: { oben: 'Right moment', titel: 'The matching course', zeile: 'Your material → See the course' },
+      tun: async (h) => {
+        const { p, warte, tippe } = h
+        await tippe(p.locator('.hamburger').first())
+        await warte(1200)
+        await tippe(p.locator('button', { hasText: /^Your material$/ }).first())
+        await warte(1100)
+        const feld = p.locator('textarea.own-input')
+        await feld.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        await warte(600)
+        await feld.fill('Talk:\n- Introduction\n- Main part\n- Conclusion')
+        await warte(500)
+        await tippe(p.getByRole('button', { name: 'Suggest recall questions' }))
+        await warte(1100)
+        const kurs = p.getByRole('button', { name: 'See the course' })
+        await kurs.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        await warte(800)
+        await h.hervorheben(kurs, 2000)
+      },
+    },
   ],
 }

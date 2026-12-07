@@ -59,5 +59,18 @@ module.exports = {
       bild: { oben: 'Twenty minutes later', titel: 'Once more', zeile: 'Only this counts as long-term.' },
       tun: async ({ warte }) => { await warte(3000) },
     },
+    {
+      key: 'm5',
+      en: 'Below, the page also shows how much of your own names and cards stays, after seven and after thirty days.',
+      de: 'Darunter zeigt die Seite auch, wie viel von deinen eigenen Namen und Karten bleibt, nach sieben und nach dreißig Tagen.',
+      fr: 'En dessous, la page montre aussi ce qui reste de tes propres noms et cartes, après sept et après trente jours.',
+      bild: { oben: 'Your material', titel: 'After 7 and 30 days', zeile: 'Its own film: Progress.' },
+      tun: async (h) => {
+        const box = h.p.locator('.own-retention, .own-retention-empty').first()
+        await box.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        await h.warte(1200)
+        await h.hervorheben(box, 2000)
+      },
+    },
   ],
 }

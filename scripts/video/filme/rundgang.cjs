@@ -13,9 +13,9 @@ module.exports = {
   abschnitte: [
     {
       key: 'r1',
-      en: 'A short tour. Under Today, you see your first steps and your mission for the day, adapted to what is due.',
-      de: 'Ein kurzer Rundgang. Unter Heute siehst du deine ersten Schritte und deine Mission für den Tag, angepasst an das, was gerade ansteht.',
-      fr: 'Une courte visite. Sous Aujourd’hui, tu vois tes premiers pas et ta mission du jour, adaptée à ce qui est prévu.',
+      en: 'A short tour. Under Today, you see your first steps, today’s mission, and a preview of what it holds.',
+      de: 'Ein kurzer Rundgang. Unter Heute siehst du deine ersten Schritte, die Mission des Tages und eine Vorschau, was sie bringt.',
+      fr: 'Une courte visite. Sous Aujourd’hui, tu vois tes premiers pas, la mission du jour, et un aperçu de ce qu’elle contient.',
       bild: { oben: 'Tour', titel: 'Today', zeile: 'First steps and your mission.' },
       tun: async (h) => {
         await h.warte(3500)

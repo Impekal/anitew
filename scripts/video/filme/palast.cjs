@@ -113,6 +113,19 @@ module.exports = {
       },
     },
     {
+      key: 'p4b',
+      en: 'Under: View, you can also give your palace a floor plan or a photo. Its own film shows how.',
+      de: 'Unter: Ansicht, kannst du deinem Palast auch einen Grundriss oder ein Foto geben. Wie das geht, zeigt ein eigener Film.',
+      fr: 'Sous : Affichage, tu peux aussi donner à ton palais un plan ou une photo. Un film à part montre comment.',
+      bild: { oben: 'View', titel: 'Floor plan or photo', zeile: 'Its own film shows how.' },
+      tun: async (h) => {
+        const wahl = h.p.locator('.own-palace-view select')
+        await wahl.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        await h.warte(1000)
+        await h.hervorheben(wahl, 2000)
+      },
+    },
+    {
       key: 'p5',
       en: 'To practise: close the menu, tap Practise at the bottom, and under: By method, tap Palace.',
       de: 'Zum Üben: Schließe das Menü, tippe unten auf Üben, und bei: Nach Methode, auf Palast.',

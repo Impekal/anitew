@@ -38,6 +38,7 @@ module.exports = {
       key: 'h1',
       en: 'Your palace can also have a picture: a floor plan or a photo. Under: View, Places only stays the default.',
       de: 'Dein Palast kann auch ein Bild haben: einen Grundriss oder ein Foto. Unter: Ansicht, bleibt Nur Orte die Vorgabe.',
+      fr: 'Ton palais peut aussi avoir une image : un plan ou une photo. Sous : Affichage, Lieux seulement reste le choix par défaut.',
       bild: { oben: 'Palace', titel: 'Floor plan or photo', zeile: 'View → Places only, Floor plan, Photo' },
       tun: async (h) => {
         await h.warte(1800)
@@ -51,6 +52,7 @@ module.exports = {
       key: 'h2',
       en: 'Choose Floor plan. Then tap the spots one after another, in the order of your route. A numbered route appears.',
       de: 'Wähle Grundriss. Dann tippe die Stellen nacheinander an, in der Reihenfolge deines Weges. Ein nummerierter Weg entsteht.',
+      fr: 'Choisis Plan. Puis touche les endroits l’un après l’autre, dans l’ordre de ton parcours. Un parcours numéroté apparaît.',
       bild: { oben: 'Floor plan', titel: 'Tap, in order', zeile: 'A numbered route appears.' },
       tun: async (h) => {
         await h.p.locator('.own-palace-view select').selectOption('plan')
@@ -64,6 +66,7 @@ module.exports = {
       key: 'h3',
       en: 'Or choose Photo, for example a sketch of your flat. The photo stays on your device.',
       de: 'Oder wähle Foto, zum Beispiel eine Skizze deiner Wohnung. Das Foto bleibt auf deinem Gerät.',
+      fr: 'Ou choisis Photo, par exemple un croquis de ton logement. La photo reste sur ton appareil.',
       bild: { oben: 'Photo', titel: 'Your own template', zeile: 'It stays on your device.' },
       tun: async (h) => {
         const wahl = h.p.locator('.own-palace-view select')
@@ -83,6 +86,7 @@ module.exports = {
       key: 'h4',
       en: 'To move a place, pick it below the picture and tap its spot again. Then tap: Keep the changes.',
       de: 'Um einen Ort zu versetzen, wähle ihn unter dem Bild und tippe seine Stelle neu an. Dann tippe auf: Änderungen merken.',
+      fr: 'Pour déplacer un lieu, choisis-le sous l’image et touche à nouveau son endroit. Puis touche : Garder les modifications.',
       bild: { oben: 'Move', titel: 'Pick, then tap', zeile: 'Then: Keep the changes.' },
       tun: async (h) => {
         const knoepfe = h.p.locator('.palace-map-pick button')
@@ -104,6 +108,7 @@ module.exports = {
       key: 'h5',
       en: 'In training, your palace now comes with its picture. Practise, then by method, Palace.',
       de: 'Im Training kommt dein Palast jetzt mit seinem Bild. Üben, dann nach Methode, Palast.',
+      fr: 'À l’entraînement, ton palais arrive maintenant avec son image. S’entraîner, puis par méthode, Palais.',
       bild: { oben: 'Training', titel: 'The palace, with its picture', zeile: 'Practise → By method → Palace' },
       tun: async (h) => {
         const { p, warte, tippe } = h
@@ -129,6 +134,7 @@ module.exports = {
       key: 'h6',
       en: 'The route is drawn on your picture. Walk it in your head, and see each thing lying at its spot.',
       de: 'Der Weg liegt auf deinem Bild. Geh ihn im Kopf ab und sieh jedes Ding an seiner Stelle liegen.',
+      fr: 'Le parcours est dessiné sur ton image. Parcours-le dans ta tête, et vois chaque chose posée à sa place.',
       bild: { oben: 'The walk', titel: 'On your own picture', zeile: 'See each thing at its spot.' },
       tun: async ({ p, warte }) => {
         await p.locator('.walk').waitFor()
@@ -142,6 +148,7 @@ module.exports = {
       key: 'h7',
       en: 'When the app asks, the place in question glows on your picture. Write down what was lying there.',
       de: 'Wenn die App fragt, leuchtet der gefragte Ort auf deinem Bild. Schreib hin, was dort lag.',
+      fr: 'Quand l’application demande, le lieu en question s’allume sur ton image. Écris ce qui s’y trouvait.',
       bild: { oben: 'Recall', titel: 'The place glows', zeile: 'What was lying here?' },
       tun: async (h) => {
         const { p, warte, tippe } = h

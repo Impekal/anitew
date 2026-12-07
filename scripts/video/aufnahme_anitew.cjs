@@ -80,6 +80,17 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
    * (`ki.antwort(frage)`). Im Bild steht die ganze Zeit „Example answers“ —
    * gestellt, und das sieht man.
    */
+  // Beispieldaten sichtbar machen (wie AKIYES „Example answers“): Was das Bild zeigt, ist gestellt.
+  if (FILM.beispieldaten) {
+    await p.addInitScript(() => {
+      addEventListener('DOMContentLoaded', () => {
+        const d = document.createElement('div')
+        d.textContent = 'Example data'
+        d.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:2147483646;padding:5px 12px;border-radius:999px;background:rgba(10,16,15,.85);color:#f4f1e7;font:600 12px system-ui,sans-serif;letter-spacing:.04em;border:1px solid rgba(229,184,109,.6);pointer-events:none'
+        document.documentElement.appendChild(d)
+      })
+    })
+  }
   if (FILM.ki) {
     await p.addInitScript(() => {
       localStorage.setItem('rreader.ai', JSON.stringify({ provider: 'openrouter', apiKey: 'sk-or-v1-example', model: 'openrouter/free' }))

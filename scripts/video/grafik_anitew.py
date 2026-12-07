@@ -8,7 +8,7 @@ dieselbe Fläche wie Kurse und Schlussbild (`bildsprache.hintergrund()`), Avenir
 Messing. Ruhig: Der Hintergrund steht still, keine Kamerafahrt — Bewegung kommt nur aus der App.
 Schreibt nach `<W>/grafik/` (gemeinsam) und `<W>/<film>/grafik/text-handy-<n>.png` (durchsichtig).
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 W, FILM = Path(sys.argv[1]), sys.argv[2]
@@ -67,7 +67,8 @@ for g, L in LAYOUT.items():
     im = Image.new('RGBA', (1920, 1080), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if L['text'] == 'oben':
-        # Laptop: eine Zeile über dem Bildschirm, mittig.
+        # Laptop: eine Zeile über dem Bildschirm, mittig; „tap“ heißt hier „click“ (wie die Laptop-Ansagen).
+        t = {k: re.sub(r'\btap\b', 'click', re.sub(r'\bTap\b', 'Click', v)) for k, v in t.items()}
         B.beschriften(d, 960, 58, t['oben'].upper(), 20, B.MESSING, B.MITTEL, sperr=.22)
         B.beschriften(d, 960, 118, f"{t['titel']}  —  {t['zeile']}", 44, B.TINTE, B.LEICHT)
         im.save(Z / f'text-{g}-{i}.png')
