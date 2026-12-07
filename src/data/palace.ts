@@ -21,6 +21,7 @@ import {
 } from '../core/index.ts'
 
 import type { WalkLength } from '../core/content/palace.ts'
+import { palacePhotoKey, palaceViewOf, viewFields } from '../core/content/palaceMap.ts'
 import { db } from './db.ts'
 
 /** Der alte Schlüssel: genau ein Palast, ohne Kennung. */
@@ -46,12 +47,15 @@ interface OwnPalaceStore {
 const EMPTY: OwnPalaceStore = { palaces: [], nextOrdinal: 1 }
 
 function cleaned(palace: OwnPalace): OwnPalace {
+  const stations = palace.stations.map((station) => ({ id: station.id, label: station.label.trim() }))
   return {
     id: palace.id,
     name: palace.name.trim(),
-    stations: palace.stations.map((station) => ({ id: station.id, label: station.label.trim() })),
+    stations,
     nextStation: palace.nextStation,
     walkLength: palace.walkLength,
+    // Grundriss/Foto (7.12.2026): Unlesbares fällt still weg, der Palast bleibt.
+    ...viewFields(palaceViewOf(palace), stations, palace.points ?? []),
   }
 }
 
@@ -228,6 +232,19 @@ export async function removeOwnPalace(id: string, now: number): Promise<void> {
     },
   })
   await writeStore({ ...store, palaces: store.palaces.filter((entry) => entry.id !== id) })
+  // Das Foto gehört nur diesem Palast und nur diesem Gerät – es geht mit.
+  await db.settings.delete(palacePhotoKey(id))
+}
+
+/** Das Foto eines Palastes auf diesem Gerät (verkleinertes JPEG als data-URL), sonst `undefined`. */
+export async function loadPalacePhoto(id: string): Promise<string | undefined> {
+  const value = (await db.settings.get(palacePhotoKey(id)))?.value
+  return typeof value === 'string' && value.startsWith('data:image/') ? value : undefined
+}
+
+export async function savePalacePhoto(id: string, dataUrl: string | undefined): Promise<void> {
+  if (dataUrl === undefined) await db.settings.delete(palacePhotoKey(id))
+  else await db.settings.put({ key: palacePhotoKey(id), value: dataUrl })
 }
 
 async function writeStore(store: OwnPalaceStore): Promise<void> {

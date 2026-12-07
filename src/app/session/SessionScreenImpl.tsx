@@ -50,6 +50,7 @@ import { placementId } from '../../core/content/palace.ts'
 import type { TrainingMode } from '../../core/modes.ts'
 import { walkModeFor } from '../../core/content/walkLength.ts'
 import { ownPalaceCopyFor } from '../../i18n/ownPalaceCopy.ts'
+import { OwnPalaceMap, palaceMapWords } from '../PalaceMap.tsx'
 import type { RoundResult, SessionProgress } from '../../data/sessions.ts'
 import { lessonCopyFor } from '../../i18n/lessonCopy.ts'
 import type { Dictionary } from '../../i18n/index.ts'
@@ -735,7 +736,7 @@ function PromptedRecall({
 }: {
   face: string
   /** Ein Ort statt eines Gesichts — beim Palast (G6). */
-  place?: { palace: string; station: string }
+  place?: { palace: string; station: string; own?: OwnPalace; stationId?: number }
   /**
    * Eine Ziffernfolge, die kurz gezeigt und dann verdeckt wird (D7).
    * Solange sie steht, ist das Feld gesperrt — sonst ließe sie sich einfach
@@ -801,10 +802,16 @@ function PromptedRecall({
         */
         <p className={showing ? 'reveal-digits' : 'reveal-digits reveal-hidden'}>{reveal}</p>
       ) : place !== undefined ? (
-        <div className="placemark">
-          <span className="placemark-palace">{place.palace}</span>
-          <span className="placemark-station">{place.station}</span>
-        </div>
+        <>
+          <div className="placemark">
+            <span className="placemark-palace">{place.palace}</span>
+            <span className="placemark-station">{place.station}</span>
+          </div>
+          {/* Grundriss/Foto (7.12.2026): der ganze Weg, der gefragte Ort leuchtet. */}
+          {place.own !== undefined && (
+            <OwnPalaceMap palace={place.own} {...(place.stationId === undefined ? {} : { current: place.stationId })} label={palaceMapWords().map} />
+          )}
+        </>
       ) : gazeCue !== undefined ? (
         <GazeScene sceneId={gazeCue.sceneId} ask={gazeCue.ask} />
       ) : question !== undefined ? (
@@ -1306,6 +1313,10 @@ function Walk({
           </div>
         ))}
       </dl>
+      {/* Grundriss/Foto (7.12.2026): derselbe Gang als Weg auf der Fläche, nummeriert wie die Liste. */}
+      {ownPalace !== undefined && (
+        <OwnPalaceMap palace={ownPalace} stations={placements.map((placement) => placement.station)} label={palaceMapWords().map} />
+      )}
     </section>
   )
 }
@@ -1339,14 +1350,16 @@ function placeOf(
   item: string,
   dictionary: Dictionary,
   own?: readonly OwnPalace[],
-): { palace: string; station: string } | undefined {
+): { palace: string; station: string; own?: OwnPalace; stationId?: number } | undefined {
   const palace = palaceOf(item)
   const station = stationOf(item)
   if (palace === undefined || station === undefined) return undefined
   const ownPalace = own === undefined ? undefined : ownPalaceFor(item, own)
+  const stationId = Number(/^own(\d+)$/.exec(station)?.[1] ?? NaN)
   return {
     palace: palaceName(palace, dictionary, ownPalace),
     station: labelOf(station, dictionary, ownPalace),
+    ...(ownPalace === undefined || !Number.isInteger(stationId) ? {} : { own: ownPalace, stationId }),
   }
 }
 

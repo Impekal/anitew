@@ -16,5 +16,9 @@ export function isPortableSettingKey(key: string): boolean {
   // Client-ID-Übersteuerung sind gerätegebundener technischer Zustand.
   if (key.startsWith('sync.')) return false
 
+  // Fotos als Vorlage eines eigenen Palastes (7.12.2026) bleiben auf dem Gerät: Bilder der eigenen
+  // Wohnung gehören weder in eine Sicherungsdatei noch zu Drive – und sie wären die größten Zeilen.
+  if (key.startsWith('palace.photo.')) return false
+
   return true
 }

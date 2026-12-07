@@ -13,6 +13,8 @@ import { walkLengthsFor, type WalkLength } from '../core/content/walkLength.ts'
 import { createOwnPalace, removeOwnPalace, saveOwnPalace } from '../data/palace.ts'
 import { scheduleDriveSync } from './driveSync.ts'
 import { ownPalaceCopyFor } from '../i18n/ownPalaceCopy.ts'
+import { type PalaceView, type StationPoint, palaceViewOf, viewFields } from '../core/content/palaceMap.ts'
+import { PalaceMapEditor } from './PalaceMap.tsx'
 
 /**
  * Die eigenen Paläste (Backlog G3).
@@ -181,6 +183,9 @@ function PalaceEditor({
   const [focusStation, setFocusStation] = useState<number>()
   const [walkLength, setWalkLength] = useState<WalkLength>(palace?.walkLength ?? 5)
   const [failed, setFailed] = useState(false)
+  // Grundriss/Foto (7.12.2026): frei wählbar je Palast, Vorgabe „Nur Orte“ wie bisher.
+  const [view, setView] = useState<PalaceView>(palaceViewOf(palace))
+  const [points, setPoints] = useState<readonly StationPoint[]>(palace?.points ?? [])
 
   /** Jede Änderung nimmt die Bestätigung wieder weg — sie gilt dem Stand, der steht. */
   const touch = () => {
@@ -208,6 +213,8 @@ function PalaceEditor({
     setStations(freshStations(palace))
     setNextStation(nextFor(palace))
     setWalkLength(palace?.walkLength ?? 5)
+    setView(palaceViewOf(palace))
+    setPoints(palace?.points ?? [])
   }
 
   /*
@@ -219,7 +226,7 @@ function PalaceEditor({
   // Eine Wahl, die der Palast nicht mehr hergibt (Orte entfernt), fällt auf „alle“ zurück.
   const lengths = walkLengthsFor(stations.length)
   const chosenLength: WalkLength = lengths.includes(walkLength) ? walkLength : lengths.includes('all') ? 'all' : 5
-  const draft: OwnPalace = { id: palace?.id ?? 'own', name, stations, nextStation, ...(chosenLength === 5 ? {} : { walkLength: chosenLength }) }
+  const draft: OwnPalace = { id: palace?.id ?? 'own', name, stations, nextStation, ...(chosenLength === 5 ? {} : { walkLength: chosenLength }), ...viewFields(view, stations, points) }
   const valid = isOwnPalace(draft)
 
   const save = () => {
@@ -351,6 +358,21 @@ function PalaceEditor({
           <p className="hint">{o.walkLengthHint}</p>
         </>
       )}
+
+      <PalaceMapEditor
+        palaceId={palace?.id}
+        stations={stations}
+        view={view}
+        points={points}
+        onView={(next) => {
+          setView(next)
+          touch()
+        }}
+        onPoints={(next) => {
+          setPoints(next)
+          touch()
+        }}
+      />
 
       <div className="note-actions">
         <button type="button" className="quiet" disabled={!valid} onClick={save}>

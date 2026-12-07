@@ -380,6 +380,10 @@ export interface OwnPalace {
   nextStation: number
   /** Orte je Gang (3.12.2026). Fehlt es, sind es fünf wie bisher. */
   walkLength?: WalkLength
+  /** Ansicht (7.12.2026): fehlt sie, „Nur Orte“ wie bisher. Siehe `palaceMap.ts`. */
+  view?: 'plan' | 'photo'
+  /** Punkte der Orte auf Grundriss oder Foto, je Ortsnummer (0 … 1). */
+  points?: readonly { readonly id: number; readonly x: number; readonly y: number }[]
 }
 
 export const LABEL_MAX = 24
