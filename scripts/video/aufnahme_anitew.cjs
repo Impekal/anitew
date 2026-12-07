@@ -126,6 +126,8 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
     const ueberspringen = p.getByRole('button', { name: /Einführung überspringen|Skip/ })
     if (await ueberspringen.count()) await ueberspringen.first().click()
     await warte(2500)
+    // Was ein anderer Film schon zeigt, legt das Drehbuch vor der Kamera an (z. B. einen Palast).
+    if (FILM.vorAufnahme) { await FILM.vorAufnahme(p); await warte(800) }
   }
   const cdp = await ctx.newCDPSession(p)
   const zeiten = []
