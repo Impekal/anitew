@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Version du : 2026-11-13**
+**Version du : 2026-12-07**
 
 <!-- verbindlich: de -->
 > **La version allemande fait foi.** Cette traduction est fournie à titre de commodité. En cas de divergence, le texte allemand sur [/datenschutz.html](/datenschutz.html) prévaut.
@@ -51,6 +51,15 @@ purement techniques et des mesures bêta agrégées. Elles ne contiennent aucun
 texte de souvenir, aucun contenu de réponse, aucune clé d'API ni jeton OAuth et
 ne sont **pas transmises automatiquement**. Il faut qu'une personne exporte
 expressément un tel rapport avant de pouvoir le transmettre volontairement.
+
+Il en va de même pour le **rapport d'étude** (Sauvegarde → Rapport d'étude, pour les
+participants à une étude d'efficacité) : uniquement des valeurs agrégées sur la participation, la durée
+d'entraînement et le rappel, éventuellement avec un code pilote de l'équipe de l'étude ; aucun mot, nom,
+réponse, date, photo, clé ni identifiant. Il n'est enregistré comme fichier que sur un geste exprès et
+n'est jamais envoyé.
+
+Une **photo servant de modèle pour ton propre palais de mémoire** est réduite et enregistrée uniquement
+sur cet appareil. Elle ne fait partie ni du fichier de sauvegarde ni de la synchronisation Google Drive.
 
 ## 3. Ce qu'ANITEW ne fait pas
 

@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Versione del: 2026-11-13**
+**Versione del: 2026-12-07**
 
 <!-- verbindlich: de -->
 > **La versione tedesca è quella vincolante.** Questa traduzione è fornita per comodità. In caso di divergenza prevale il testo tedesco su [/datenschutz.html](/datenschutz.html).
@@ -51,6 +51,14 @@ tecniche e misure beta aggregate. Non contengono testi di ricordi, contenuti di
 risposte, chiavi API o token OAuth e **non vengono trasmesse automaticamente**.
 Una persona deve esportare espressamente un simile rapporto prima di poterlo
 consegnare volontariamente.
+
+Lo stesso vale per il **rapporto di studio** (Backup → Rapporto di studio, per chi partecipa a uno
+studio di efficacia): solo valori aggregati su partecipazione, durata dell'allenamento e richiamo,
+facoltativamente con un codice pilota del team dello studio; nessuna parola, nome, risposta, data, foto,
+chiave o accesso. Viene salvato come file solo con un tocco esplicito e non viene mai inviato.
+
+Una **foto usata come modello per il proprio palazzo della memoria** viene ridotta e salvata solo su
+questo dispositivo. Non fa parte del file di backup né della sincronizzazione con Google Drive.
 
 ## 3. Cosa ANITEW non fa
 

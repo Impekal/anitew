@@ -1,6 +1,6 @@
 # Privacy policy
 
-**As of: 2026-11-13**
+**As of: 2026-12-07**
 
 <!-- verbindlich: de -->
 > **The German version is the legally binding one.** This translation is provided for convenience. In case of any discrepancy, the German text at [/datenschutz.html](/datenschutz.html) applies.
@@ -50,6 +50,14 @@ aggregated beta metrics on the device. They contain no memory texts, answer
 contents, API keys or OAuth tokens and are **not transmitted automatically**.
 A user has to export such a report explicitly before they can pass it on
 voluntarily.
+
+The same applies to the **study report** (Backup → Study report, for participants in an
+effectiveness study): aggregated values only on participation, training time and recall, optionally with
+a pilot ID from the study team – no words, names, answers, calendar dates, photos, keys or logins. It is
+saved as a file only when you tap it and is never sent.
+
+A **photo used as a template for your own memory palace** is downscaled and stored on this device only.
+It is not part of the backup file or the Google Drive sync.
 
 ## 3. What ANITEW does not do
 

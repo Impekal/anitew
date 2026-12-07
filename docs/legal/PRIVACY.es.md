@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Versión de: 2026-11-13**
+**Versión de: 2026-12-07**
 
 <!-- verbindlich: de -->
 > **La versión alemana es la vinculante.** Esta traducción se ofrece por comodidad. En caso de discrepancia, prevalece el texto alemán en [/datenschutz.html](/datenschutz.html).
@@ -51,6 +51,15 @@ puramente técnica y mediciones beta agregadas. No contienen textos de recuerdos
 contenidos de respuestas, claves de API ni tokens de OAuth y **no se transmiten
 automáticamente**. Una persona debe exportar expresamente ese informe antes de
 poder entregarlo voluntariamente.
+
+Lo mismo vale para el **informe de estudio** (Copia de seguridad → Informe de estudio, para
+participantes de un estudio de eficacia): solo valores agregados de participación, tiempo de
+entrenamiento y recuerdo, si se quiere con un código piloto del equipo del estudio; sin palabras,
+nombres, respuestas, fechas, fotos, claves ni accesos. Solo se guarda como archivo cuando lo tocas
+expresamente y nunca se envía.
+
+Una **foto usada como plantilla de un palacio de la memoria propio** se reduce y se guarda solo en este
+dispositivo. No forma parte del archivo de copia de seguridad ni de la sincronización con Google Drive.
 
 ## 3. Lo que ANITEW no hace
 

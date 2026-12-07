@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Stand: 2026-12-02** · Backlog R4
+**Stand: 2026-12-07** · Backlog R4
 
 > Der kurze Teil zuerst: **ANITEW bleibt local-first.** Es gibt **kein Konto bei ANITEW**,
 > keine Werbung, keine externen Analyse-Dienste und keine Tracker. Training,
@@ -48,6 +48,14 @@ aggregierte Beta-Messwerte berechnen. Sie enthalten keine Erinnerungstexte,
 Antwortinhalte, API-Schlüssel oder OAuth-Tokens und werden **nicht automatisch
 übertragen**. Ein Nutzer muss einen solchen Bericht ausdrücklich exportieren,
 bevor er ihn freiwillig weitergeben kann.
+
+Dasselbe gilt für den **Studienbericht** (Sicherung → Studienbericht, für Teilnehmende einer
+Wirksamkeitsstudie): nur zusammengezählte Werte zu Teilnahme, Trainingsdauer und Abruf, auf Wunsch mit
+einer Pilot-Kennung der Studienleitung – keine Wörter, Namen, Antworten, Kalenderdaten, Fotos, Schlüssel
+oder Zugänge. Er wird nur auf ausdrücklichen Fingertipp als Datei gespeichert und nie gesendet.
+
+Ein **Foto als Vorlage für einen eigenen Gedächtnispalast** wird verkleinert und nur auf diesem Gerät
+gespeichert. Es ist weder Teil der Sicherungsdatei noch des Google-Drive-Abgleichs.
 
 ## 3. Was ANITEW nicht tut
 
