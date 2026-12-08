@@ -1,0 +1,31 @@
+/* „Welche Daten gehen wohin?“ (Ausbau 8.12.2026, Punkt 6) – unter „Sicherung“, nachgeladen. */
+.data-routes-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+.data-routes-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.data-routes-list li p {
+  margin: 0.2rem 0 0;
+}
+.data-routes-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.data-routes-state {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+.data-routes-list li[data-state='on'] .data-routes-state {
+  color: var(--ink);
+  font-weight: 600;
+}
+.data-routes-when {
+  color: var(--ink-faint);
+}

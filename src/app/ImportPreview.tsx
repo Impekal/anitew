@@ -25,7 +25,7 @@ export function ImportPreview({
   saveLabel: string
   onSave: (facts: readonly OwnFact[]) => Promise<void>
 }) {
-  const copy = importCopyFor(language)
+  const copy = importCopyFor(document.documentElement.lang || language)
   const [rows, setRows] = useState(() => pairs.map((pair) => ({ prompt: pair.prompt, answer: pair.answer, take: true })))
   const [busy, setBusy] = useState(false)
   const classified = classifyRows(rows, stored)

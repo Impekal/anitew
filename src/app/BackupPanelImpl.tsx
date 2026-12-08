@@ -12,6 +12,7 @@ import type { Dictionary } from '../i18n/index.ts'
 import { type ImportReport, exportBackup, importBackup, readBackupFile } from '../data/backup.ts'
 import { ResetPanel } from './ResetPanel.tsx'
 import { StudyReport } from './StudyReport.tsx'
+import { DataRoutes } from './DataRoutes.tsx'
 
 /* Die Texte stehen in `i18n/panelCopy.ts`, in allen sechs App-Sprachen. */
 function supportCopy(): SupportCopy {
@@ -207,6 +208,9 @@ export function BackupPanel({
           </button>
         </div>
       </div>
+
+      {/* Ausbau 8.12.2026, Punkt 6: welche Daten an welchen Dienst gehen, mit dem Zustand dieses Geräts. */}
+      <DataRoutes settings={platform.settings} />
 
       {/* Ausbau Schritt 6 (7.12.2026): Studienbericht für Pilot-Teilnehmende – nur auf Fingertipp. */}
       <StudyReport download={downloadJson} now={() => platform.clock.now()} />

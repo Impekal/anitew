@@ -32,7 +32,7 @@ export function FileImport({
   saveLabel: string
   onSave: (facts: readonly OwnFact[]) => Promise<void>
 }) {
-  const copy = importCopyFor(language)
+  const copy = importCopyFor(document.documentElement.lang || language)
   const input = useRef<HTMLInputElement>(null)
   const [loaded, setLoaded] = useState<Loaded>()
   const [choice, setChoice] = useState<ColumnChoice>({ prompt: 0, answer: 1 })

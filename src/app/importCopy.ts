@@ -1,4 +1,4 @@
-/** Texte für Stapelimport und Vorschau (Ausbau 8.12.2026, Punkt 5). Wie beim Vortrag: de, en, fr. */
+/** Texte für Stapelimport und Vorschau (Ausbau 8.12.2026, Punkt 5). In allen sechs App-Sprachen (es/it/pt seit Punkt 6). */
 export interface ImportCopy {
   take: string
   question: string
@@ -105,9 +105,93 @@ const FR: ImportCopy = {
   nothing: 'Le fichier ne contient aucune ligne à deux champs.',
 }
 
+const ES: ImportCopy = {
+  take: 'Incluir',
+  question: 'Pregunta',
+  answer: 'Respuesta',
+  status: {
+    new: 'nueva',
+    same: 'ya existe',
+    other: 'la pregunta ya existe con «{answer}» – la tarjeta existente se queda (puedes corregirla abajo en la lista)',
+    repeat: 'ya aparece más arriba',
+    empty: 'falta la pregunta o la respuesta',
+  },
+  summary: 'Incluir {take} de {all} · {dup} ya existen o repetidas',
+  file: 'Importar archivo',
+  fileHint: 'CSV, TSV o exportación de Anki como texto (.txt). El archivo se queda en el dispositivo.',
+  fromFile: 'De «{name}»: {rows} filas',
+  anki: 'Exportación de Anki reconocida: se toman anverso y reverso. Los datos de repaso de Anki no; ANITEW vuelve a planificar las tarjetas y las tuyas conservan su historial.',
+  apkg: 'ANITEW no lee paquetes de Anki (.apkg). En Anki exporta «Notas como texto plano (.txt)» y elige ese archivo.',
+  tooBig: 'El archivo es demasiado grande (máximo 2 MB).',
+  cut: 'Se muestran las primeras {n} filas.',
+  unreadable: 'No se pudo leer el archivo.',
+  headerRow: 'La primera fila es un encabezado',
+  promptColumn: 'Columna de la pregunta',
+  answerColumn: 'Columna de la respuesta',
+  column: 'Columna {n}',
+  close: 'Cerrar importación',
+  nothing: 'El archivo no tiene ninguna fila con dos campos.',
+}
+
+const IT: ImportCopy = {
+  take: 'Includi',
+  question: 'Domanda',
+  answer: 'Risposta',
+  status: {
+    new: 'nuova',
+    same: 'già presente',
+    other: 'domanda già presente con «{answer}» – la scheda esistente resta (puoi correggerla nell’elenco sotto)',
+    repeat: 'già più in alto',
+    empty: 'manca la domanda o la risposta',
+  },
+  summary: 'Includi {take} di {all} · {dup} già presenti o doppie',
+  file: 'Importa file',
+  fileHint: 'CSV, TSV o esportazione di Anki come testo (.txt). Il file resta sul dispositivo.',
+  fromFile: 'Da «{name}»: {rows} righe',
+  anki: 'Esportazione Anki riconosciuta: fronte e retro vengono ripresi. I dati di ripasso di Anki no: ANITEW ripianifica le schede e le tue conservano la loro storia.',
+  apkg: 'ANITEW non legge i pacchetti Anki (.apkg). In Anki esporta «Note come testo semplice (.txt)» e scegli quel file.',
+  tooBig: 'Il file è troppo grande (al massimo 2 MB).',
+  cut: 'Sono mostrate le prime {n} righe.',
+  unreadable: 'Impossibile leggere il file.',
+  headerRow: 'La prima riga è un’intestazione',
+  promptColumn: 'Colonna della domanda',
+  answerColumn: 'Colonna della risposta',
+  column: 'Colonna {n}',
+  close: 'Chiudi importazione',
+  nothing: 'Nel file non c’è nessuna riga con due campi.',
+}
+
+const PT: ImportCopy = {
+  take: 'Incluir',
+  question: 'Pergunta',
+  answer: 'Resposta',
+  status: {
+    new: 'nova',
+    same: 'já existe',
+    other: 'a pergunta já existe com «{answer}» – o cartão existente fica (podes corrigi-lo na lista abaixo)',
+    repeat: 'já aparece mais acima',
+    empty: 'falta a pergunta ou a resposta',
+  },
+  summary: 'Incluir {take} de {all} · {dup} já existentes ou repetidas',
+  file: 'Importar ficheiro',
+  fileHint: 'CSV, TSV ou exportação do Anki como texto (.txt). O ficheiro fica no dispositivo.',
+  fromFile: 'De «{name}»: {rows} linhas',
+  anki: 'Exportação do Anki reconhecida: frente e verso são incluídos. Os dados de revisão do Anki não; a ANITEW volta a planear os cartões e os teus mantêm o histórico.',
+  apkg: 'A ANITEW não lê pacotes do Anki (.apkg). No Anki exporta «Notas em texto simples (.txt)» e escolhe esse ficheiro.',
+  tooBig: 'O ficheiro é demasiado grande (no máximo 2 MB).',
+  cut: 'São mostradas as primeiras {n} linhas.',
+  unreadable: 'Não foi possível ler o ficheiro.',
+  headerRow: 'A primeira linha é um cabeçalho',
+  promptColumn: 'Coluna da pergunta',
+  answerColumn: 'Coluna da resposta',
+  column: 'Coluna {n}',
+  close: 'Fechar importação',
+  nothing: 'O ficheiro não tem nenhuma linha com dois campos.',
+}
+
 export function importCopyFor(language: string): ImportCopy {
   const tag = language.slice(0, 2)
-  return tag === 'de' ? DE : tag === 'fr' ? FR : EN
+  return { de: DE, fr: FR, es: ES, it: IT, pt: PT }[tag] ?? EN
 }
 
 export function fillImport(template: string, values: Record<string, string | number>): string {

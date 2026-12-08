@@ -26,7 +26,7 @@ export function OcclusionCue({ prompt, language, reveal }: { prompt: string; lan
     }
   }, [prompt])
   if (found === null) return null
-  const copy = occlusionCopyFor(language)
+  const copy = occlusionCopyFor(document.documentElement.lang || language)
   return (
     <OcclusionImage
       set={found.set}

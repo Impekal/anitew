@@ -57,6 +57,13 @@ oder Zugänge. Er wird nur auf ausdrücklichen Fingertipp als Datei gespeichert 
 Ein **Foto als Vorlage für einen eigenen Gedächtnispalast** wird verkleinert und nur auf diesem Gerät
 gespeichert. Es ist weder Teil der Sicherungsdatei noch des Google-Drive-Abgleichs.
 
+**Auf einen Blick in der App (seit 9.12.2026):** Unter „Sicherung“ zeigt „Welche Daten gehen wohin?“
+die Wege dieses Abschnitts und der Abschnitte 5–10 in Kurzform – nur auf dem Gerät, ANITEW-Server,
+Erinnerungen (Web Push), Google Drive, KI-Anbieter mit eigenem Schlüssel, PayPal/Stripe, selbst
+gespeicherte Dateien – und zu jedem, ob er **auf diesem Gerät gerade an** ist. Dafür liest die App nur
+den Drive-Schalter, die Anbieter der gespeicherten KI-Schlüssel (nie die Schlüssel) und ob der Browser
+ein Push-Abonnement hat. Nichts davon wird gesendet.
+
 ## 3. Was ANITEW nicht tut
 
 - Keine Werbung, Werbe-ID oder werbliche Profilbildung.

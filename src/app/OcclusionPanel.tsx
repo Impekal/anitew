@@ -28,7 +28,7 @@ const matches = (given: string, answer: string) => {
  * ziehen und beschriften, einzeln aufdecken – und auf Wunsch als Karten ins Tagestraining.
  */
 export function OcclusionPanel({ language, onChanged }: { language: string; onChanged: () => void }) {
-  const copy = occlusionCopyFor(language)
+  const copy = occlusionCopyFor(document.documentElement.lang || language)
   const [sets, setSets] = useState<readonly OcclusionSet[]>([])
   const [view, setView] = useState<View>({ kind: 'list' })
   const [status, setStatus] = useState('')
