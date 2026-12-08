@@ -1,0 +1,38 @@
+/* Vortrag oder Führung (8.12.2026): dieselben Felder und Farben wie „Abruffragen“ und „Person merken“. */
+.talk .recall-input-field,
+.talk select.recall-input-field {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.talk-list,
+.talk-stations,
+.talk-summary,
+.talk-points-check { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.8rem; }
+.talk-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
+.talk-item-text { display: grid; gap: 0.1rem; overflow-wrap: anywhere; }
+.talk-station { display: grid; gap: 0.45rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); }
+.talk-wording summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.talk-daily,
+.talk-point,
+.talk-cue { display: flex; gap: 0.55rem; align-items: center; min-height: 44px; }
+.talk-daily input,
+.talk-point input,
+.talk-cue input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; }
+.talk-cues { border: 0; margin: 0.4rem 0; padding: 0; }
+.talk-cues legend { padding: 0; margin-bottom: 0.2rem; }
+.talk-word-missing { text-decoration: line-through; color: var(--ink-faint); }
+.talk-word-extra { text-decoration: underline wavy; text-decoration-color: var(--accent); }
+.talk-word-moved { text-decoration: underline dotted; text-decoration-color: var(--accent); }
+.talk-outline-current { color: var(--accent); font-weight: 600; }
+.talk-summary-open { color: var(--ink-faint); }
+.talk-summary li,
+.talk-summary-row { display: grid; gap: 0.1rem; }
+@media (max-width: 36rem) {
+  .talk-item { grid-template-columns: 1fr; }
+}

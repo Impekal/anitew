@@ -33,6 +33,7 @@ const PeopleScenario = lazy(() =>
   import('./PeopleScenario.tsx').then((module) => ({ default: module.PeopleScenario })),
 )
 const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
+const TalkPanel = lazy(() => import('./TalkPanel.tsx').then((module) => ({ default: module.TalkPanel })))
 const RecallSuggestions = lazy(() => import('./RecallSuggestions.tsx').then((module) => ({ default: module.RecallSuggestions })))
 
 const MAX_LOCAL_PHOTO_BYTES = 15 * 1024 * 1024
@@ -399,6 +400,17 @@ export function OwnPanel({
 
       <Suspense fallback={null}>
         <PeopleScenario />
+      </Suspense>
+
+      {/* Ausbau 8.12.2026, Punkt 1: Vortrag oder Führung mit Kernpunkten, Wortlaut und Palast. */}
+      <Suspense fallback={null}>
+        <TalkPanel
+          language={language}
+          onDaily={async (facts) => {
+            await addOwnFacts(language, facts)
+            changed()
+          }}
+        />
       </Suspense>
 
       {parsed.facts.length > 0 && (

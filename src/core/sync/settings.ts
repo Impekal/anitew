@@ -1,5 +1,6 @@
 import { DIMENSIONS } from '../profile/dimensions.ts'
 import { mergeOwnFacts, mergeOwnPalaces, mergeRemovedMarks } from './ownContent.ts'
+import { type Talk, mergeTalks } from '../content/talk.ts'
 import {
   PROFILE_HISTORY_LIMIT,
   readProfileHistory,
@@ -153,6 +154,8 @@ export function mergeDriveSettingValue(key: string, local: unknown, remote: unkn
   if (key === 'palace.own.removed') return mergeRemovedMarks(local, remote)
   if (key.startsWith('own.facts.removed.')) return mergeRemovedMarks(local, remote)
   if (key === 'palace.own.v2') return mergeOwnPalaces(local, remote)
+  // Vorträge (8.12.2026): je Vortrag gewinnt die jüngste Änderung.
+  if (key === 'talks.v1') return Array.isArray(local) && Array.isArray(remote) ? mergeTalks(local as Talk[], remote as Talk[]) : local ?? remote
   if (key.startsWith('own.facts.')) return mergeOwnFacts(local, remote)
 
   if (key === 'technique.major.taught') return mergeLearned(local, remote, mergeMajorDigits)
