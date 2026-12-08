@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client'
 import { App } from './app/App.tsx'
 import { installChunkRecovery } from './app/chunkRecovery.ts'
 import { keepUpToDate } from './platform/web/updates.ts'
-import { isStandalone } from './app/standalone.ts'
 import './styles.css'
 import './anitew-redesign.css'
 import './anitew-overlay-safety.css'
@@ -342,10 +341,8 @@ function renderApp(): void {
 }
 
 /*
- * Installieren als Sperre vor dem Start (Nutzer 1.12.2026 abends: „mit Sperre am Anfang ist doch besser
- * und einfacher“). Wer im Browser bleiben will, tippt „Im Browser fortfahren“ (gilt für die Sitzung).
  * Chromium reicht sein Installationsangebot nur einmal und früh herein – es wird hier gleich beim Start
- * aufbewahrt, damit der Knopf auf der Sperre wirklich mit einem Klick installiert.
+ * aufbewahrt, damit „App installieren“ auf Heute, unter Ich und im Menü wirklich mit einem Klick installiert.
  */
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault()
@@ -358,15 +355,13 @@ if (oldHost) void import('./app/moveNotice.ts').then(({ showMoveNotice }) => sho
 // Anleitungsvideos (▶ an den Seiten, geteilte Links ?anleitung=videos): eigener Chunk, nach dem ersten Bild.
 setTimeout(() => void import('./app/guides/guideInject.ts').then(({ startGuides }) => startGuides()).catch(() => undefined), 0)
 
+/*
+ * Keine Sperre mehr vor dem Start (Nutzer 8.12.2026: „Keine Sperre“). Die App öffnet sofort; installieren
+ * bleibt ein Angebot auf Heute, unter Ich und im Menü. Die Seite der früheren Sperre ist nur noch über
+ * `?installGate=1` erreichbar (Anleitungen, Tests).
+ */
 function shouldShowInstallGate(): boolean {
-  if (location.search.includes('installGate=1')) return true
-  if (oldHost || location.search.includes('anleitung=videos')) return false
-  if (navigator.webdriver || isStandalone()) return false
-  try {
-    return sessionStorage.getItem('anitew.install-gate.continue.v1') !== '1'
-  } catch {
-    return true
-  }
+  return location.search.includes('installGate=1')
 }
 
 function renderEntry(): void {

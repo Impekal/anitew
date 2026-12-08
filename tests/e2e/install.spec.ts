@@ -43,10 +43,20 @@ test('hält den ersten Bildschirm auch auf dem iPhone frei (D-011/G-2)', async (
 })
 
 /*
- * Nutzer 1.12.2026 abends: „App-Installieren mit Sperre am Anfang ist doch besser und einfacher“.
- * Im Browser steht vor der App die Sperre; weiter geht es nur über Installieren oder bewusst
- * „im Browser fortfahren“. Wer im Browser bleibt, findet das Angebot weiter auf Heute, unter Ich und im Menü.
+ * Die frühere Sperrseite (1.12.–8.12.2026) bleibt über `?installGate=1` als Installationsseite erreichbar.
  */
+/*
+ * Nutzer 8.12.2026: „Keine Sperre“. Ein gewöhnlicher Browser (nicht als Testautomat erkannt) kommt
+ * sofort in die App; die frühere Sperrseite gibt es nur noch über `?installGate=1`.
+ * Kalibriert: Mit der Sperre vom 1.12. stand hier „ANITEW als App installieren“ statt der App.
+ */
+test('öffnet die App im Browser ohne Sperre davor', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }))
+  await page.goto('/')
+  await expect(page.locator('.onboarding, .challenge, .arrival').first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ANITEW als App installieren' })).toHaveCount(0)
+})
+
 test('blockiert den Browser bis zur bewussten Installationsentscheidung', async ({ page }) => {
   await page.goto('/?installGate=1')
 
