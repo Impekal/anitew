@@ -38,6 +38,42 @@ Der Benchmark mit unbekanntem Material bleibt eine eigene Reihe.
    - Gibt es noch nichts, steht da, ab wann es frühestens Daten gibt.
    - Bei weniger als fünf geprüften Stücken steht der Hinweis „Wenige Fälle“ mit dem Zeitraum.
 
+## Sonderfälle (geprüft am 8.12.2026, Ausbau Punkt 4)
+Geprüft mit festgelegter Uhrzeit in `tests/core/ownRetention.test.ts`:
+- **Verspätete Prüfung:** Zählt bis zum Ende des Fensters, im Test eine Stunde vor Fensterende. Eine Stunde
+  nach Fensterende zählt sie nicht mehr, das Stück ist dann „nicht geprüft“. Eine Antwort vor Tag 7 ist Üben
+  und keine Messung.
+- **Wiederholungen zwischen den Messzeitpunkten:** Sie werden nicht herausgerechnet, sondern genannt
+  („x von y wurden dazwischen wiederholt“).
+- **Doppeltes Antippen, Neuladen:** Gezählt wird je Stück nur die erste Antwort im Fenster. Eine zweite
+  gleiche Antwort kurz danach ändert nichts. Nach dem Neuladen ergibt dieselbe Rechnung aus denselben
+  gespeicherten Daten dasselbe Ergebnis.
+- **Dieselbe Sicherung zweimal eingespielt:**
+  - Beim Einspielen werden gleiche Antworten erkannt und nicht doppelt angelegt (`eventKey`).
+  - Wiederholungspläne haben ihre Kennung als Schlüssel, ein Stück kann also nicht zweimal mitzählen.
+  - Selbst doppelte Antworten ändern das Ergebnis nicht, auch das ist getestet.
+- **Berichtigte Karte:**
+  - Eine Berichtigung gibt einer eigenen Karte eine neue Kennung. Ihr Wiederholungsplan zieht mit, samt Lerntag.
+  - Seit 8.12.2026 ziehen auch ihre Antworten mit (`retention.moves`, `followMoves`). Vorher konnte eine
+    spätere Antwort als „erste“ zählen, obwohl die Karte im Fenster schon geprüft war.
+  - Antworten vor dem 8.12. hängen noch an der alten Kennung. Sie zählen weiter für die Karte, solange
+    diese nicht berichtigt wurde.
+- **Umbenannte Person:** Die Namenskarte entsteht unter dem neuen Namen neu. Wiederholungsplan und Messung
+  beginnen dann von vorn, denn wer einen falsch gelernten Namen korrigiert, lernt ihn neu.
+- **Gerätewechsel:**
+  - Antworten wandern mit der Sicherungsdatei und mit dem Google-Drive-Abgleich. Beide nutzen dieselbe
+    Vereinigung ohne Doppelte.
+  - Die Messung rechnet mit allen Antworten, die auf dem Gerät angekommen sind.
+  - Was noch nicht abgeglichen ist, fehlt dort bis zum nächsten Abgleich.
+
+## Woher eine Zahl kommt
+Die Seite „Messung“ nennt die Quelle ausdrücklich, unter „Woher die Zahlen kommen“:
+- **Benchmark:** unbekanntes Material, gleich gemessen.
+- **Dein Stoff:** erste Antwort im Messfenster.
+- **Trainingsaktivität:** Serie, Einheiten, Punkte. Sie zeigt das Üben, nicht das Behalten.
+
+Ein Beispiel ist als „Beispiel – keine echten Daten“ gekennzeichnet.
+
 ## Was die Zahl nicht ist
 Kein Wirksamkeitsnachweis. Dafür bräuchte es eine Vergleichsgruppe mit gleicher Übungszeit und vorher
 festgelegtem Endpunkt (Schritt 6, `docs/EFFECTIVENESS_PILOT.md`).

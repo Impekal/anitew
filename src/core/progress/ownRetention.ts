@@ -101,3 +101,29 @@ export function earliestCheck(checkpoint: Checkpoint, kind: OwnKind, starts: rea
   const own = starts.filter((start) => kindOf(start.itemId) === kind).map((start) => start.createdAt)
   return own.length === 0 ? undefined : Math.min(...own) + WINDOWS[checkpoint][0] * DAY
 }
+
+/**
+ * Umzüge von Kennungen (8.12.2026): Wird eine eigene Karte berichtigt, bekommt sie eine neue Kennung
+ * (`frage ⟂ antwort`), und ihr Wiederholungsplan zieht mit – samt Lerntag. Die Antworten stehen aber unter
+ * der alten Kennung. Ohne diese Zuordnung zählte nach einer Berichtigung eine spätere Antwort als „erste“,
+ * obwohl die Karte im Fenster schon geprüft war. `moves` bildet alt → neu ab; Ketten werden verfolgt,
+ * Kreise abgebrochen.
+ */
+export function followMoves(itemId: string, moves: Readonly<Record<string, string>>): string {
+  let current = itemId
+  const seen = new Set<string>([current])
+  while (moves[current] !== undefined) {
+    const next = moves[current]!
+    if (seen.has(next)) break
+    seen.add(next)
+    current = next
+  }
+  return current
+}
+
+export function withMoves(events: readonly AnswerEvent[], moves: Readonly<Record<string, string>>): AnswerEvent[] {
+  return events.map((event) => {
+    const itemId = followMoves(event.itemId, moves)
+    return itemId === event.itemId ? event : { ...event, itemId }
+  })
+}

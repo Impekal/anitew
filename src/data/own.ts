@@ -17,6 +17,7 @@ import {
 } from '../core/index.ts'
 
 import { db } from './db.ts'
+import { MOVES_KEY } from './ownRetention.ts'
 import { itemIdOf, wordOf } from './items.ts'
 
 const keyFor = (language: string): string => `own.facts.${language}`
@@ -147,6 +148,9 @@ export async function editOwnFact(
       if (termin !== undefined) {
         await db.itemStates.put({ ...termin, itemId: neueKennung })
         await db.itemStates.delete(alteKennung)
+        // Die Antworten ziehen für die 7-/30-Tage-Messung mit (8.12.2026, `followMoves`).
+        const moves = (await db.settings.get(MOVES_KEY))?.value
+        await db.settings.put({ key: MOVES_KEY, value: { ...(typeof moves === 'object' && moves !== null ? moves : {}), [alteKennung]: neueKennung } })
       }
     }
   })

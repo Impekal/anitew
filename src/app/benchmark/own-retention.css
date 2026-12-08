@@ -1,0 +1,7 @@
+/* Das Beispiel auf „Messung“ (8.12.2026) darf nicht wie echte Werte aussehen: abgesetzt wie die ausgeblendeten Karten auf „Heute“. */
+.own-retention-sample {
+  border: 1px dashed var(--line);
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  margin-top: 0.6rem;
+}

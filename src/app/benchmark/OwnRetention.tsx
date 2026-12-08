@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { earliestCheck, retentionAt, type AnswerEvent, type Checkpoint, type ItemStart, type OwnKind } from '../../core/progress/ownRetention.ts'
 import { loadOwnRetentionData } from '../../data/ownRetention.ts'
+import './own-retention.css'
 
 /**
  * „Dein Stoff nach 7 und 30 Tagen“ auf der Seite „Messung“ (Ausbau Schritt 5, 4.12.2026). Getrennt vom
@@ -22,7 +23,8 @@ const COPY: Record<string, Copy> = {
     heading: 'Dein Stoff nach 7 und 30 Tagen',
     intro: 'Wie viel von deinen eigenen Namen und Karten du nach einer Woche und nach einem Monat frei abrufst – gezählt wird jeweils die erste Antwort. Getrennt vom Benchmark oben, der unbekanntes Material misst.',
     kinds: { names: 'Namen', cards: 'eigene Karten' }, after: (d) => `Nach ${d} Tagen`,
-    result: (f, c, k, d) => `${f} von ${c} geprüften ${k} nach ${d} Tagen frei erinnert`,
+    // „geprüften eigenen Karten“: nach „geprüften“ schwach gebeugt, die Überschrift bleibt „eigene Karten“.
+    result: (f, c, k, d) => `${f} von ${c} geprüften ${k.replace(/^eigene /, 'eigenen ')} nach ${d} Tagen frei erinnert`,
     detail: (h, s, m) => `mit Hinweis ${h} · Lösung gezeigt ${s} · nicht erinnert ${m}`,
     practised: (n, c) => `${n} von ${c} wurden dazwischen im Training wiederholt – das ist ein Abruf nach dem regulären Training.`,
     span: (a, b) => a === b ? `Abfragen am ${a}` : `Abfragen vom ${a} bis ${b}`,
@@ -88,9 +90,49 @@ const COPY: Record<string, Copy> = {
 
 const FEW = 5
 
+/*
+ * Woher eine Zahl kommt und wie das Ergebnis aussieht (Ausbau 8.12.2026, Punkt 4). Drei Quellen stehen in der
+ * App nebeneinander und dürfen nie verwechselt werden: Benchmark (unbekanntes Material), eigener Stoff (dieser
+ * Abschnitt) und Trainingsaktivität (Serie, Einheiten). Das Beispiel ist ausdrücklich keine echte Messung.
+ */
+type Extra = { sources: string; benchmark: string; own: string; activity: string; source: string; example: string; exampleTag: string; exampleLines: readonly string[] }
+const EXTRA: Record<string, Extra> = {
+  de: {
+    sources: 'Woher die Zahlen kommen',
+    benchmark: 'Benchmark (oben): unbekannte Wörter, alle sieben Tage gleich gemessen – zeigt, ob sich dein Merken allgemein verändert.',
+    own: 'Dein Stoff (dieser Abschnitt): die erste Antwort auf deine eigenen Namen und Karten im Messfenster – zeigt, was davon wirklich frei abrufbar ist.',
+    activity: 'Trainingsaktivität (Serie, Einheiten, Punkte auf „Heute“ und „Fortschritt“): zeigt, dass du geübt hast – nicht, wie viel du behältst.',
+    source: 'Quelle: erste Antworten auf deinen eigenen Stoff im Messfenster.',
+    example: 'Beispiel ansehen',
+    exampleTag: 'Beispiel – keine echten Daten',
+    exampleLines: ['7 von 10 geprüften Namen nach 7 Tagen frei erinnert', 'mit Hinweis 2 · Lösung gezeigt 1 · nicht erinnert 0', 'Abfragen vom 9. bis 14. Dezember', '9 von 10 wurden dazwischen im Training wiederholt – das ist ein Abruf nach dem regulären Training.', '2 nicht im Messfenster geprüft – sie zählen nicht als vergessen.'],
+  },
+  en: {
+    sources: 'Where the numbers come from',
+    benchmark: 'Benchmark (above): unfamiliar words, measured the same way every seven days – shows whether your memory changes in general.',
+    own: 'Your material (this section): the first answer to your own names and cards within the window – shows what you can really recall freely.',
+    activity: 'Training activity (streak, sessions, points on “Today” and “Progress”): shows that you practised – not how much you retain.',
+    source: 'Source: first answers to your own material within the window.',
+    example: 'See an example',
+    exampleTag: 'Example – not real data',
+    exampleLines: ['7 of 10 checked names recalled freely after 7 days', 'with hint 2 · answer shown 1 · not recalled 0', 'Checks from 9 to 14 December', '9 of 10 were reviewed in training in between – this is recall after regular training.', '2 not checked within the window – they do not count as forgotten.'],
+  },
+  fr: {
+    sources: 'D’où viennent les chiffres',
+    benchmark: 'Benchmark (ci-dessus) : des mots inconnus, mesurés de la même façon tous les sept jours – montre si ta mémoire évolue en général.',
+    own: 'Ton contenu (cette section) : la première réponse à tes propres noms et cartes dans la fenêtre – montre ce que tu rappelles vraiment librement.',
+    activity: 'Activité d’entraînement (série, séances, points sur « Aujourd’hui » et « Progrès ») : montre que tu t’es entraîné – pas ce que tu retiens.',
+    source: 'Source : premières réponses à ton propre contenu dans la fenêtre.',
+    example: 'Voir un exemple',
+    exampleTag: 'Exemple – pas de vraies données',
+    exampleLines: ['7 sur 10 noms vérifiés rappelés librement après 7 jours', 'avec indice 2 · réponse affichée 1 · non rappelés 0', 'Vérifications du 9 au 14 décembre', '9 sur 10 ont été révisés entre-temps – c’est un rappel après l’entraînement régulier.', '2 non vérifiés dans la fenêtre – ils ne comptent pas comme oubliés.'],
+  },
+}
+
 export function OwnRetention({ language, now }: { language: string; now: number }) {
   const lang = document.documentElement.lang || language
   const copy = COPY[lang.slice(0, 2)] ?? COPY.en!
+  const extra = EXTRA[lang.slice(0, 2)] ?? EXTRA.en!
   const [data, setData] = useState<{ starts: ItemStart[]; events: AnswerEvent[] }>()
   useEffect(() => { void loadOwnRetentionData().then(setData).catch(() => setData({ starts: [], events: [] })) }, [])
   if (data === undefined) return null
@@ -102,6 +144,23 @@ export function OwnRetention({ language, now }: { language: string; now: number 
     <section className="note own-retention" aria-labelledby="own-retention-heading">
       <h2 id="own-retention-heading">{copy.heading}</h2>
       <p className="hint">{copy.intro}</p>
+      <p className="hint own-retention-source">{extra.source}</p>
+      <details className="details own-retention-sources">
+        <summary>{extra.sources}</summary>
+        <ul className="hint">
+          <li>{extra.benchmark}</li>
+          <li>{extra.own}</li>
+          <li>{extra.activity}</li>
+        </ul>
+      </details>
+      <details className="details own-retention-example">
+        <summary>{extra.example}</summary>
+        <div className="own-retention-line own-retention-sample" aria-label={extra.exampleTag}>
+          <p className="hint"><strong>{extra.exampleTag}</strong></p>
+          <p><strong>{extra.exampleLines[0]}</strong></p>
+          {extra.exampleLines.slice(1).map((line) => <p key={line} className="hint">{line}</p>)}
+        </div>
+      </details>
       {!any && <p className="hint own-retention-empty">{copy.empty}</p>}
       {any && ([7, 30] as const).map((days) => (
         <div key={days} className="own-retention-block" data-days={days}>
