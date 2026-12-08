@@ -73,9 +73,12 @@ test('wer die erste Erinnerung überspringt, sieht das Installieren nach der ers
   await expect(page.locator('.home-link', { hasText: 'App installieren' })).toBeVisible()
 })
 
-/** Ein Tag als JJJJ-MM-TT in lokaler Zeit, relativ zu heute. */
+/**
+ * Ein Tag als JJJJ-MM-TT in lokaler Zeit, relativ zum heutigen **Trainingstag**. Der beginnt erst um
+ * 4 Uhr (`DEFAULT_DAY_START_HOUR`): Um 0:50 ist für die App noch gestern – so rechnet der Test auch.
+ */
 const dayFrom = (page: Page, offset: number) => page.evaluate((days) => {
-  const date = new Date()
+  const date = new Date(Date.now() - 4 * 3_600_000)
   date.setDate(date.getDate() + days)
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }, offset)
