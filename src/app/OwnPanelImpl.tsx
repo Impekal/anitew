@@ -33,6 +33,8 @@ const PeopleScenario = lazy(() =>
   import('./PeopleScenario.tsx').then((module) => ({ default: module.PeopleScenario })),
 )
 const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
+const ContrastPanel = lazy(() => import('./ContrastPanel.tsx').then((module) => ({ default: module.ContrastPanel })))
+const GoalPaths = lazy(() => import('./GoalPaths.tsx').then((module) => ({ default: module.GoalPaths })))
 const TalkPanel = lazy(() => import('./TalkPanel.tsx').then((module) => ({ default: module.TalkPanel })))
 const RecallSuggestions = lazy(() => import('./RecallSuggestions.tsx').then((module) => ({ default: module.RecallSuggestions })))
 
@@ -284,6 +286,11 @@ export function OwnPanel({
     <div className="own">
       <p className="hint">{texts.intro}</p>
 
+      {/* Ausbau 8.12.2026, Punkt 2: drei Einstiegspfade, freiwillig und zugeklappt. */}
+      <Suspense fallback={null}>
+        <GoalPaths language={language} />
+      </Suspense>
+
       <textarea
         className="own-input"
         aria-label={texts.inputLabel}
@@ -396,6 +403,17 @@ export function OwnPanel({
 
       <Suspense fallback={null}>
         <PersonCapture language={language} />
+      </Suspense>
+
+      {/* Ausbau 8.12.2026, Punkt 2: zwei Verwechselte gegenüberstellen. */}
+      <Suspense fallback={null}>
+        <ContrastPanel
+          language={language}
+          onDaily={async (facts) => {
+            await addOwnFacts(language, facts)
+            changed()
+          }}
+        />
       </Suspense>
 
       <Suspense fallback={null}>
