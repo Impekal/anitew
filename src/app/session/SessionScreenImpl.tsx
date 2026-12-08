@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   type BlockPlan,
@@ -60,6 +60,9 @@ import { SpatialGrid } from '../SpatialGrid.tsx'
 import { useCountUp } from '../useCountUp.ts'
 
 import { useSessionRunner } from './useSessionRunner.ts'
+
+// Ausbau 8.12.2026, Punkt 5: nur nachgeladen, wenn eine eigene Karte dran ist.
+const OcclusionCue = lazy(() => import('../OcclusionCue.tsx').then((module) => ({ default: module.OcclusionCue })))
 
 /** So lange dauert das Ankommen, bevor die Uhr läuft (D-011/G-1). */
 const SETTLE_MS = 3000
@@ -500,6 +503,11 @@ function RunningSession({
               nicht Zierrat, sondern der Haken, an dem die Zahl hängt.
             */
             <div className="fact-pair" key={block.id + state.itemIndex} aria-live="polite">
+              {block.moduleId === 'facts' && (
+                <Suspense fallback={null}>
+                  <OcclusionCue prompt={factPrompt(state.currentItem ?? '')} language={state.plan.language} reveal />
+                </Suspense>
+              )}
               <p className="fact-prompt">{factPrompt(state.currentItem ?? '')}</p>
               <p className="encode-word fact-answer">{factAnswer(state.currentItem ?? '')}</p>
             </div>
@@ -557,6 +565,13 @@ function RunningSession({
           </p>
         </section>
       ) : isPrompted(block.moduleId) ? (
+        <>
+        {/* Ausbau 8.12.2026, Punkt 5: Eine Karte aus der Bildabdeckung zeigt ihr Bild, das gesuchte Feld verdeckt. */}
+        {block.moduleId === 'facts' && (
+          <Suspense fallback={null}>
+            <OcclusionCue prompt={factPrompt(block.items[state.promptIndex] ?? '')} language={state.plan.language} reveal={false} />
+          </Suspense>
+        )}
         <PromptedRecall
           key={`${block.id}-${state.promptIndex}`}
           face={subjectOf(block.moduleId, block.items[state.promptIndex] ?? '')}
@@ -626,6 +641,7 @@ function RunningSession({
           onSubmit={submitPrompt}
           steps={nameStepsFor(block.moduleId, block.items[state.promptIndex] ?? '', people)}
         />
+        </>
       ) : (
         <section className="recall">
           {/* Der Wiedersehensblock sieht aus wie der Abruf und ist doch etwas

@@ -1,0 +1,56 @@
+/* Stapelimport (Ausbau 8.12.2026, Punkt 5): Vorschauzeilen korrigierbar, Duplikate gedämpft – nachgeladen mit „Eigene Inhalte“. */
+.own-import-row {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.own-import-row input[type='checkbox'] {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.own-import-field {
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.45rem 0.6rem;
+}
+.own-import-status {
+  grid-column: 2 / -1;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.own-import-row:not([data-status='new']) .own-import-status {
+  color: var(--ink-faint);
+}
+.own-import-row:not([data-status='new']) .own-import-field {
+  color: var(--ink-soft);
+}
+.own-import-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+.own-import-map select {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.35rem 0.5rem;
+}
+@media (max-width: 420px) {
+  .own-import-row {
+    grid-template-columns: auto 1fr;
+  }
+  .own-import-row .own-import-field + .own-import-field {
+    grid-column: 2;
+  }
+}

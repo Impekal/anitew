@@ -1,0 +1,79 @@
+/* Bildabdeckung (Ausbau 8.12.2026, Punkt 5): Felder über dem Bild, nur vorhandene Farben. Nachgeladen. */
+.occlusion-figure {
+  position: relative;
+  margin: 0.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.occlusion-figure img,
+.occlusion-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.occlusion-drawing {
+  touch-action: none;
+  cursor: crosshair;
+}
+.occlusion-missing {
+  aspect-ratio: 4 / 3;
+  background: var(--card);
+}
+.occlusion-region {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.occlusion-cover {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-faint);
+}
+.occlusion-active {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+.occlusion-open {
+  border: 2px solid var(--accent);
+}
+.occlusion-edit {
+  border: 2px dashed var(--accent);
+  color: var(--accent);
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 0.2rem;
+}
+.occlusion-fields {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.occlusion-fields li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.occlusion-number {
+  font-family: var(--mono);
+  color: var(--ink-soft);
+  min-width: 1.6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .occlusion-open {
+    transition: border-color 0.3s var(--ease);
+  }
+}

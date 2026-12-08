@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { Language, ModuleId, Platform, TrainingMode } from '../core/index.ts'
 import type { Dictionary } from '../i18n/index.ts'
 import { MODES } from '../core/index.ts'
 import { COURSE_IDS, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import { readingCourses, type ReadingCourse } from '../i18n/courses.ts'
 import { courseLanguage, courseCopy, courseStages, type CourseLanguage } from '../i18n/courseUi.ts'
+import { pegsCopyFor } from './pegsCopy.ts'
 import { CourseCoachPanel } from './CourseCoachPanel.tsx'
 import { CourseIntroduction } from './CourseIntroduction.tsx'
 import { courseChapters } from '../i18n/courseChapters.ts'
@@ -271,6 +272,11 @@ function ReadingLesson({ previous, following, onCoach, coach, course, locale, on
   „Im Training üben“ startet eine Trainingsrunde nur mit dieser Methode (gemessen, Wiederholungen geplant);
   der Orte-Kurs führt zusätzlich in das Werkzeug „Der Gedächtnispalast“.
 */
+const NumberPegs = lazy(() => import('./NumberPegs.tsx').then((module) => ({ default: module.NumberPegs })))
+function NumberPegsToggle({ locale }: { locale: CourseLanguage }) {
+  const [open, setOpen] = useState(false)
+  return open ? <Suspense fallback={null}><NumberPegs locale={locale} /></Suspense> : <button type="button" className="number-pegs-open" onClick={() => setOpen(true)}>{pegsCopyFor(locale).open}</button>
+}
 const TRAINING_MODULE: Partial<Record<CourseId, ModuleId>> = {
   'story-method': 'words', 'method-of-loci': 'palace', 'number-images': 'numbers', 'major-digits': 'numbers', 'names-faces': 'faces',
 }
@@ -286,5 +292,7 @@ function CourseTraining({ id, locale, onPractise, onOpenPalace }: { id: CourseId
       <div className="course-training-lengths">{LAENGEN.map(mode => <button key={mode} type="button" onClick={() => onPractise(module, mode)}>{Math.round(MODES[mode].seconds / 60)} min</button>)}</div>
     </>}
     {id === 'method-of-loci' && <button type="button" onClick={onOpenPalace}>{copy('Eigenen Palast anlegen', 'Build your own palace')}</button>}
+    {/* Ausbau 8.12.2026, Punkt 5: Zahl-Reim für den Einstieg, PAO für lange Folgen – im Zahlenkurs. */}
+    {(id === 'number-images' || id === 'major-digits') && <NumberPegsToggle locale={locale} />}
   </div>
 }

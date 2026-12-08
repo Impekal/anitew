@@ -19,6 +19,8 @@ import { localPhotoCopyForCurrentUi } from './localPhotoCopy.ts'
 import { AiQualityNote } from './AiQualityNote.tsx'
 import './ownPhoto.css'
 import { coachTextsFor } from './coachTexts.ts'
+import { FileImport } from './FileImport.tsx'
+import { ImportPreview } from './ImportPreview.tsx'
 
 /*
  * M6 ist ein tiefer Arbeitsbereich, kein Kaltstart-Inhalt. Die beiden großen
@@ -35,6 +37,7 @@ const PeopleScenario = lazy(() =>
 const PersonCapture = lazy(() => import('./PersonCapture.tsx').then((module) => ({ default: module.PersonCapture })))
 const ContrastPanel = lazy(() => import('./ContrastPanel.tsx').then((module) => ({ default: module.ContrastPanel })))
 const GoalPaths = lazy(() => import('./GoalPaths.tsx').then((module) => ({ default: module.GoalPaths })))
+const OcclusionPanel = lazy(() => import('./OcclusionPanel.tsx').then((module) => ({ default: module.OcclusionPanel })))
 const TalkPanel = lazy(() => import('./TalkPanel.tsx').then((module) => ({ default: module.TalkPanel })))
 const RecallSuggestions = lazy(() => import('./RecallSuggestions.tsx').then((module) => ({ default: module.RecallSuggestions })))
 
@@ -134,16 +137,14 @@ export function OwnPanel({
     scheduleDriveSync(platform)
   }
 
-  const save = () => {
-    if (parsed.facts.length === 0) return
-    void addOwnFacts(language, parsed.facts)
+  const save = (facts: readonly OwnFact[]) =>
+    addOwnFacts(language, facts)
       .then(() => {
         setDraft('')
         setMemoryModeOpen(false)
         changed()
       })
       .catch(() => undefined)
-  }
 
   const remove = (prompt: string) => {
     void removeOwnFact(language, prompt, platform.clock.now())
@@ -334,6 +335,17 @@ export function OwnPanel({
         />
       </div>
 
+      {/* Ausbau 8.12.2026, Punkt 5: CSV, TSV oder Anki-Text – mit Vorschau, Zuordnung und Duplikaten. */}
+      <FileImport
+        language={language}
+        stored={stored}
+        saveLabel={texts.save}
+        onSave={async (facts) => {
+          await addOwnFacts(language, facts)
+          changed()
+        }}
+      />
+
       {dictationStatus !== undefined && dictationState !== 'listening' && (
         <p className="hint own-dictation-status" role="status" aria-live="polite">
           {dictationStatus}
@@ -431,20 +443,22 @@ export function OwnPanel({
         />
       </Suspense>
 
+      {/* Ausbau 8.12.2026, Punkt 5: Bild mit Beschriftungen, Feld für Feld aufdecken. */}
+      <Suspense fallback={null}>
+        <OcclusionPanel language={language} onChanged={changed} />
+      </Suspense>
+
+      {/* Ausbau 8.12.2026, Punkt 5: jede Zeile korrigierbar und abwählbar, Duplikate sichtbar. */}
       {parsed.facts.length > 0 && (
-        <section aria-label={texts.preview}>
-          <h2 className="coach-source">{texts.preview}</h2>
-          <ul className="own-preview">
-            {parsed.facts.map((fact) => (
-              <li key={fact.prompt}>
-                {fact.prompt} · {fact.answer}
-              </li>
-            ))}
-          </ul>
-          <button type="button" className="quiet own-save" onClick={save}>
-            {texts.save}
-          </button>
-        </section>
+        <ImportPreview
+          key={draft}
+          pairs={parsed.facts}
+          stored={stored}
+          language={language}
+          heading={texts.preview}
+          saveLabel={texts.save}
+          onSave={save}
+        />
       )}
 
       {/* Ausbau Schritt 2: Text ohne „Frage – Antwort“ – ANITEW schlägt Abruffragen vor. */}

@@ -20,5 +20,9 @@ export function isPortableSettingKey(key: string): boolean {
   // Wohnung gehören weder in eine Sicherungsdatei noch zu Drive – und sie wären die größten Zeilen.
   if (key.startsWith('palace.photo.')) return false
 
+  // Bilder der Bildabdeckung (Ausbau 8.12.2026, Punkt 5) ebenso: Felder und Beschriftungen reisen mit,
+  // das eigene Foto nicht.
+  if (key.startsWith('occlusion.image.')) return false
+
   return true
 }
