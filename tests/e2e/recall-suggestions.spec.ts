@@ -37,7 +37,7 @@ test('eine Gliederung wird zu Fragen nach der Reihenfolge – abwählen, ändern
 })
 
 test('eine gespeicherte Frage kommt ins Training – mit Hinweis beantwortet, zählt sie nicht als frei', async ({ page }) => {
-  test.setTimeout(300_000)
+  test.setTimeout(600_000)
   await visit(page)
   await openPage(page, 'Eigene Inhalte')
   await page.locator('textarea.own-input').fill('Die Berliner Mauer fiel am 9. November 1989. Der Bau begann im August 1961 auf Befehl der DDR-Führung. Insgesamt war die Grenzanlage rund 155 Kilometer lang.')
@@ -47,8 +47,13 @@ test('eine gespeicherte Frage kommt ins Training – mit Hinweis beantwortet, z�
   await expect(page.locator('.own-card')).toHaveCount(3)
   await leavePage(page)
 
+  /*
+   * Welche Übung die 60-Sekunden-Einheit zuerst zieht, ist Zufall unter 13 Übungen. Gemessen am 8.12.2026
+   * (mobile, 40 Starts): 3 × eigene Karten zuerst, also ~7,5 %. Mit 60 Anläufen schlug das in ~1 % der Läufe
+   * fehl (Gate 7.12.), mit 150 in ~1:100 000. Im Mittel reichen ~13 Anläufe.
+   */
   let found = false
-  for (let attempt = 0; attempt < 60 && !found; attempt++) {
+  for (let attempt = 0; attempt < 150 && !found; attempt++) {
     await page.getByRole('button', { name: '60 Sekunden' }).click()
     await startButton(page).click()
     await page.locator('.settle').click()
@@ -58,7 +63,7 @@ test('eine gespeicherte Frage kommt ins Training – mit Hinweis beantwortet, z�
     await page.locator('.session-abort').click()
     await expect(page.locator('.challenge')).toBeVisible()
   }
-  expect(found, 'in sechzig Anläufen kam keine Runde mit eigenen Karten').toBe(true)
+  expect(found, 'in 150 Anläufen kam keine Runde mit eigenen Karten').toBe(true)
 
   await page.locator('.prompted-input').waitFor({ timeout: 60_000 })
   const total = Number((await page.locator('.prompted > .hint').last().textContent())?.split('/')[1]?.trim())

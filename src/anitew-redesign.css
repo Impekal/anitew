@@ -573,7 +573,10 @@ body::before {
 .memory-clusters .memory-cluster-active { border-color: var(--an-gold); color: var(--an-text); }
 .memory-cluster-select { flex: 0 0 auto; border: 1px solid var(--an-line); border-radius: 8px; background: var(--an-bg-2); color: var(--an-muted); font: .75rem var(--sans); }
 
+/* Ein Name liegt manchmal über dem Punkt einer anderen Erinnerung (die Ebenen treiben). Er ist nur
+   Beschriftung: Der Fingertipp geht an den Punkt darunter, nicht an den Namen (E2E phase4, 8.12.2026). */
 .constellation-label {
+  pointer-events: none;
   fill: var(--an-muted);
   font-size: 3.2px;
   font-family: var(--mono);

@@ -106,6 +106,7 @@ import { MenuIcon, type MenuIconKind } from './MenuIcon.tsx'
 // Das Ankommen gibt es nur beim allerersten Öffnen – nachgeladen, damit jeder andere Start kleiner bleibt (3.12.2026).
 const OnboardingScreen = lazy(async () => ({ default: (await import('./onboarding/OnboardingScreen.tsx')).OnboardingScreen }))
 import { CoursesPanel } from './CoursesPanel.tsx'
+import { pageAfterChunkReload, rememberPage } from './chunkRecovery.ts'
 import { isStandalone } from './standalone.ts'
 import { withCoachName } from './coachName.ts'
 import { SupportPanel } from './support/SupportPanel.tsx'
@@ -252,7 +253,7 @@ export function App() {
    * sie schließen statt die App zu verlassen — dafür der eine Eintrag in der
    * Browsergeschichte.
    */
-  const [pageId, setPageId] = useState<MenuIconKind | undefined>(undefined)
+  const [pageId, setPageId] = useState<MenuIconKind | undefined>(() => pageAfterChunkReload() as MenuIconKind | undefined)
   const [menuOpen, setMenuOpen] = useState(false)
   /*
    * Vier feste Bereiche unten (Nutzer 30.11.2026, Muster outputs/tabs-muster-2026-11-30).
@@ -326,6 +327,7 @@ export function App() {
    * sonst wäre das Beheben des einen Ärgernisses das Einführen eines anderen.
    */
   useEffect(() => {
+    rememberPage(pageId)
     if (pageId !== undefined) {
       window.scrollTo(0, 0)
       return

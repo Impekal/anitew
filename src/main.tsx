@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { App } from './app/App.tsx'
+import { installChunkRecovery } from './app/chunkRecovery.ts'
 import { keepUpToDate } from './platform/web/updates.ts'
 import { isStandalone } from './app/standalone.ts'
 import './styles.css'
@@ -256,6 +257,7 @@ void import('./platform/web/diagnostics.ts')
 const rootContainer = document.getElementById('root')
 if (rootContainer === null) throw Error('#root fehlt')
 const container: HTMLElement = rootContainer
+installChunkRecovery()
 const root = createRoot(container)
 
 let legalLanguageObserver: MutationObserver | undefined
