@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   FALLBACK_LANGUAGE,
@@ -11,8 +11,11 @@ import {
 import { type Dictionary, isTranslated } from '../../i18n/index.ts'
 import { createWebPlatform } from '../../platform/web/index.ts'
 import { persistInterfaceLanguageChoice } from '../useLanguage.ts'
+import { FIRST_RECALL_KEY, firstRecallOf } from '../../core/memory/firstRecall.ts'
+import { db } from '../../data/db.ts'
+import { FirstRecallStep } from './FirstRecallStep.tsx'
 
-type Step = 'welcome' | 'memory' | 'time'
+type Step = 'welcome' | 'memory' | 'time' | 'recall'
 
 /*
  * Die App-Sprachen des ersten Bildschirms: nur echte Übersetzungen, wie in
@@ -69,8 +72,17 @@ export function OnboardingScreen({
   onDone,
 }: OnboardingScreenProps) {
   const [step, setStep] = useState<Step>('welcome')
+  // Ausbau 8.12.2026, Punkt 3: Der Drive-Hinweis für Wiederkehrende steht auf dem ersten Bildschirm.
+  // Wer weitergeht, ist neu – bis zum ersten Abruf kommt keine Drive-Frage mehr (zurück: wieder da).
+  const noticeHidden = useRef(false)
+  useEffect(() => {
+    if (step === 'welcome' && !noticeHidden.current) return
+    noticeHidden.current = step !== 'welcome'
+    void import('../arrivalNotice.ts').then((m) => (step === 'welcome' ? m.showArrivalNotice() : m.hideArrivalNotice())).catch(() => undefined)
+  }, [step])
   const [draft, setDraft] = useState<OnboardingProfile>({})
   const [firstMemory, setFirstMemory] = useState('')
+  const recall = useMemo(() => firstRecallOf(firstMemory), [firstMemory])
   const [languageBusy, setLanguageBusy] = useState(false)
   const [languageSaveFailed, setLanguageSaveFailed] = useState(false)
   const languagePlatform = useMemo(() => createWebPlatform(), [])
@@ -93,13 +105,19 @@ export function OnboardingScreen({
   }
 
   const finishOrAdvance = (
-    current: Exclude<Step, 'welcome'>,
+    current: Exclude<Step, 'welcome' | 'recall'>,
     next: OnboardingProfile,
     memory = firstMemory,
   ) => {
     setDraft(next)
     if (current === 'memory') {
+      if (memory.trim() === '') setFirstMemory('')
       setStep('time')
+      return
+    }
+    // Ausbau 8.12.2026, Punkt 3: Die Zeitfrage war die kurze Ablenkung – jetzt der erste Abruf.
+    if (recall !== undefined) {
+      setStep('recall')
       return
     }
     onDone(next, memory.trim() || undefined)
@@ -255,6 +273,21 @@ export function OnboardingScreen({
             </button>
           </div>
         </section>
+      )}
+
+      {step === 'recall' && recall !== undefined && (
+        <FirstRecallStep
+          recall={recall}
+          language={shownLanguage}
+          now={() => Date.now()}
+          onDone={(result) => {
+            const done = () => onDone(draft, firstMemory.trim() || undefined)
+            // Ausbau 8.12.2026, Punkt 3: Der erste Abruf schaltet Installation & Co. auf „Heute“ frei –
+            // gespeichert hier im nachgeladenen Erststart, nicht im Kaltstart-Code.
+            if (result === undefined) done()
+            else void db.settings.put({ key: FIRST_RECALL_KEY, value: result }).catch(() => undefined).finally(done)
+          }}
+        />
       )}
 
       {step === 'time' && (

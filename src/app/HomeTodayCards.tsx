@@ -8,6 +8,8 @@ import { nextDayRecall } from '../core/habits.ts'
 import { hideCard, moveCard, showCard, visibleCards, type HomeCard, type HomeLayout } from '../core/homeLayout.ts'
 import { MIN_WEEKS_FOR_PROJECTION, projectRecall, weeklyRecall, type RecallProjection, type WeekRecall } from '../core/progression.ts'
 import { loadRecallAnswers } from '../data/habits.ts'
+import { db } from '../data/db.ts'
+import { FIRST_RECALL_KEY, isFirstRecallResult } from '../core/memory/firstRecallResult.ts'
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
 
 const SupportAsk = lazy(async () => ({ default: (await import('./support/SupportAsk.tsx')).SupportAsk }))
@@ -60,6 +62,7 @@ export function HomeTodayCards({
   onEditing,
   onOpen,
   installable,
+  trained,
 }: {
   platform: Platform
   language: string
@@ -74,6 +77,8 @@ export function HomeTodayCards({
   onOpen: (page: 'habits' | 'palace' | 'memories' | 'install' | 'support') => void
   /** Nicht vom Startbildschirm gestartet: dann gibt es die Karte „App installieren“. */
   installable: boolean
+  /** Ausbau 8.12.2026, Punkt 3: Wer noch nie geübt hat, sieht das Installieren erst nach dem ersten Abruf. */
+  trained: boolean
 }) {
   const copy = homeCopyFor(language)
   const [weeks, setWeeks] = useState<readonly WeekRecall[]>([])
@@ -86,9 +91,18 @@ export function HomeTodayCards({
     return () => { active = false }
   }, [platform, today, refreshKey])
 
+  const [recalled, setRecalled] = useState(false)
+  useEffect(() => {
+    let active = true
+    void db.settings.get(FIRST_RECALL_KEY).then(row => { if (active) setRecalled(isFirstRecallResult(row?.value)) }).catch(() => undefined)
+    return () => { active = false }
+  }, [refreshKey])
+
   // Installiert: Die Karte tritt zur Seite – auch aus der Anpassen-Liste (wie der Knopf bei AKIYES).
-  const visible = visibleCards(layout).filter(id => installable || id !== 'install')
-  const hiddenOffer = layout.hidden.filter(id => installable || id !== 'install')
+  // Neu hier: erst nach dem ersten Erfolg (erster Abruf oder erste Einheit); unter „Ich“ und im Menü steht sie immer.
+  const offerInstall = installable && (trained || recalled)
+  const visible = visibleCards(layout).filter(id => offerInstall || id !== 'install')
+  const hiddenOffer = layout.hidden.filter(id => offerInstall || id !== 'install')
 
   if (editing) {
     return (

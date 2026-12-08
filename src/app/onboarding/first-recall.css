@@ -1,0 +1,10 @@
+/* Der erste Abruf (Ausbau 8.12.2026, Punkt 3): die Lücke als Karte, wie die Karten auf „Heute“ – nachgeladen mit dem Erststart. */
+.first-recall-cue {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}

@@ -9,6 +9,9 @@ export interface TalkCopy {
   edit: string
   remove: string
   title: string
+  on: string
+  onHint: string
+  onDay: string
   outline: string
   outlineHint: string
   example: string
@@ -82,6 +85,9 @@ const DE: TalkCopy = {
   edit: 'Bearbeiten',
   remove: 'Löschen',
   title: 'Titel',
+  on: 'Wann hältst du ihn? (optional)',
+  onHint: 'In der Woche davor rücken seine Stationen im Tagestraining nach vorn.',
+  onDay: 'am {day}',
   outline: 'Gliederung',
   outlineHint: 'Eine Station pro Zeile, nummeriert. Kernpunkte eingerückt oder mit Strich darunter – oder „Station: Punkt; Punkt“.',
   example: 'Beispiel einsetzen',
@@ -155,6 +161,9 @@ const EN: TalkCopy = {
   edit: 'Edit',
   remove: 'Delete',
   title: 'Title',
+  on: 'When do you give it? (optional)',
+  onHint: 'In the week before, its stations move ahead in daily training.',
+  onDay: 'on {day}',
   outline: 'Outline',
   outlineHint: 'One numbered station per line. Key points indented or with a dash below – or “Station: point; point”.',
   example: 'Insert example',
@@ -228,6 +237,9 @@ const FR: TalkCopy = {
   edit: 'Modifier',
   remove: 'Supprimer',
   title: 'Titre',
+  on: 'Quand le présentes-tu ? (facultatif)',
+  onHint: 'La semaine d’avant, ses stations passent devant dans l’entraînement du jour.',
+  onDay: 'le {day}',
   outline: 'Plan',
   outlineHint: 'Une étape numérotée par ligne. Points clés en retrait ou avec un tiret dessous – ou « Étape : point ; point ».',
   example: 'Insérer un exemple',

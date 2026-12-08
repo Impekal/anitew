@@ -177,6 +177,13 @@ test('erzeugt in unter drei Schritten die erste echte Erinnerung, ohne ein Urtei
   // Nur noch das reale Zeitbudget; keine acht Erklärscreens.
   await page.locator('.choice', { hasText: '3 Minuten' }).click()
 
+  // Ausbau 8.12.2026, Punkt 3: Danach der erste Abruf der eben gemerkten Sache.
+  await expect(page.locator('.first-recall-cue')).toHaveText('… arbeitet im Museum und kommt aus Madrid.')
+  await page.getByLabel('Deine Antwort').fill('Daniel')
+  await page.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(page.locator('.first-recall-result')).toContainText('Frei erinnert.')
+  await page.getByRole('button', { name: 'Weiter' }).click()
+
   // Danach steht der Startbildschirm mit der gewählten Dauer …
   await expect(page.locator('.challenge')).toBeVisible()
   await expect(page.locator('.mode-active')).toHaveAccessibleName('3 Minuten')

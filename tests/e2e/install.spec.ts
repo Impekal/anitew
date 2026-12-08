@@ -90,6 +90,16 @@ test('spricht die Sperre englisch und sagt es auch dem Dokument', async ({ brows
 
 test('bietet das Installieren auf Heute, unter Ich und im Menü an – freiwillig', async ({ page }) => {
   await visit(page)
+  // Ausbau 8.12.2026, Punkt 3: Auf „Heute“ erst nach dem ersten Erfolg (hier: dem ersten Abruf).
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    const open = indexedDB.open('anitew')
+    open.onsuccess = () => {
+      const tx = open.result.transaction('settings', 'readwrite')
+      tx.objectStore('settings').put({ key: 'firstRecall.v1', value: { stage: 'free', at: Date.now() } })
+      tx.oncomplete = () => resolve()
+    }
+  }))
+  await page.reload()
   const card = page.locator('.home-card[data-card="install"]')
   await expect(card).toContainText('App installieren')
   await card.getByRole('button', { name: 'Ansehen', exact: true }).click()

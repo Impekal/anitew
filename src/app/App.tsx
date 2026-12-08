@@ -675,7 +675,10 @@ export function App() {
       const due: Partial<Record<ModuleId, string[]>> = {}
       let dueTotal = 0
       try {
-        const tracked = await loadDue(training)
+        // Ausbau 8.12.2026, Punkt 3: Ein Vortrag mit Datum bekommt in der Woche davor mehr Platz (nachgeladen, Kaltstart-Budget).
+        const tracked = await import('../data/talks.ts')
+          .then(async (talks) => talks.withTalkDeadlines(await loadDue(training), training, day))
+          .catch(() => loadDue(training))
         const limit = dueLimitFor(Math.round(seconds * 0.15))
         // Schritt 4: Wie viel insgesamt fällig wäre – für den Hinweis nach einer Pause.
         dueTotal = countDue(tracked, day)
@@ -1874,6 +1877,7 @@ export function App() {
         onChange={homeLayout.change}
         onEditing={homeLayout.setEditing}
         installable={advice.kind !== 'none'}
+        trained={trainingDays.length > 0}
         onOpen={openPage}
       />
 

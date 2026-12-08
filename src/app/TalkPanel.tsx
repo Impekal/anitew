@@ -81,13 +81,16 @@ export function TalkPanel({ language, onDaily }: { language: string; onDaily: (f
           if (!ok) return copy.invalid
           if (daily) {
             const palace = palaceOf(talk)
-            await onDaily(talk.stations.map((station, index) => {
+            const cards = talk.stations.map((station, index) => {
               const place = placeOf(palace, index)
               const prompt = place === undefined
                 ? fill(copy.dailyPrompt, { title: talk.title, n: index + 1 })
                 : fill(copy.dailyPromptPlace, { title: talk.title, n: index + 1, place: place.label })
-              return { prompt: prompt.slice(0, 120), answer: station.title.slice(0, 120) }
-            }))
+              return { prompt: prompt.slice(0, 120).trim(), answer: station.title.slice(0, 120).trim() }
+            })
+            await onDaily(cards)
+            // Punkt 3: Der Vortrag merkt sich seine Karten – so findet der Tagesplan sie vor dem Termin wieder.
+            await store({ ...talk, cards: cards.map((card) => card.prompt) })
           }
           setStatus(copy.saved)
           setView({ kind: 'list' })
@@ -192,7 +195,7 @@ export function TalkPanel({ language, onDaily }: { language: string; onDaily: (f
               <li key={talk.id} className="talk-item">
                 <span className="talk-item-text">
                   <strong>{talk.title}</strong>
-                  <span className="hint">{fill(copy.stations, { n: talk.stations.length })}{palace === undefined ? '' : ` · ${palace.name}`}</span>
+                  <span className="hint">{fill(copy.stations, { n: talk.stations.length })}{palace === undefined ? '' : ` · ${palace.name}`}{talk.on === undefined ? '' : ` · ${fill(copy.onDay, { day: new Date(`${talk.on}T12:00:00`).toLocaleDateString(language, { day: 'numeric', month: 'long' }) })}`}</span>
                 </span>
                 <span className="note-actions">
                   <button type="button" className="quiet talk-practice" onClick={() => setView({ kind: 'setup', talk, from: resumeStation(talk), cue: 'title' })}>{copy.practice}</button>
@@ -253,6 +256,14 @@ function TalkEditor({
         <span>{copy.title}</span>
         <input className="recall-input-field talk-title" value={talk.title} maxLength={80} onChange={(event) => setTalk({ title: event.target.value })} />
       </label>
+      <label className="own-field">
+        <span>{copy.on}</span>
+        <input type="date" className="recall-input-field talk-on" value={talk.on ?? ''} onChange={(event) => {
+          const { on: _drop, ...rest } = talk
+          onChange({ ...view, talk: event.target.value === '' ? rest : { ...rest, on: event.target.value } })
+        }} />
+      </label>
+      {talk.on !== undefined && <p className="hint">{copy.onHint}</p>}
       <label className="own-field">
         <span>{copy.outline}</span>
         <textarea className="own-input talk-outline" rows={7} value={view.outline} onChange={(event) => onChange({ ...view, outline: event.target.value })} />

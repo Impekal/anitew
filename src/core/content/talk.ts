@@ -50,6 +50,10 @@ export interface Talk {
   readonly updatedAt: number
   /** Letztes Ergebnis je Station (Index), für „wo wieder einsetzen“. */
   readonly results?: Readonly<Record<number, TalkResult>>
+  /** Ausbau 8.12.2026, Punkt 3: Tag des Vortrags (JJJJ-MM-TT), optional. Davor bekommt er im Tagestraining mehr Platz. */
+  readonly on?: string
+  /** Die Fragen der Karten, die dieser Vortrag ins Tagestraining gelegt hat – so findet der Plan sie wieder. */
+  readonly cards?: readonly string[]
   /**
    * Weggeworfen am. Der Vortrag bleibt als Grabstein in der Liste, damit ein
    * zweites Gerät ihn beim Drive-Abgleich nicht zurückbringt.
@@ -127,14 +131,42 @@ export function isValidTalk(talk: Talk): boolean {
       Array.isArray(station.points) && station.points.length <= MAX_POINTS &&
       station.points.every((point: unknown) => typeof point === 'string') &&
       (station.wording === undefined || typeof station.wording === 'string')) &&
+    (talk.on === undefined || isTalkDay(talk.on)) &&
+    (talk.cards === undefined || (Array.isArray(talk.cards) && talk.cards.every((card: unknown) => typeof card === 'string'))) &&
     Number.isFinite(talk.createdAt) && Number.isFinite(talk.updatedAt)
   )
 }
 
-/** Säubert einen Vortrag vor dem Speichern: Längen, leere Punkte, leerer Wortlaut. */
+/** Ein Kalendertag in der Form JJJJ-MM-TT, den es wirklich gibt. */
+export function isTalkDay(day: unknown): day is string {
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(day)) return false
+  const date = new Date(`${day}T12:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === day
+}
+
+/**
+ * Welche Karten bis zu welchem Tag gebraucht werden: Frage → Vortragstag. Nur Vorträge mit Datum, das
+ * noch kommt (am Tag selbst und danach sind die Karten wieder ganz gewöhnliche Karten). Liegen zwei
+ * Vorträge auf derselben Karte, zählt der frühere.
+ */
+export function talkDeadlines(talks: readonly Talk[], today: string): Map<string, string> {
+  const out = new Map<string, string>()
+  for (const talk of talks) {
+    if (talk.removedAt !== undefined || talk.on === undefined || !isTalkDay(talk.on) || talk.on <= today) continue
+    for (const prompt of talk.cards ?? []) {
+      const known = out.get(prompt)
+      if (known === undefined || talk.on < known) out.set(prompt, talk.on)
+    }
+  }
+  return out
+}
+
+/** Säubert einen Vortrag vor dem Speichern: Längen, leere Punkte, leerer Wortlaut, ungültiges Datum. */
 export function cleanTalk(talk: Talk): Talk {
+  const { on, ...rest } = talk
   return {
-    ...talk,
+    ...rest,
+    ...(isTalkDay(on) ? { on } : {}),
     title: clean(talk.title, MAX_TITLE),
     stations: talk.stations.slice(0, MAX_STATIONS).map((station) => {
       const wording = station.wording === undefined ? '' : station.wording.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/gu, ' ').trim().slice(0, MAX_WORDING)

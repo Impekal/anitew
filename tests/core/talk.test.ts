@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest'
 
+import { selectDue } from '../../src/core/scheduler/due.ts'
+import { newMemory } from '../../src/core/scheduler/memory.ts'
+
 import {
   MAX_STATIONS,
   type Talk,
   cleanTalk,
   compareWording,
+  isTalkDay,
   isValidTalk,
   mergeTalks,
   parseTalk,
   resumeStation,
   suggestCovered,
+  talkDeadlines,
 } from '../../src/core/content/talk.ts'
 
 const MUSEUM = `Führung Stadtmuseum:
@@ -127,5 +132,39 @@ describe('Wegwerfen über zwei Geräte', () => {
     const removed = talk({ updatedAt: 8, removedAt: 8 })
     expect(mergeTalks([removed], [kept])[0]!.removedAt).toBe(8)
     expect(mergeTalks([kept], [removed])[0]!.removedAt).toBe(8)
+  })
+})
+
+describe('Vortrag mit Datum bekommt vorher mehr Platz (Punkt 3, 8.12.2026)', () => {
+  it('nimmt nur echte Kalendertage an', () => {
+    expect(isTalkDay('2026-12-15')).toBe(true)
+    expect(isTalkDay('2026-02-30')).toBe(false)
+    expect(isTalkDay('15.12.2026')).toBe(false)
+    expect(isTalkDay(undefined)).toBe(false)
+    expect(talk({ on: '2026-02-30' }).on).toBeUndefined()
+    expect(talk({ on: '2026-12-15' }).on).toBe('2026-12-15')
+    expect(isValidTalk({ ...talk(), on: 'morgen' })).toBe(false)
+    expect(isValidTalk({ ...talk(), cards: [1] as unknown as string[] })).toBe(false)
+  })
+
+  it('ordnet die Karten bevorstehender Vorträge ihrem Tag zu – der frühere gewinnt, vergangene und gelöschte zählen nicht', () => {
+    const days = talkDeadlines([
+      talk({ id: 'a', on: '2026-12-15', cards: ['Führung · Station 1', 'geteilt'] }),
+      talk({ id: 'b', on: '2026-12-12', cards: ['geteilt'] }),
+      talk({ id: 'c', on: '2026-12-08', cards: ['heute'] }),
+      talk({ id: 'd', on: '2026-12-20', cards: ['weg'], removedAt: 5 }),
+      talk({ id: 'e', cards: ['ohne Datum'] }),
+    ], '2026-12-08')
+    expect([...days.entries()].sort()).toEqual([['Führung · Station 1', '2026-12-15'], ['geteilt', '2026-12-12']])
+  })
+
+  it('zieht eine noch nicht fällige Vortragskarte drei Tage vorher vor – ohne Datum nicht', () => {
+    const card = (neededByDay?: string) => ({
+      itemId: 'facts:de:Führung · Station 1\u001fEingang',
+      memory: { ...newMemory('2026-12-08', true), lastDay: '2026-12-08', dueDay: '2026-12-30' },
+      ...(neededByDay === undefined ? {} : { neededByDay }),
+    })
+    expect(selectDue([card()], '2026-12-12', 5)).toEqual([])
+    expect(selectDue([card('2026-12-15')], '2026-12-12', 5).map((entry) => entry.itemId)).toEqual(['facts:de:Führung · Station 1\u001fEingang'])
   })
 })
