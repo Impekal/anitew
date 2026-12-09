@@ -2,9 +2,9 @@
  * Druckbögen für die Pilot-Tests (docs/pilot/README.md, Schritt 3): je Set ein Lernbogen für die
  * Testleitung und ein Abrufbogen für die Teilnehmenden.
  *
- * Gesichter: Die Bögen erwarten die Fotos als `bilder/<Set>-<Nummer>.jpg` neben der HTML-Datei, aus
- * einer Forschungsdatenbank mit Studienlizenz, nie aus der App. Fehlt ein Bild, steht dort ein Rahmen
- * mit der Nummer.
+ * Gesichter: Die Bögen erwarten die Fotos als `bilder/<Set>-<Nummer>.jpg` neben der HTML-Datei. Sie
+ * liegen in docs/pilot/bilder (Pexels-Lizenz, Liste in manifest.json), nie aus der App; `boegen` kopiert
+ * sie mit. Fehlt ein Bild, steht dort ein Rahmen mit der Nummer.
  * Beim Abruf stehen die Gesichter in fester gemischter Reihenfolge, die Antwort wird nach Bildnummer
  * übertragen.
  */

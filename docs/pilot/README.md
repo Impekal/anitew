@@ -60,10 +60,12 @@ node scripts/study/pilot.ts boegen boegen/
 
 Das ergibt je Set einen Lernbogen (nur für die Testleitung) und einen Abrufbogen.
 
-- Die Gesichter gehören als `boegen/bilder/A-01.jpg` bis `B-20.jpg` daneben.
+- Die 40 Gesichter liegen in `docs/pilot/bilder` und werden automatisch nach `boegen/bilder/` kopiert.
 - Ungerade Nummern sind Frauen, gerade Nummern Männer.
-- Die Fotos stammen aus einer Forschungsdatenbank, deren Lizenz Studien erlaubt.
-- **Nie Fotos aus der App verwenden.** Deren Liste steht in `public/portraits/manifest.json`.
+- Die Fotos stammen von Pexels. Die Pexels-Lizenz erlaubt die Nutzung ohne Namensnennung, auch kommerziell. Fotograf, Quelle und Prüfsumme jedes Bildes stehen in `docs/pilot/bilder/manifest.json`.
+- Ausgewählt wurden frontale Porträts mit genau einem Gesicht. Doppelte Personen und Hände, Mützen oder Brillen im Gesicht sind ausgeschlossen. Ältere Gesichter sind auf beide Sets verteilt (6 in A, 5 in B).
+- Die Bilder sind auf das Gesicht zugeschnitten (4:5, 480 × 600 Pixel). Licht und Hintergrund sind nicht so einheitlich wie in Forschungsdatenbanken, das erhöht das Rauschen etwas.
+- **Nie Fotos aus der App verwenden.** Deren Liste steht in `public/portraits/manifest.json`. Ein Test prüft, dass kein Bild und keine Pexels-Kennung doppelt vorkommt; die Fotografen, die in beiden Listen vorkommen, wurden einzeln auf dieselbe Person geprüft.
 - Ein Test stellt sicher, dass kein Name und kein Wort der Sets in der App vorkommt.
 
 ## 4. Testtermine

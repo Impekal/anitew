@@ -10,8 +10,9 @@
  *
  * Nichts davon gehört zur App, und nichts wird gesendet. Alles bleibt auf dem Rechner der Studienleitung.
  */
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { allocate, allocationCsv } from '../../src/core/study/allocation.ts'
 import { analysePilot, parseCsv, readAllocation, readTests, KINDS, type Maximum } from '../../src/core/study/analysis.ts'
@@ -42,7 +43,18 @@ switch (command) {
     const target = args[0] ?? fail('Bitte Zielordner angeben.')
     mkdirSync(target, { recursive: true })
     for (const [name, html] of Object.entries(renderSheets(Object.values(PILOT_SETS)))) writeFileSync(join(target, name), html)
-    process.stderr.write(`Bögen in ${target}\n`)
+    // Die Gesichter aus docs/pilot/bilder kommen mit, samt Lizenzliste.
+    const photos = join(dirname(fileURLToPath(import.meta.url)), '../../docs/pilot/bilder')
+    let copied = 0
+    if (existsSync(photos)) {
+      mkdirSync(join(target, 'bilder'), { recursive: true })
+      for (const file of readdirSync(photos)) {
+        if (!/^[AB]-\d\d\.jpg$|^manifest\.json$/.test(file)) continue
+        copyFileSync(join(photos, file), join(target, 'bilder', file))
+        if (file.endsWith('.jpg')) copied++
+      }
+    }
+    process.stderr.write(`Bögen in ${target}, ${copied} Gesichter\n`)
     break
   }
   case 'bewerten': {

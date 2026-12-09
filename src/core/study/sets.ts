@@ -7,7 +7,7 @@
  * - Je Set 20 Namen (abwechselnd Frau/Mann, ungerade Bildnummern Frauen), 20 Wörter, 10 Fakten.
  * - Die Fakten sind erfunden, damit Vorwissen nicht hilft. Ihre Antworten sind kurz und eindeutig.
  * - Die Gesichter kommen nicht aus der App (deren 186 Pexels-Fotos stehen in
- *   public/portraits/manifest.json), sondern aus einer Forschungsdatenbank mit Lizenz für Studien.
+ *   public/portraits/manifest.json). Es sind 40 eigene Pexels-Fotos in docs/pilot/bilder.
  *
  * Die Sets erscheinen nie in der App. Nichts im App-Code importiert diese Datei.
  */

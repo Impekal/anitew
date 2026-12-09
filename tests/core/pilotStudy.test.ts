@@ -2,6 +2,7 @@
  * Pilot-Paket (9.12.2026): Zuteilung, Statistik, Bewertung, Testmaterial, Studienberichte, Auswertung.
  * Die Statistik ist an Tabellenwerten geeicht, nicht an sich selbst.
  */
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -201,5 +202,55 @@ describe('Auswertung', () => {
     const wrong = allocation.find((row) => !row.t3)!
     const text = analysePilot({ allocation, tests: readTests(`kennung,t3_namen,t3_woerter,t3_fakten\n${wrong.code},1,1,1\n`, maximum), maximum })
     expect(text).toContain(`T3 gemessen, obwohl nicht zugeteilt: ${wrong.code}`)
+  })
+})
+
+describe('Gesichter für die Bögen', () => {
+  const folder = 'docs/pilot/bilder'
+  type Photo = { file: string; set: string; number: number; gender: string; id: string; photographer: string; source: string; license: string; sha256: string }
+  const photos = JSON.parse(readFileSync(join(folder, 'manifest.json'), 'utf8')) as Photo[]
+  const app = JSON.parse(readFileSync('public/portraits/manifest.json', 'utf8')) as { id: string; sha256: string }[]
+
+  /** Breite und Höhe aus dem SOF-Abschnitt einer JPEG-Datei. */
+  const jpegSize = (bytes: Buffer) => {
+    let at = 2
+    while (at < bytes.length) {
+      const marker = bytes[at + 1]!
+      const length = bytes.readUInt16BE(at + 2)
+      if (marker >= 0xc0 && marker <= 0xc3) return { width: bytes.readUInt16BE(at + 7), height: bytes.readUInt16BE(at + 5) }
+      at += 2 + length
+    }
+    throw new Error('kein SOF')
+  }
+
+  it('jedes Bild der Bögen ist da, genau einmal gelistet und unverändert', () => {
+    const expected = ['A', 'B'].flatMap((set) => Array.from({ length: 20 }, (_, index) => `${set}-${String(index + 1).padStart(2, '0')}.jpg`))
+    expect(readdirSync(folder).filter((file) => file.endsWith('.jpg')).sort()).toEqual(expected)
+    expect(photos.map((photo) => photo.file).sort()).toEqual(expected)
+    expect(new Set(photos.map((photo) => photo.id)).size).toBe(40)
+    for (const photo of photos) {
+      const bytes = readFileSync(join(folder, photo.file))
+      expect(createHash('sha256').update(bytes).digest('hex'), photo.file).toBe(photo.sha256)
+      expect(jpegSize(bytes), photo.file).toEqual({ width: 480, height: 600 })
+    }
+  })
+
+  it('ungerade Nummern sind Frauen, gerade Männer – passend zu den Namen der Sets', () => {
+    for (const photo of photos) {
+      expect(photo.file.startsWith(`${photo.set}-`)).toBe(true)
+      expect(photo.gender, photo.file).toBe(photo.number % 2 === 1 ? 'weiblich' : 'männlich')
+    }
+  })
+
+  it('kein Foto aus der App, jedes mit Quelle und Lizenz', () => {
+    const appIds = new Set(app.map((photo) => photo.id))
+    const appHashes = new Set(app.map((photo) => photo.sha256))
+    for (const photo of photos) {
+      expect(appIds.has(photo.id), photo.file).toBe(false)
+      expect(appHashes.has(photo.sha256), photo.file).toBe(false)
+      expect(photo.license).toBe('Pexels License')
+      expect(photo.source).toMatch(new RegExp(`^https://www\\.pexels\\.com/photo/[a-z0-9-]+-${photo.id}/$`))
+      expect(photo.photographer.length).toBeGreaterThan(0)
+    }
   })
 })
