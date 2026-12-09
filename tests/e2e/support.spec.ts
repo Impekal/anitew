@@ -95,10 +95,24 @@ test('die Verwaltung: nur fürs Team, CEO ändert Links und legt Admins an', asy
     database.close()
   })
   await openSupport(page)
+  /*
+   * Die Antwort mit dem gespeicherten Stand kommt erst, nachdem getippt wurde — so riss der Test am
+   * 8.12.2026 zufällig („kaffee“ leer gespeichert). Jetzt ist die Reihenfolge fest: Die Eingabe muss bleiben.
+   */
+  let release = (): void => undefined
+  const held = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/api/unterstuetzen', async (route) => {
+    await held
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+  })
   await page.getByRole('button', { name: 'Verwaltung öffnen' }).click()
   await expect(page.locator('.admin')).toContainText('Angemeldet als Chef · CEO')
 
   await page.locator('.admin-paypal-kaffee').fill('https://paypal.me/anitew/3')
+  const late = page.waitForResponse('**/api/unterstuetzen')
+  release()
+  await late
+  await expect(page.locator('.admin-paypal-kaffee')).toHaveValue('https://paypal.me/anitew/3')
   await page.getByRole('button', { name: 'Speichern' }).click()
   await expect(page.locator('.admin')).toContainText('Gespeichert')
   expect(saved[0]).toMatchObject({ paypal: { kaffee: 'https://paypal.me/anitew/3' } })

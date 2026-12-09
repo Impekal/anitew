@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { type Campaign, PROVIDERS, type Rhythm, readCampaign, returnAddress, share, stage } from '../../core/support/campaign.ts'
 import {
@@ -71,8 +71,13 @@ function CampaignForm({ onSaved }: { onSaved: (campaign: Campaign) => void }) {
   const [campaign, setCampaign] = useState<Campaign>(cachedCampaign)
   const [message, setMessage] = useState('')
   const [failure, setFailure] = useState('')
-  useEffect(() => { void loadCampaign().then(setCampaign) }, [])
-  const set = (part: Partial<Campaign>) => { setCampaign({ ...campaign, ...part }); setMessage('') }
+  /*
+   * Der geladene Stand ersetzt nur den zwischengespeicherten, nie eine Eingabe (Fund 9.12.2026: Wer
+   * tippte, bevor die Antwort kam, verlor seine Eingabe, und gespeichert wurde ein leerer Link).
+   */
+  const edited = useRef(false)
+  useEffect(() => { void loadCampaign().then((loaded) => { if (!edited.current) setCampaign(loaded) }) }, [])
+  const set = (part: Partial<Campaign>) => { edited.current = true; setCampaign({ ...campaign, ...part }); setMessage('') }
   const number = (field: 'ziel' | 'erreicht' | 'abstandTage' | 'fragenMax' | 'jahr', label: AdminKey, min = 0) =>
     <label className="admin-field">{text(label)}
       <input className={`admin-${field}`} type="number" inputMode="decimal" min={min} value={campaign[field]}

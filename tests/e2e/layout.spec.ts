@@ -224,11 +224,12 @@ test('bleibt beim Einprägen im Rahmen', async ({ page }) => {
 })
 
 test('zentriert den Inhalt auf breiten Schirmen, statt ihn zu strecken', async ({ page }) => {
-  await visit(page)
-  await expect(startButton(page)).toBeVisible()
-
+  // Erst prüfen, dann laden: Auf android-tablet lief das Laden vor dem Überspringen einmal über 30 s (Gate 8.12.2026).
   const size = page.viewportSize()
   test.skip(size === null || size.width < 1200, 'nur auf dem Schreibtisch')
+
+  await visit(page)
+  await expect(startButton(page)).toBeVisible()
 
   /*
    * Auf 1920 px darf die Spalte nicht über die ganze Breite laufen — Text,
