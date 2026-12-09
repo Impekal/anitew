@@ -81,6 +81,18 @@ async function clickDirect(target: Locator): Promise<void> {
 }
 
 test('hält die Breite auf jeder Menüseite — und in der Schublade', async ({ page }) => {
+  /*
+   * Zeitbudget für die ganze Schleife, gemessen am 9.12.2026: Die Schleife
+   * besucht jede Menüseite, ihre Dauer wächst mit dem Menü. In CI (Lauf
+   * 48190807323, beide Versuche) brauchte sie je Gerät 12–24 s, lokal 10–22 s
+   * — gegen die vorgegebenen 30 s. ipad-landscape riss sie mit 31,2 s; der
+   * Fehler war „Test timeout of 30000ms exceeded“ mitten in einem toBeHidden,
+   * nicht dessen eigene 5-s-Grenze. Der Wiederholungsversuch lief in 16,9 s.
+   * 90 s sind knapp das Vierfache des langsamsten normalen Laufs. Jeder
+   * einzelne Schritt behält seine 5-s-Grenze; ein hängender Schritt fällt
+   * also weiterhin sofort auf.
+   */
+  test.setTimeout(90_000)
   await visit(page)
   await expect(startButton(page)).toBeVisible()
 
