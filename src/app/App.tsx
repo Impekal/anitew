@@ -143,7 +143,8 @@ import { ReturnsLine } from './ReturnsLine.tsx'
 import { TodayLine } from './TodayLine.tsx'
 import { StreakLine } from './StreakLine.tsx'
 import { BenchmarkPanel } from './benchmark/BenchmarkPanel.tsx'
-import { BenchmarkScreen } from './benchmark/BenchmarkScreen.tsx'
+// Messung nachgeladen (9.12.2026): Das Startbündel lag auf dem Byte genau am Budget von 167 KB.
+const BenchmarkScreen = lazy(() => import('./benchmark/BenchmarkScreen.tsx').then(module => ({ default: module.BenchmarkScreen })))
 const OwnRetention = lazy(async () => ({ default: (await import('./benchmark/OwnRetention.tsx')).OwnRetention }))
 const TodayPreview = lazy(async () => ({ default: (await import('./TodayPreview.tsx')).TodayPreview }))
 const SessionScreen = lazy(() => import('./session/SessionScreen.tsx').then(module => ({ default: module.SessionScreen })))
@@ -1140,7 +1141,7 @@ export function App() {
 
   if (measuring && open !== undefined) {
     return (
-      <BenchmarkScreen
+      <Suspense fallback={<main className="app" role="status">…</main>}><BenchmarkScreen
         platform={platform}
         dictionary={dictionary}
         run={open.run}
@@ -1148,7 +1149,7 @@ export function App() {
         items={open.items}
         onDone={() => setMeasuring(false)}
         onAbort={abortBenchmark}
-      />
+      /></Suspense>
     )
   }
 
