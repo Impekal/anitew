@@ -1,0 +1,115 @@
+/**
+ * Pilot-Werkzeug für die Studienleitung (docs/pilot/README.md). Läuft mit Node 24 ohne Übersetzen:
+ *
+ *   node scripts/study/pilot.ts zuteilung --anzahl 30 --seed <geheim> > zuteilung.csv
+ *   node scripts/study/pilot.ts boegen <ordner>
+ *   node scripts/study/pilot.ts bewerten antworten.csv > tests.csv
+ *   node scripts/study/pilot.ts berichte <ordner mit anitew-studie-*.json> > app-werte.csv
+ *   node scripts/study/pilot.ts auswertung zuteilung.csv tests.csv [app-werte.csv] > auswertung.md
+ *   node scripts/study/pilot.ts probedaten <ordner>
+ *
+ * Nichts davon gehört zur App, und nichts wird gesendet. Alles bleibt auf dem Rechner der Studienleitung.
+ */
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { allocate, allocationCsv } from '../../src/core/study/allocation.ts'
+import { analysePilot, parseCsv, readAllocation, readTests, KINDS, type Maximum } from '../../src/core/study/analysis.ts'
+import { readStudyReport, reportsCsv, type ReportRow } from '../../src/core/study/reports.ts'
+import { scoreTest } from '../../src/core/study/scoring.ts'
+import { PILOT_SETS, SET_A } from '../../src/core/study/sets.ts'
+import { renderSheets } from '../../src/core/study/sheets.ts'
+import { simulatePilot } from '../../src/core/study/simulate.ts'
+
+const MAXIMUM: Maximum = { namen: SET_A.names.length, woerter: SET_A.words.length, fakten: SET_A.facts.length }
+const [command, ...args] = process.argv.slice(2)
+const option = (name: string) => {
+  const index = args.indexOf(`--${name}`)
+  return index === -1 ? undefined : args[index + 1]
+}
+const fail = (message: string): never => {
+  process.stderr.write(`${message}\n`)
+  process.exit(1)
+}
+
+switch (command) {
+  case 'zuteilung': {
+    const seed = option('seed') ?? fail('Bitte --seed angeben (geheim halten bis zur Entblindung).')
+    process.stdout.write(allocationCsv(allocate(Number(option('anzahl') ?? 30), seed, option('praefix') ?? 'P')))
+    break
+  }
+  case 'boegen': {
+    const target = args[0] ?? fail('Bitte Zielordner angeben.')
+    mkdirSync(target, { recursive: true })
+    for (const [name, html] of Object.entries(renderSheets(Object.values(PILOT_SETS)))) writeFileSync(join(target, name), html)
+    process.stderr.write(`Bögen in ${target}\n`)
+    break
+  }
+  case 'bewerten': {
+    // antworten.csv: kennung,zeitpunkt,set,namen,woerter,fakten – Einträge mit | getrennt, in Bild- bzw. Fragenreihenfolge.
+    const rows = parseCsv(readFileSync(args[0] ?? fail('Bitte antworten.csv angeben.'), 'utf8'))
+    const byCode = new Map<string, Record<string, number | string>>()
+    const split = (cell: string | undefined) => (cell ?? '').split('|').map((entry) => entry.trim())
+    rows.forEach((row, index) => {
+      const set = PILOT_SETS[row.set as 'A' | 'B'] ?? fail(`Zeile ${index + 2}: Set ${row.set}`)
+      const point = row.zeitpunkt ?? ''
+      if (!/^t[0-3]$/.test(point)) fail(`Zeile ${index + 2}: Zeitpunkt ${point}`)
+      const score = scoreTest(set, { names: split(row.namen), words: split(row.woerter).filter((entry) => entry !== ''), facts: split(row.fakten) })
+      const entry = byCode.get(String(row.kennung)) ?? { kennung: String(row.kennung) }
+      entry[`${point}_namen`] = score.names
+      entry[`${point}_woerter`] = score.words
+      entry[`${point}_fakten`] = score.facts
+      byCode.set(String(row.kennung), entry)
+    })
+    const columns = ['kennung', ...['t0', 't1', 't2', 't3'].flatMap((point) => KINDS.map((kind) => `${point}_${kind}`)), 'minuten']
+    process.stdout.write([columns.join(','), ...[...byCode.values()].map((entry) => columns.map((column) => entry[column] ?? '').join(','))].join('\n') + '\n')
+    break
+  }
+  case 'berichte': {
+    const folder = args[0] ?? fail('Bitte Ordner angeben.')
+    const rows: ReportRow[] = []
+    for (const file of readdirSync(folder).filter((name) => name.endsWith('.json')).sort()) {
+      let parsed: unknown
+      try {
+        parsed = JSON.parse(readFileSync(join(folder, file), 'utf8'))
+      } catch {
+        process.stderr.write(`abgelehnt ${file}: kein JSON\n`)
+        continue
+      }
+      const result = readStudyReport(parsed)
+      if (!result.ok) process.stderr.write(`abgelehnt ${file}: ${result.reason}\n`)
+      else if (rows.some((row) => row.code === result.row.code)) process.stderr.write(`abgelehnt ${file}: Kennung ${result.row.code} doppelt\n`)
+      else rows.push(result.row)
+    }
+    process.stdout.write(reportsCsv(rows))
+    process.stderr.write(`${rows.length} Studienberichte übernommen\n`)
+    break
+  }
+  case 'auswertung': {
+    const [allocationFile, testsFile, reportsFile] = args
+    if (allocationFile === undefined || testsFile === undefined) fail('Bitte zuteilung.csv und tests.csv angeben.')
+    const reports = reportsFile === undefined ? [] : parseCsv(readFileSync(reportsFile, 'utf8')).map((row) => ({
+      code: String(row.code), trainingDays: Number(row.trainingdays), completedSessions: Number(row.completedsessions), spanDays: Number(row.spandays),
+      totalMinutes: Number(row.totalminutes), minutesPerTrainingDay: Number(row.minutespertrainingday), answers: Number(row.answers), answersCorrect: Number(row.answerscorrect),
+      own30Checked: Number(row.own30checked), own30Free: Number(row.own30free),
+    }))
+    process.stdout.write(analysePilot({
+      allocation: readAllocation(readFileSync(allocationFile as string, 'utf8')),
+      tests: readTests(readFileSync(testsFile as string, 'utf8'), MAXIMUM),
+      reports,
+      maximum: MAXIMUM,
+    }))
+    break
+  }
+  case 'probedaten': {
+    const target = args[0] ?? fail('Bitte Zielordner angeben.')
+    mkdirSync(target, { recursive: true })
+    const data = simulatePilot({ seed: option('seed') ?? 'probe', count: Number(option('anzahl') ?? 30), effect: Number(option('effekt') ?? 0.08) })
+    writeFileSync(join(target, 'zuteilung.csv'), data.allocation)
+    writeFileSync(join(target, 'tests.csv'), data.tests)
+    process.stderr.write(`PROBEDATEN (erfunden, nur zum Ausprobieren) in ${target}\n`)
+    break
+  }
+  default:
+    fail('Befehle: zuteilung, boegen, bewerten, berichte, auswertung, probedaten. Siehe docs/pilot/README.md.')
+}

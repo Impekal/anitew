@@ -6,6 +6,11 @@ nichts. Der Pilot-Abschnitt dort bleibt die Grundlage, dieses Dokument legt die 
 Dieses Dokument ist ein Studienprotokoll. Es ist kein Nachweis. Bis Ergebnisse vorliegen, sagt ANITEW
 öffentlich nur, was es misst, nicht dass es wirkt.
 
+**Pilot-Paket seit 9.12.2026:** `docs/pilot/README.md`. Es enthält Zuteilung, Druckbögen, Testmaterial,
+Bewertung, Einsammeln der Studienberichte und Auswertung, außerdem Einwilligung und Kontrollaufgabe. Das
+Testmaterial gibt es vorerst nur auf Deutsch. Für weitere Sprachen braucht jede Sprache eigene,
+gleich schwere Sets, die der Pilot erst prüft.
+
 ## 1. Frage
 
 Behalten Erwachsene, die vier Wochen mit ANITEW trainieren, **neues** Material nach 30 Tagen besser als
@@ -90,9 +95,12 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 - **Hauptstudie:** Planwert 60 je Gruppe.
   - Annahme: Effekt d = 0,5 auf den primären Endpunkt, α = 0,05 zweiseitig, Power 80 %.
   - Ohne Kovariate wären das 64 je Gruppe.
-  - Mit dem Vortest als Kovariate und einer angenommenen Korrelation von r = 0,5 sinkt das auf etwa 48
-    je Gruppe (Faktor 1 − r²).
-  - Dazu kommen 20 % erwartete Abbrüche. Daraus ergeben sich 60 je Gruppe, insgesamt 120.
+  - Mit dem Vortest als Kovariate und einer angenommenen Korrelation von r = 0,5 sinkt das auf 49
+    je Gruppe (Faktor 1 − r², mit demselben Korrekturglied wie die 64).
+  - Dazu kommen 20 % erwartete Abbrüche. Daraus ergeben sich 62 je Gruppe, insgesamt 124.
+  - *Korrigiert am 9.12.2026, vor jedem Studienbeginn:* Vorher stand hier „etwa 48“ und „60 je Gruppe,
+    120“. Die 48 waren ohne das Korrekturglied gerechnet, das in den 64 steckt. Die Rechnung steht jetzt in
+    `src/core/study/stats.ts` und ist an G*Power geeicht.
 - Nach dem Pilot wird die Zahl mit der beobachteten Streuung, Korrelation und Abbruchquote **vor** Beginn
   der Hauptstudie neu berechnet und mit Datum hier eingetragen. Danach ändert sie sich nicht mehr.
 
