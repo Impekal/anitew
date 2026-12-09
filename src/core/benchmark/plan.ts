@@ -150,6 +150,18 @@ export function nextRunDue(lastRun: BenchmarkRun | undefined): DayKey | undefine
 }
 
 /**
+ * Ist schon gemessen worden — für den Schritt „Zeit für eine Messung“?
+ *
+ * Gezählt wird nur ein Lauf, in dem eine Zahl entstanden ist, nach derselben
+ * Regel wie `nextRunDue`: Wer im Einprägen abbricht, hat nichts gemessen und
+ * soll den Schritt nicht als erledigt sehen (Fund vom 9.12.2026 im
+ * iOS-Simulator). Eine noch offene Messung zählt, sie läuft ja.
+ */
+export function hasMeasured(runs: readonly BenchmarkRun[], openRun: boolean): boolean {
+  return openRun || runs.some((run) => run.immediate !== undefined)
+}
+
+/**
  * Eine gespeicherte Messzeile, so weit die Startregel sie braucht.
  *
  * Bewusst schmaler als die Datenbankzeile: Was hier steht, ist alles, was

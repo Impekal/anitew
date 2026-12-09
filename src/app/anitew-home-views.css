@@ -20,7 +20,7 @@ main.app.app-tabs:has(> .brand) > .note.first-steps { order: 0; }
   display: flex;
   justify-content: center;
   gap: 0.25rem;
-  padding: 0.4rem calc(0.75rem + env(safe-area-inset-right)) calc(0.55rem + env(safe-area-inset-bottom)) calc(0.75rem + env(safe-area-inset-left));
+  padding: 0.85rem calc(0.75rem + env(safe-area-inset-right)) calc(0.55rem + env(safe-area-inset-bottom)) calc(0.75rem + env(safe-area-inset-left));
   background: var(--card);
   border-top: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -51,8 +51,10 @@ main.app.app-tabs:has(> .brand) > .note.first-steps { order: 0; }
   color: var(--accent);
 }
 
-/* Einklappen (Nutzer 4.12.2026, wie AKIYES): ein kleiner Griff mittig auf der Oberkante der Leiste. */
-/* Der Knopf ist 44 px hoch (Trefferfläche); gezeichnet wird nur die kleine Lasche in seiner unteren Hälfte. */
+/* Einklappen (Nutzer 4.12.2026, wie AKIYES). Neu gezeichnet am 9.12.2026 auf Wunsch des Nutzers:
+   keine Lasche mehr, die über die Leiste in den Inhalt ragt. Ausgeklappt liegt nur ein schmaler
+   Pfeil nach unten in der Leiste; eingeklappt schwebt eine kleine Kapsel mit Pfeil über dem
+   unteren Rand. Die Trefferfläche bleibt 44 px hoch und liegt über der Leiste, nicht auf den Knöpfen. */
 .home-tabs-grip {
   position: absolute;
   top: -2.75rem;
@@ -61,7 +63,7 @@ main.app.app-tabs:has(> .brand) > .note.first-steps { order: 0; }
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  width: 4rem;
+  width: 4.5rem;
   height: 2.75rem;
   padding: 0;
   border: 0;
@@ -69,22 +71,34 @@ main.app.app-tabs:has(> .brand) > .note.first-steps { order: 0; }
   color: var(--ink-faint);
   cursor: pointer;
 }
-.home-tabs-grip svg {
-  box-sizing: content-box;
-  width: 1rem;
-  height: 1rem;
-  padding: 0.18rem 1.1rem 0.15rem;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 0.75rem 0.75rem 0 0;
-  background: var(--card);
+/* Ausgeklappt: Pfeil nach unten, knapp unter der Oberkante in der Leiste — ohne Rahmen. */
+.home-tabs-grip svg.home-tabs-fold {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-bottom: -1.05rem;
+  transition: color 0.2s ease;
 }
-.home-tabs-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Eingeklappt: keine Knöpfe, nur noch der Griff am unteren Rand. */
+.home-tabs-grip:hover svg.home-tabs-fold,
+.home-tabs-grip:focus-visible svg.home-tabs-fold { color: var(--ink); }
+/* Eingeklappt: kleine Kapsel mit Pfeil nach oben über dem unteren Rand. */
+.home-tabs-grip svg.home-tabs-unfold {
+  box-sizing: content-box;
+  width: 0.85rem;
+  height: 0.85rem;
+  padding: 0.12rem 0.6rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.home-tabs-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0.75rem; }
+/* Eingeklappt: keine Knöpfe, nur noch die Kapsel über dem unteren Rand. */
 .home-tabs.home-tabs-folded {
   padding: 0;
   border-top: 0;
   box-shadow: none;
+  background: transparent;
   height: env(safe-area-inset-bottom);
 }
 body.home-tabs-collapsed:has(> #home-tabs-slot > .home-tabs) {

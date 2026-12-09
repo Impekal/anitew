@@ -10,6 +10,7 @@ import {
   AFTER_20_MIN_FROM,
   AFTER_20_MIN_UNTIL,
   type BenchmarkRun,
+  hasMeasured,
   isComplete,
   nextRunDue,
   nextStep,
@@ -233,5 +234,20 @@ describe('aus Messungen wird eine Aussage (F2b, F3)', () => {
     const list = series([run(3, 15), run(1, 8), run(2, 9)])
     expect(list.map((entry) => entry.ordinal)).toEqual([1, 2, 3])
     expect(list.map((entry) => entry.nextDay)).toEqual([8, 9, 15])
+  })
+})
+
+describe('der Schritt „Zeit für eine Messung“', () => {
+  const run = (immediate?: number): BenchmarkRun => ({ ordinal: 1, day: '2026-12-09' as BenchmarkRun['day'], total: 20, ...(immediate === undefined ? {} : { immediate }) })
+
+  it('ein Abbruch vor der ersten Zahl zählt nicht als gemessen', () => {
+    expect(hasMeasured([], false)).toBe(false)
+    expect(hasMeasured([run()], false)).toBe(false)
+  })
+
+  it('eine Zahl oder eine laufende Messung zählt', () => {
+    expect(hasMeasured([run(), run(12)], false)).toBe(true)
+    expect(hasMeasured([run(0)], false)).toBe(true)
+    expect(hasMeasured([], true)).toBe(true)
   })
 })

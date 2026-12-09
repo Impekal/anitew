@@ -39,6 +39,7 @@ import {
   type BenchmarkRun,
   nextRunDue,
   nextStep,
+  hasMeasured,
   planSession,
   selectDue,
   countDue,
@@ -421,12 +422,21 @@ export function App() {
     { run: BenchmarkRun; items: readonly string[]; id: string } | undefined
   >()
   const [measuring, setMeasuring] = useState(false)
+  /*
+   * Nur der jüngste Ladevorgang darf den Stand setzen (Fund vom 9.12.2026 im iOS-Simulator): Beim
+   * Abbrechen wird zweimal geladen — einmal sofort, einmal nachdem die Zeile als abgebrochen
+   * gespeichert ist. Kam die ältere Antwort zuletzt an, galt die Messung als noch offen und der
+   * erste Schritt als „erledigt“.
+   */
+  const benchmarkLoad = useRef(0)
   const reloadBenchmark = useCallback(() => {
-    void loadRuns()
-      .then(setRuns)
-      .catch(() => undefined)
-    void loadOpenRun()
-      .then(setOpen)
+    const ticket = ++benchmarkLoad.current
+    void Promise.all([loadRuns(), loadOpenRun()])
+      .then(([loadedRuns, loadedOpen]) => {
+        if (ticket !== benchmarkLoad.current) return
+        setRuns(loadedRuns)
+        setOpen(loadedOpen)
+      })
       .catch(() => undefined)
   }, [])
   useEffect(reloadBenchmark, [reloadBenchmark, running, measuring])
@@ -1539,7 +1549,7 @@ export function App() {
    * gemacht ist. Solange die Anfangsmessung offen ist, trägt diese Karte ihre
    * Einladung — die Einzelkarte darunter entfällt dann, damit es nur einen Knopf gibt.
    */
-  const measureDone = runs.length > 0 || open !== undefined
+  const measureDone = hasMeasured(runs, open !== undefined)
   const firstSteps = !(measureDone && introductionSeen && practisedCourses.length > 0)
   const inviteInSteps = firstSteps && !measureDone
   const challenge = (

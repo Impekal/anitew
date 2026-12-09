@@ -256,3 +256,38 @@ test('Coach und Sprache lassen sich mitten in der Lektion wechseln', async ({ pa
   if (await page.locator('.course-list').count()) await page.getByRole('button', { name: 'Kurs öffnen : Lange Wörter sicher behalten', exact: true }).click()
   await expect(page.locator('.course-lesson #course-quick-coach')).toHaveValue(next)
 })
+
+/*
+ * Fund vom 9.12.2026 im iOS-Simulator: Wer die Messung gleich nach dem ersten Wort abbrach, sah
+ * „Zeit für eine Messung · erledigt“, obwohl nichts gemessen war. Ohne Zahl bleibt der Schritt offen.
+ */
+test('eine abgebrochene Messung ohne Zahl lässt den ersten Schritt offen', async ({ page }) => {
+  await visit(page)
+  await page.locator('.first-steps').getByRole('button', { name: 'Messung beginnen' }).click()
+  await expect(page.locator('.encode-word')).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Messung abbrechen' }).click()
+
+  // Gleich nach dem Abbruch, ohne Neuladen – genau so war es auf dem iPhone zu sehen.
+  const steps = page.locator('.first-steps')
+  await expect(steps.locator('.first-step-now')).toContainText('Zeit für eine Messung')
+  await expect(steps.locator('.first-step-done')).toHaveCount(0)
+
+  await visit(page)
+  await expect(steps.locator('.first-step-now')).toContainText('Zeit für eine Messung')
+  await expect(steps.locator('.first-step-done')).toHaveCount(0)
+  await expect(steps.getByRole('button', { name: 'Messung beginnen' })).toBeVisible()
+})
+
+/* Die Leiste lässt sich ein- und ausklappen, und das bleibt über das Neuladen (Nutzer 4.12./9.12.2026). */
+test('die Leiste klappt über den Pfeil ein und wieder aus', async ({ page }) => {
+  await visit(page)
+  await page.getByRole('button', { name: 'Menüleiste einklappen' }).click()
+  await expect(tabs(page).getByRole('button', { name: 'Kurse', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Menüleiste ausklappen' })).toHaveAttribute('aria-expanded', 'false')
+
+  await visit(page)
+  await expect(tabs(page).getByRole('button', { name: 'Kurse', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Menüleiste ausklappen' }).click()
+  await expect(tabs(page).getByRole('button', { name: 'Kurse', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Menüleiste einklappen' })).toHaveAttribute('aria-expanded', 'true')
+})

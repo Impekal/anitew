@@ -79,8 +79,10 @@ export function TabBar({ tab, language, onChange }: { tab: HomeTab; language: st
         title={collapsed ? toggle.show : toggle.hide}
         onClick={() => setCollapsed(!collapsed)}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={collapsed ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
+        {/* Ausgeklappt ein kleiner Pfeil nach unten in der Leiste, eingeklappt eine kleine Kapsel mit Pfeil
+            nach oben (Nutzer 9.12.2026: keine Lasche, aber erkennbar einklappbar). */}
+        <svg className={collapsed ? 'home-tabs-unfold' : 'home-tabs-fold'} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={collapsed ? 'M7 14l5-5 5 5' : 'M7 10l5 5 5-5'} />
         </svg>
       </button>
       {!collapsed && ORDER.map(id => (
