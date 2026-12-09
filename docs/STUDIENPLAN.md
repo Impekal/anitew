@@ -1,6 +1,6 @@
 # ANITEW Studienplan: Wirkt das Training auf das Behalten im Alltag?
 
-**Stand: 7.12.2026** · Ausbau Schritt 6 · baut auf `docs/EFFECTIVENESS_PILOT.md` auf und ersetzt dort
+**Stand: 9.12.2026, vor jedem Studienbeginn** (Änderungen in §13) · Ausbau Schritt 6 · baut auf `docs/EFFECTIVENESS_PILOT.md` auf und ersetzt dort
 nichts. Der Pilot-Abschnitt dort bleibt die Grundlage, dieses Dokument legt die Einzelheiten fest.
 
 Dieses Dokument ist ein Studienprotokoll. Es ist kein Nachweis. Bis Ergebnisse vorliegen, sagt ANITEW
@@ -21,7 +21,7 @@ Erwachsene, die gleich lange eine aktive Kontrollaufgabe machen?
 | Stufe | Zweck | Personen | Dauer |
 |---|---|---|---|
 | **Pilot** | Machbarkeit: Rekrutierung, Abbrüche, Trainingszeit, Ablauf der Tests, Streuung des Endpunkts | 2 × 15 (30) | 4 Wochen Training + 30 Tage bis zum Abschlusstest |
-| **Hauptstudie** | Wirkung prüfen | nach Pilot neu berechnet, Planwert 2 × 60 (120) | wie Pilot |
+| **Hauptstudie** | Wirkung prüfen | nach Pilot neu berechnet, Planwert 2 × 62 (124) | wie Pilot |
 
 Aus dem Pilot wird **keine** Wirkaussage abgeleitet. Er liefert nur die Zahlen für die Planung der
 Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
@@ -36,11 +36,12 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 - **Gleiche Trainingszeit:** Beide Gruppen haben dasselbe Ziel von 5 Minuten am Tag. Die tatsächliche
   Zeit wird gemessen:
   - ANITEW-Gruppe: im Studienbericht (`trainingTime.totalMinutes`).
-  - Kontrollgruppe: mit einem einfachen Protokoll.
+  - Kontrollgruppe: mit einem einfachen Protokoll (Minuten und Trainingstage). Es geht nur an die
+    Studienleitung und steht nie bei den Testwerten.
   - Weicht die mittlere Zeit der Gruppen um mehr als 20 % ab, wird das berichtet und als Kovariate
     mitgeführt.
 - **Zuteilung:** zufällig, 1:1, in Blöcken zu 4. Die Liste erstellt eine Person, die nicht testet. Die
-  Testleitung kennt die Gruppe nicht. Die Teilnehmenden kennen sie unvermeidlich.
+  Testleitung kennt die Gruppe nicht. Sie bekommt nur die Terminliste ohne Gruppe und Block. Die Teilnehmenden kennen sie unvermeidlich.
 
 ## 4. Ein- und Ausschluss
 
@@ -58,14 +59,18 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 
 | Zeitpunkt | Wann | Was |
 |---|---|---|
-| T0 | vor Beginn | Vortest (Set A) |
-| T1 | Tag 28 | Lerntest: neues Material (Set B), sofortiger Abruf |
-| **T2** | **Tag 58 (30 Tage nach T1)** | **freier Abruf von Set B, ohne Wiederholung dazwischen** |
-| T3 (sekundär) | Tag 35 | freier Abruf von Set B nach 7 Tagen, nur in einer Hälfte (Zufall), damit T2 nicht durch einen Zwischentest verfälscht wird |
+| T0 | vor Beginn | Vortest (erstes Set) |
+| T1 | Tag 28 | Lerntest: neues Material (zweites Set), sofortiger Abruf |
+| **T2** | **Tag 58 (30 Tage nach T1)** | **Abruf des zweiten Sets, ohne Wiederholung dazwischen** |
+| T3 (sekundär) | Tag 35 | Abruf des zweiten Sets nach 7 Tagen, nur in einer Hälfte (Zufall). Der Zwischentest kann T2 heben, deshalb ist die Zuteilung zu T3 Kovariate (siehe 9) |
 
 - **Material:** Je Set 20 Namen zu Gesichtern, 20 Wörter, 10 Fakten mit Frage und Antwort.
-  - Die Sets werden vorab festgelegt und auf gleiche Schwierigkeit geprüft (Pilot).
-  - Die Reihenfolge A/B wird ausbalanciert.
+  - Die Reihenfolge der Sets wird ausbalanciert: Etwa die Hälfte jeder Gruppe beginnt mit Set A, die andere mit Set B.
+  - Die Schwierigkeit der Sets wird im Pilot bei T0 verglichen. Mit 15 Personen je Set zeigt das nur
+    grobe Unterschiede (Konfidenzintervall in den Probedaten etwa ± 12 Prozentpunkte). Gleichheit ist
+    damit nicht nachgewiesen. Der Ausgleich der Reihenfolge fängt Unterschiede auf.
+  - Das Testmaterial des Pilots liegt im öffentlichen Projekt. Die Hauptstudie braucht neue Sets, die bis
+    zu ihrem Ende nicht veröffentlicht werden.
 - **Testmaterial kommt nie in die App.** Gemessen wird außerhalb, auf Papier oder in einem neutralen
   Formular. Sonst misst man nur, was geübt wurde (siehe Pilotprotokoll).
 - Zusätzlich liefert der Studienbericht die Messwerte aus der App. Sie sind sekundär und beschreibend:
@@ -74,9 +79,11 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 
 ## 6. Endpunkte (vor Beginn festgelegt)
 
-- **Primär:** Anteil frei erinnerter Stücke von Set B bei **T2, 30 Tage nach dem Lernen**, über alle
+- **Primär:** Anteil erinnerter Stücke des zweiten Sets bei **T2, 30 Tage nach dem Lernen**, über alle
   drei Stoffarten gemittelt.
-  - Frei heißt ohne Hinweis und ohne Auswahl.
+  - Wörter: freier Abruf, ohne jeden Hinweis.
+  - Namen und Fakten: Abruf mit Hinweisreiz (cued recall). Gezeigt wird das Foto oder die Frage.
+  - Nirgends gibt es eine Auswahl oder weitere Hilfen.
   - Die Bewertung folgt einem festen Schlüssel. Kleine Schreibfehler zählen nach derselben Regel wie
     in der App: Der Name muss erkennbar sein.
 - **Sekundär:**
@@ -92,7 +99,7 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 
 - **Pilot:** 15 je Gruppe. Das reicht, um Abbrüche, Zeitaufwand und Streuung zu schätzen. Für einen
   Wirknachweis ist es bewusst zu klein.
-- **Hauptstudie:** Planwert 60 je Gruppe.
+- **Hauptstudie:** Planwert 62 je Gruppe.
   - Annahme: Effekt d = 0,5 auf den primären Endpunkt, α = 0,05 zweiseitig, Power 80 %.
   - Ohne Kovariate wären das 64 je Gruppe.
   - Mit dem Vortest als Kovariate und einer angenommenen Korrelation von r = 0,5 sinkt das auf 49
@@ -119,7 +126,8 @@ Hauptstudie: Streuung, Korrelation zwischen Vor- und Nachtest, Abbruchquote.
 - **Primär:** ANCOVA.
   - Ziel: T2-Anteil.
   - Faktor: Gruppe.
-  - Kovariaten: T0-Anteil und Reihenfolge der Sets.
+  - Kovariaten: T0-Anteil, Reihenfolge der Sets und Zuteilung zum Zwischentest T3 (ja/nein). Es zählt die
+    Zuteilung, nicht das Erscheinen, denn nur die Zuteilung ist zufällig.
 - Berichtet werden Gruppenunterschied, 95-%-Konfidenzintervall und standardisierter Effekt (d).
   P-Werte stehen erst danach.
 - **Sekundär:** dieselbe Rechnung je Stoffart. Die Grenze für mehrfache Tests wird nach Holm angepasst.
@@ -162,3 +170,14 @@ gespeichert. ANITEW sendet ihn nicht.
 - Wenn die Hauptstudie keinen Unterschied zeigt, steht das genauso auf der Website wie ein positives
   Ergebnis.
 - Bis dahin gilt die bestehende Regel: Die App zeigt Messwerte, keine Wirkversprechen.
+
+## 13. Änderungen am Protokoll
+
+Alle Änderungen stammen von vor dem ersten Einschluss. Nach Studienbeginn wird hier jede Abweichung mit
+Datum und Grund eingetragen.
+
+- **9.12.2026, Fallzahl:** 62 statt 60 je Gruppe (Begründung in §7), jetzt auch in §2.
+- **9.12.2026, Auswertung:** Die Zuteilung zu T3 ist zusätzliche Kovariate.
+- **9.12.2026, Endpunkt:** Inhalt unverändert, Bezeichnung berichtigt. „Freier Abruf“ traf nur auf die Wörter
+  zu. „Set B“ heißt jetzt „zweites Set“, weil die Reihenfolge wechselt.
+- **9.12.2026, Kontrollgruppe:** Neben den Minuten werden die Trainingstage erfasst, getrennt von den Testwerten.

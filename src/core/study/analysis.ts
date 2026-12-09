@@ -4,8 +4,10 @@
  * Eingaben (alle CSV, eine Zeile je Kennung):
  * - Zuteilung (`zuteilung.csv`): kennung, gruppe, reihenfolge, t3.
  * - Testwerte (`tests.csv`): kennung und je Zeitpunkt t0/t1/t2/t3 die Anzahl richtig für namen,
- *   woerter, fakten. Leer heißt: nicht gemessen. Optional `minuten`, die Trainingszeit laut Protokoll.
- * - Optional die App-Werte (`app-werte.csv`) aus den Studienberichten.
+ *   woerter, fakten. Leer heißt: nicht gemessen.
+ * - Optional die App-Werte (`app-werte.csv`) aus den Studienberichten der ANITEW-Gruppe.
+ * - Optional das Zeitprotokoll (`protokoll.csv`) der Kontrollgruppe: kennung, minuten, trainingstage.
+ *   Es steht nicht in den Testwerten: Ein Eintrag nur bei der Kontrollgruppe würde die Gruppe verraten.
  *
  * Der Pilot liefert Planungszahlen, keine Wirkaussage. Der Gruppenvergleich wird trotzdem nach dem
  * festgelegten Verfahren gerechnet, damit Code und Ablauf vor der Hauptstudie geprüft sind.
@@ -24,9 +26,15 @@ export type Scores = Partial<Record<Point, Record<Kind, number>>>
 export interface TestRow {
   readonly code: string
   readonly scores: Scores
-  readonly minutes?: number
+}
+export interface LogRow {
+  readonly code: string
+  readonly minutes: number
+  readonly trainingDays: number
 }
 export type Maximum = Record<Kind, number>
+/** Trainingsphase von T0 bis T1. */
+export const STUDY_DAYS = 28
 
 export function parseCsv(text: string): Record<string, string>[] {
   const lines = text.split(/\r?\n/).filter((line) => line.trim() !== '' && !line.startsWith('#'))
@@ -46,8 +54,22 @@ export function readAllocation(text: string): Allocation[] {
   })
 }
 
+/** Zeitprotokoll der Kontrollgruppe. Trainingstage sind die Tage mit mehr als 0 Minuten, höchstens 28. */
+export function readLog(text: string): LogRow[] {
+  const rows = parseCsv(text).map((row, index) => {
+    const [minutes, trainingDays] = [row.minuten, row.trainingstage].map((cell) => (cell === undefined || cell === '' ? Number.NaN : Number(cell))) as [number, number]
+    if (!Number.isFinite(minutes) || minutes < 0) throw new Error(`Protokoll Zeile ${index + 2}: Minuten ${row.minuten}`)
+    if (!Number.isInteger(trainingDays) || trainingDays < 0 || trainingDays > STUDY_DAYS) throw new Error(`Protokoll Zeile ${index + 2}: Trainingstage ${row.trainingstage} (0 bis ${STUDY_DAYS})`)
+    return { code: String(row.kennung), minutes, trainingDays }
+  })
+  const twice = rows.filter((row, index) => rows.findIndex((other) => other.code === row.code) !== index)
+  if (twice.length > 0) throw new Error(`Protokoll doppelt: ${twice.map((row) => row.code).join(', ')}`)
+  return rows
+}
+
 export function readTests(text: string, maximum: Maximum): TestRow[] {
   return parseCsv(text).map((row, index) => {
+    if (row.minuten !== undefined) throw new Error('Die Spalte „minuten“ gehört nicht zu den Testwerten, sondern in protokoll.csv (sonst verrät sie die Gruppe).')
     const scores: Scores = {}
     for (const point of POINTS) {
       const cells = KINDS.map((kind) => row[`${point}_${kind}`] ?? '')
@@ -60,8 +82,7 @@ export function readTests(text: string, maximum: Maximum): TestRow[] {
       })
       scores[point] = { namen: values[0] as number, woerter: values[1] as number, fakten: values[2] as number }
     }
-    const minutes = row.minuten === undefined || row.minuten === '' ? undefined : Number(row.minuten)
-    return { code: String(row.kennung), scores, ...(minutes === undefined || !Number.isFinite(minutes) ? {} : { minutes }) }
+    return { code: String(row.kennung), scores }
   })
 }
 
@@ -77,12 +98,16 @@ export interface Comparison {
   readonly p: number
 }
 
-/** ANCOVA: Ziel ~ Gruppe (ANITEW = 1) + Vortest + Reihenfolge (BA = 1). */
-export function ancova(rows: readonly { group: Group; order: 'AB' | 'BA'; pre: number; post: number }[]): Comparison | undefined {
+/**
+ * ANCOVA: Ziel ~ Gruppe (ANITEW = 1) + Vortest + Reihenfolge (BA = 1) + Zwischentest T3 (zugeteilt = 1).
+ * Der Abruf bei T3 festigt selbst und hebt T2. Es zählt die Zuteilung, nicht ob T3 stattfand: Sie ist
+ * zufällig, das Erscheinen nicht.
+ */
+export function ancova(rows: readonly { group: Group; order: 'AB' | 'BA'; t3: boolean; pre: number; post: number }[]): Comparison | undefined {
   const groupA = rows.filter((row) => row.group === 'anitew').map((row) => row.post)
   const groupK = rows.filter((row) => row.group === 'kontrolle').map((row) => row.post)
   if (groupA.length < 2 || groupK.length < 2) return undefined
-  const fit = ols(rows.map((row) => [1, row.group === 'anitew' ? 1 : 0, row.pre, row.order === 'BA' ? 1 : 0]), rows.map((row) => row.post))
+  const fit = ols(rows.map((row) => [1, row.group === 'anitew' ? 1 : 0, row.pre, row.order === 'BA' ? 1 : 0, row.t3 ? 1 : 0]), rows.map((row) => row.post))
   if (fit === undefined || fit.df < 1) return undefined
   const difference = fit.coefficients[1] as number
   const se = fit.standardErrors[1] as number
@@ -93,19 +118,25 @@ export function ancova(rows: readonly { group: Group; order: 'AB' | 'BA'; pre: n
 const pct = (value: number) => `${(value * 100).toFixed(1).replace('.', ',')} %`
 const pts = (value: number) => `${(value * 100).toFixed(1).replace('.', ',')}`
 const dec = (value: number, digits = 2) => value.toFixed(digits).replace('.', ',')
+function medianOf(values: readonly number[]): number {
+  const sorted = [...values].sort((a, b) => a - b)
+  return sorted.length % 2 === 1 ? sorted[(sorted.length - 1) / 2]! : (sorted[sorted.length / 2 - 1]! + sorted[sorted.length / 2]!) / 2
+}
 function describe(values: readonly number[]): string {
   if (values.length === 0) return '–'
   const sorted = [...values].sort((a, b) => a - b)
-  const median = sorted.length % 2 === 1 ? sorted[(sorted.length - 1) / 2]! : (sorted[sorted.length / 2 - 1]! + sorted[sorted.length / 2]!) / 2
-  return `${values.length} | ${pct(mean(values))} | ${values.length > 1 ? pts(sd(values)) : '–'} | ${pct(median)} | ${pct(sorted[0]!)}–${pct(sorted.at(-1)!)}`
+  return `${values.length} | ${pct(mean(values))} | ${values.length > 1 ? pts(sd(values)) : '–'} | ${pct(medianOf(values))} | ${pct(sorted[0]!)}–${pct(sorted.at(-1)!)}`
 }
 
-export function analysePilot(input: { allocation: readonly Allocation[]; tests: readonly TestRow[]; reports?: readonly ReportRow[]; maximum: Maximum; d?: number }): string {
+export function analysePilot(input: { allocation: readonly Allocation[]; tests: readonly TestRow[]; reports?: readonly ReportRow[]; log?: readonly LogRow[]; maximum: Maximum; d?: number }): string {
   const { allocation, maximum } = input
   const tests = new Map(input.tests.map((row) => [row.code, row]))
   const reports = new Map((input.reports ?? []).map((row) => [row.code, row]))
   const unknown = [...tests.keys()].filter((code) => !allocation.some((row) => row.code === code))
   if (unknown.length > 0) throw new Error(`Testwerte ohne Zuteilung: ${unknown.join(', ')}`)
+  const log = new Map((input.log ?? []).map((row) => [row.code, row]))
+  const misplaced = [...log.keys()].filter((code) => allocation.find((row) => row.code === code)?.group !== 'kontrolle')
+  if (misplaced.length > 0) throw new Error(`Zeitprotokoll ohne Platz in der Kontrollgruppe: ${misplaced.join(', ')}`)
   const groups: readonly Group[] = ['anitew', 'kontrolle']
   const label: Record<Group, string> = { anitew: 'ANITEW', kontrolle: 'Kontrolle' }
   const out: string[] = ['# ANITEW-Pilot: Auswertung', '', 'Pilot nach docs/STUDIENPLAN.md. **Keine Wirkaussage:** Die Zahlen dienen der Planung der Hauptstudie. Nur vollständige Fälle.', '']
@@ -124,18 +155,18 @@ export function analysePilot(input: { allocation: readonly Allocation[]; tests: 
     const t2 = row?.scores.t2
     return t0 === undefined || t2 === undefined ? [] : [{ alloc, t0, t2 }]
   })
-  const primaryRows = complete.map(({ alloc, t0, t2 }) => ({ group: alloc.group, order: alloc.order, pre: share(t0, maximum), post: share(t2, maximum) }))
+  const primaryRows = complete.map(({ alloc, t0, t2 }) => ({ group: alloc.group, order: alloc.order, t3: alloc.t3, pre: share(t0, maximum), post: share(t2, maximum) }))
 
-  out.push('', '## 2. Primärer Endpunkt: freier Abruf von Set B nach 30 Tagen (T2)', '', 'Anteil richtig, über Namen, Wörter und Fakten gemittelt.', '', '| Gruppe | n | Mittel | SD (Punkte) | Median | Spanne |', '|---|---|---|---|---|---|')
+  out.push('', '## 2. Primärer Endpunkt: Abruf des zweiten Sets nach 30 Tagen (T2)', '', 'Anteil richtig, über Namen, Wörter und Fakten gemittelt. Wörter werden frei abgerufen, Namen zum Foto und Fakten zur Frage. Nirgends gibt es eine Auswahl.', '', '| Gruppe | n | Mittel | SD (Punkte) | Median | Spanne |', '|---|---|---|---|---|---|')
   for (const group of groups) out.push(`| ${label[group]} | ${describe(primaryRows.filter((row) => row.group === group).map((row) => row.post))} |`)
   const primary = ancova(primaryRows)
   out.push('')
   out.push(primary === undefined
     ? 'ANCOVA: zu wenige vollständige Fälle (je Gruppe mindestens 2 und mehr Fälle als Modellteile).'
-    : `ANCOVA (Vortest und Reihenfolge als Kovariaten, n = ${primary.n}): Unterschied ANITEW − Kontrolle **${dec(primary.difference * 100, 1)} Prozentpunkte**, 95-%-KI ${dec(primary.low * 100, 1)} bis ${dec(primary.high * 100, 1)}, d = ${dec(primary.d)}, p = ${dec(primary.p, 3)}.`)
+    : `ANCOVA (Vortest, Reihenfolge und Zwischentest T3 als Kovariaten, n = ${primary.n}): Unterschied ANITEW − Kontrolle **${dec(primary.difference * 100, 1)} Prozentpunkte**, 95-%-KI ${dec(primary.low * 100, 1)} bis ${dec(primary.high * 100, 1)}, d = ${dec(primary.d)}, p = ${dec(primary.p, 3)}.`)
 
   out.push('', '## 3. Sekundär: je Stoffart bei T2 (Holm-korrigiert)', '', '| Stoffart | Unterschied (Punkte) | 95-%-KI | d | p | p Holm |', '|---|---|---|---|---|---|')
-  const secondary = KINDS.map((kind) => ancova(complete.map(({ alloc, t0, t2 }) => ({ group: alloc.group, order: alloc.order, pre: kindShare(t0, kind, maximum), post: kindShare(t2, kind, maximum) }))))
+  const secondary = KINDS.map((kind) => ancova(complete.map(({ alloc, t0, t2 }) => ({ group: alloc.group, order: alloc.order, t3: alloc.t3, pre: kindShare(t0, kind, maximum), post: kindShare(t2, kind, maximum) }))))
   const adjusted = holm(secondary.map((result) => result?.p ?? 1))
   KINDS.forEach((kind, i) => {
     const result = secondary[i]
@@ -150,8 +181,24 @@ export function analysePilot(input: { allocation: readonly Allocation[]; tests: 
     }).join(' | ')} |`)
   }
 
+  // Wer mit A beginnt und wer mit B, entscheidet der Zufall. Der Unterschied bei T0 ist deshalb der der Sets.
+  out.push('', '### Sind Set A und Set B gleich schwer? (T0, beide Gruppen zusammen)', '', '| Stoffart | Set A: n, Mittel | Set B: n, Mittel | A − B (Punkte) | 95-%-KI |', '|---|---|---|---|---|')
+  const first = (order: 'AB' | 'BA') => allocation.filter((alloc) => alloc.order === order).flatMap((alloc) => tests.get(alloc.code)?.scores.t0 ?? [])
+  const measures: readonly [string, (score: Record<Kind, number>) => number][] = [['Gesamt', (score) => share(score, maximum)], ...KINDS.map((kind) => [KIND_LABEL[kind], (score: Record<Kind, number>) => kindShare(score, kind, maximum)] as [string, (score: Record<Kind, number>) => number])]
+  for (const [name, measure] of measures) {
+    const [a, b] = [first('AB').map(measure), first('BA').map(measure)]
+    const cell = (values: readonly number[]) => (values.length === 0 ? '0' : `${values.length}, ${pct(mean(values))}`)
+    if (a.length < 2 || b.length < 2) {
+      out.push(`| ${name} | ${cell(a)} | ${cell(b)} | – | – |`)
+      continue
+    }
+    const gap = mean(a) - mean(b)
+    const margin = tQuantile(0.975, a.length + b.length - 2) * pooledSd(a, b) * Math.sqrt(1 / a.length + 1 / b.length)
+    out.push(`| ${name} | ${cell(a)} | ${cell(b)} | ${pts(gap)} | ${pts(gap - margin)} bis ${pts(gap + margin)} |`)
+  }
+
   out.push('', '## 5. Trainingszeit und Treue', '')
-  const minutesOf = (alloc: Allocation) => tests.get(alloc.code)?.minutes ?? (alloc.group === 'anitew' ? reports.get(alloc.code)?.totalMinutes : undefined)
+  const minutesOf = (alloc: Allocation) => (alloc.group === 'anitew' ? reports.get(alloc.code)?.totalMinutes : log.get(alloc.code)?.minutes)
   const minutes = groups.map((group) => allocation.filter((alloc) => alloc.group === group).map(minutesOf).filter((value): value is number => value !== undefined))
   out.push('| Gruppe | n mit Zeit | Minuten gesamt (Mittel) |', '|---|---|---|')
   groups.forEach((group, i) => out.push(`| ${label[group]} | ${minutes[i]!.length} | ${minutes[i]!.length === 0 ? '–' : dec(mean(minutes[i]!), 0)} |`))
@@ -160,11 +207,13 @@ export function analysePilot(input: { allocation: readonly Allocation[]; tests: 
     const gap = Math.abs(a - k) / Math.max(a, k)
     out.push('', gap > 0.2 ? `**Zeitunterschied ${pct(gap)} (> 20 %):** wird berichtet und in der Hauptstudie als Kovariate mitgeführt (§3).` : `Zeitunterschied ${pct(gap)}, unter der Grenze von 20 %.`)
   }
-  const appRows = allocation.filter((alloc) => alloc.group === 'anitew').map((alloc) => reports.get(alloc.code)).filter((row): row is ReportRow => row !== undefined)
-  if (appRows.length > 0) {
-    const adherent = appRows.filter((row) => row.trainingDays >= 0.7 * 28).length
-    out.push('', `Studienberichte der ANITEW-Gruppe: ${appRows.length}. Trainingstage im Mittel ${dec(mean(appRows.map((row) => row.trainingDays)), 1)} von 28; mindestens 70 % der Tage: ${adherent} (per protocol).`)
+  out.push('', `| Gruppe | n mit Trainingstagen | Tage von ${STUDY_DAYS} (Mittel) | Median | mindestens 70 % der Tage (per protocol) |`, '|---|---|---|---|---|')
+  for (const group of groups) {
+    const days = allocation.filter((alloc) => alloc.group === group).flatMap((alloc) => (group === 'anitew' ? reports : log).get(alloc.code)?.trainingDays ?? [])
+    out.push(days.length === 0 ? `| ${label[group]} | 0 | – | – | – |` : `| ${label[group]} | ${days.length} | ${dec(mean(days), 1)} | ${dec(medianOf(days), 1)} | ${days.filter((value) => value >= 0.7 * STUDY_DAYS).length} |`)
   }
+  const tooMany = [...reports.values()].filter((row) => row.trainingDays > STUDY_DAYS).map((row) => row.code)
+  if (tooMany.length > 0) out.push('', `**Achtung:** Mehr als ${STUDY_DAYS} Trainingstage im Studienbericht: ${tooMany.join(', ')}. Der Bericht reicht über die Trainingsphase hinaus, Tage und Minuten sind dann zu hoch.`)
 
   out.push('', '## 6. Zahlen für die Hauptstudie', '')
   const allocated = allocation.length

@@ -11,7 +11,7 @@ belegt ist. Wirkung auf das Gedächtnis ist damit **nicht** belegt (siehe Kriter
 | 2. Eigene Inhalte | 8,5 | Stapelimport mit Vorschau und Duplikaten, CSV/TSV/Anki-Text, Bildabdeckung auf eigenem Bild (P5) | Anki-Pakete (.apkg) bewusst nicht (Lernstand würde die 7/30-Messung verfälschen); Bilder reisen nicht zwischen Geräten |
 | 3. Trainingsroutine | 8 | Erster Abruf vor Installation und Drive (P3); Vortragstermin zieht Stationen vor | Erfahrung über Wochen auf echten Handys |
 | 4. Fortschrittsmessung | 8 | Eigener Stoff nach 7/30 Tagen mit Fallzahl, Stufen und „geübt dazwischen“ (P4) | Daten: ein 30-Tage-Wert braucht 30 Tage Nutzung |
-| 5. Wissenschaftliche Belege | 4 | Studienplan mit aktiver Kontrollgruppe und primärem Endpunkt „freier Abruf nach 30 Tagen“; Studienbericht nur aggregiert, per Test geprüft | Den Pilot wirklich durchführen (Personen, Einwilligung, Ethikvotum) |
+| 5. Wissenschaftliche Belege | 4 | Studienplan mit aktiver Kontrollgruppe und primärem Endpunkt „Abruf nach 30 Tagen“; Studienbericht nur aggregiert, per Test geprüft | Den Pilot wirklich durchführen (Personen, Einwilligung, Ethikvotum) |
 | 6. Zugang & Datenschutz | 8,5 | „Welche Daten gehen wohin?“ mit dem Zustand des Geräts; alte Sicherungen geprüft; neue Bereiche in allen sechs Sprachen (P6) | Neue Abläufe an echtem iPhone/Android prüfen; App-Stores |
 
 **Gesamt: 7,5 von 10.** In Breite und Tiefe der Techniken, beim eigenen Stoff und beim Datenschutz
@@ -108,9 +108,9 @@ Die Noten sind eine Selbsteinschätzung gegen den Auftrag, keine Nutzerbewertung
 ## 5. Wissenschaftliche Belege
 
 - 🟡 **Studienplan** (`docs/STUDIENPLAN.md`):
-  - Pilot mit 2 × 15 Personen, Hauptstudie mit Planwert 2 × 60.
+  - Pilot mit 2 × 15 Personen, Hauptstudie mit Planwert 2 × 62.
   - Aktive Kontrollgruppe mit gleicher Trainingszeit.
-  - Primärer Endpunkt: freier Abruf neuen Materials 30 Tage nach dem Lernen.
+  - Primärer Endpunkt: Abruf neuen Materials 30 Tage nach dem Lernen.
   - Festgelegt sind außerdem Fallzahlrechnung, Abbrüche (intention to treat) und Auswertung (ANCOVA,
     Konfidenzintervalle).
 - 🟡 **Studienbericht** (Sicherung → Studienbericht):

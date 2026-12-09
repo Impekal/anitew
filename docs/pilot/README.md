@@ -13,12 +13,12 @@ node scripts/study/pilot.ts
 
 | Schritt | Wer | Was | Werkzeug |
 |---|---|---|---|
-| 1 | Person ohne Testkontakt | Zuteilungsliste erstellen, Seed verwahren | `zuteilung` |
+| 1 | Person ohne Testkontakt | Zuteilungsliste erstellen, Seed verwahren, Terminliste ohne Gruppe weitergeben | `zuteilung`, `testliste` |
 | 2 | Studienleitung | Einwilligung, Kennung vergeben | `einwilligung.md` |
 | 3 | Testleitung | Bögen drucken, Gesichter einlegen | `boegen` |
 | 4 | Testleitung (verblindet) | T0, T1, T3, T2 durchführen | Lern- und Abrufbögen |
 | 5 | Zwei Personen unabhängig | Antworten abtippen, bewerten | `bewerten` |
-| 6 | Studienleitung | Studienberichte der ANITEW-Gruppe einsammeln | `berichte` |
+| 6 | Studienleitung | Studienberichte und Zeitprotokolle einsammeln | `berichte` |
 | 7 | Auswertende Person, erst danach entblindet | Auswertung | `auswertung` |
 
 Ausprobieren mit erfundenen Daten:
@@ -28,7 +28,7 @@ node scripts/study/pilot.ts probedaten /tmp/pilot-probe
 ```
 
 ```bash
-node scripts/study/pilot.ts auswertung /tmp/pilot-probe/zuteilung.csv /tmp/pilot-probe/tests.csv
+node scripts/study/pilot.ts auswertung /tmp/pilot-probe/zuteilung.csv /tmp/pilot-probe/tests.csv /tmp/pilot-probe/app-werte.csv /tmp/pilot-probe/protokoll.csv
 ```
 
 ## 1. Zuteilung
@@ -41,8 +41,19 @@ node scripts/study/pilot.ts zuteilung --anzahl 30 --seed "<geheimer Satz>" > zut
 - Innerhalb jeder Gruppe sind die Reihenfolge der Sets (AB/BA) und die Hälfte mit Zwischentest T3
   ausbalanciert.
 - Die Liste und der Seed bleiben bei dieser Person. Mit dem Seed lässt sich die Liste später nachprüfen.
-- Die Testleitung erfährt nur Kennung, Reihenfolge und T3. Die Gruppe erfährt sie nicht.
+- **`zuteilung.csv` nie an die Testleitung geben.** Sie enthält die Gruppe. Die Testleitung bekommt nur die Terminliste.
 - Kennungen werden in der Reihenfolge der Aufnahme vergeben: die erste Person bekommt P-001, und so weiter.
+
+### Terminliste für die Testleitung
+
+```bash
+node scripts/study/pilot.ts testliste zuteilung.csv termine.csv > testliste.csv
+```
+
+- `termine.csv` enthält den ersten Testtag je Person, mit der Kopfzeile `kennung,t0` und dem Datum als `2027-02-01`.
+  Ohne diese Datei bleiben die Tage in der Liste leer.
+- Die Liste nennt je Person das Set und den Tag für T0, T1 (Tag 28), T3 (Tag 35) und T2 (Tag 58). Gruppe und Block fehlen.
+- Termine am Wochenende werden gemeldet. Wer montags bis mittwochs beginnt, hat keine.
 
 ## 2. Einwilligung und Kennung
 
@@ -87,7 +98,7 @@ So wird gelernt:
 
 Wichtig:
 
-- Zwischen T1 und T2 wird Set B nicht geübt.
+- Zwischen T1 und T2 wird das zweite Set nicht geübt.
 - Die Teilnehmenden tragen das Testmaterial nicht in ANITEW ein. Sag das bei T1 ausdrücklich.
 
 ## 5. Abtippen und Bewerten
@@ -117,9 +128,13 @@ Danach:
 
 - Zwei Personen tippen unabhängig ab. Weichen ihre `tests.csv` voneinander ab, wird am Bogen
   nachgesehen.
-- Die Trainingszeit der Kontrollgruppe kommt aus dem Zeitprotokoll in die Spalte `minuten`.
 
-## 6. Studienberichte (nur ANITEW-Gruppe)
+## 6. Studienberichte und Zeitprotokolle
+
+Beides sammelt die Studienleitung an Tag 28 ein. Es geht nie an die Testleitung und nie zu den Testwerten,
+weil schon die Art der Abgabe die Gruppe verrät.
+
+### ANITEW-Gruppe
 
 Die Teilnehmenden speichern den Bericht in der App unter **Sicherung → Studienbericht**, mit ihrer
 Kennung, und geben die Datei ab.
@@ -137,26 +152,38 @@ Abgelehnt wird jede Datei,
 
 Der Grund steht in der Ausgabe.
 
+### Kontrollgruppe
+
+Die Summen aus dem Zeitprotokoll kommen in die Datei `protokoll.csv`, eine Zeile je Person:
+
+```
+kennung,minuten,trainingstage
+P-003,131,25
+```
+
+Trainingstage sind die Tage mit mehr als 0 Minuten, höchstens 28.
+
 ## 7. Auswertung
 
 ```bash
-node scripts/study/pilot.ts auswertung zuteilung.csv tests.csv app-werte.csv > auswertung.md
+node scripts/study/pilot.ts auswertung zuteilung.csv tests.csv app-werte.csv protokoll.csv > auswertung.md
 ```
 
 Der Bericht enthält:
 
 - das Flussdiagramm,
-- den primären Endpunkt (ANCOVA mit 95-%-KI und d),
+- den primären Endpunkt (ANCOVA mit 95-%-KI und d, Kovariaten: Vortest, Reihenfolge, Zwischentest T3),
 - die Stoffarten mit Holm-Korrektur,
 - T0, T1 und T3,
-- die Trainingszeit mit der 20-%-Grenze,
+- den Vergleich von Set A und Set B bei T0 (zeigt bei 30 Personen nur grobe Unterschiede),
+- die Trainingszeit mit der 20-%-Grenze und die Trainingstage beider Gruppen,
 - die **Zahlen für die Hauptstudie**: Abbruch, Streuung, Korrelation und die neu berechnete Fallzahl.
 
 Der Pilot liefert keine Wirkaussage, auch wenn der Gruppenvergleich gerechnet wird.
 
 ## Was geprüft ist
 
-`tests/core/pilotStudy.test.ts`, 17 Tests:
+`tests/core/pilotStudy.test.ts`, 28 Tests:
 
 - t- und Normalquantile gegen Tabellenwerte.
 - Eine von Hand nachgerechnete Regression.
@@ -168,6 +195,11 @@ Der Pilot liefert keine Wirkaussage, auch wenn der Gruppenvergleich gerechnet wi
 - Das Testmaterial kommt nicht in der App vor.
 - Der App-Code importiert das Paket nicht.
 - Die Abrufbögen verraten keine Lösung.
+- Die Terminliste verrät weder Gruppe noch Block, und ihre Tage stimmen auch über die Zeitumstellung.
+- Der Zwischentest T3 wird herausgerechnet.
+- Der Vergleich der Sets findet einen eingebauten Unterschied.
+- Zeitprotokolle gelten nur für die Kontrollgruppe und stehen nicht bei den Testwerten.
+- Die 40 Gesichter sind vollständig, unverändert und kommen nicht in der App vor.
 - Studienberichte mit Zusatzfeldern werden abgelehnt.
 
 Jeder dieser Tests wurde mit einem absichtlich eingebauten Fehler rot.

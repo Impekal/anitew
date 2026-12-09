@@ -2,10 +2,11 @@
  * Pilot-Werkzeug für die Studienleitung (docs/pilot/README.md). Läuft mit Node 24 ohne Übersetzen:
  *
  *   node scripts/study/pilot.ts zuteilung --anzahl 30 --seed <geheim> > zuteilung.csv
+ *   node scripts/study/pilot.ts testliste zuteilung.csv [termine.csv] > testliste.csv
  *   node scripts/study/pilot.ts boegen <ordner>
  *   node scripts/study/pilot.ts bewerten antworten.csv > tests.csv
  *   node scripts/study/pilot.ts berichte <ordner mit anitew-studie-*.json> > app-werte.csv
- *   node scripts/study/pilot.ts auswertung zuteilung.csv tests.csv [app-werte.csv] > auswertung.md
+ *   node scripts/study/pilot.ts auswertung zuteilung.csv tests.csv [app-werte.csv] [protokoll.csv] > auswertung.md
  *   node scripts/study/pilot.ts probedaten <ordner>
  *
  * Nichts davon gehört zur App, und nichts wird gesendet. Alles bleibt auf dem Rechner der Studienleitung.
@@ -15,12 +16,13 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { allocate, allocationCsv } from '../../src/core/study/allocation.ts'
-import { analysePilot, parseCsv, readAllocation, readTests, KINDS, type Maximum } from '../../src/core/study/analysis.ts'
+import { analysePilot, parseCsv, readAllocation, readLog, readTests, KINDS, type Maximum } from '../../src/core/study/analysis.ts'
 import { readStudyReport, reportsCsv, type ReportRow } from '../../src/core/study/reports.ts'
 import { scoreTest } from '../../src/core/study/scoring.ts'
 import { PILOT_SETS, SET_A } from '../../src/core/study/sets.ts'
 import { renderSheets } from '../../src/core/study/sheets.ts'
 import { simulatePilot } from '../../src/core/study/simulate.ts'
+import { testListCsv } from '../../src/core/study/testList.ts'
 
 const MAXIMUM: Maximum = { namen: SET_A.names.length, woerter: SET_A.words.length, fakten: SET_A.facts.length }
 const [command, ...args] = process.argv.slice(2)
@@ -37,6 +39,18 @@ switch (command) {
   case 'zuteilung': {
     const seed = option('seed') ?? fail('Bitte --seed angeben (geheim halten bis zur Entblindung).')
     process.stdout.write(allocationCsv(allocate(Number(option('anzahl') ?? 30), seed, option('praefix') ?? 'P')))
+    break
+  }
+  case 'testliste': {
+    // termine.csv: kennung,t0 (JJJJ-MM-TT). Ohne Datei bleiben die Tage leer.
+    const [allocationFile, startsFile] = args
+    const starts = startsFile === undefined ? [] : parseCsv(readFileSync(startsFile, 'utf8'))
+    const { csv, weekend } = testListCsv(
+      readAllocation(readFileSync(allocationFile ?? fail('Bitte zuteilung.csv angeben.'), 'utf8')),
+      new Map(starts.filter((row) => (row.t0 ?? '') !== '').map((row) => [String(row.kennung), String(row.t0)])),
+    )
+    process.stdout.write(csv)
+    if (weekend.length > 0) process.stderr.write(`Am Wochenende: ${weekend.join(', ')}. Beginn Montag bis Mittwoch vermeidet das.\n`)
     break
   }
   case 'boegen': {
@@ -73,7 +87,7 @@ switch (command) {
       entry[`${point}_fakten`] = score.facts
       byCode.set(String(row.kennung), entry)
     })
-    const columns = ['kennung', ...['t0', 't1', 't2', 't3'].flatMap((point) => KINDS.map((kind) => `${point}_${kind}`)), 'minuten']
+    const columns = ['kennung', ...['t0', 't1', 't2', 't3'].flatMap((point) => KINDS.map((kind) => `${point}_${kind}`))]
     process.stdout.write([columns.join(','), ...[...byCode.values()].map((entry) => columns.map((column) => entry[column] ?? '').join(','))].join('\n') + '\n')
     break
   }
@@ -98,7 +112,7 @@ switch (command) {
     break
   }
   case 'auswertung': {
-    const [allocationFile, testsFile, reportsFile] = args
+    const [allocationFile, testsFile, reportsFile, logFile] = args
     if (allocationFile === undefined || testsFile === undefined) fail('Bitte zuteilung.csv und tests.csv angeben.')
     const reports = reportsFile === undefined ? [] : parseCsv(readFileSync(reportsFile, 'utf8')).map((row) => ({
       code: String(row.code), trainingDays: Number(row.trainingdays), completedSessions: Number(row.completedsessions), spanDays: Number(row.spandays),
@@ -109,6 +123,7 @@ switch (command) {
       allocation: readAllocation(readFileSync(allocationFile as string, 'utf8')),
       tests: readTests(readFileSync(testsFile as string, 'utf8'), MAXIMUM),
       reports,
+      log: logFile === undefined ? [] : readLog(readFileSync(logFile, 'utf8')),
       maximum: MAXIMUM,
     }))
     break
@@ -119,9 +134,11 @@ switch (command) {
     const data = simulatePilot({ seed: option('seed') ?? 'probe', count: Number(option('anzahl') ?? 30), effect: Number(option('effekt') ?? 0.08) })
     writeFileSync(join(target, 'zuteilung.csv'), data.allocation)
     writeFileSync(join(target, 'tests.csv'), data.tests)
+    writeFileSync(join(target, 'app-werte.csv'), data.reports)
+    writeFileSync(join(target, 'protokoll.csv'), data.log)
     process.stderr.write(`PROBEDATEN (erfunden, nur zum Ausprobieren) in ${target}\n`)
     break
   }
   default:
-    fail('Befehle: zuteilung, boegen, bewerten, berichte, auswertung, probedaten. Siehe docs/pilot/README.md.')
+    fail('Befehle: zuteilung, testliste, boegen, bewerten, berichte, auswertung, probedaten. Siehe docs/pilot/README.md.')
 }

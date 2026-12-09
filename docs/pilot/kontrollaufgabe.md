@@ -40,4 +40,7 @@ Kennung: P-_____
 | 6 | | 13 | | 20 | | 27 | |
 | 7 | | 14 | | 21 | | 28 | |
 
-Summe der Minuten: ______. Die Studienleitung trägt die Summe in `tests.csv` in die Spalte `minuten` ein.
+Summe der Minuten: ______ · Tage mit mehr als 0 Minuten: ______
+
+*Für die Studienleitung:* Beide Zahlen kommen in `protokoll.csv` (docs/pilot/README.md §6), nie zu den
+Testwerten. Die Testleitung bekommt dieses Blatt nicht zu sehen.

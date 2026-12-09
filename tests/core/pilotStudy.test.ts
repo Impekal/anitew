@@ -13,12 +13,13 @@ import { wordPool } from '../../src/core/content/words.ts'
 import { buildStudyReport } from '../../src/core/progress/studyReport.ts'
 import { normalizeWord } from '../../src/core/session/grading.ts'
 import { allocate, allocationCsv } from '../../src/core/study/allocation.ts'
-import { analysePilot, ancova, readAllocation, readTests } from '../../src/core/study/analysis.ts'
+import { analysePilot, ancova, readAllocation, readLog, readTests } from '../../src/core/study/analysis.ts'
 import { readStudyReport } from '../../src/core/study/reports.ts'
 import { scoreTest } from '../../src/core/study/scoring.ts'
 import { SET_A, SET_B } from '../../src/core/study/sets.ts'
 import { renderSheets } from '../../src/core/study/sheets.ts'
 import { simulatePilot } from '../../src/core/study/simulate.ts'
+import { testListCsv } from '../../src/core/study/testList.ts'
 import { holm, normalQuantile, ols, sampleSizePerGroup, tQuantile, tTwoSided } from '../../src/core/study/stats.ts'
 
 describe('Statistik, an Tabellenwerten geeicht', () => {
@@ -55,13 +56,25 @@ describe('Statistik, an Tabellenwerten geeicht', () => {
       const pre = 0.3 + (i % 10) * 0.03
       const group = i % 2 === 0 ? ('anitew' as const) : ('kontrolle' as const)
       const noise = ((i * 7919) % 13) / 1000 - 0.006
-      return { group, order: i % 4 < 2 ? ('AB' as const) : ('BA' as const), pre, post: 0.8 * pre + (group === 'anitew' ? 0.1 : 0) + noise }
+      return { group, order: i % 4 < 2 ? ('AB' as const) : ('BA' as const), t3: i % 8 < 4, pre, post: 0.8 * pre + (group === 'anitew' ? 0.1 : 0) + noise }
     })
     const result = ancova(rows)!
     expect(result.difference).toBeCloseTo(0.1, 2)
     expect(result.low).toBeLessThan(0.1)
     expect(result.high).toBeGreaterThan(0.1)
     expect(result.p).toBeLessThan(0.001)
+  })
+  it('ANCOVA rechnet den Zwischentest T3 heraus, auch wenn er ungleich verteilt ist', () => {
+    // ANITEW +10 Punkte, T3 +20 Punkte; T3 hatten 15 von 20 bei ANITEW, 5 von 20 in der Kontrolle.
+    const rows = Array.from({ length: 40 }, (_, i) => {
+      const group = i % 2 === 0 ? ('anitew' as const) : ('kontrolle' as const)
+      const quarter = Math.floor(i / 2) % 4
+      const t3 = group === 'anitew' ? quarter !== 0 : quarter === 0
+      const pre = 0.3 + ((i * 7) % 10) * 0.03
+      const noise = ((i * 7919) % 13) / 1000 - 0.006
+      return { group, order: i % 8 < 4 ? ('AB' as const) : ('BA' as const), t3, pre, post: 0.5 * pre + (group === 'anitew' ? 0.1 : 0) + (t3 ? 0.2 : 0) + noise }
+    })
+    expect(ancova(rows)!.difference).toBeCloseTo(0.1, 2)
   })
 })
 
@@ -79,6 +92,45 @@ describe('Zuteilung', () => {
       expect(Math.abs(mine.filter((row) => row.t3).length * 2 - mine.length)).toBeLessThanOrEqual(2)
     }
     expect(readAllocation(allocationCsv(rows))).toEqual(rows)
+  })
+})
+
+describe('Terminliste für die Testleitung', () => {
+  const allocation = allocate(30, 'geheim')
+  const table = (csv: string) => csv.trim().split('\n').map((line) => line.split(','))
+  it('verrät weder Gruppe noch Block', () => {
+    const { csv } = testListCsv(allocation)
+    expect(csv).not.toMatch(/anitew|kontrolle|gruppe|block/i)
+    expect(table(csv)[0]).toEqual(['kennung', 't0_set', 't0_tag', 't1_set', 't1_tag', 't3_set', 't3_tag', 't2_set', 't2_tag'])
+    // Vertauschte Gruppen und Blöcke ergeben dieselbe Liste: Sie hängt nur von Reihenfolge und T3 ab.
+    const swapped = allocation.map((row) => ({ ...row, group: row.group === 'anitew' ? ('kontrolle' as const) : ('anitew' as const), block: 99 }))
+    expect(testListCsv(swapped).csv).toBe(csv)
+  })
+  it('nennt je Termin das richtige Set', () => {
+    const rows = table(testListCsv(allocation).csv).slice(1)
+    expect(rows).toHaveLength(30)
+    allocation.forEach((alloc, index) => {
+      const [first, second] = alloc.order === 'AB' ? ['A', 'B'] : ['B', 'A']
+      const row = rows[index]!
+      expect([row[0], row[1], row[3], row[5], row[7]]).toEqual([alloc.code, first, second, alloc.t3 ? second : 'entfällt', second])
+    })
+  })
+  it('rechnet die Tage richtig, auch über die Zeitumstellung, und meldet Wochenenden', () => {
+    const person = allocation.find((row) => row.t3)!
+    const on = (day: string) => {
+      const { csv, weekend } = testListCsv(allocation, new Map([[person.code, day]]))
+      const row = table(csv).find((cells) => cells[0] === person.code)!
+      return { days: [row[2], row[4], row[6], row[8]], weekend }
+    }
+    expect(on('2027-02-01')).toEqual({ days: ['Mo 2027-02-01', 'Mo 2027-03-01', 'Mo 2027-03-08', 'Mi 2027-03-31'], weekend: [] })
+    expect(on('2027-02-03').days[3]).toBe('Fr 2027-04-02')
+    expect(on('2027-02-04')).toMatchObject({ weekend: [`${person.code} T2`] })
+    expect(on('2028-02-01').days[1]).toBe('Di 2028-02-29')
+  })
+  it('lehnt ungültige Tage und fremde Kennungen ab', () => {
+    expect(() => testListCsv(allocation, new Map([['P-001', '1.2.2027']]))).toThrow(/JJJJ-MM-TT/)
+    expect(() => testListCsv(allocation, new Map([['P-001', '2027-02-30']]))).toThrow(/Ungültiges Datum/)
+    expect(() => testListCsv(allocation, new Map([['P-099', '2027-02-01']]))).toThrow(/P-099/)
   })
 })
 
@@ -187,7 +239,7 @@ describe('Auswertung', () => {
     const text = analysePilot({ allocation, tests, maximum })
     expect(text).toContain('| zugeteilt | 15 | 15 |')
     const t2 = tests.filter((row) => row.scores.t2 !== undefined && row.scores.t0 !== undefined).length
-    expect(text).toContain(`ANCOVA (Vortest und Reihenfolge als Kovariaten, n = ${t2})`)
+    expect(text).toContain(`ANCOVA (Vortest, Reihenfolge und Zwischentest T3 als Kovariaten, n = ${t2})`)
     expect(text).toContain('Keine Wirkaussage')
     expect(text).toMatch(/Fallzahl für d = 0,5 .*\*\*\d+ auswertbar je Gruppe/)
   })
@@ -196,6 +248,39 @@ describe('Auswertung', () => {
     expect(() => readTests('kennung,t0_namen,t0_woerter,t0_fakten\nP-001,2,,3\n', maximum)).toThrow(/unvollständig/)
     const allocation = allocate(8, 's')
     expect(() => analysePilot({ allocation, tests: readTests('kennung,t0_namen,t0_woerter,t0_fakten\nP-099,1,1,1\n', maximum), maximum })).toThrow(/P-099/)
+  })
+  it('findet einen eingebauten Unterschied zwischen Set A und Set B', () => {
+    const allocation = allocate(16, 's')
+    // Set A: 10/12/5 richtig, Set B: 6/8/3, plus je eine Person mit einem Namen mehr, damit es Streuung gibt.
+    const seen = { AB: 0, BA: 0 }
+    const lines = allocation.map((row) => {
+      const extra = seen[row.order]++ === 0 ? 1 : 0
+      return row.order === 'AB' ? `${row.code},${10 + extra},12,5` : `${row.code},${6 + extra},8,3`
+    })
+    const text = analysePilot({ allocation, tests: readTests(`kennung,t0_namen,t0_woerter,t0_fakten\n${lines.join('\n')}\n`, maximum), maximum })
+    expect(text).toContain('| Namen | 8, 50,6 % | 8, 30,6 % | 20,0 |')
+    expect(text).toContain('| Fakten | 8, 50,0 % | 8, 30,0 % | 20,0 |')
+    // SD je 1,768 Punkte, t(14) = 2,1448, SE = 0,8839 → ± 1,9
+    expect(text).toContain('| Namen | 8, 50,6 % | 8, 30,6 % | 20,0 | 18,1 bis 21,9 |')
+  })
+  it('zeigt Minuten und Trainingstage beider Gruppen', () => {
+    const data = simulatePilot({ seed: 'test', count: 30, effect: 0.08 })
+    const allocation = readAllocation(data.allocation)
+    const controls = allocation.filter((row) => row.group === 'kontrolle')
+    const log = readLog(`kennung,minuten,trainingstage\n${controls.map((row, index) => `${row.code},140,${index < 5 ? 10 : 25}`).join('\n')}\n`)
+    const text = analysePilot({ allocation, tests: readTests(data.tests, maximum), log, maximum })
+    expect(text).toContain('| Kontrolle | 15 | 140 |')
+    expect(text).toContain('| Kontrolle | 15 | 20,0 | 25,0 | 10 |')
+    expect(text).toContain('| ANITEW | 0 | – | – | – |')
+  })
+  it('das Zeitprotokoll gilt nur für die Kontrollgruppe und steht nie bei den Testwerten', () => {
+    const allocation = allocate(8, 's')
+    const trained = allocation.find((row) => row.group === 'anitew')!
+    expect(() => analysePilot({ allocation, tests: [], log: [{ code: trained.code, minutes: 100, trainingDays: 20 }], maximum })).toThrow(trained.code)
+    expect(() => readTests('kennung,t0_namen,t0_woerter,t0_fakten,minuten\nP-001,1,1,1,140\n', maximum)).toThrow(/protokoll\.csv/)
+    expect(() => readLog('kennung,minuten,trainingstage\nP-001,140,29\n')).toThrow(/0 bis 28/)
+    expect(() => readLog('kennung,minuten,trainingstage\nP-001,,20\n')).toThrow(/Minuten/)
+    expect(() => readLog('kennung,minuten,trainingstage\nP-001,1,1\nP-001,2,2\n')).toThrow(/doppelt/)
   })
   it('T3 bei nicht zugeteilten Personen wird gemeldet', () => {
     const allocation = allocate(8, 's')
