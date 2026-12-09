@@ -313,10 +313,10 @@ export const pt: Dictionary = {
     lead: 'A ANITEW continua local-first.',
     points: [
       'Sem conta connosco, sem publicidade, sem rastreadores.',
-      'Tudo o que o treino produz fica neste aparelho — até tu próprio escolheres outra coisa: a sincronização com o teu próprio Google Drive ou uma pergunta ao coach com a tua própria chave. Ambas estão desligadas até lhes tocares.',
+      'Tudo o que o treino produz fica neste aparelho — até tu próprio escolheres outra coisa: a sincronização com o teu próprio Google Drive, uma pergunta ao coach com a tua própria chave ou a partilha anónima de quatro números. Tudo está desligado até lhe tocares.',
       'A cópia é um ficheiro que tu guardas; a sincronização põe esse mesmo ficheiro na tua própria pasta de app no Drive. Em ambos os casos, nada flui para nós.',
       'Para o push, a ANITEW guarda só o endereço push técnico deste aparelho, o vencimento, o fuso horário e o texto genérico de notificação. Nenhum conteúdo de treino ou de memória.',
-      'Apagar significa: esvaziar o armazenamento do navegador ou remover a app. Depois desapareceu — para nós também, porque nunca o tivemos.',
+      'Apagar significa: esvaziar o armazenamento do navegador ou remover a app. Depois desapareceu — para nós também, porque nunca o tivemos. Só os números partilhados de forma anónima ficam no total de todos.',
     ],
     honest: 'O que acontece mesmo assim: para a app chegar ao teu aparelho, é carregada uma vez. O fornecedor que a entrega vê então o que qualquer servidor web vê. Depois disso a ANITEW corre sem rede.',
   },

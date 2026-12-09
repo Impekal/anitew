@@ -13,6 +13,7 @@ import { type ImportReport, exportBackup, importBackup, readBackupFile } from '.
 import { ResetPanel } from './ResetPanel.tsx'
 import { StudyReport } from './StudyReport.tsx'
 import { DataRoutes } from './DataRoutes.tsx'
+import { ShareProgress } from './share/ShareProgress.tsx'
 
 /* Die Texte stehen in `i18n/panelCopy.ts`, in allen sechs App-Sprachen. */
 function supportCopy(): SupportCopy {
@@ -46,6 +47,8 @@ export function BackupPanel({
   const support = supportCopy()
   const fileInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
+  // Schaltet jemand das Teilen um, liest „Welche Daten gehen wohin?“ neu.
+  const [routes, setRoutes] = useState(0)
   const [message, setMessage] = useState<string | undefined>()
   const [usage, setUsage] = useState<string | undefined>()
 
@@ -210,7 +213,10 @@ export function BackupPanel({
       </div>
 
       {/* Ausbau 8.12.2026, Punkt 6: welche Daten an welchen Dienst gehen, mit dem Zustand dieses Geräts. */}
-      <DataRoutes settings={platform.settings} />
+      <DataRoutes key={routes} settings={platform.settings} />
+
+      {/* Nutzer 9.12.2026: Fortschritt anonym teilen – freiwillig, ab Werk aus. */}
+      <ShareProgress settings={platform.settings} onChange={() => setRoutes((count) => count + 1)} />
 
       {/* Ausbau Schritt 6 (7.12.2026): Studienbericht für Pilot-Teilnehmende – nur auf Fingertipp. */}
       <StudyReport download={downloadJson} now={() => platform.clock.now()} />

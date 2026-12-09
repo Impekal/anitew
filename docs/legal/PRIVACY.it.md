@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Versione del: 2026-12-07**
+**Versione del: 2026-12-10**
 
 <!-- verbindlich: de -->
 > **La versione tedesca è quella vincolante.** Questa traduzione è fornita per comodità. In caso di divergenza prevale il testo tedesco su [/datenschutz.html](/datenschutz.html).
@@ -9,7 +9,7 @@
 > ANITEW**, nessuna pubblicità, nessun servizio di analisi esterno e nessun
 > tracciatore. Allenamento, ricordi, misurazioni e profilo restano sul tuo
 > dispositivo. Solo le funzioni che attivi o avvii espressamente —
-> sincronizzazione con Google Drive, funzioni di IA, analisi delle foto e
+> sincronizzazione con Google Drive, funzioni di IA, condivisione anonima dei tuoi progressi, analisi delle foto e
 > notifiche di sistema — usano i servizi di rete necessari.
 
 Questo documento descrive ciò che la versione attuale di ANITEW fa davvero.
@@ -63,7 +63,8 @@ questo dispositivo. Non fa parte del file di backup né della sincronizzazione c
 ## 3. Cosa ANITEW non fa
 
 - Nessuna pubblicità, nessun ID pubblicitario, nessuna profilazione pubblicitaria.
-- Nessun servizio di analisi esterno, nessuna statistica d'uso automatica, nessun tracciatore.
+- Nessun servizio di analisi esterno, nessuna statistica d'uso automatica, nessun tracciatore. Sei tu a
+  decidere se condividere i tuoi progressi in forma anonima (sezione 10).
 - Nessun caricamento dei tuoi contenuti di allenamento o di memoria per il push.
 - Nessun accesso ai contatti o alla posizione.
 - Nessuna registrazione permanente di microfono o fotocamera in secondo piano.
@@ -237,6 +238,8 @@ I ritratti di allenamento sono inclusi localmente e memorizzati per l’uso offl
 
 **Amministrazione (solo per il team di ANITEW).** Se hai effettuato l’accesso con Google, la pagina «Sostieni ANITEW» verifica se il tuo account fa parte del team. Al server di ANITEW viene inviato solo il valore di controllo SHA-256 del tuo indirizzo Google, non l’indirizzo stesso; non viene salvato nulla. Per i membri del team (CEO/admin) il server salva nome, indirizzo Google, ruolo e, per dispositivo, solo l’impronta di una sessione; all’accesso chiede a Google a chi appartiene l’accesso. Le voci vengono cancellate appena qualcuno viene rimosso dall’amministrazione.
 
+**Condividere i progressi in forma anonima (volontario, disattivato per impostazione predefinita).** Se lo attivi in «Backup», l’app invia al server di ANITEW al massimo due volte – dopo circa quattro e dopo circa dodici settimane di allenamento – esattamente quattro numeri: il momento (4 o 12 settimane), quante parole su 20 hai ricordato il giorno dopo all’inizio e quante ora, e in quale di tre gruppi rientrano i tuoi giorni di allenamento a settimana. L’app ti mostra prima questi stessi numeri. Non sono inclusi nome, account, identificativo del dispositivo o dell’utente, data, parole e risposte. Il server aggiunge i numeri a dei totali e non salva il singolo contributo. Il tuo indirizzo IP è tecnicamente necessario per la trasmissione e viene usato brevemente per respingere richieste di massa; non viene salvato insieme ai numeri. I CEO del team di ANITEW vedono solo medie, a partire da 20 contributi e poi solo a passi di almeno 10 nuovi. Possono eliminare tutti i totali. Sul tuo dispositivo ANITEW ricorda se hai dato il consenso (solo su questo dispositivo), se ti è stato chiesto e quale dei due contributi è stato inviato (anche nel tuo backup, perché un secondo dispositivo non lo invii di nuovo). L’unico scopo è vedere se e come la ritenzione cambia in media.
+
 ## 11. Basi giuridiche e tempi di conservazione
 
 Nella misura in cui ANITEW tratta i dati solo sul tuo dispositivo, sei tu a
@@ -256,6 +259,13 @@ push — le note di consegna non ritirate al massimo 24 ore (promemoria di misur
 fornitori esterni sottostanno inoltre alle loro regole di conservazione legali e
 contrattuali.
 
+«Condividere i progressi in forma anonima» si basa sul tuo consenso (art. 6, par. 1,
+lett. a GDPR, § 25 comma 1 della legge tedesca TDDDG), nella misura in cui durante
+l'invio vengono trattati dati personali come l'indirizzo IP. Puoi revocarlo in qualsiasi
+momento per il futuro disattivando l'interruttore. I totali non si riferiscono ad alcuna
+persona e restano finché ANITEW non li elimina; i punti di ripristino tecnici del
+database presso Cloudflare scadono poi entro 30 giorni.
+
 ## 12. I tuoi diritti
 
 Nella misura in cui il titolare tratta dati personali, hai, nei limiti previsti
@@ -264,6 +274,9 @@ limitazione del trattamento, portabilità e opposizione. Sussiste inoltre il
 diritto di proporre reclamo a un'autorità di controllo competente in materia di
 protezione dei dati. Per le richieste è sufficiente l'indirizzo e-mail indicato
 sopra.
+
+Un contributo condiviso in forma anonima non può essere in seguito indicato, modificato o
+eliminato singolarmente: nessuno, nemmeno ANITEW, può sapere quale parte dei totali sia tua.
 
 ## 13. Minori
 

@@ -4,7 +4,8 @@
 // Servercode läuft nur für ausdrücklich gewählte Infrastruktur: Google OAuth
 // und Web Push, dazu die NVIDIA-Weiterleitung des KI-Coachs (nur nach
 // Zustimmung, speichert nichts) und die Verwaltung „Unterstützen“ (Kampagne,
-// CEOs/Admins mit Google-Adresse). Push speichert ausschließlich die technische Push-Adresse,
+// CEOs/Admins mit Google-Adresse) samt der Summen des anonym geteilten
+// Fortschritts (nur wer es einschaltet; nie ein einzelner Beitrag). Push speichert ausschließlich die technische Push-Adresse,
 // die gewählte Zeit/Zeitzone und generische Erinnerungstexte — niemals
 // Trainings-, Gedächtnis-, Profil- oder Sicherungsinhalte.
 {
@@ -19,7 +20,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/videos/*", "/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/verwaltung/*"]
+    "run_worker_first": ["/videos/*", "/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/fortschritt", "/api/verwaltung/*"]
   },
   "durable_objects": {
     "bindings": [
@@ -39,6 +40,12 @@
     {
       "name": "BESTAETIGEN_GRENZE",
       "namespace_id": "2001",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    // „Fortschritt anonym teilen“: ein Gerät sendet höchstens zwei Beiträge in seinem Leben.
+    {
+      "name": "FORTSCHRITT_GRENZE",
+      "namespace_id": "2002",
       "simple": { "limit": 5, "period": 60 }
     }
   ],

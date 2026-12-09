@@ -24,5 +24,9 @@ export function isPortableSettingKey(key: string): boolean {
   // das eigene Foto nicht.
   if (key.startsWith('occlusion.image.')) return false
 
+  // „Fortschritt anonym teilen“ (9.12.2026): Die Zustimmung gilt nur auf dem Gerät, auf dem sie gegeben
+  // wurde. Dass schon gefragt und gesendet wurde, reist dagegen mit – sonst sendete ein zweites Gerät noch einmal.
+  if (key === 'share.on') return false
+
   return true
 }

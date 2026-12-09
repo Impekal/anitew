@@ -303,10 +303,10 @@ export const en: Dictionary = {
     lead: 'ANITEW stays local-first.',
     points: [
       'No account with us, no ads, no trackers.',
-      'Everything the training produces stays on this device — until you yourself choose otherwise: syncing with your own Google Drive, or a coach question with your own key. Both are off until you touch them.',
+      'Everything the training produces stays on this device — until you yourself choose otherwise: syncing with your own Google Drive, a coach question with your own key, or anonymously sharing four numbers. All of it is off until you touch it.',
       'The backup is a file you save; sync puts that same file into your own Drive app folder. Nothing flows to us either way.',
       'For push, ANITEW stores only this device’s technical push address, due time, time zone and the generic notification text. No training or memory content.',
-      'Deleting means: clear the browser storage or remove the app. Then it is gone — for us too, because we never had it.',
+      'Deleting means: clear the browser storage or remove the app. Then it is gone — for us too, because we never had it. Only anonymously shared numbers remain in the total of everyone.',
     ],
     honest: 'What does happen: for the app to reach your device at all, it is loaded once. The provider delivering it sees what any web server sees. After that ANITEW runs without a network.',
   },

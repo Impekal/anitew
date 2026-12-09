@@ -1,6 +1,6 @@
 # Privacy policy
 
-**As of: 2026-12-07**
+**As of: 2026-12-10**
 
 <!-- verbindlich: de -->
 > **The German version is the legally binding one.** This translation is provided for convenience. In case of any discrepancy, the German text at [/datenschutz.html](/datenschutz.html) applies.
@@ -8,8 +8,8 @@
 > The short part first: **ANITEW stays local-first.** There is **no ANITEW account**,
 > no advertising, no external analytics services and no trackers. Training,
 > memories, measurements and profile stay on your device. Only features you
-> explicitly switch on or trigger — Google Drive sync, AI features, photo
-> analysis and system notifications — use the network services they need.
+> explicitly switch on or trigger — Google Drive sync, AI features, anonymous
+> sharing of your progress, photo analysis and system notifications — use the network services they need.
 
 This document describes what the current version of ANITEW actually does.
 
@@ -62,7 +62,8 @@ It is not part of the backup file or the Google Drive sync.
 ## 3. What ANITEW does not do
 
 - No advertising, advertising ID or advertising profiling.
-- No external analytics services, automatic usage statistics or trackers.
+- No external analytics services, automatic usage statistics or trackers. Whether you share your
+  progress anonymously is your own decision (section 10, “Share progress anonymously”).
 - No upload of your training or memory contents for push.
 - No access to contacts or location.
 - No continuous background recording of microphone or camera.
@@ -229,6 +230,8 @@ Training portraits are bundled locally and cached for offline use. Training does
 
 **Administration (ANITEW team only).** If you are signed in with Google, the “Support ANITEW” page checks whether your account belongs to the team. Only the SHA-256 check value of your Google address is sent to ANITEW’s server, not the address itself; nothing is stored. For team members (CEO/admin) the server stores name, Google address, role and, per device, only the fingerprint of a session; when signing in it asks Google who the access belongs to. Entries are deleted as soon as someone is removed from the administration.
 
+**Share progress anonymously (voluntary, off by default).** If you switch this on under “Backup”, the app sends exactly four numbers to ANITEW’s server at most twice – after about four and after about twelve weeks of training: the point in time (4 or 12 weeks), how many of 20 words you retained on the following day at the start and how many now, and which of three groups your training days per week fall into. The app shows you the same numbers beforehand. Not included are name, account, device or user identifier, date, words and answers. The server adds the numbers to totals and does not store the single contribution. Your IP address is technically needed for the transmission and is used briefly to fend off mass requests; it is not stored with the numbers. The CEOs of the ANITEW team see averages only, from 20 contributions on and after that only in steps of at least 10 new ones. They can delete all totals. On your device ANITEW remembers whether you agreed (on this device only), whether you were asked and which of the two contributions have been sent (also in your backup, so that a second device does not send again). The sole purpose is to see whether and how retention changes on average.
+
 ## 11. Legal bases and storage periods
 
 Insofar as ANITEW processes data only on your device, you determine its
@@ -246,6 +249,12 @@ subscription ends — unfetched delivery notes for at most 24 hours (measurement
 providers are additionally subject to their statutory and contractual retention
 rules.
 
+“Share progress anonymously” is based on your consent (Art. 6(1)(a) GDPR, section 25(1)
+of the German TDDDG), insofar as personal data such as the IP address is processed
+during sending. You can withdraw it at any time for the future by switching it off. The
+totals contain no reference to a person and remain until ANITEW deletes them; technical
+recovery points of the database at Cloudflare then expire within 30 days.
+
 ## 12. Your rights
 
 Insofar as personal data is processed by the controller, you have, to the extent
@@ -253,6 +262,9 @@ provided by law, in particular the rights to information, rectification,
 erasure, restriction of processing, data portability and objection. There is
 also the right to lodge a complaint with a competent data protection supervisory
 authority. The e-mail address given above is sufficient for enquiries.
+
+An anonymously shared contribution cannot be named, changed or deleted individually
+afterwards: nobody, not even ANITEW, can tell which part of the totals is yours.
 
 ## 13. Children
 

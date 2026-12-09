@@ -1,12 +1,12 @@
 # Datenschutzerklärung
 
-**Stand: 2026-12-07** · Backlog R4
+**Stand: 2026-12-10** · Backlog R4
 
 > Der kurze Teil zuerst: **ANITEW bleibt local-first.** Es gibt **kein Konto bei ANITEW**,
 > keine Werbung, keine externen Analyse-Dienste und keine Tracker. Training,
 > Erinnerungen, Messungen und Profil bleiben auf deinem Gerät. Nur Funktionen,
 > die du ausdrücklich einschaltest oder auslöst — Google-Drive-Abgleich, KI-
-> Funktionen, Fotoanalyse und Systembenachrichtigungen — benutzen dafür notwendige
+> Funktionen, anonymes Teilen deines Fortschritts, Fotoanalyse und Systembenachrichtigungen — benutzen dafür notwendige
 > Netzdienste.
 
 Dieses Dokument beschreibt, was die aktuelle Fassung von ANITEW tatsächlich tut.
@@ -59,15 +59,16 @@ gespeichert. Es ist weder Teil der Sicherungsdatei noch des Google-Drive-Abgleic
 
 **Auf einen Blick in der App (seit 9.12.2026):** Unter „Sicherung“ zeigt „Welche Daten gehen wohin?“
 die Wege dieses Abschnitts und der Abschnitte 5–10 in Kurzform – nur auf dem Gerät, ANITEW-Server,
-Erinnerungen (Web Push), Google Drive, KI-Anbieter mit eigenem Schlüssel, PayPal/Stripe, selbst
+anonym geteilter Fortschritt, Erinnerungen (Web Push), Google Drive, KI-Anbieter mit eigenem Schlüssel, PayPal/Stripe, selbst
 gespeicherte Dateien – und zu jedem, ob er **auf diesem Gerät gerade an** ist. Dafür liest die App nur
-den Drive-Schalter, die Anbieter der gespeicherten KI-Schlüssel (nie die Schlüssel) und ob der Browser
+den Drive-Schalter, den Schalter zum anonymen Teilen, die Anbieter der gespeicherten KI-Schlüssel (nie die Schlüssel) und ob der Browser
 ein Push-Abonnement hat. Nichts davon wird gesendet.
 
 ## 3. Was ANITEW nicht tut
 
 - Keine Werbung, Werbe-ID oder werbliche Profilbildung.
-- Keine externen Analyse-Dienste, automatische Nutzungsstatistik oder Tracker.
+- Keine externen Analyse-Dienste, automatische Nutzungsstatistik oder Tracker. Ob du deinen Fortschritt
+  anonym teilst, entscheidest du selbst (Abschnitt 10, „Fortschritt anonym teilen“).
 - Kein Upload deiner Trainings- oder Gedächtnisinhalte für Push.
 - Kein Zugriff auf Kontakte oder Standort.
 - Keine dauerhafte Aufzeichnung von Mikrofon oder Kamera im Hintergrund.
@@ -277,6 +278,8 @@ Anbieter gilt zusätzlich dessen Datenschutzerklärung.
 
 **Verwaltung (nur für das ANITEW-Team).** Bist du mit Google angemeldet, prüft die Seite „ANITEW unterstützen“, ob dein Konto zum Team gehört. Dafür geht nur der SHA-256-Prüfwert deiner Google-Adresse an ANITEWs Server, nicht die Adresse selbst; gespeichert wird dabei nichts. Für Mitglieder des Teams (CEO/Admin) speichert der Server Name, Google-Adresse, Rolle und je Gerät nur den Fingerabdruck einer Sitzung; beim Anmelden fragt er Google, wem der Zugang gehört. Einträge werden gelöscht, sobald jemand aus der Verwaltung entfernt wird.
 
+**Fortschritt anonym teilen (freiwillig, ab Werk aus).** Schaltest du das unter „Sicherung“ ein, schickt die App höchstens zweimal – nach etwa vier und nach etwa zwölf Wochen Training – genau vier Zahlen an ANITEWs Server: den Zeitpunkt (4 oder 12 Wochen), wie viele von 20 Wörtern du am Anfang und wie viele du jetzt am Folgetag behalten hast, und in welche von drei Gruppen deine Trainingstage pro Woche fallen. Dieselben Zahlen zeigt dir die App vorher an. Nicht dabei sind Name, Konto, Geräte- oder Nutzerkennung, Datum, Wörter und Antworten. Der Server rechnet die Zahlen in Summen ein und speichert den einzelnen Beitrag nicht. Deine IP-Adresse ist für die Übertragung technisch nötig und wird kurz benutzt, um massenhafte Anfragen abzuwehren; zu den Zahlen wird sie nicht gespeichert. Die CEOs des ANITEW-Teams sehen nur Durchschnitte, erst ab 20 Beiträgen und danach nur in Schritten von mindestens 10 neuen. Sie können alle Summen löschen. Auf deinem Gerät merkt sich ANITEW, ob du zugestimmt hast (nur auf diesem Gerät), ob du gefragt wurdest und welche der beiden Beiträge gesendet sind (auch in deiner Sicherung, damit ein zweites Gerät nicht noch einmal sendet). Zweck ist allein, zu sehen, ob und wie sich die Merkleistung im Schnitt verändert.
+
 ## 11. Rechtsgrundlagen und Speicherdauer
 
 Soweit ANITEW Daten nur auf deinem Gerät verarbeitet, bestimmst du durch Nutzung,
@@ -296,6 +299,13 @@ Push-Abonnement endet — nicht abgeholte Zustell-Notizen längstens 24 Stunden
 externen Anbietern unterliegen zusätzlich deren gesetzlichen und vertraglichen
 Aufbewahrungsregeln.
 
+Für „Fortschritt anonym teilen“ ist deine Einwilligung die Grundlage (Art. 6 Abs. 1
+Buchst. a DSGVO, § 25 Abs. 1 TDDDG), soweit beim Senden personenbezogene Daten wie die
+IP-Adresse verarbeitet werden. Du widerrufst sie jederzeit für die Zukunft, indem du
+den Schalter ausschaltest. Die Summen enthalten keinen Personenbezug und bleiben, bis
+ANITEW sie löscht; technische Wiederherstellungspunkte der Datenbank bei Cloudflare
+verfallen danach innerhalb von 30 Tagen.
+
 ## 12. Deine Rechte
 
 Soweit personenbezogene Daten durch den Verantwortlichen verarbeitet werden,
@@ -303,6 +313,9 @@ hast du im gesetzlichen Umfang insbesondere Rechte auf Auskunft, Berichtigung,
 Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.
 Außerdem besteht das Recht, sich bei einer zuständigen Datenschutzaufsichtsbehörde
 zu beschweren. Für Anfragen genügt die oben genannte E-Mail-Adresse.
+
+Ein anonym geteilter Beitrag lässt sich nachträglich nicht einzeln nennen, ändern oder
+löschen: Niemand, auch ANITEW nicht, kann erkennen, welcher Teil der Summen von dir stammt.
 
 ## 13. Kinder
 

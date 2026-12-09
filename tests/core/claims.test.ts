@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 import { NAVIGATION_DENYLIST } from '../../scripts/navigation-denylist.ts'
+import { RELEASE_MIN, RELEASE_STEP } from '../../src/core/share/contribution.ts'
 
 /**
  * Die Sperrliste als Test (Backlog F7, R-2, R5).
@@ -217,6 +218,21 @@ describe('die Datenschutzerklärung (R4)', () => {
     expect(privacy).toContain('Durable Object')
     expect(privacy).toContain('180 Tage')
     expect(privacy).not.toMatch(/keinen Server/u)
+  })
+
+  it('beschreibt „Fortschritt anonym teilen“ in jeder Sprache – samt IP-Adresse, Schwelle und Widerruf', () => {
+    // Nutzer 9.12.2026. Die Zahlen kommen aus dem Code: Ändert sich dort eine Schwelle, muss der Text mit.
+    const texts = ['docs/PRIVACY.md', ...['en', 'fr', 'es', 'it', 'pt'].map((tag) => `docs/legal/PRIVACY.${tag}.md`)]
+    for (const path of texts) {
+      const paragraph = textOf(path).split('\n').find((line) => line.startsWith('**') && line.includes('CEO') && line.includes('12'))
+      expect(paragraph, path).toBeDefined()
+      expect(paragraph, path).toMatch(/\bIP\b|IP-/u)
+      expect(paragraph, path).toMatch(new RegExp(`\\b${RELEASE_MIN}\\b.*\\b${RELEASE_STEP}\\b`, 'u'))
+      expect(textOf(path), path).toContain('TDDDG')
+    }
+    const german = textOf('docs/PRIVACY.md')
+    expect(german).toContain('speichert den einzelnen Beitrag nicht')
+    expect(german).toContain('nachträglich nicht einzeln')
   })
 
   it('hält auch hier die Sperrliste ein (R5)', () => {

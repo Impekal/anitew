@@ -311,10 +311,10 @@ export const es: Dictionary = {
     lead: 'ANITEW sigue siendo local-first.',
     points: [
       'Sin cuenta con nosotros, sin publicidad, sin rastreadores.',
-      'Todo lo que produce el entrenamiento se queda en este dispositivo — hasta que tú mismo elijas otra cosa: la sincronización con tu propio Google Drive o una pregunta al coach con tu propia clave. Ambas están apagadas hasta que las toques.',
+      'Todo lo que produce el entrenamiento se queda en este dispositivo — hasta que tú mismo elijas otra cosa: la sincronización con tu propio Google Drive, una pregunta al coach con tu propia clave o compartir cuatro números de forma anónima. Todo está apagado hasta que lo toques.',
       'La copia es un archivo que tú guardas; la sincronización pone ese mismo archivo en tu propia carpeta de app en Drive. En ambos casos, a nosotros no fluye nada.',
       'Para push, ANITEW guarda solo la dirección push técnica de este dispositivo, el vencimiento, la zona horaria y el texto genérico de notificación. Ningún contenido de entrenamiento o memoria.',
-      'Borrar significa: vaciar el almacenamiento del navegador o quitar la app. Después ya no está — tampoco para nosotros, porque nunca lo tuvimos.',
+      'Borrar significa: vaciar el almacenamiento del navegador o quitar la app. Después ya no está — tampoco para nosotros, porque nunca lo tuvimos. Solo los números compartidos de forma anónima quedan en el total de todos.',
     ],
     honest: 'Lo que sí ocurre: para que la app llegue a tu dispositivo, se carga una vez. El proveedor que la entrega ve entonces lo que ve cualquier servidor web. Después, ANITEW funciona sin red.',
   },

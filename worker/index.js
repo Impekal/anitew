@@ -1,5 +1,5 @@
 import { assetRequest, withRange } from './videoRange.js'
-import { ADMIN_PATH, CAMPAIGN_PATH, CONFIRM_PATH, adminRoute } from './admin.js'
+import { ADMIN_PATH, CAMPAIGN_PATH, CONFIRM_PATH, SHARE_PATH, adminRoute } from './admin.js'
 export { Verwaltung } from './admin.js'
 /**
  * Die Adressen der App. Seit dem Umzug (Nutzer 2.12.2026: „Anitew auf domain anitew.impekal.com
@@ -1022,7 +1022,7 @@ export default {
     if (url.pathname === '/api/nvidia/chat/completions') return nvidiaChat(request)
     if (url.pathname === '/api/nvidia/models') return nvidiaModels(request)
     // „ANITEW unterstützen“ und die Verwaltung (CEO/Admin) — worker/admin.js.
-    if (url.pathname === CAMPAIGN_PATH || url.pathname === CONFIRM_PATH || url.pathname.startsWith(ADMIN_PATH)) return adminRoute(request, env, CLIENT_ID)
+    if (url.pathname === CAMPAIGN_PATH || url.pathname === CONFIRM_PATH || url.pathname === SHARE_PATH || url.pathname.startsWith(ADMIN_PATH)) return adminRoute(request, env, CLIENT_ID)
 
     // Anleitungsvideos: stückweise, damit Safari sie abspielt und Springen geht (videoRange.js).
     if (url.pathname.startsWith('/videos/')) return withRange(request, await env.ASSETS.fetch(assetRequest(request)))

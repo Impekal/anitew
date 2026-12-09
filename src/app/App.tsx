@@ -147,6 +147,7 @@ import { BenchmarkPanel } from './benchmark/BenchmarkPanel.tsx'
 // Messung nachgeladen (9.12.2026): Das Startbündel lag auf dem Byte genau am Budget von 167 KB.
 const BenchmarkScreen = lazy(() => import('./benchmark/BenchmarkScreen.tsx').then(module => ({ default: module.BenchmarkScreen })))
 const OwnRetention = lazy(async () => ({ default: (await import('./benchmark/OwnRetention.tsx')).OwnRetention }))
+const ShareInvite = lazy(async () => ({ default: (await import('./share/ShareInvite.tsx')).ShareInvite }))
 const TodayPreview = lazy(async () => ({ default: (await import('./TodayPreview.tsx')).TodayPreview }))
 const SessionScreen = lazy(() => import('./session/SessionScreen.tsx').then(module => ({ default: module.SessionScreen })))
 import { useLanguage } from './useLanguage.ts'
@@ -226,6 +227,15 @@ export function App() {
       await runDriveSync(clientId, true, now)
       await platform.settings.write(SYNC_AT_SETTING, now)
     })().catch(() => undefined)
+  }, [platform])
+  // „Fortschritt anonym teilen“: nur wer es eingeschaltet hat, und erst nach dem Drive-Abgleich oben.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void platform.settings.read('share.on').then(async (on) => {
+        if (on === true) await (await import('../platform/web/share.ts')).sendDueContributions(platform.settings)
+      }).catch(() => undefined)
+    }, 10_000)
+    return () => clearTimeout(timer)
   }, [platform])
   const [mode, setMode] = useState<TrainingMode>('daily')
   /*
@@ -1278,6 +1288,8 @@ export function App() {
               <BenchmarkPanel runs={runs} language={training} dictionary={dictionary} />
               {/* Ausbau Schritt 5: eigener Stoff nach 7 und 30 Tagen – getrennt vom Benchmark. */}
               <Suspense fallback={null}><OwnRetention language={language} now={platform.clock.now()} /></Suspense>
+              {/* „Fortschritt anonym teilen“: einmal gefragt, erst ab der dritten fertigen Messung. */}
+              {runs.length > 2 && <Suspense fallback={null}><ShareInvite settings={platform.settings} onLook={() => openPage('backup')} /></Suspense>}
               {!runs.some(isComplete) && (
                 <p className="hint">{dictionary.benchmark.noneYet}</p>
               )}

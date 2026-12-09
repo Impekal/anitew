@@ -6,6 +6,8 @@
  * Was hier liegt (ein Durable Object mit SQLite-Ablage):
  *   • die **Kampagne** „ANITEW unterstützen“ (öffentlich lesbar, nur CEOs ändern sie),
  *   • die **Personen** der Verwaltung: Name, Rolle (CEO/Admin) und ihre Google-Adresse.
+ *   • der **geteilte Fortschritt** (9.12.2026): nur Summen anonymer Beiträge – nie ein einzelner Beitrag,
+ *     keine Kennung, kein Datum, keine IP-Adresse. Nur CEOs sehen und löschen ihn.
  *
  * Erkannt wird man am Google-Konto, mit dem man in ANITEW angemeldet ist. Der Server fragt
  * **selbst** bei Google nach, wem ein Zugang gehört — die App kann ihm keine Adresse unterschieben.
@@ -21,9 +23,14 @@
 import {
   CONFIRM_MAX, CONFIRM_PATH, CONFIRM_WINDOW_MS, STARTING_CAMPAIGN, STRIPE_SESSION, readCampaign,
 } from '../src/core/support/campaign.ts'
+import {
+  EMPTY_SUMS, MILESTONES, SHARE_PATH, addTo, readContribution, release, summaryOf,
+} from '../src/core/share/contribution.ts'
 
 const PEOPLE = 'personen'
 const CAMPAIGN = 'ziel'
+/** Die Summen des geteilten Fortschritts: `{ seit, 4: { live, frei }, 12: { live, frei } }`. */
+const SHARED = 'fortschritt'
 /** So lange gilt eine Sitzung auf einem Gerät. */
 export const SESSION_MS = 90 * 24 * 60 * 60 * 1000
 /** Höchstens so viele Geräte je Person. */
@@ -31,7 +38,7 @@ const DEVICES = 5
 
 export const CAMPAIGN_PATH = '/api/unterstuetzen'
 export const ADMIN_PATH = '/api/verwaltung/'
-export { CONFIRM_PATH }
+export { CONFIRM_PATH, SHARE_PATH }
 
 /** Eine Google-Adresse, wie sie hier verglichen wird — oder `''`. */
 export function address(value) {
@@ -95,6 +102,8 @@ export class Verwaltung {
         return this.check(d)
       case 'einloesen':
         return this.redeem(d)
+      case 'beitragen':
+        return this.contribute(d)
     }
     const me = await this.who(d.hash)
     if (!me) return reply({ fehler: 'sitzung' }, 401)
@@ -119,6 +128,14 @@ export class Verwaltung {
         await this.storage.put(CAMPAIGN, ziel)
         return reply({ ziel })
       }
+      case 'fortschritt':
+        if (me.rolle !== 'ceo') return reply({ fehler: 'rolle' }, 403)
+        return reply(await this.shared())
+      case 'fortschrittLoeschen':
+        if (me.rolle !== 'ceo') return reply({ fehler: 'rolle' }, 403)
+        // Überschreiben statt ergänzen: Von den alten Summen bleibt nichts, nur der Tag des Zurücksetzens.
+        await this.storage.put(SHARED, { seit: this.now() })
+        return reply(await this.shared())
       default:
         return reply({ fehler: 'aktion' }, 404)
     }
@@ -162,6 +179,23 @@ export class Verwaltung {
     await this.storage.put(key, before + 1)
     const campaign = await this.storage.get(CAMPAIGN)
     return reply({ ok: true, kampagne: campaign?.kampagne ?? readCampaign(STARTING_CAMPAIGN).kampagne })
+  }
+
+  /** Ein anonymer Beitrag: vier Zahlen in die Summen, der Beitrag selbst wird nicht behalten. */
+  async contribute(d) {
+    const packet = readContribution(d.beitrag)
+    if (!packet) return reply({ fehler: 'angaben' }, 400)
+    const all = (await this.storage.get(SHARED)) ?? { seit: 0 }
+    const before = all[packet.wochen]
+    const live = addTo(before?.live ?? EMPTY_SUMS, packet)
+    await this.storage.put(SHARED, { ...all, [packet.wochen]: { live, frei: release(live, before?.frei ?? null) } })
+    return reply({ ok: true })
+  }
+
+  /** Nur der freigegebene Stand – der laufende verlässt den Server nie, auch nicht seine Anzahl. */
+  async shared() {
+    const all = (await this.storage.get(SHARED)) ?? { seit: 0 }
+    return { seit: all.seit, ...Object.fromEntries(MILESTONES.map((m) => [m, summaryOf(all[m]?.frei ?? null)])) }
   }
 
   /** Gehört dieses Konto zum Team? Gefragt wird mit dem SHA-256 der Adresse. Gespeichert wird nichts. */
@@ -306,6 +340,18 @@ export async function adminRoute(request, env, clientId, google = googleAccount,
     return json(r.data, r.status)
   }
 
+  // „Fortschritt anonym teilen“ – ohne Anmeldung und ohne jede Kennung. GET sagt nur „erreichbar“.
+  if (url.pathname === SHARE_PATH) {
+    if (request.method === 'GET') return json({ ok: true })
+    if (request.method !== 'POST') return json({ fehler: 'methode' }, 405)
+    // Die IP-Adresse dient nur der Begrenzung; sie geht nicht an die Ablage weiter.
+    if (await limited(env.FORTSCHRITT_GRENZE, request)) return json({ fehler: 'zu_oft' }, 429)
+    const beitrag = readContribution(await body())
+    if (!beitrag) return json({ fehler: 'angaben' }, 400)
+    const r = await ask({ aktion: 'beitragen', beitrag })
+    return json(r.data, r.status)
+  }
+
   const path = url.pathname.slice(ADMIN_PATH.length).split('/')
   const ceo = (env.VERWALTUNG_CEO ?? '').split(',')
 
@@ -339,6 +385,10 @@ export async function adminRoute(request, env, clientId, google = googleAccount,
     const d = await body()
     if (!d) return json({ fehler: 'json' }, 400)
     return as({ aktion: 'zielSetzen', ziel: d })
+  }
+  if (path[0] === 'fortschritt' && path.length === 1) {
+    if (request.method === 'GET') return as({ aktion: 'fortschritt' })
+    if (request.method === 'DELETE') return as({ aktion: 'fortschrittLoeschen' })
   }
   if (path[0] === 'personen') {
     if (request.method === 'GET' && path.length === 1) return as({ aktion: 'personen' })

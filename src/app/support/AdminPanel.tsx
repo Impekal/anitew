@@ -6,6 +6,7 @@ import {
   saveCampaign, signInAdmin, signOutAdmin,
 } from '../../platform/web/support.ts'
 import { adminCopy, type AdminKey } from './adminCopy.ts'
+import { SharedProgressView } from './SharedProgressView.tsx'
 import { supportText } from './SupportPanelImpl.tsx'
 import type { SupportKey } from './supportCopy.ts'
 
@@ -15,7 +16,7 @@ import type { SupportKey } from './supportCopy.ts'
  * erkannt am Google-Konto der App. Was wer darf, entscheidet der Server (`worker/admin.js`); die
  * App zeigt nur, was die eigene Rolle tun kann.
  */
-function text(key: AdminKey): string {
+export function text(key: AdminKey): string {
   const lang = document.documentElement.lang.slice(0, 2)
   return (adminCopy as Record<string, Record<AdminKey, string>>)[lang]?.[key] ?? adminCopy.en[key]
 }
@@ -25,11 +26,11 @@ const ERRORS: Record<string, AdminKey> = {
   'schon-da': 'verw.f_schon_da', 'letzter-ceo': 'verw.f_letzter_ceo', angaben: 'verw.f_angaben',
   'nicht-eingerichtet': 'verw.f_nicht_eingerichtet', zu_oft: 'verw.f_zu_oft',
 }
-const errorText = (error: unknown) => text(ERRORS[error instanceof AdminError ? error.reason : ''] ?? 'verw.f_netz')
+export const errorText = (error: unknown) => text(ERRORS[error instanceof AdminError ? error.reason : ''] ?? 'verw.f_netz')
 
 export function AdminPanel({ onCampaign }: { onCampaign: (campaign: Campaign) => void }) {
   const [self, setSelf] = useState<Person>()
-  const [tab, setTab] = useState<'kampagne' | 'personen'>('kampagne')
+  const [tab, setTab] = useState<'kampagne' | 'personen' | 'fortschritt'>('kampagne')
   const [failure, setFailure] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -55,13 +56,14 @@ export function AdminPanel({ onCampaign }: { onCampaign: (campaign: Campaign) =>
         <button type="button" className="quiet" onClick={() => void signOutAdmin().then(() => setSelf(undefined))}>✕</button>
       </p>
       {self.rolle === 'ceo' && <div className="admin-tabs" role="tablist">
-        {(['kampagne', 'personen'] as const).map((id) => <button key={id} type="button" role="tab" className="quiet"
+        {(['kampagne', 'personen', 'fortschritt'] as const).map((id) => <button key={id} type="button" role="tab" className="quiet"
           aria-selected={tab === id} aria-pressed={tab === id} onClick={() => setTab(id)}>
-          {text(id === 'kampagne' ? 'verw.reiter_kampagne' : 'verw.reiter_personen')}
+          {text(`verw.reiter_${id}`)}
         </button>)}
       </div>}
       {self.rolle === 'ceo' && tab === 'kampagne' && <CampaignForm onSaved={onCampaign} />}
       {self.rolle === 'ceo' && tab === 'personen' && <People self={self} onGone={() => setSelf(undefined)} />}
+      {self.rolle === 'ceo' && tab === 'fortschritt' && <SharedProgressView />}
       {self.rolle !== 'ceo' && <p className="hint">{text('verw.f_rolle')}</p>}
     </>}
   </section>

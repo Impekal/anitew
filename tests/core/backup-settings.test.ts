@@ -26,3 +26,9 @@ describe('portable Sicherungseinstellungen', () => {
     expect(isPortableSettingKey('technique.major.taught')).toBe(true)
   })
 })
+
+it('lässt die Zustimmung zum Teilen auf dem Gerät, nimmt „gefragt“ und „gesendet“ aber mit', () => {
+  expect(isPortableSettingKey('share.on')).toBe(false)
+  expect(isPortableSettingKey('share.sent')).toBe(true)
+  expect(isPortableSettingKey('share.asked')).toBe(true)
+})

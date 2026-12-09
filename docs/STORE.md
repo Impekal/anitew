@@ -84,7 +84,7 @@ und wird rot, wenn ein gesperrter Ausdruck darin auftaucht.
 > **Ohne alles**
 >
 > Ohne Konto, ohne Werbung, ohne Tracker. Alles bleibt auf
-> deinem Gerät; die Sicherung ist eine Datei, die dir gehört. Läuft offline.
+> deinem Gerät, solange du nichts anderes einschaltest; die Sicherung ist eine Datei, die dir gehört. Läuft offline.
 > Der Kern ist und bleibt kostenlos.
 
 ### Bildunterschriften
@@ -147,7 +147,7 @@ und wird rot, wenn ein gesperrter Ausdruck darin auftaucht.
 > **Without all of it**
 >
 > No account, no ads, no trackers. Everything stays on your
-> device; the backup is a file that belongs to you. Works offline. The core
+> device unless you switch something else on; the backup is a file that belongs to you. Works offline. The core
 > is free and stays free.
 
 ---

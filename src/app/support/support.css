@@ -39,3 +39,19 @@
 .support-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--accent); color: var(--ink); font-weight: 600; font-size: 0.9rem; }
 .support-manage a { color: var(--ink); display: inline-block; min-height: 24px; }
 .admin-stripe-return { display: block; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.85rem; overflow-wrap: anywhere; user-select: all; }
+/* „Geteilter Fortschritt“ (nur CEOs) – Werte der App, keine neuen Farben. */
+.admin-progress { display: grid; gap: 0.5rem; }
+.admin-progress h3, .admin-progress h4 { margin: 0.5rem 0 0; font-size: 1rem; }
+.admin-progress .hint, .admin-progress p { margin: 0; }
+.admin-progress .admin-progress-big { font: 400 2.2rem/1.1 var(--serif); margin-top: 0.4rem; }
+.admin-progress-stack { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
+.admin-progress [data-part='mehr'] { background: var(--accent); }
+.admin-progress [data-part='gleich'] { background: var(--ink-faint); }
+.admin-progress [data-part='weniger'] { background: var(--line); }
+.admin-progress-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--ink-soft); }
+.admin-progress-key i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.4rem; border-radius: 3px; }
+.admin-progress-groups { margin: 0; border-top: 1px solid var(--line); }
+.admin-progress-groups > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.admin-progress-groups dt { color: var(--ink-soft); }
+.admin-progress-groups dd { margin: 0; text-align: right; }
+.admin-progress-reset { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.8rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }

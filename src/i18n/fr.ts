@@ -311,10 +311,10 @@ export const fr: Dictionary = {
     lead: 'ANITEW reste local-first.',
     points: [
       'Pas de compte chez nous, pas de publicité, pas de traceurs.',
-      'Tout ce que produit l’entraînement reste sur cet appareil — jusqu’à ce que tu choisisses toi-même autre chose : la synchronisation avec ton propre Google Drive ou une question au coach avec ta propre clé. Les deux sont coupés tant que tu n’y touches pas.',
+      'Tout ce que produit l’entraînement reste sur cet appareil — jusqu’à ce que tu choisisses toi-même autre chose : la synchronisation avec ton propre Google Drive, une question au coach avec ta propre clé ou le partage anonyme de quatre nombres. Tout cela est coupé tant que tu n’y touches pas.',
       'La sauvegarde est un fichier que tu enregistres ; la synchronisation dépose ce même fichier dans ton propre dossier d’app Drive. Dans les deux cas, rien ne circule vers nous.',
       'Pour le push, ANITEW n’enregistre que l’adresse push technique de cet appareil, l’échéance, le fuseau horaire et le texte générique de notification. Aucun contenu d’entraînement ou de mémoire.',
-      'Supprimer veut dire : vider le stockage du navigateur ou retirer l’app. Après, c’est parti — pour nous aussi, car nous ne l’avons jamais eu.',
+      'Supprimer veut dire : vider le stockage du navigateur ou retirer l’app. Après, c’est parti — pour nous aussi, car nous ne l’avons jamais eu. Seuls les nombres partagés anonymement restent dans le total de tous.',
     ],
     honest: 'Ce qui se passe quand même : pour que l’app arrive sur ton appareil, elle est chargée une fois. Le fournisseur qui la livre voit alors ce que voit tout serveur web. Ensuite, ANITEW tourne sans réseau.',
   },

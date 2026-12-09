@@ -483,10 +483,10 @@ export const de = {
     lead: 'ANITEW bleibt local-first.',
     points: [
       'Kein Konto bei uns, keine Werbung, keine Tracker.',
-      'Alles, was beim Training entsteht, bleibt auf diesem Gerät — bis du selbst etwas anderes wählst: den Abgleich mit deinem eigenen Google Drive oder eine Coach-Frage mit eigenem Schlüssel. Beides ist aus, bis du es anfasst.',
+      'Alles, was beim Training entsteht, bleibt auf diesem Gerät — bis du selbst etwas anderes wählst: den Abgleich mit deinem eigenen Google Drive, eine Coach-Frage mit eigenem Schlüssel oder das anonyme Teilen von vier Zahlen. Alles davon ist aus, bis du es anfasst.',
       'Die Sicherung ist eine Datei, die du speicherst; der Abgleich legt dieselbe Datei in deinen eigenen Drive-App-Ordner. Zu uns fließt in beiden Fällen nichts.',
       'Für Push speichert ANITEW nur die technische Push-Adresse dieses Geräts, Fälligkeit, Zeitzone und den generischen Benachrichtigungstext. Keine Trainings- oder Gedächtnisinhalte.',
-      'Löschen heißt: Browserspeicher leeren oder die App entfernen. Danach ist es weg — auch für uns, denn wir hatten es nie.',
+      'Löschen heißt: Browserspeicher leeren oder die App entfernen. Danach ist es weg — auch für uns, denn wir hatten es nie. Nur anonym geteilte Zahlen bleiben in der Summe aller.',
     ],
     honest: 'Was trotzdem passiert: Damit die App überhaupt auf dein Gerät kommt, wird sie einmal geladen. Der Anbieter, der sie ausliefert, sieht dabei das, was jeder Webserver sieht. Danach läuft ANITEW ohne Netz.',
   },

@@ -8,6 +8,7 @@
 import {
   type AskState, type Campaign, CONFIRM_PATH, type Confirmation, joined, readCampaign, RETURN_PARAM, STARTING_CAMPAIGN,
 } from '../../core/support/campaign.ts'
+import type { SharedProgress } from '../../core/share/contribution.ts'
 
 const CAMPAIGN_CACHE = 'anitew.support.campaign'
 const ASK_STATE = 'anitew.support.ask'
@@ -196,4 +197,15 @@ export async function saveCampaign(campaign: Campaign): Promise<Campaign> {
   const saved = readCampaign(result.ziel)
   write(CAMPAIGN_CACHE, saved)
   return saved
+}
+
+/* -------------------------------------------- Geteilter Fortschritt (nur CEOs) */
+
+export async function sharedProgress(): Promise<SharedProgress> {
+  return call<SharedProgress>('fortschritt', { method: 'GET' })
+}
+
+/** Löscht alle Summen auf dem Server – nicht rückgängig zu machen. */
+export async function resetSharedProgress(): Promise<SharedProgress> {
+  return call<SharedProgress>('fortschritt', { method: 'DELETE' })
 }

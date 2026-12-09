@@ -130,3 +130,71 @@ it('gibt kein Abzeichen ohne Beleg: unbezahlt, zu alt, unbekannt, falsche Kennun
   expect(foreign.status).toBe(403)
   expect((await setup(async () => paid).call('/api/unterstuetzen/bestaetigen', { method: 'GET' })).status).toBe(405)
 })
+
+/* ---------------------------------------------- „Fortschritt anonym teilen“ (9.12.2026) */
+const share = (call: ReturnType<typeof setup>['call'], part: Record<string, unknown> = {}) =>
+  call('/api/fortschritt', { method: 'POST', body: JSON.stringify({ wochen: 4, anfang: 7.5, jetzt: 9, training: 1, ...part }) })
+
+it('zählt anonyme Beiträge nur als Summen – kein Beitrag, keine Kennung, keine Uhrzeit bleibt liegen', async () => {
+  const { call, map } = setup()
+  expect((await share(call)).status).toBe(200)
+  expect((await share(call, { jetzt: 12, training: 2 })).status).toBe(200)
+  expect([...map.keys()]).toEqual(['fortschritt'])
+  expect(map.get('fortschritt')).toEqual({
+    seit: 0,
+    4: { live: { n: 2, anfang: 15, jetzt: 21, diff2: 1.5 ** 2 + 4.5 ** 2, mehr: 2, weniger: 0, gruppen: [{ n: 0, diff: 0 }, { n: 1, diff: 1.5 }, { n: 1, diff: 4.5 }] }, frei: null },
+  })
+})
+
+it('nimmt nichts an, was mehr oder anderes enthält', async () => {
+  const { call, map } = setup()
+  expect((await share(call, { id: 'geraet-1' })).status).toBe(400)
+  expect((await share(call, { jetzt: 40 })).status).toBe(400)
+  expect((await call('/api/fortschritt', { method: 'POST', body: 'kein json' })).status).toBe(400)
+  expect((await call('/api/fortschritt', { method: 'DELETE' })).status).toBe(405)
+  expect((await call('/api/fortschritt', { method: 'GET' })).status).toBe(200)
+  expect(map.size).toBe(0)
+})
+
+it('begrenzt nach Adresse, ohne sie weiterzugeben', async () => {
+  const asked: string[] = []
+  const env = {
+    FORTSCHRITT_GRENZE: { limit: async () => ({ success: false }) },
+    VERWALTUNG: { idFromName: () => 'id', get: () => ({ fetch: async (_u: string, init: RequestInit) => { asked.push(String(init.body)); return new Response('{"ok":true}') } }) },
+  }
+  const request = () => new Request(`${ORIGIN}/api/fortschritt`, { method: 'POST', headers: { origin: ORIGIN, 'cf-connecting-ip': '203.0.113.7' }, body: JSON.stringify({ wochen: 4, anfang: 7, jetzt: 9, training: 1 }) })
+  expect((await adminRoute(request(), env, CLIENT)).status).toBe(429)
+  expect(asked).toEqual([])
+  expect((await adminRoute(request(), { ...env, FORTSCHRITT_GRENZE: { limit: async () => ({ success: true }) } }, CLIENT)).status).toBe(200)
+  expect(asked).toEqual([JSON.stringify({ aktion: 'beitragen', beitrag: { wochen: 4, anfang: 7, jetzt: 9, training: 1 } })])
+})
+
+it('zeigt CEOs erst ab 20 Beiträgen etwas und verrät vorher nicht einmal die Anzahl', async () => {
+  const { call, signIn } = setup()
+  const chef = (await signIn('chef@example.org')).body
+  const look = async () => (await call('/api/verwaltung/fortschritt', { method: 'GET', session: chef.sitzung })).json()
+  for (let i = 0; i < 19; i++) await share(call)
+  expect(await look()).toEqual({ seit: 0, 4: null, 12: null })
+  await share(call)
+  expect(await look()).toMatchObject({ 4: { n: 20, anfang: 7.5, jetzt: 9, diff: 1.5, gruppen: null }, 12: null })
+})
+
+it('lässt nur CEOs sehen und löschen – und löscht wirklich alles', async () => {
+  const { call, signIn, map } = setup()
+  const chef = (await signIn('chef@example.org')).body
+  await call('/api/verwaltung/personen', { method: 'POST', session: chef.sitzung, body: JSON.stringify({ name: 'A', email: 'admin@example.org', rolle: 'admin' }) })
+  const admin = (await signIn('admin@example.org')).body
+  for (let i = 0; i < 25; i++) await share(call, { wochen: i % 2 ? 12 : 4 })
+  for (const method of ['GET', 'DELETE']) {
+    expect((await call('/api/verwaltung/fortschritt', { method })).status).toBe(401)
+    expect((await call('/api/verwaltung/fortschritt', { method, session: admin.sitzung })).status).toBe(403)
+  }
+  expect(map.get('fortschritt')).toHaveProperty('12')
+  const gone = await (await call('/api/verwaltung/fortschritt', { method: 'DELETE', session: chef.sitzung })).json() as { seit: number }
+  expect(gone).toMatchObject({ 4: null, 12: null })
+  expect(gone.seit).toBeGreaterThan(0)
+  expect(map.get('fortschritt')).toEqual({ seit: gone.seit })
+  // Danach zählt es ab null weiter.
+  await share(call)
+  expect(map.get('fortschritt')).toMatchObject({ seit: gone.seit, 4: { live: { n: 1 } } })
+})
