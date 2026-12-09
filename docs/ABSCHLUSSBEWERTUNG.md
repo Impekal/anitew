@@ -1,5 +1,37 @@
 # ANITEW als persönlicher Gedächtnistrainer: Abschlussbewertung
 
+## Neubewertung 9.12.2026 (Ausbau vom 8.12.2026, Punkte 1–6), Skala 1–10
+
+Maßstab des Auftrags: MemoryOS, Anki, RemNote und BrainHQ. Bewertet wird, was live ist und durch Tests
+belegt ist. Wirkung auf das Gedächtnis ist damit **nicht** belegt (siehe Kriterium 5).
+
+| Kriterium | Note | Was seit 8.12. dazukam | Was zur 10 fehlt |
+|---|---|---|---|
+| 1. Merktechniken | 9 | Vortrag/Führung mit Stationen, Kernpunkten und Wortlaut (P1), Verwechslungen auseinanderhalten (P2), Zahl-Reim und PAO mit langen Folgen (P5) | Anleitungsfilme zu Vortrag, Verwechslungen, Bildabdeckung und PAO |
+| 2. Eigene Inhalte | 8,5 | Stapelimport mit Vorschau und Duplikaten, CSV/TSV/Anki-Text, Bildabdeckung auf eigenem Bild (P5) | Anki-Pakete (.apkg) bewusst nicht (Lernstand würde die 7/30-Messung verfälschen); Bilder reisen nicht zwischen Geräten |
+| 3. Trainingsroutine | 8 | Erster Abruf vor Installation und Drive (P3); Vortragstermin zieht Stationen vor | Erfahrung über Wochen auf echten Handys |
+| 4. Fortschrittsmessung | 8 | Eigener Stoff nach 7/30 Tagen mit Fallzahl, Stufen und „geübt dazwischen“ (P4) | Daten: ein 30-Tage-Wert braucht 30 Tage Nutzung |
+| 5. Wissenschaftliche Belege | 4 | Studienplan mit aktiver Kontrollgruppe und primärem Endpunkt „freier Abruf nach 30 Tagen“; Studienbericht nur aggregiert, per Test geprüft | Den Pilot wirklich durchführen (Personen, Einwilligung, Ethikvotum) |
+| 6. Zugang & Datenschutz | 8,5 | „Welche Daten gehen wohin?“ mit dem Zustand des Geräts; alte Sicherungen geprüft; neue Bereiche in allen sechs Sprachen (P6) | Neue Abläufe an echtem iPhone/Android prüfen; App-Stores |
+
+**Gesamt: 7,5 von 10.** In Breite und Tiefe der Techniken, beim eigenen Stoff und beim Datenschutz
+steht ANITEW auf der Höhe der Vergleichsapps oder darüber: lokal, ohne Konto, mit ehrlicher Messung.
+Was zur Spitze fehlt, kann Code allein nicht liefern: der Wirksamkeitsnachweis aus dem Pilot und Wochen
+echter Nutzung am Handy.
+
+**Gemessen für Punkt 6 (9.12.2026):**
+- Unit-Tests 1425 grün, Typprüfung ohne Fehler, Startbündel 167,0 KB JS / 12,0 KB CSS (Budget gehalten).
+- Neue Prüfungen: Datenwege (Unit und Browser, Desktop und Handy), alte Sicherung von September,
+  sechs Sprachen mit gleichen Platzhaltern. Absichtlich eingebaute Fehler machten sie rot.
+- **Nicht geprüft:** echte Geräte. Im iPhone-Simulator nicht, weil auf dem Mac nur die
+  Xcode-Kommandozeilenwerkzeuge installiert sind. Mit WebKit nicht, weil der Browser nicht installiert
+  ist und nicht ohne Zustimmung geladen wurde. Die Liste für den Gerätedurchgang steht in `docs/DEVICES.md`.
+
+---
+
+## Bewertung vom 7.12.2026 (Skala 1–5)
+
+
 **Stand: 7.12.2026** · Bewertung nach dem Ausbauauftrag vom 4.12.2026 (6 Teile).
 
 Legende:

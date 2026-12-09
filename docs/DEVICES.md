@@ -81,3 +81,16 @@ Fehlern ist ein Screenshot am hilfreichsten.
 Alles Reproduzierbare wird anschließend als automatischer Regressionstest
 festgehalten. Safari-Engine, iOS-Push-Zustellung, native Dateiauswahl und der
 Google-Redirect in der installierten PWA bleiben dennoch echte Hardware-Gates.
+
+## Neue Abläufe vom Ausbau 8.12.2026 — am echten Gerät prüfen
+
+Automatisch geprüft sind sie in Chromium (Desktop und Pixel 7). Am iPhone und an Android offen:
+
+- [ ] Eigene Inhalte → „Datei importieren“: eine CSV aus „Dateien“ wählen, Vorschau korrigieren, speichern.
+- [ ] Bildabdeckung: „Mit Beispiel beginnen“, Felder mit dem Finger ziehen (die Seite darf dabei nicht scrollen),
+      üben, Feld für Feld aufdecken. Danach mit einem eigenen Foto aus der Kamera.
+- [ ] Zahlenkurs → „Zahl-Reim und PAO“: Eingaben mit Bildschirmtastatur, lange Folge zudecken und abrufen.
+- [ ] Vortrag: Station frei sprechen mit Diktat (nur wo das Gerät lokal erkennt), Ergebnis abhaken.
+- [ ] Sicherung → „Welche Daten gehen wohin?“: Nach „Benachrichtigungen erlauben“ steht Erinnerungen auf
+      „an diesem Gerät an“, nach dem Einschalten von Drive ebenso Google Drive.
+- [ ] Flugmodus nach dem ersten Öffnen dieser Bereiche: Sie öffnen weiter (nachgeladene Teile im Cache).
