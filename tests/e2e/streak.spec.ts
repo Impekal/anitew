@@ -80,6 +80,45 @@ test('zählt einen Tag, sobald eine Einheit zu Ende gelaufen ist', async ({ page
   await expect(page.locator('.streak-today')).toContainText('heute erledigt')
 })
 
+/*
+ * Fund vom 10.12.2026 in der CI: „Zurück“ war schneller als das Speichern. „Heute“ las den alten Stand
+ * und zeigte den Trainingstag erst beim nächsten Öffnen. Eine Sperre auf der Ereignistabelle macht das
+ * langsame Speichern hier zur Regel statt zum Zufall.
+ */
+test('zählt den Tag auch, wenn das Speichern länger dauert als der Tipp auf „Zurück“', async ({ page }) => {
+  test.setTimeout(120_000)
+
+  await visit(page)
+  await startEmergency(page)
+  const learned = await collectItems(page, 8)
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const opened = indexedDB.open('anitew')
+        opened.onerror = () => reject(opened.error)
+        opened.onsuccess = () => {
+          const state = window as unknown as { releaseLock?: () => void }
+          let held = true
+          state.releaseLock = () => { held = false }
+          const store = opened.result.transaction('events', 'readwrite').objectStore('events')
+          const keepAlive = () => {
+            if (!held) return
+            store.count().onsuccess = () => { resolve(); keepAlive() }
+          }
+          keepAlive()
+        }
+      }),
+  )
+  await answerRecall(page, learned, 'all')
+  await expect(page.getByRole('heading', { name: 'Geblieben' })).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Zurück' }).click()
+  // Lange genug, dass „Heute“ ohne das Warten längst den alten Stand gelesen hätte.
+  await page.waitForTimeout(1_500)
+  await page.evaluate(() => (window as unknown as { releaseLock: () => void }).releaseLock())
+
+  await expect(page.locator('.streak-today')).toContainText('heute erledigt')
+})
+
 test('hält die Serie über einen verpassten Tag hinweg (D-008)', async ({ page }) => {
   await visit(page)
   await expect(startButton(page)).toBeVisible()

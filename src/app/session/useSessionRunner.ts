@@ -301,10 +301,10 @@ export function useSessionRunner(
         offeneSchreibvorgaenge.current = []
         const sessionId = sessionRef.current.sessionId
         const at = platform.clock.now()
-        void (async () => {
+        schreibe((async () => {
           await Promise.all(offen)
           await completeSession(sessionId, at)
-        })().catch(() => undefined)
+        })())
       }
     },
     [answers, block, blockIndex, entries, persist, plan, platform, results, schreibe],
@@ -398,14 +398,25 @@ export function useSessionRunner(
     [advance, answers, block, platform, promptIndex],
   )
 
+  /*
+   * Erst wenn alles gespeichert ist, geht es weiter (Fund vom 10.12.2026 in der CI): „Heute“ liest den
+   * Stand genau einmal beim Verlassen der Einheit. War der Abschluss da noch unterwegs, fehlten der
+   * Trainingstag und die Punkte bis zum nächsten Öffnen.
+   */
+  const settled = useCallback(
+    () => Promise.all(offeneSchreibvorgaenge.current).then(() => undefined),
+    [],
+  )
+
   const leave = useCallback(() => {
     // Aus demselben Grund wie beim Verwerfen im Startbildschirm: erst löschen,
     // dann zurück. Sonst kann ein Neustart die abgebrochene Einheit
     // wiederauferstehen lassen.
-    void clearProgress()
+    void settled()
+      .then(clearProgress)
       .catch(() => undefined)
       .finally(onLeave)
-  }, [onLeave])
+  }, [onLeave, settled])
 
   const item = block?.kind === 'encode' ? block.items[itemIndex] : undefined
   const currentItem =
@@ -430,5 +441,5 @@ export function useSessionRunner(
     finished,
   }
 
-  return { state, setEntries, submitPrompt, advance, leave }
+  return { state, setEntries, submitPrompt, advance, leave, settled }
 }

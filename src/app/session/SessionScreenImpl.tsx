@@ -175,7 +175,7 @@ function RunningSession({
     }).catch(() => undefined)
     return () => { active = false }
   }, [progress.plan])
-  const { state, setEntries, submitPrompt, advance, leave } = useSessionRunner(
+  const { state, setEntries, submitPrompt, advance, leave, settled } = useSessionRunner(
     platform,
     progress,
     onLeave,
@@ -308,7 +308,7 @@ function RunningSession({
         }}
         onAgain={() => {
           onComplete()
-          onAgain()
+          void settled().then(onAgain)
         }}
       />
     )
