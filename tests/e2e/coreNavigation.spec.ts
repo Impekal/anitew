@@ -142,3 +142,28 @@ test('jedes Menüzeichen sitzt mittig in seinem Feld', async ({ page }) => {
   expect(offsets.length).toBeGreaterThan(15)
   expect(offsets.filter(({ x, y }) => x > 1 || y > 1)).toEqual([])
 })
+
+/*
+ * Die Ausrichtung kam aus einem Blatt, das nur beim allerersten Besuch lädt. Ab dem zweiten Besuch stand
+ * das Kreuz 20 px neben der Mitte. Deshalb wird hier ausdrücklich nach dem Neuladen gemessen.
+ */
+test('das Kreuz sitzt auch beim zweiten Besuch in der Mitte des Schließen-Kreises', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 790 })
+  await visit(page)
+  await page.reload()
+  await page.locator('button.hamburger').click()
+  const close = page.locator('.drawer-close')
+  await expect(close).toBeVisible()
+  const offset = () =>
+    close.evaluate((button) => {
+      const outer = button.getBoundingClientRect()
+      const inner = button.querySelector('svg')!.getBoundingClientRect()
+      return Math.max(
+        Math.abs(inner.x + inner.width / 2 - outer.x - outer.width / 2),
+        Math.abs(inner.y + inner.height / 2 - outer.y - outer.height / 2),
+      )
+    })
+  // Erst wenn die nachgeladenen Blätter da sind, ist der Kreis 72 px groß.
+  await expect.poll(() => close.evaluate((button) => (button as HTMLElement).offsetWidth)).toBe(72)
+  await expect.poll(offset).toBeLessThan(1)
+})

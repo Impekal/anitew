@@ -464,6 +464,10 @@
  * Anwesenheit eines anderen Blattes abhaengt, gibt es damit nicht mehr.
  */
 .drawer-close {
+  /* Das Kreuz gehört in die Kreismitte — auch ab dem zweiten Besuch, wenn `anitew-first-run.css`
+     nicht mehr geladen wird (Fund vom 10.12.2026 im iOS-Simulator). */
+  display: grid !important;
+  place-items: center !important;
   position: relative !important;
   left: auto !important;
   right: auto !important;
