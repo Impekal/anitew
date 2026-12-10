@@ -73,7 +73,7 @@ function prepareRefinementForInteraction(event: Event): void {
   const target = event.target
   if (!(target instanceof Element)) return
   if (
-    target.closest('.hamburger, .onboarding button, .first-run-guide button') !== null
+    target.closest('.hamburger, .search-open, .onboarding button, .first-run-guide button') !== null
   ) {
     void loadExperienceRefinement()
   }
@@ -94,6 +94,7 @@ const deferredLoads: Array<() => Promise<unknown>> = [
    * anitew-overlay-safety.css).
    */
   () => import('./anitew-phase5.css'),
+  () => import('./anitew-clarity.css'),
   () => import('./app/coreRitual.ts'),
   () => import('./app/mobileCoreLayout.ts'),
   () => import('./app/driveRedirectFeedback.ts'),
@@ -310,7 +311,7 @@ function ensureLegalFooter(): void {
   const footer = document.createElement('nav')
   footer.id = 'anitew-legal-footer'
   footer.style.cssText =
-    'position:relative;z-index:1;padding:0 16px max(18px,env(safe-area-inset-bottom));text-align:center;font:500 12px/1.5 system-ui,sans-serif;color:#777;'
+    'position:relative;z-index:1;padding:0 16px max(18px,env(safe-area-inset-bottom));text-align:center;font:500 12px/1.5 system-ui,sans-serif;color:var(--ink-soft,#777);'
   // Zwölf Pixel hohe Schrift ergibt ein zwölf Pixel hohes Ziel — zu wenig für
   // einen Daumen und unter der Mindestgröße aus WCAG 2.5.8. Die Schrift bleibt
   // klein und zurückhaltend; nur die anfassbare Fläche wächst über Polsterung

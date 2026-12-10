@@ -11,7 +11,7 @@
   --an-line-strong: rgba(180, 205, 188, .22);
   --an-text: #f0eee4;
   --an-muted: #9ba79d;
-  --an-dim: #68766e;
+  --an-dim: #74837a;
   --an-gold: #d8a85a;
   --an-gold-soft: rgba(216, 168, 90, .14);
   --an-cyan: #8ccfc0;
@@ -277,9 +277,6 @@ body::before {
   border-top: 1px solid var(--an-line);
   color: var(--an-dim);
 }
-.footer .language,
-.footer .sound-toggle { opacity: .72; }
-
 /* Hier stand eine Regel fuer vier Fusszeilen-Kacheln — `benchmark-panel`,
    `science-panel`, `backup-panel`, `sync-panel`. Keine dieser Klassen kommt
    in der App noch vor; die Bereiche sind laengst in den Core gewandert. */
@@ -856,7 +853,7 @@ body::before {
   font-size: 0.92rem;
   color: var(--ink-soft);
 }
-.today-history { margin-top: 1rem; opacity: .82; }
+.today-history { margin-top: 1rem; }
 .today-line + .today-line {
   margin-top: 0.4rem;
 }

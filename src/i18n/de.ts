@@ -358,7 +358,7 @@ export const de = {
     sourceBenchmark: 'Quelle: wissenschaftliche Messung',
     sourceNone: 'Quelle: noch keine Messung vorhanden',
     benchmarkChange: 'Veränderung über die Zählunsicherheit hinaus: Spanne {low} bis {high} Prozentpunkte.',
-    benchmarkNoChange: 'Veränderung innerhalb der Zählunsicherheit (Spanne {low} bis {high}).',
+    benchmarkNoChange: 'Veränderung innerhalb der Zählunsicherheit (Spanne {low} bis {high} Prozentpunkte).',
     note: 'Gezählt wird nur das Wiedersehen: wie oft eine Information nach Tagen zurückkam und noch da war. Wie gut du am Lerntag selbst abschneidest, steht hier absichtlich nicht — das ist Übung, nicht Gedächtnis.',
     names: {
       words: 'Wörter',
@@ -400,7 +400,7 @@ export const de = {
     // E6/R-1: Wenn nur der Wunsch spricht, steht da der Wunsch — nicht eine
     // Messung, die es nie gab.
     focusWhyGoal: 'Weil du dir das vorgenommen hast. Sobald deine eigenen Zahlen etwas sagen, zählen die.',
-    focusWhyDue: 'FSRS hat diese Inhalte für heute terminiert. Der Composer mischt sie in die verfügbare Zeit.',
+    focusWhyDue: 'Diese Inhalte sind heute zum Wiedersehen fällig. Die Einheit nimmt so viele davon, wie in die Zeit passen.',
     focusWhyPersonal: 'Eigene Inhalte ohne erstes Training bekommen heute zuerst eine abrufbare Verbindung.',
     focusWhyInterference: 'In den letzten Antworten lief Ähnliches mehrfach ineinander. Heute wird genau das getrennt.',
     focusWhyUndertrained: 'Diese Trainingsdimension hatte bisher die wenigsten echten Gelegenheiten.',
@@ -480,11 +480,11 @@ export const de = {
       Punkt ist der unbequeme — und er gehört genau deshalb dazu.
     */
     heading: 'Datenschutz',
-    lead: 'ANITEW bleibt local-first.',
+    lead: 'Deine Daten bleiben bei dir.',
     points: [
       'Kein Konto bei uns, keine Werbung, keine Tracker.',
       'Alles, was beim Training entsteht, bleibt auf diesem Gerät — bis du selbst etwas anderes wählst: den Abgleich mit deinem eigenen Google Drive, eine Coach-Frage mit eigenem Schlüssel oder das anonyme Teilen von vier Zahlen. Alles davon ist aus, bis du es anfasst.',
-      'Die Sicherung ist eine Datei, die du speicherst; der Abgleich legt dieselbe Datei in deinen eigenen Drive-App-Ordner. Zu uns fließt in beiden Fällen nichts.',
+      'Die Sicherung ist eine Datei, die du speicherst; der Abgleich legt dieselbe Datei in den Ordner „Anitew“ in deinem eigenen Google Drive. Zu uns fließt in beiden Fällen nichts.',
       'Für Push speichert ANITEW nur die technische Push-Adresse dieses Geräts, Fälligkeit, Zeitzone und den generischen Benachrichtigungstext. Keine Trainings- oder Gedächtnisinhalte.',
       'Löschen heißt: Browserspeicher leeren oder die App entfernen. Danach ist es weg — auch für uns, denn wir hatten es nie. Nur anonym geteilte Zahlen bleiben in der Summe aller.',
     ],
@@ -581,7 +581,7 @@ export const de = {
     practiced: '{count} Erinnerungen wurden in den letzten 24 Stunden trainiert.',
     newNodes: '{count} neue Erinnerungen sind heute in deinem System entstanden.',
     stale: '„{label}“ ist lange nicht aufgetaucht.',
-    quiet: 'Dein System ist ruhig. Die nächste Mission legt neue Spuren an.',
+    quiet: 'Von deinen eigenen Erinnerungen ist heute keine fällig.',
   },
   memory: {
     /*
@@ -653,8 +653,8 @@ export const de = {
     nextReview: 'Wiedersehen',
     none: 'Noch keine Verbindung',
     notYet: 'Noch nicht abgerufen',
-    dueSoon: 'Jetzt im FSRS-Wiederholungsplan fällig',
-    fsrsScheduled: 'FSRS plant den nächsten passenden Zeitpunkt',
+    dueSoon: 'Jetzt zum Wiedersehen fällig',
+    fsrsScheduled: 'Der nächste Termin ergibt sich aus deinen Antworten',
     close: 'Detail schließen',
     clusters: 'Erinnerungswelten',
     allClusters: 'Gesamte Welt',
@@ -688,7 +688,7 @@ export const de = {
       ein Abgleich, der bei Zweifel löscht, wäre keiner.
     */
     heading: 'Synchronisieren / Abmelden',
-    intro: 'Deine Daten wandern in einen App-Ordner in deinem eigenen Google Drive — dieselbe Datei wie die Sicherung. Kein Konto bei uns, keine ANITEW-Datenbank dazwischen: Die Inhalte laufen direkt zwischen diesem Gerät und Google; nur die Google-Anmeldung geht über ANITEWs kleinen Anmelde-Endpunkt, der nichts davon speichert. Im Drive sieht die App nur ihren eigenen Ordner.',
+    intro: 'Deine Daten wandern in den Ordner „Anitew“ in deinem eigenen Google Drive — dieselbe Datei wie die Sicherung. Kein Konto bei uns, keine ANITEW-Datenbank dazwischen: Die Inhalte laufen direkt zwischen diesem Gerät und Google; nur die Google-Anmeldung geht über ANITEWs kleinen Anmelde-Endpunkt, der nichts davon speichert. Im Drive sieht die App nur ihren eigenen Ordner.',
     how: 'Abgleichen heißt: Erst wird geholt, was dort liegt, und nach den Regeln der Sicherung eingemischt — nichts wird gelöscht. Dann wird der vereinigte Stand hochgelegt. Zwei Geräte, die getrennt liefen, haben danach beide alles.',
     start: 'Mit Google anmelden und abgleichen',
     again: 'Jetzt abgleichen',
@@ -788,7 +788,7 @@ export const de = {
     heading: 'Geblieben',
     // Bewusst keine Prozentzahl und kein „Memory Strength“ — die käme aus dem
     // Benchmark, und den gibt es noch nicht (D-006, Regel R-1, D-011/G-6).
-    note: 'Wörter, die du nach dem Einprägen frei abrufen konntest. Was das über dein Gedächtnis insgesamt sagt, misst später der Benchmark — nicht diese Zahl.',
+    note: 'Was du nach dem Einprägen frei abrufen konntest. Wie gut dein Gedächtnis insgesamt ist, sagt diese Zahl nicht — das zeigt nur die Messung.',
     // G-5: kein „falsch“, kein „verpasst“ — die Wörter waren einfach noch
     // nicht dabei.
     missed: 'Noch nicht dabei',
@@ -832,10 +832,10 @@ export const de = {
     failed: 'Das Einlesen ist nicht durchgelaufen. Es wurde nichts verändert.',
   },
   check: {
-    heading: 'Fundament',
+    heading: 'Systemstatus',
     // Bewusst keine erfundenen Trainingszahlen (Regel R-1). Was hier steht,
     // ist gemessen — und verschwindet, sobald M1 den Platz braucht.
-    note: 'Vorläufige Anzeige, solange noch kein Training läuft. Alle Werte sind gemessen, keiner ist ausgedacht.',
+    note: 'Hilft, wenn etwas klemmt. Alle Werte sind auf diesem Gerät gemessen.',
     storage: 'Speicher auf dem Gerät',
     storageOk: 'bereit',
     storageFail: 'nicht verfügbar',
@@ -863,7 +863,7 @@ export const de = {
     */
     welcomeTitle: 'Dein Gedächtnis, trainiert.',
     welcomeNote: 'ANITEW trainiert Abruf statt IQ. Fünf Minuten reichen. Es lernt aus echten Antworten, nimmt auf Wunsch eigene Informationen auf und trennt Übung immer von ehrlicher Messung.',
-    promise: 'ERINNERN · NICHT IQ · LOCAL FIRST',
+    promise: 'ERINNERN · NICHT IQ · AUF DEINEM GERÄT',
     memoryQuestion: 'Was möchtest du wirklich behalten?',
     memoryPlaceholder: 'Daniel arbeitet im Museum, kommt aus Madrid und spielt Gitarre.',
     memoryNote: 'Daraus entstehen auf diesem Gerät deine ersten Erinnerungen und Verbindungen. Erst dein Tipp auf „Behalten“ speichert sie.',

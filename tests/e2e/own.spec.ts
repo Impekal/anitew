@@ -35,10 +35,11 @@ test('macht aus eingefügtem Text Karten — und zeigt, was keine wurde', async 
   await expect(page.locator('.own-list li')).toHaveCount(2)
 
   // Seit dem Berichtigen trägt jede Karte zwei Knöpfe — der Name sagt, welcher.
-  await page
-    .locator('.own-card', { hasText: 'Notruf' })
-    .getByRole('button', { name: 'Entfernen' })
-    .click()
+  // Seit dem 10.12.2026 fragt der erste Tipp nach; erst der zweite entfernt.
+  const card = page.locator('.own-card', { hasText: 'Notruf' })
+  await card.getByRole('button', { name: 'Entfernen' }).click()
+  await expect(page.locator('.own-list li')).toHaveCount(2)
+  await card.getByRole('button', { name: 'Wirklich entfernen?' }).click()
   await expect(page.locator('.own-list li')).toHaveCount(1)
   await expect(page.locator('.own-list')).toContainText('Lissabon')
 

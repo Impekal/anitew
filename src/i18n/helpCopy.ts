@@ -126,14 +126,14 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Alle Methoden an einem Ort',
-            body: 'Unter „Lernen" liegen die vier Merktechniken: Geschichten-Methode, Verknüpfung, Major-System, Gedächtnispalast. Ohne Uhr, so oft du willst.',
+            body: 'Unter „Lernen“ findest du eine Einführung und vierzehn Kurse in vier Kapiteln. Dort stehen auch die vier Merktechniken als kurze Lektionen: Geschichten-Methode, Verknüpfung, Major-System, Gedächtnispalast. Ohne Uhr, so oft du willst.',
           },
           {
             title: 'Weiterlernen, neu anfangen',
-            body: 'Jede Lektion lässt sich fortsetzen und einzeln zurücksetzen; „alles neu anfangen" gibt es auch. Zurückgesetzt wird der Unterricht, nicht dein Gedächtnisstand.',
+            body: 'Jede Lektion lässt sich fortsetzen und einzeln zurücksetzen; „alles neu anfangen“ gibt es auch. Zurückgesetzt wird der Unterricht, nicht dein Gedächtnisstand.',
           },
           {
-            title: '„Üben" öffnet eine Runde nur dazu',
+            title: '„Üben“ öffnet eine Runde nur dazu',
             body: 'Der Knopf führt in einen Übungsraum, in dem nur diese Methode drankommt. Länge wählen, starten — der Rest der App bleibt, wo er ist.',
           },
         ],
@@ -143,7 +143,7 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Die Sicherungsdatei',
-            body: 'Unter „Sicherung" schreibt die App alles in eine Datei. Sie gehört dir, ein Konto braucht es dafür nicht.',
+            body: 'Unter „Sicherung“ schreibt die App alles in eine Datei. Sie gehört dir, ein Konto braucht es dafür nicht.',
           },
           {
             title: 'Google Drive, wenn du willst',
@@ -163,16 +163,16 @@ const COPY: Record<string, HelpCopy> = {
             body: 'Nach einer Aktualisierung gibt das Gerät beim ersten Öffnen noch die alte Fassung aus und lädt die neue im Hintergrund. Einmal schließen und wieder öffnen genügt.',
           },
           {
-            title: 'Drive meldet „keine Berechtigung"',
+            title: 'Drive meldet „keine Berechtigung“',
             body: 'Fast immer das leere Kästchen von oben. Abmelden, neu anmelden, den Haken setzen.',
           },
           {
             title: 'Kein Netz',
-            body: 'Alles außer dem Abgleich funktioniert ohne Verbindung. Die App liegt auf dem Gerät, nicht auf einem Server.',
+            body: 'Das Training, deine Inhalte und die Lesekurse funktionieren ohne Verbindung. Netz brauchen nur der Abgleich, Videos, die du nicht heruntergeladen hast, freie Fragen an die KI und Erinnerungen.',
           },
           {
             title: 'Alles löschen',
-            body: 'Unter „Einstellungen". Die App verlangt vorher ein getipptes Wort, damit ein Fehlgriff nichts anrichtet.',
+            body: 'Unter „Einstellungen“. Die App verlangt vorher ein getipptes Wort, damit ein Fehlgriff nichts anrichtet.',
           },
         ],
       },
@@ -186,7 +186,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: 'Was bedeutet der Name ANITEW?',
-            a: 'Gewählt wurde er, weil er nichts bedeutete — anders als MEMORA, MNEMO oder RECALL, die sofort verständlich und deshalb hundertfach belegt sind. Die Bedeutung sollte der Untertitel tragen: „Train your memory. Measure your progress. Remember more." Erst die Namensrecherche brachte heraus, dass „anitew" ein echtes Wort ist: im Twi, der Akan-Sprache Ghanas, In der Akan-Bibel steht es in Daniel 1,17 neben „nimdeɛ" (Kenntnis) — an der Stelle, die englische Übersetzungen mit „knowledge and skill" wiedergeben. Es benennt also Klugheit, Scharfsinn, Einsicht. „ani" heißt Auge, und der Name lässt sich als „das Auge ist offen" lesen; belegen konnten wir diese Lesart nicht. Gewählt haben wir es nicht deswegen, und versprechen tun wir davon nichts: Klugheit verteilt keine App. Dass ein absichtlich leeres Wort ausgerechnet dort gelandet ist, gefällt uns trotzdem.',
+            a: 'Gewählt wurde er, weil er nichts bedeutete — anders als MEMORA, MNEMO oder RECALL, die sofort verständlich und deshalb hundertfach belegt sind. Die Bedeutung sollte der Untertitel tragen: „Train your memory. Measure your progress. Remember more.“ Erst die Namensrecherche brachte heraus, dass „anitew“ ein echtes Wort ist: im Twi, der Akan-Sprache Ghanas. In der Akan-Bibel steht es in Daniel 1,17 neben „nimdeɛ“ (Kenntnis) — an der Stelle, die englische Übersetzungen mit „knowledge and skill“ wiedergeben. Es benennt also Klugheit, Scharfsinn, Einsicht. „ani“ heißt Auge, und der Name lässt sich als „das Auge ist offen“ lesen; belegen konnten wir diese Lesart nicht. Gewählt haben wir es nicht deswegen, und versprechen tun wir davon nichts: Klugheit verteilt keine App. Dass ein absichtlich leeres Wort ausgerechnet dort gelandet ist, gefällt uns trotzdem.',
           },
           {
             q: 'Worauf steht die App?',
@@ -194,7 +194,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Was unterscheidet ANITEW von anderen Apps dieser Art?',
-            a: 'Vier Dinge, und alle vier sind Verzichte. Keine erfundenen Zahlen: keine Punkte, keine Level, keine Gehirnkraft in Prozent. Kein Konto und keine Cloud-Pflicht: Die App liegt auf deinem Gerät und läuft offline. Sie bringt die Technik bei, statt nur abzufragen. Und sie sagt, was sie nicht weiß — statt es wegzulassen.',
+            a: 'Vier Dinge. Keine erfundenen Zahlen: Aktivitätspunkte und Level zeigen nur, wie viel du geübt hast, und eine Gehirnkraft in Prozent gibt es nicht. Kein Konto und keine Cloud-Pflicht: Die App liegt auf deinem Gerät und läuft offline. Sie bringt die Technik bei, statt nur abzufragen. Und sie sagt, was sie nicht weiß — statt es wegzulassen.',
           },
           {
             q: 'Macht mich das schlauer?',
@@ -206,16 +206,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Zahlen und Messung',
         entries: [
           {
-            q: 'Warum gibt es keine Punkte und keine Level?',
-            a: 'Weil eine erfundene Währung jedes Gefühl herstellen kann, das man herstellen will: Ihre Zahl ist beliebig, ihre Skala auch. Sie umzubenennen hätte nichts geheilt. An ihrer Stelle steht ein Ereignis, das wirklich stattgefunden hat — das Wiedersehen: eine Information, die nach ihrem ersten Tag noch einmal abgefragt wurde. Diese Zahl lässt sich nicht durch längeres Üben erhöhen. Sie kommt, wenn Termine fällig sind.',
+            q: 'Was bedeuten AP und Level?',
+            a: 'Sie zeigen nur, wie viel du geübt hast: 10 AP für jeden Trainingstag, 2 AP für jedes Wiedersehen, 10 AP für jede Kursübung beim ersten Mal. Über dein Gedächtnis sagen sie nichts, und nichts in der App wird dadurch freigeschaltet. Ob du dir mehr merkst, zeigt allein die Messung. Eine „Gehirnkraft“ in Prozent gibt es nicht, weil sie niemand messen kann.',
           },
           {
-            q: 'Was ist der Unterschied zwischen dem Trainingsscore und der Messung?',
-            a: 'Der Trainingsscore entsteht nebenbei in jeder Einheit und sagt, wie es heute lief. Die Messung ist ein eigener, kurzer Test alle zwei Wochen, immer gleich aufgebaut — mit Inhalten, die es sonst nirgends in der App gibt und die nie in den Wiederholungsplan wandern. Was dort gefragt wird, hast du nie geübt. Nur deshalb sagt das Ergebnis überhaupt etwas.',
+            q: 'Was ist der Unterschied zwischen dem Ergebnis einer Einheit und der Messung?',
+            a: 'Am Ende jeder Einheit steht, wie viel heute geblieben ist. Die Messung ist ein eigener, kurzer Test alle zwei Wochen, immer gleich aufgebaut — mit Inhalten, die es sonst nirgends in der App gibt und die nie in den Wiederholungsplan wandern. Was dort gefragt wird, hast du nie geübt. Nur deshalb sagt das Ergebnis überhaupt etwas.',
           },
           {
             q: 'Warum werden die Zahlen manchmal länger?',
-            a: 'Weil du weitergekommen bist. Bis sechs Ziffern folgt die Länge dem Lernstand: Zwei Ziffern sind im Major-System ein Wort, und ein Paar ist erst brauchbar, wenn du beide Ziffern kennst. Über sechs zählt nur noch, was du wirklich geschafft hast — die Decke steht eine Stufe über der längsten Folge, die du je richtig hattest, und sie fällt von selbst wieder zurück, wenn es gerade nicht läuft. Es gibt dabei kein Level und keinen Rang; es ist nur eine Zahl, die es schon gab.',
+            a: 'Weil du weitergekommen bist. Bis sechs Ziffern folgt die Länge dem Lernstand: Zwei Ziffern sind im Major-System ein Wort, und ein Paar ist erst brauchbar, wenn du beide Ziffern kennst. Über sechs zählt nur noch, was du wirklich geschafft hast — die Decke steht eine Stufe über der längsten Folge, die du je richtig hattest, und sie fällt von selbst wieder zurück, wenn es gerade nicht läuft. Mit deinen AP und deinem Level hat das nichts zu tun.',
           },
           {
             q: 'Warum sehen die Gesichter gezeichnet aus?',
@@ -236,7 +236,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Warum entscheidet die App, was drankommt?',
-            a: 'Weil sie es aus deinen Antworten weiß und nicht aus dem Gefühl, worauf man gerade Lust hat. Wer gezielt eine einzelne Methode üben will, findet unter „Lernen" den Übungsraum dafür.',
+            a: 'Weil sie es aus deinen Antworten weiß und nicht aus dem Gefühl, worauf man gerade Lust hat. Wer gezielt eine einzelne Methode üben will, findet unter „Lernen“ den Übungsraum dafür.',
           },
         ],
       },
@@ -253,17 +253,17 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Was kostet die App?',
-            a: 'Nichts. Und was misst, trainiert und erinnert, bleibt kostenlos, auch falls es später einmal ein bezahltes Angebot geben sollte. Eine App, deren Versprechen „wir messen ehrlich" lautet, verliert genau dieses Versprechen in dem Moment, in dem die Messung Geld kostet.',
+            a: 'Nichts. Und was misst, trainiert und erinnert, bleibt kostenlos, auch falls es später einmal ein bezahltes Angebot geben sollte. Eine App, deren Versprechen „wir messen ehrlich“ lautet, verliert genau dieses Versprechen in dem Moment, in dem die Messung Geld kostet.',
           },
           {
             q: 'Kann ich alles löschen?',
-            a: 'Ja, unter „Einstellungen", abgesichert durch ein Wort, das getippt werden muss. Gelöscht wird auf dem Gerät — und, wenn der Abgleich an war, auch die Datei in deinem Drive.',
+            a: 'Ja, unter „Einstellungen“, abgesichert durch ein Wort, das getippt werden muss. Gelöscht wird auf dem Gerät. Die Datei in deinem Drive bleibt, außer du setzt dort den Haken, der sie mitlöscht.',
           },
         ],
       },
     ],
     evidenceNote:
-      'Woher wir wissen, was wir hier behaupten — und wo das Wissen aufhört: unter „Was belegt ist".',
+      'Woher wir wissen, was wir hier behaupten — und wo das Wissen aufhört: unter „Was belegt ist“.',
   },
   en: {
     helpHeading: 'Help',
@@ -329,8 +329,8 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Learning and practising',
         items: [
           {
-            title: 'All four methods in one place',
-            body: 'Under “Learn” you will find the four techniques: the story method, linking, the major system, the memory palace. No clock, as often as you like.',
+            title: 'All methods in one place',
+            body: 'Under “Learn” you will find an introduction and fourteen courses in four chapters. The four techniques are there too, as short lessons: the story method, linking, the major system, the memory palace. No clock, as often as you like.',
           },
           {
             title: 'Carry on, or start over',
@@ -372,7 +372,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'No connection',
-            body: 'Everything except syncing works offline. The app sits on your device, not on a server.',
+            body: 'Training, your own content and the reading courses work offline. Only syncing, videos you have not downloaded, free questions to the AI and reminders need a connection.',
           },
           {
             title: 'Deleting everything',
@@ -390,7 +390,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: 'What does the name ANITEW mean?',
-            a: 'It was chosen because it meant nothing — unlike MEMORA, MNEMO or RECALL, which are instantly understood and therefore taken a hundred times over. The meaning was meant to sit in the subtitle: “Train your memory. Measure your progress. Remember more.” Only the name search turned up that “anitew” is a real word: in Twi, the Akan language of Ghana, In the Akan Bible it stands at Daniel 1:17 beside “nimdeɛ” (knowledge), where English versions have “knowledge and skill”. So it names cleverness, acumen, insight. “ani” is the eye, and the name can be read as “the eye is open” — but that reading we could not verify. We did not pick it for that, and we promise none of it: no app hands out cleverness. That a deliberately empty word landed there of all places is something we like all the same.',
+            a: 'It was chosen because it meant nothing — unlike MEMORA, MNEMO or RECALL, which are instantly understood and therefore taken a hundred times over. The meaning was meant to sit in the subtitle: “Train your memory. Measure your progress. Remember more.” Only the name search turned up that “anitew” is a real word: in Twi, the Akan language of Ghana. In the Akan Bible it stands at Daniel 1:17 beside “nimdeɛ” (knowledge), where English versions have “knowledge and skill”. So it names cleverness, acumen, insight. “ani” is the eye, and the name can be read as “the eye is open” — but that reading we could not verify. We did not pick it for that, and we promise none of it: no app hands out cleverness. That a deliberately empty word landed there of all places is something we like all the same.',
           },
           {
             q: 'What does the app rest on?',
@@ -398,7 +398,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'What makes ANITEW different from other apps of this kind?',
-            a: 'Four things, and all four are things it does without. No invented numbers: no points, no levels, no brain power in per cent. No account and no obligatory cloud: the app sits on your device and runs offline. It teaches the technique instead of only testing you. And it says what it does not know, instead of leaving that part out.',
+            a: 'Four things. No invented numbers: activity points and levels only show how much you have practised, and there is no brain power in per cent. No account and no obligatory cloud: the app sits on your device and runs offline. It teaches the technique instead of only testing you. And it says what it does not know, instead of leaving that part out.',
           },
           {
             q: 'Will this make me smarter?',
@@ -410,16 +410,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Numbers and measurement',
         entries: [
           {
-            q: 'Why are there no points and no levels?',
-            a: 'Because an invented currency can produce any feeling you want it to: its number is arbitrary and so is its scale. Renaming it would have healed nothing. In its place stands an event that actually happened — the reunion: a piece of information that was asked for again after its first day. That number cannot be raised by practising longer. It arrives when things fall due.',
+            q: 'What do AP and levels mean?',
+            a: 'They only show how much you have practised: 10 AP for each training day, 2 AP for each review, 10 AP for each course exercise the first time. They say nothing about your memory, and nothing in the app is unlocked by them. Whether you remember more is shown by the measurement alone. There is no “brain power” in per cent, because nobody can measure it.',
           },
           {
-            q: 'What is the difference between the training score and the measurement?',
-            a: 'The training score comes out of every session as a by-product and says how today went. The measurement is a separate short test every two weeks, always built the same way — using material that exists nowhere else in the app and never enters the review plan. What it asks about, you have never practised. That is the only reason the result says anything.',
+            q: 'What is the difference between a session’s result and the measurement?',
+            a: 'At the end of every session you see how much stayed with you today. The measurement is a separate short test every two weeks, always built the same way — using material that exists nowhere else in the app and never enters the review plan. What it asks about, you have never practised. That is the only reason the result says anything.',
           },
           {
             q: 'Why do the numbers sometimes get longer?',
-            a: 'Because you have got further. Up to six digits the length follows what you have been taught: two digits make one word in the major system, and a pair is only usable once you know both digits. Above six, only what you have actually managed counts — the ceiling sits one step above the longest sequence you ever recalled correctly, and it drops back by itself when things are not going well. There is no level and no rank in this; it is simply a number that already existed.',
+            a: 'Because you have got further. Up to six digits the length follows what you have been taught: two digits make one word in the major system, and a pair is only usable once you know both digits. Above six, only what you have actually managed counts — the ceiling sits one step above the longest sequence you ever recalled correctly, and it drops back by itself when things are not going well. It has nothing to do with your AP or your level.',
           },
           {
             q: 'Why do the faces look drawn?',
@@ -461,7 +461,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Can I delete everything?',
-            a: 'Yes, under “Settings”, guarded by a word you have to type. It is deleted on the device — and, if syncing was on, the file in your Drive as well.',
+            a: 'Yes, under “Settings”, guarded by a word you have to type. It is deleted on the device. The file in your Drive stays, unless you tick the box there that deletes it as well.',
           },
         ],
       },
@@ -472,7 +472,7 @@ const COPY: Record<string, HelpCopy> = {
   fr: {
     helpHeading: 'Aide',
     helpIntro:
-      'Ce texte décrit l’application telle qu’elle est, non telle qu’elle était prévue. Si quelque chose diffère chez vous, c’est cette page qui a vieilli.',
+      'Ce texte décrit l’application telle qu’elle est, non telle qu’elle était prévue. Si quelque chose diffère chez toi, c’est cette page qui a vieilli.',
     sections: [
       {
         title: 'Commencer',
@@ -482,7 +482,7 @@ const COPY: Record<string, HelpCopy> = {
             body: 'Pas de compte, pas de connexion, pas de configuration. Il y a un bouton sur l’écran d’accueil et une séance toute prête derrière. La matière, l’application l’apporte.',
           },
           {
-            title: 'Vous choisissez la durée, pas la matière',
+            title: 'Tu choisis la durée, pas la matière',
             body: 'Quatre durées : 1, 3, 5 et 15 minutes. Cinq, c’est le quotidien. La minute unique est pour les jours où rien d’autre ne se ferait — elle tient la série comme les autres. Ce qui vient, c’est le plan qui le décide.',
           },
           {
@@ -496,11 +496,11 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Mémoriser, puis rappeler',
-            body: 'Un tour a deux moitiés. D’abord vous voyez la matière, ensuite on vous la demande — pas tout de suite, mais une fois le tour fini. Cet écart est l’essentiel : sortir quelque chose de sa tête l’ancre, le relire presque pas.',
+            body: 'Un tour a deux moitiés. D’abord tu vois la matière, ensuite on te la demande — pas tout de suite, mais une fois le tour fini. Cet écart est l’essentiel : sortir quelque chose de sa tête l’ancre, le relire presque pas.',
           },
           {
             title: 'Les retrouvailles',
-            body: 'Entre-temps revient ce qui est dû des jours précédents. Ces échéances, l’application les fixe d’après vos propres réponses, pas d’après une liste figée.',
+            body: 'Entre-temps revient ce qui est dû des jours précédents. Ces échéances, l’application les fixe d’après tes propres réponses, pas d’après une liste figée.',
           },
           {
             title: 'La sévérité de la correction',
@@ -520,8 +520,8 @@ const COPY: Record<string, HelpCopy> = {
             body: 'Des mots, des noms et des visages, des nombres, des scènes avec des personnes, des parcours dans un palais de mémoire, des suites à l’envers, des paires jumelles, des images — des personnalités connues, là sous forme de faits sans image — et le calcul mental : les tables de multiplication, les carrés, les puissances de deux et les pourcentages courants.',
           },
           {
-            title: 'De vous',
-            body: 'Vos propres paires question-réponse, vos propres palais et vos propres souvenirs. Ils suivent le même chemin que tout le reste : avec une échéance et des retrouvailles.',
+            title: 'De toi',
+            body: 'Tes propres paires question-réponse, tes propres palais et tes propres souvenirs. Ils suivent le même chemin que tout le reste : avec une échéance et des retrouvailles.',
           },
           {
             title: 'Pas tout le même jour',
@@ -534,11 +534,11 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Les quatre méthodes au même endroit',
-            body: 'Sous « Apprendre » se trouvent les quatre techniques : la méthode des histoires, l’association, le système Major, le palais de mémoire. Sans horloge, aussi souvent que vous voulez.',
+            body: 'Sous « Apprendre », tu trouves une introduction et quatorze cours en quatre chapitres. Les quatre techniques y sont aussi, en leçons courtes : la méthode des histoires, l’association, le système Major, le palais de mémoire. Sans horloge, aussi souvent que tu veux.',
           },
           {
             title: 'Continuer, ou tout reprendre',
-            body: 'Chaque leçon peut être poursuivie et remise à zéro séparément ; « tout recommencer » existe aussi. Ce qui est remis à zéro, c’est l’enseignement, pas votre mémoire.',
+            body: 'Chaque leçon peut être poursuivie et remise à zéro séparément ; « tout recommencer » existe aussi. Ce qui est remis à zéro, c’est l’enseignement, pas ta mémoire.',
           },
           {
             title: '« S’exercer » ouvre un tour rien que pour cette méthode',
@@ -551,15 +551,15 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Le fichier de sauvegarde',
-            body: 'Sous « Sauvegarde », l’application écrit tout dans un fichier. Il vous appartient, et aucun compte n’est nécessaire.',
+            body: 'Sous « Sauvegarde », l’application écrit tout dans un fichier. Il t’appartient, et aucun compte n’est nécessaire.',
           },
           {
-            title: 'Google Drive, si vous le souhaitez',
-            body: 'Facultatif. Le fichier arrive dans votre propre Drive, pas sur un serveur à nous. Tout l’état voyage : échéances, mesures, niveau, contenus personnels, avancement des leçons.',
+            title: 'Google Drive, si tu le souhaites',
+            body: 'Facultatif. Le fichier arrive dans ton propre Drive, pas sur un serveur à nous. Tout l’état voyage : échéances, mesures, niveau, contenus personnels, avancement des leçons.',
           },
           {
             title: 'La case à cocher lors de la connexion',
-            body: 'Google présente l’autorisation Drive comme une case distincte, et elle n’est pas cochée d’avance. Si elle reste vide, l’application ne peut rien enregistrer — elle vous dira alors laquelle manquait.',
+            body: 'Google présente l’autorisation Drive comme une case distincte, et elle n’est pas cochée d’avance. Si elle reste vide, l’application ne peut rien enregistrer — elle te dira alors laquelle manquait.',
           },
         ],
       },
@@ -576,7 +576,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'Sans réseau',
-            body: 'Tout fonctionne hors ligne, sauf la synchronisation. L’application est sur votre appareil, pas sur un serveur.',
+            body: 'L’entraînement, tes contenus et les cours à lire fonctionnent hors ligne. Seuls la synchronisation, les vidéos non téléchargées, les questions libres à l’IA et les rappels ont besoin du réseau.',
           },
           {
             title: 'Tout supprimer',
@@ -594,7 +594,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: 'Que signifie le nom ANITEW ?',
-            a: 'Il a été choisi parce qu’il ne signifiait rien — contrairement à MEMORA, MNEMO ou RECALL, immédiatement compréhensibles et donc pris cent fois. Le sens devait être porté par le sous-titre : « Train your memory. Measure your progress. Remember more. » C’est la recherche de nom qui a révélé qu’« anitew » est un vrai mot : en twi, la langue akan du Ghana, Dans la Bible akan, il figure en Daniel 1.17 à côté de « nimdeɛ » (connaissance), là où les versions anglaises portent « knowledge and skill ». Il désigne donc l’intelligence, la perspicacité, le discernement. « ani » veut dire œil, et le nom peut se lire « l’œil est ouvert » ; cette lecture, nous n’avons pas pu l’établir. Nous ne l’avons pas choisi pour cela et nous n’en promettons rien : aucune application ne distribue l’intelligence. Qu’un mot voulu vide soit tombé précisément là nous plaît tout de même.',
+            a: 'Il a été choisi parce qu’il ne signifiait rien — contrairement à MEMORA, MNEMO ou RECALL, immédiatement compréhensibles et donc pris cent fois. Le sens devait être porté par le sous-titre : « Train your memory. Measure your progress. Remember more. » C’est la recherche de nom qui a révélé qu’« anitew » est un vrai mot : en twi, la langue akan du Ghana. Dans la Bible akan, il figure en Daniel 1.17 à côté de « nimdeɛ » (connaissance), là où les versions anglaises portent « knowledge and skill ». Il désigne donc l’intelligence, la perspicacité, le discernement. « ani » veut dire œil, et le nom peut se lire « l’œil est ouvert » ; cette lecture, nous n’avons pas pu l’établir. Nous ne l’avons pas choisi pour cela et nous n’en promettons rien : aucune application ne distribue l’intelligence. Qu’un mot voulu vide soit tombé précisément là nous plaît tout de même.',
           },
           {
             q: 'Sur quoi repose l’application ?',
@@ -602,7 +602,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Qu’est-ce qui distingue ANITEW des autres applications du genre ?',
-            a: 'Quatre choses, et toutes les quatre sont des renoncements. Aucun chiffre inventé : pas de points, pas de niveaux, pas de puissance cérébrale en pourcentage. Aucun compte et aucun nuage obligatoire : l’application est sur votre appareil et fonctionne hors ligne. Elle enseigne la technique au lieu de seulement interroger. Et elle dit ce qu’elle ne sait pas, au lieu de passer cette partie sous silence.',
+            a: 'Quatre choses. Aucun chiffre inventé : les points d’activité et les niveaux montrent seulement combien tu t’es exercé, et il n’y a pas de puissance cérébrale en pourcentage. Aucun compte et aucun nuage obligatoire : l’application est sur ton appareil et fonctionne hors ligne. Elle enseigne la technique au lieu de seulement interroger. Et elle dit ce qu’elle ne sait pas, au lieu de passer cette partie sous silence.',
           },
           {
             q: 'Est-ce que cela me rendra plus intelligent ?',
@@ -614,16 +614,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Chiffres et mesure',
         entries: [
           {
-            q: 'Pourquoi n’y a-t-il ni points ni niveaux ?',
-            a: 'Parce qu’une monnaie inventée peut produire n’importe quel sentiment qu’on veut produire : son chiffre est arbitraire, son échelle aussi. La renommer n’aurait rien guéri. À sa place se trouve un événement qui a réellement eu lieu — les retrouvailles : une information redemandée après son premier jour. Ce chiffre ne se gonfle pas en s’exerçant plus longtemps. Il vient quand des échéances tombent.',
+            q: 'Que signifient les AP et les niveaux ?',
+            a: 'Ils montrent seulement combien tu t’es exercé : 10 AP par jour d’entraînement, 2 AP par révision, 10 AP pour chaque exercice de cours la première fois. Ils ne disent rien de ta mémoire et ne débloquent rien dans l’application. Seule la mesure montre si tu retiens davantage. Il n’y a pas de « puissance cérébrale » en pourcentage, car personne ne sait la mesurer.',
           },
           {
-            q: 'Quelle différence entre le score d’entraînement et la mesure ?',
-            a: 'Le score d’entraînement naît en passant dans chaque séance et dit comment s’est passée la journée. La mesure est un test court et distinct, toutes les deux semaines, toujours construit de la même façon — avec des contenus qui n’existent nulle part ailleurs dans l’application et n’entrent jamais dans le plan de révision. Ce qui y est demandé, vous ne l’avez jamais exercé. C’est la seule raison pour laquelle le résultat dit quelque chose.',
+            q: 'Quelle est la différence entre le résultat d’une séance et la mesure ?',
+            a: 'À la fin de chaque séance, tu vois ce qui est resté aujourd’hui. La mesure est un test court et distinct, toutes les deux semaines, toujours construit de la même façon — avec des contenus qui n’existent nulle part ailleurs dans l’application et n’entrent jamais dans le plan de révision. Ce qui y est demandé, tu ne l’as jamais exercé. C’est la seule raison pour laquelle le résultat dit quelque chose.',
           },
           {
             q: 'Pourquoi les nombres deviennent-ils parfois plus longs ?',
-            a: 'Parce que vous avez progressé. Jusqu’à six chiffres, la longueur suit ce que vous avez appris : dans le système majeur, deux chiffres forment un mot, et une paire n’est utilisable que si vous connaissez les deux chiffres. Au-delà de six, seul compte ce que vous avez réellement réussi — le plafond se situe une marche au-dessus de la plus longue suite que vous ayez jamais restituée correctement, et il redescend tout seul quand cela ne marche pas. Il n’y a là ni niveau ni rang ; c’est simplement un nombre qui existait déjà.',
+            a: 'Parce que tu as progressé. Jusqu’à six chiffres, la longueur suit ce que tu as appris : dans le système majeur, deux chiffres forment un mot, et une paire n’est utilisable que si tu connais les deux chiffres. Au-delà de six, seul compte ce que tu as réellement réussi — le plafond se situe une marche au-dessus de la plus longue suite que tu aies jamais restituée correctement, et il redescend tout seul quand cela ne marche pas. Cela n’a rien à voir avec tes AP ni avec ton niveau.',
           },
           {
             q: 'Pourquoi les visages ont-ils l’air dessinés ?',
@@ -640,11 +640,11 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'J’ai sauté des jours. Tout est perdu ?',
-            a: 'Non, et on ne vous servira pas une montagne non plus. L’application ne prend dans une séance que ce qui tient dans la durée choisie ; le reste vient les jours suivants. Un retard se rattrape sur plusieurs jours, pas en un seul.',
+            a: 'Non, et on ne te servira pas une montagne non plus. L’application ne prend dans une séance que ce qui tient dans la durée choisie ; le reste vient les jours suivants. Un retard se rattrape sur plusieurs jours, pas en un seul.',
           },
           {
             q: 'Pourquoi est-ce l’application qui décide de ce qui vient ?',
-            a: 'Parce qu’elle le sait d’après vos réponses, et non d’après l’envie du moment. Pour travailler une méthode précise, la salle d’exercice sous « Apprendre » est faite exactement pour cela.',
+            a: 'Parce qu’elle le sait d’après tes réponses, et non d’après l’envie du moment. Pour travailler une méthode précise, la salle d’exercice sous « Apprendre » est faite exactement pour cela.',
           },
         ],
       },
@@ -657,7 +657,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Où sont mes données ?',
-            a: 'Sur votre appareil. Si vous activez la synchronisation, également dans votre propre Google Drive. Il n’existe aucun serveur contenant vos données d’entraînement. Ce qui va exactement où est expliqué dans la section confidentialité.',
+            a: 'Sur ton appareil. Si tu actives la synchronisation, également dans ton propre Google Drive. Il n’existe aucun serveur contenant tes données d’entraînement. Ce qui va exactement où est expliqué dans la section confidentialité.',
           },
           {
             q: 'Combien coûte l’application ?',
@@ -665,7 +665,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Puis-je tout supprimer ?',
-            a: 'Oui, sous « Réglages », protégé par un mot à taper. La suppression a lieu sur l’appareil — et, si la synchronisation était active, sur le fichier dans votre Drive aussi.',
+            a: 'Oui, sous « Réglages », protégé par un mot à taper. La suppression a lieu sur l’appareil. Le fichier dans ton Drive reste, sauf si tu coches la case qui le supprime aussi.',
           },
         ],
       },
@@ -738,7 +738,7 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Los cuatro métodos en un solo sitio',
-            body: 'En «Aprender» están las cuatro técnicas: el método de las historias, la asociación, el sistema Major y el palacio de la memoria. Sin reloj, tantas veces como quieras.',
+            body: 'En «Aprender» encuentras una introducción y catorce cursos en cuatro capítulos. Ahí están también las cuatro técnicas como lecciones breves: el método de las historias, la asociación, el sistema Major y el palacio de la memoria. Sin reloj, tantas veces como quieras.',
           },
           {
             title: 'Seguir o volver a empezar',
@@ -780,7 +780,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'Sin conexión',
-            body: 'Todo funciona sin conexión salvo la sincronización. La aplicación está en tu dispositivo, no en un servidor.',
+            body: 'El entrenamiento, tus contenidos y los cursos de lectura funcionan sin conexión. Solo la sincronización, los vídeos que no hayas descargado, las preguntas libres a la IA y los recordatorios necesitan red.',
           },
           {
             title: 'Borrarlo todo',
@@ -798,7 +798,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: '¿Qué significa el nombre ANITEW?',
-            a: 'Se eligió porque no significaba nada — a diferencia de MEMORA, MNEMO o RECALL, que se entienden al instante y por eso están tomados cien veces. El sentido debía llevarlo el subtítulo: «Train your memory. Measure your progress. Remember more.» Fue la búsqueda del nombre la que reveló que «anitew» es una palabra real: en twi, la lengua akan de Ghana, En la Biblia acán aparece en Daniel 1:17 junto a «nimdeɛ» (conocimiento), donde las versiones inglesas dicen «knowledge and skill». Designa, pues, la inteligencia, la agudeza, el discernimiento. «ani» significa ojo, y el nombre puede leerse como «el ojo está abierto»; esa lectura no hemos podido comprobarla. No lo elegimos por eso y no prometemos nada de ello: ninguna aplicación reparte inteligencia. Que una palabra querida vacía fuera a caer justo ahí nos gusta de todos modos.',
+            a: 'Se eligió porque no significaba nada — a diferencia de MEMORA, MNEMO o RECALL, que se entienden al instante y por eso están tomados cien veces. El sentido debía llevarlo el subtítulo: «Train your memory. Measure your progress. Remember more.» Fue la búsqueda del nombre la que reveló que «anitew» es una palabra real: en twi, la lengua akan de Ghana. En la Biblia acán aparece en Daniel 1:17 junto a «nimdeɛ» (conocimiento), donde las versiones inglesas dicen «knowledge and skill». Designa, pues, la inteligencia, la agudeza, el discernimiento. «ani» significa ojo, y el nombre puede leerse como «el ojo está abierto»; esa lectura no hemos podido comprobarla. No lo elegimos por eso y no prometemos nada de ello: ninguna aplicación reparte inteligencia. Que una palabra querida vacía fuera a caer justo ahí nos gusta de todos modos.',
           },
           {
             q: '¿Sobre qué se apoya la aplicación?',
@@ -806,7 +806,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: '¿Qué distingue a ANITEW de otras aplicaciones del género?',
-            a: 'Cuatro cosas, y las cuatro son renuncias. Ninguna cifra inventada: ni puntos, ni niveles, ni potencia cerebral en porcentaje. Ninguna cuenta y ninguna nube obligatoria: la aplicación está en tu dispositivo y funciona sin conexión. Enseña la técnica en lugar de solo preguntar. Y dice lo que no sabe, en vez de omitir esa parte.',
+            a: 'Cuatro cosas. Ninguna cifra inventada: los puntos de actividad y los niveles solo muestran cuánto has practicado, y no hay potencia cerebral en porcentaje. Ninguna cuenta y ninguna nube obligatoria: la aplicación está en tu dispositivo y funciona sin conexión. Enseña la técnica en lugar de solo preguntar. Y dice lo que no sabe, en vez de omitir esa parte.',
           },
           {
             q: '¿Me hará más inteligente?',
@@ -818,16 +818,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Cifras y medición',
         entries: [
           {
-            q: '¿Por qué no hay puntos ni niveles?',
-            a: 'Porque una moneda inventada puede producir cualquier sensación que uno quiera producir: su cifra es arbitraria y su escala también. Cambiarle el nombre no habría curado nada. En su lugar hay un hecho que ocurrió de verdad — el reencuentro: una información que se volvió a preguntar después de su primer día. Esa cifra no sube practicando más rato. Llega cuando algo vence.',
+            q: '¿Qué significan los AP y los niveles?',
+            a: 'Solo muestran cuánto has practicado: 10 AP por cada día de entrenamiento, 2 AP por cada repaso y 10 AP por cada ejercicio de curso la primera vez. No dicen nada de tu memoria y no desbloquean nada en la aplicación. Si recuerdas más, lo muestra únicamente la medición. No hay una «potencia cerebral» en porcentaje, porque nadie sabe medirla.',
           },
           {
-            q: '¿Qué diferencia hay entre la puntuación de entrenamiento y la medición?',
-            a: 'La puntuación de entrenamiento sale de paso en cada sesión y dice cómo ha ido el día. La medición es una prueba corta aparte, cada dos semanas, siempre con la misma estructura — con contenidos que no existen en ningún otro sitio de la aplicación y que nunca entran en el plan de repaso. Lo que allí se pregunta no lo has practicado nunca. Solo por eso el resultado dice algo.',
+            q: '¿Qué diferencia hay entre el resultado de una sesión y la medición?',
+            a: 'Al final de cada sesión ves cuánto se te ha quedado hoy. La medición es una prueba corta aparte, cada dos semanas, siempre con la misma estructura — con contenidos que no existen en ningún otro sitio de la aplicación y que nunca entran en el plan de repaso. Lo que allí se pregunta no lo has practicado nunca. Solo por eso el resultado dice algo.',
           },
           {
             q: '¿Por qué a veces los números se alargan?',
-            a: 'Porque has avanzado. Hasta seis cifras la longitud sigue lo aprendido: en el sistema mayor dos cifras forman una palabra, y un par solo sirve cuando conoces las dos cifras. Por encima de seis solo cuenta lo que realmente has conseguido: el techo queda un escalón por encima de la secuencia más larga que hayas recordado bien alguna vez, y baja solo cuando la cosa no va. Aquí no hay nivel ni rango; es simplemente un número que ya existía.',
+            a: 'Porque has avanzado. Hasta seis cifras la longitud sigue lo aprendido: en el sistema mayor dos cifras forman una palabra, y un par solo sirve cuando conoces las dos cifras. Por encima de seis solo cuenta lo que realmente has conseguido: el techo queda un escalón por encima de la secuencia más larga que hayas recordado bien alguna vez, y baja solo cuando la cosa no va. No tiene nada que ver con tus AP ni con tu nivel.',
           },
           {
             q: '¿Por qué las caras parecen dibujadas?',
@@ -869,7 +869,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: '¿Puedo borrarlo todo?',
-            a: 'Sí, en «Ajustes», protegido por una palabra que hay que escribir. Se borra en el dispositivo — y, si la sincronización estaba activa, también el archivo en tu Drive.',
+            a: 'Sí, en «Ajustes», protegido por una palabra que hay que escribir. Se borra en el dispositivo. El archivo de tu Drive se queda, salvo que marques la casilla que también lo borra.',
           },
         ],
       },
@@ -942,7 +942,7 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'I quattro metodi in un solo posto',
-            body: 'Sotto «Imparare» ci sono le quattro tecniche: il metodo delle storie, l’associazione, il sistema Major, il palazzo della memoria. Senza orologio, tutte le volte che vuoi.',
+            body: 'Sotto «Imparare» trovi un’introduzione e quattordici corsi in quattro capitoli. Ci sono anche le quattro tecniche, come lezioni brevi: il metodo delle storie, l’associazione, il sistema Major, il palazzo della memoria. Senza orologio, tutte le volte che vuoi.',
           },
           {
             title: 'Proseguire o ricominciare',
@@ -984,7 +984,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'Senza rete',
-            body: 'Tutto funziona offline tranne la sincronizzazione. L’app sta sul tuo dispositivo, non su un server.',
+            body: 'L’allenamento, i tuoi contenuti e i corsi da leggere funzionano offline. Solo la sincronizzazione, i video che non hai scaricato, le domande libere all’IA e i promemoria hanno bisogno della rete.',
           },
           {
             title: 'Cancellare tutto',
@@ -1002,7 +1002,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: 'Che cosa significa il nome ANITEW?',
-            a: 'È stato scelto perché non significava nulla — a differenza di MEMORA, MNEMO o RECALL, subito comprensibili e perciò già presi cento volte. Il senso doveva portarlo il sottotitolo: «Train your memory. Measure your progress. Remember more.» È stata la ricerca sul nome a rivelare che «anitew» è una parola vera: in twi, la lingua akan del Ghana, Nella Bibbia akan compare in Daniele 1:17 accanto a «nimdeɛ» (conoscenza), dove le versioni inglesi hanno «knowledge and skill». Indica dunque l’intelligenza, l’acume, il discernimento. «ani» significa occhio, e il nome si può leggere come «l’occhio è aperto»; questa lettura non siamo riusciti a documentarla. Non l’abbiamo scelto per questo e non ne promettiamo nulla: nessuna app distribuisce intelligenza. Che una parola voluta vuota sia finita proprio lì ci piace comunque.',
+            a: 'È stato scelto perché non significava nulla — a differenza di MEMORA, MNEMO o RECALL, subito comprensibili e perciò già presi cento volte. Il senso doveva portarlo il sottotitolo: «Train your memory. Measure your progress. Remember more.» È stata la ricerca sul nome a rivelare che «anitew» è una parola vera: in twi, la lingua akan del Ghana. Nella Bibbia akan compare in Daniele 1:17 accanto a «nimdeɛ» (conoscenza), dove le versioni inglesi hanno «knowledge and skill». Indica dunque l’intelligenza, l’acume, il discernimento. «ani» significa occhio, e il nome si può leggere come «l’occhio è aperto»; questa lettura non siamo riusciti a documentarla. Non l’abbiamo scelto per questo e non ne promettiamo nulla: nessuna app distribuisce intelligenza. Che una parola voluta vuota sia finita proprio lì ci piace comunque.',
           },
           {
             q: 'Su che cosa si regge l’app?',
@@ -1010,7 +1010,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Che cosa distingue ANITEW dalle altre app del genere?',
-            a: 'Quattro cose, e tutte e quattro sono rinunce. Nessun numero inventato: niente punti, niente livelli, nessuna potenza cerebrale in percentuale. Nessun account e nessun cloud obbligatorio: l’app sta sul tuo dispositivo e funziona offline. Insegna la tecnica invece di limitarsi a interrogare. E dice quello che non sa, invece di tacerlo.',
+            a: 'Quattro cose. Nessun numero inventato: i punti attività e i livelli mostrano soltanto quanto ti sei esercitato, e non c’è una potenza cerebrale in percentuale. Nessun account e nessun cloud obbligatorio: l’app sta sul tuo dispositivo e funziona offline. Insegna la tecnica invece di limitarsi a interrogare. E dice quello che non sa, invece di tacerlo.',
           },
           {
             q: 'Mi renderà più intelligente?',
@@ -1022,16 +1022,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Numeri e misurazione',
         entries: [
           {
-            q: 'Perché non ci sono punti né livelli?',
-            a: 'Perché una moneta inventata può produrre qualunque sensazione si voglia produrre: il suo numero è arbitrario e così la sua scala. Rinominarla non avrebbe guarito nulla. Al suo posto c’è un fatto davvero accaduto — il ritrovarsi: un’informazione richiesta di nuovo dopo il suo primo giorno. Quel numero non si alza esercitandosi più a lungo. Arriva quando qualcosa scade.',
+            q: 'Che cosa significano AP e livelli?',
+            a: 'Mostrano soltanto quanto ti sei esercitato: 10 AP per ogni giorno di allenamento, 2 AP per ogni ripasso, 10 AP per ogni esercizio dei corsi la prima volta. Non dicono nulla della tua memoria e nell’app non sbloccano niente. Se ricordi di più lo mostra soltanto la misurazione. Non c’è una «potenza cerebrale» in percentuale, perché nessuno sa misurarla.',
           },
           {
-            q: 'Che differenza c’è tra il punteggio di allenamento e la misurazione?',
-            a: 'Il punteggio di allenamento nasce di passaggio in ogni sessione e dice com’è andata oggi. La misurazione è un test breve e separato, ogni due settimane, sempre costruito allo stesso modo — con contenuti che non esistono da nessun’altra parte nell’app e non entrano mai nel piano di ripasso. Ciò che vi si chiede non l’hai mai esercitato. Solo per questo il risultato dice qualcosa.',
+            q: 'Che differenza c’è tra il risultato di una sessione e la misurazione?',
+            a: 'Alla fine di ogni sessione vedi quanto è rimasto oggi. La misurazione è un test breve e separato, ogni due settimane, sempre costruito allo stesso modo — con contenuti che non esistono da nessun’altra parte nell’app e non entrano mai nel piano di ripasso. Ciò che vi si chiede non l’hai mai esercitato. Solo per questo il risultato dice qualcosa.',
           },
           {
             q: 'Perché a volte i numeri diventano più lunghi?',
-            a: 'Perché sei andato avanti. Fino a sei cifre la lunghezza segue quello che hai imparato: nel sistema maggiore due cifre formano una parola, e una coppia è utilizzabile solo quando conosci entrambe le cifre. Oltre le sei conta solo ciò che hai davvero fatto: il tetto sta un gradino sopra la sequenza più lunga che tu abbia mai richiamato correttamente, e scende da solo quando le cose non vanno. Non c’è nessun livello e nessun grado; è soltanto un numero che esisteva già.',
+            a: 'Perché sei andato avanti. Fino a sei cifre la lunghezza segue quello che hai imparato: nel sistema maggiore due cifre formano una parola, e una coppia è utilizzabile solo quando conosci entrambe le cifre. Oltre le sei conta solo ciò che hai davvero fatto: il tetto sta un gradino sopra la sequenza più lunga che tu abbia mai richiamato correttamente, e scende da solo quando le cose non vanno. Non ha niente a che fare con i tuoi AP o con il tuo livello.',
           },
           {
             q: 'Perché i volti sembrano disegnati?',
@@ -1073,7 +1073,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Posso cancellare tutto?',
-            a: 'Sì, sotto «Impostazioni», protetto da una parola da digitare. Si cancella sul dispositivo — e, se la sincronizzazione era attiva, anche il file nel tuo Drive.',
+            a: 'Sì, sotto «Impostazioni», protetto da una parola da digitare. Si cancella sul dispositivo. Il file nel tuo Drive resta, a meno che tu non spunti la casella che elimina anche quello.',
           },
         ],
       },
@@ -1084,7 +1084,7 @@ const COPY: Record<string, HelpCopy> = {
   pt: {
     helpHeading: 'Ajuda',
     helpIntro:
-      'Aqui está descrita a aplicação tal como é, não como foi pensada. Se algo lhe aparecer diferente, é esta página que envelheceu.',
+      'Aqui está descrita a aplicação tal como é, não como foi pensada. Se algo te aparecer diferente, é esta página que envelheceu.',
     sections: [
       {
         title: 'Começar',
@@ -1094,7 +1094,7 @@ const COPY: Record<string, HelpCopy> = {
             body: 'Sem conta, sem início de sessão, sem configuração. No ecrã inicial há um botão e por trás dele uma sessão pronta. O material é a aplicação que o traz.',
           },
           {
-            title: 'Escolhe o tempo, não a matéria',
+            title: 'Escolhes o tempo, não a matéria',
             body: 'Quatro durações: 1, 3, 5 e 15 minutos. Cinco é a do dia a dia. O minuto único é para os dias em que, de outro modo, nada aconteceria — mantém a série como as outras. O que aparece é o plano que decide.',
           },
           {
@@ -1108,11 +1108,11 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Memorizar e depois recordar',
-            body: 'Uma ronda tem duas metades. Primeiro vê a matéria, depois é interrogado sobre ela — não logo, mas quando a ronda termina. Esse intervalo é o essencial: tirar algo da cabeça fixa-o; voltar a olhar para ele, quase nada.',
+            body: 'Uma ronda tem duas metades. Primeiro vês a matéria, depois és interrogado sobre ela — não logo, mas quando a ronda termina. Esse intervalo é o essencial: tirar algo da cabeça fixa-o; voltar a olhar para ele, quase nada.',
           },
           {
             title: 'O reencontro',
-            body: 'Pelo meio volta aquilo que está em dívida de dias anteriores. Essas datas a aplicação fixa-as a partir das suas próprias respostas, não de uma lista fixa.',
+            body: 'Pelo meio volta aquilo que está em dívida de dias anteriores. Essas datas a aplicação fixa-as a partir das tuas próprias respostas, não de uma lista fixa.',
           },
           {
             title: 'Com que rigor se corrige',
@@ -1120,7 +1120,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'Interromper é permitido',
-            body: 'Uma sessão interrompida continua lá da próxima vez que abrir. Deitá-la fora e recomeçar também é possível.',
+            body: 'Uma sessão interrompida continua lá da próxima vez que abrires. Deitá-la fora e recomeçar também é possível.',
           },
         ],
       },
@@ -1132,8 +1132,8 @@ const COPY: Record<string, HelpCopy> = {
             body: 'Palavras, nomes e rostos, números, cenas com pessoas, percursos por um palácio da memória, sequências ao contrário, pares gémeos, imagens — personalidades conhecidas, aí como factos sem imagem — e cálculo mental: a tabuada, os quadrados, as potências de dois e as percentagens habituais.',
           },
           {
-            title: 'De si',
-            body: 'Os seus pares de pergunta e resposta, os seus palácios e as suas memórias. Seguem o mesmo caminho que tudo o resto: com data e com reencontro.',
+            title: 'De ti',
+            body: 'Os teus pares de pergunta e resposta, os teus palácios e as tuas memórias. Seguem o mesmo caminho que tudo o resto: com data e com reencontro.',
           },
           {
             title: 'Não tudo no mesmo dia',
@@ -1146,11 +1146,11 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'Os quatro métodos num só lugar',
-            body: 'Em «Aprender» estão as quatro técnicas: o método das histórias, a associação, o sistema Major e o palácio da memória. Sem relógio, tantas vezes quantas quiser.',
+            body: 'Em «Aprender» encontras uma introdução e catorze cursos em quatro capítulos. Lá estão também as quatro técnicas, em lições curtas: o método das histórias, a associação, o sistema Major e o palácio da memória. Sem relógio, tantas vezes quantas quiseres.',
           },
           {
             title: 'Continuar ou recomeçar',
-            body: 'Cada lição pode ser retomada e reposta individualmente; «recomeçar tudo» também existe. O que é reposto é o ensino, não a sua memória.',
+            body: 'Cada lição pode ser retomada e reposta individualmente; «recomeçar tudo» também existe. O que é reposto é o ensino, não a tua memória.',
           },
           {
             title: '«Praticar» abre uma ronda só desse método',
@@ -1163,15 +1163,15 @@ const COPY: Record<string, HelpCopy> = {
         items: [
           {
             title: 'O ficheiro de cópia',
-            body: 'Em «Cópia de segurança» a aplicação escreve tudo num ficheiro. É seu e não precisa de conta nenhuma.',
+            body: 'Em «Cópia de segurança» a aplicação escreve tudo num ficheiro. É teu e não precisa de conta nenhuma.',
           },
           {
-            title: 'Google Drive, se quiser',
-            body: 'Facultativo. O ficheiro vai parar ao seu próprio Drive, não a um servidor nosso. Viaja o estado inteiro: datas, medições, nível, conteúdos próprios e o que já aprendeu.',
+            title: 'Google Drive, se quiseres',
+            body: 'Facultativo. O ficheiro vai parar ao teu próprio Drive, não a um servidor nosso. Viaja o estado inteiro: datas, medições, nível, conteúdos próprios e o que já aprendeste.',
           },
           {
             title: 'A caixa ao iniciar sessão',
-            body: 'A Google mostra a autorização do Drive como uma caixa à parte, e não vem assinalada. Se ficar vazia, a aplicação não consegue guardar nada — e dir-lhe-á qual faltou.',
+            body: 'A Google mostra a autorização do Drive como uma caixa à parte, e não vem assinalada. Se ficar vazia, a aplicação não consegue guardar nada — e dir-te-á qual faltou.',
           },
         ],
       },
@@ -1188,11 +1188,11 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             title: 'Sem rede',
-            body: 'Tudo funciona sem ligação, exceto a sincronização. A aplicação está no seu aparelho, não num servidor.',
+            body: 'O treino, os teus conteúdos e os cursos de leitura funcionam sem ligação. Só a sincronização, os vídeos que não descarregaste, as perguntas livres à IA e os lembretes precisam de rede.',
           },
           {
             title: 'Apagar tudo',
-            body: 'Em «Definições». A aplicação pede antes que escreva uma palavra, para que um toque errado não faça nada.',
+            body: 'Em «Definições». A aplicação pede antes que escrevas uma palavra, para que um toque errado não faça nada.',
           },
         ],
       },
@@ -1206,7 +1206,7 @@ const COPY: Record<string, HelpCopy> = {
         entries: [
           {
             q: 'O que significa o nome ANITEW?',
-            a: 'Foi escolhido porque não significava nada — ao contrário de MEMORA, MNEMO ou RECALL, que se entendem de imediato e por isso estão tomados cem vezes. O sentido devia ser levado pelo subtítulo: «Train your memory. Measure your progress. Remember more.» Foi a pesquisa do nome que revelou que «anitew» é uma palavra real: em twi, a língua akan do Gana, Na Bíblia acã surge em Daniel 1:17 ao lado de «nimdeɛ» (conhecimento), onde as versões inglesas trazem «knowledge and skill». Designa, portanto, a inteligência, a perspicácia, o discernimento. «ani» quer dizer olho, e o nome pode ler-se como «o olho está aberto»; essa leitura não a conseguimos comprovar. Não o escolhemos por isso e não prometemos nada disso: nenhuma aplicação distribui inteligência. Que uma palavra pensada vazia tenha ido cair justamente aí agrada-nos, ainda assim.',
+            a: 'Foi escolhido porque não significava nada — ao contrário de MEMORA, MNEMO ou RECALL, que se entendem de imediato e por isso estão tomados cem vezes. O sentido devia ser levado pelo subtítulo: «Train your memory. Measure your progress. Remember more.» Foi a pesquisa do nome que revelou que «anitew» é uma palavra real: em twi, a língua akan do Gana. Na Bíblia acã surge em Daniel 1:17 ao lado de «nimdeɛ» (conhecimento), onde as versões inglesas trazem «knowledge and skill». Designa, portanto, a inteligência, a perspicácia, o discernimento. «ani» quer dizer olho, e o nome pode ler-se como «o olho está aberto»; essa leitura não a conseguimos comprovar. Não o escolhemos por isso e não prometemos nada disso: nenhuma aplicação distribui inteligência. Que uma palavra pensada vazia tenha ido cair justamente aí agrada-nos, ainda assim.',
           },
           {
             q: 'Em que assenta a aplicação?',
@@ -1214,7 +1214,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'O que distingue a ANITEW de outras aplicações do género?',
-            a: 'Quatro coisas, e as quatro são renúncias. Nenhum número inventado: sem pontos, sem níveis, sem potência cerebral em percentagem. Sem conta e sem nuvem obrigatória: a aplicação está no seu aparelho e funciona sem ligação. Ensina a técnica em vez de apenas interrogar. E diz o que não sabe, em vez de calar essa parte.',
+            a: 'Quatro coisas. Nenhum número inventado: os pontos de atividade e os níveis mostram apenas quanto praticaste, e não há potência cerebral em percentagem. Sem conta e sem nuvem obrigatória: a aplicação está no teu aparelho e funciona sem ligação. Ensina a técnica em vez de apenas interrogar. E diz o que não sabe, em vez de calar essa parte.',
           },
           {
             q: 'Isto vai tornar-me mais inteligente?',
@@ -1226,16 +1226,16 @@ const COPY: Record<string, HelpCopy> = {
         title: 'Números e medição',
         entries: [
           {
-            q: 'Porque não há pontos nem níveis?',
-            a: 'Porque uma moeda inventada pode produzir qualquer sensação que se queira produzir: o seu número é arbitrário e a sua escala também. Mudar-lhe o nome não teria curado nada. No seu lugar está um acontecimento que realmente sucedeu — o reencontro: uma informação que voltou a ser perguntada depois do seu primeiro dia. Esse número não sobe praticando mais tempo. Chega quando algo vence.',
+            q: 'O que significam os AP e os níveis?',
+            a: 'Mostram apenas quanto praticaste: 10 AP por cada dia de treino, 2 AP por cada revisão e 10 AP por cada exercício de curso da primeira vez. Não dizem nada sobre a tua memória e não desbloqueiam nada na aplicação. Se te lembras de mais coisas, só a medição o mostra. Não há uma «potência cerebral» em percentagem, porque ninguém a sabe medir.',
           },
           {
-            q: 'Qual é a diferença entre a pontuação de treino e a medição?',
-            a: 'A pontuação de treino nasce de passagem em cada sessão e diz como correu hoje. A medição é um teste curto e separado, de duas em duas semanas, sempre com a mesma estrutura — com conteúdos que não existem em mais lado nenhum da aplicação e que nunca entram no plano de revisão. O que aí se pergunta nunca o praticou. Só por isso o resultado diz alguma coisa.',
+            q: 'Qual é a diferença entre o resultado de uma sessão e a medição?',
+            a: 'No fim de cada sessão vês quanto ficou hoje. A medição é um teste curto e separado, de duas em duas semanas, sempre com a mesma estrutura — com conteúdos que não existem em mais lado nenhum da aplicação e que nunca entram no plano de revisão. O que aí se pergunta nunca o praticaste. Só por isso o resultado diz alguma coisa.',
           },
           {
             q: 'Porque é que os números às vezes ficam mais longos?',
-            a: 'Porque avançou. Até seis algarismos o comprimento segue o que aprendeu: no sistema maior dois algarismos formam uma palavra, e um par só serve quando conhece os dois algarismos. Acima de seis só conta o que conseguiu mesmo — o tecto fica um degrau acima da sequência mais longa que alguma vez recordou corretamente, e desce sozinho quando as coisas não correm. Não há aqui nível nem posto; é apenas um número que já existia.',
+            a: 'Porque avançaste. Até seis algarismos o comprimento segue o que aprendeste: no sistema maior dois algarismos formam uma palavra, e um par só serve quando conheces os dois algarismos. Acima de seis só conta o que conseguiste mesmo — o teto fica um degrau acima da sequência mais longa que alguma vez recordaste corretamente, e desce sozinho quando as coisas não correm. Não tem nada a ver com os teus AP nem com o teu nível.',
           },
           {
             q: 'Porque é que os rostos parecem desenhados?',
@@ -1252,11 +1252,11 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Saltei dias. Está tudo perdido?',
-            a: 'Não, e também não lhe será posta uma montanha à frente. A aplicação leva para uma sessão apenas o vencido que cabe no tempo escolhido; o resto vem nos dias seguintes. O atraso recupera-se ao longo de vários dias, não num só.',
+            a: 'Não, e também não te será posta uma montanha à frente. A aplicação leva para uma sessão apenas o vencido que cabe no tempo escolhido; o resto vem nos dias seguintes. O atraso recupera-se ao longo de vários dias, não num só.',
           },
           {
             q: 'Porque é a aplicação a decidir o que aparece?',
-            a: 'Porque o sabe pelas suas respostas e não pela vontade do momento. Se quiser trabalhar um método concreto, a sala de prática em «Aprender» serve exatamente para isso.',
+            a: 'Porque o sabe pelas tuas respostas e não pela vontade do momento. Se quiseres trabalhar um método concreto, a sala de prática em «Aprender» serve exatamente para isso.',
           },
         ],
       },
@@ -1269,7 +1269,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Onde estão os meus dados?',
-            a: 'No seu aparelho. Se ligar a sincronização, também no seu próprio Google Drive. Não existe servidor nenhum com os seus dados de treino. O que vai exatamente para onde está explicado na secção de privacidade.',
+            a: 'No teu aparelho. Se ligares a sincronização, também no teu próprio Google Drive. Não existe servidor nenhum com os teus dados de treino. O que vai exatamente para onde está explicado na secção de privacidade.',
           },
           {
             q: 'Quanto custa a aplicação?',
@@ -1277,7 +1277,7 @@ const COPY: Record<string, HelpCopy> = {
           },
           {
             q: 'Posso apagar tudo?',
-            a: 'Sim, em «Definições», protegido por uma palavra que tem de ser escrita. É apagado no aparelho — e, se a sincronização estava ligada, também o ficheiro no seu Drive.',
+            a: 'Sim, em «Definições», protegido por uma palavra que tem de ser escrita. É apagado no aparelho. O ficheiro no teu Drive fica, a não ser que assinales a caixa que também o apaga.',
           },
         ],
       },

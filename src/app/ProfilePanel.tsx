@@ -184,9 +184,9 @@ function ProfileNetwork({
   return (
     <svg
       className="profile-network"
-      viewBox="0 0 280 280"
+      viewBox="-60 0 400 280"
       aria-hidden="true"
-      style={{ display: 'block', width: '100%', maxWidth: '21rem', margin: '0.75rem auto 1.25rem' }}
+      style={{ display: 'block', width: '100%', maxWidth: '30rem', margin: '0.75rem auto 1.25rem' }}
     >
       {[0.25, 0.5, 0.75, 1].map((fraction) => {
         const radius = innerRadius + fraction * (outerRadius - innerRadius)
@@ -300,10 +300,15 @@ function valueOf(result: DimensionResult, dictionary: Dictionary, runs: readonly
       return benchmark.kind === 'calibrating'
         ? `${t.tooFew} (${benchmark.complete}/${benchmark.needed})`
         : benchmark.distinguishable
-          ? t.benchmarkChange.replace('{low}', String(benchmark.low)).replace('{high}', String(benchmark.high))
-          : t.benchmarkNoChange.replace('{low}', String(benchmark.low)).replace('{high}', String(benchmark.high))
+          ? t.benchmarkChange.replace('{low}', signed(benchmark.low)).replace('{high}', signed(benchmark.high))
+          : t.benchmarkNoChange.replace('{low}', signed(benchmark.low)).replace('{high}', signed(benchmark.high))
     }
     case 'notMeasured':
       return t.notMeasured
   }
+}
+
+/** Echtes Minuszeichen statt Bindestrich. */
+function signed(value: number): string {
+  return value < 0 ? `−${Math.abs(value)}` : String(value)
 }

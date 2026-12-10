@@ -46,7 +46,7 @@ test('erlaubt die Sprachwahl schon auf dem ersten Screen und merkt sie dauerhaft
   await expect(page.locator('.first-run-philosophy')).toHaveText('Remember. Connect. Retain.')
   await expect(page.getByText('What ANITEW does')).toBeVisible()
   await expect(page.getByText('Adaptive training', { exact: true })).toBeVisible()
-  await expect(page.getByText('PRIVATE · LOCAL FIRST · YOUR DATA, YOUR CONTROL')).toBeVisible()
+  await expect(page.getByText('PRIVATE · ON YOUR DEVICE · YOUR DATA, YOUR CONTROL')).toBeVisible()
   await expect(
     page.getByText('Sign in / save data in Google Drive', { exact: true }),
   ).toBeVisible()

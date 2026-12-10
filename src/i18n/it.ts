@@ -232,7 +232,7 @@ export const it: Dictionary = {
     sourceBenchmark: 'Fonte: misurazione scientifica',
     sourceNone: 'Fonte: ancora nessuna misurazione',
     benchmarkChange: 'Cambiamento oltre l’incertezza di conteggio: intervallo da {low} a {high} punti percentuali.',
-    benchmarkNoChange: 'Cambiamento dentro l’incertezza di conteggio (intervallo da {low} a {high}).',
+    benchmarkNoChange: 'Cambiamento dentro l’incertezza di conteggio (intervallo da {low} a {high} punti percentuali).',
     note: 'Si conta solo il ritorno: quante volte un’informazione è tornata dopo giorni ed era ancora lì. Come vai il giorno stesso in cui impari non sta qui di proposito — quella è pratica, non memoria.',
     names: {
       words: 'Parole',
@@ -258,7 +258,7 @@ export const it: Dictionary = {
     focus: 'Oggi con focus su:',
     focusWhy: 'Di ciò che è tornato, lì ne è rimasto meno. Cambia appena cambiano i numeri.',
     focusWhyGoal: 'Perché te lo sei proposto. Appena i tuoi numeri dicono qualcosa, contano quelli.',
-    focusWhyDue: 'FSRS ha programmato questi contenuti per oggi. Il compositore li incastra nel tempo disponibile.',
+    focusWhyDue: 'Questi contenuti sono da ripassare oggi. La sessione ne prende quanti ce ne stanno nel tempo.',
     focusWhyPersonal: 'I contenuti personali senza primo allenamento ricevono oggi prima un collegamento richiamabile.',
     focusWhyInterference: 'Nelle ultime risposte il simile si è mescolato più volte. Oggi si separa proprio quello.',
     focusWhyUndertrained: 'Questa dimensione di allenamento ha avuto finora le occasioni reali più scarse.',
@@ -308,11 +308,11 @@ export const it: Dictionary = {
   },
   privacy: {
     heading: 'Privacy',
-    lead: 'ANITEW resta local-first.',
+    lead: 'I tuoi dati restano con te.',
     points: [
       'Nessun account da noi, nessuna pubblicità, nessun tracciante.',
       'Tutto ciò che l’allenamento produce resta su questo dispositivo — finché non scegli tu stesso altro: la sincronizzazione col tuo Google Drive, una domanda al coach con la tua chiave o la condivisione anonima di quattro numeri. È tutto spento finché non lo tocchi.',
-      'Il backup è un file che salvi tu; la sincronizzazione mette lo stesso file nella tua cartella app di Drive. In entrambi i casi verso di noi non fluisce nulla.',
+      'Il backup è un file che salvi tu; la sincronizzazione mette lo stesso file nella cartella «Anitew» del tuo Google Drive. In entrambi i casi verso di noi non fluisce nulla.',
       'Per il push ANITEW salva solo l’indirizzo push tecnico di questo dispositivo, la scadenza, il fuso orario e il testo generico di notifica. Nessun contenuto di allenamento o di memoria.',
       'Cancellare significa: svuotare la memoria del browser o togliere l’app. Dopo non c’è più — anche per noi, perché non l’abbiamo mai avuto. Solo i numeri condivisi in forma anonima restano nel totale di tutti.',
     ],
@@ -374,7 +374,7 @@ export const it: Dictionary = {
     practiced: '{count} ricordi sono stati allenati nelle ultime 24 ore.',
     newNodes: '{count} ricordi nuovi sono nati oggi nel tuo sistema.',
     stale: '«{label}» non compare da molto tempo.',
-    quiet: 'Il tuo sistema è tranquillo. La prossima missione traccia piste nuove.',
+    quiet: 'Oggi nessuno dei tuoi ricordi è da ripassare.',
   },
   memory: {
     heading: 'La mia memoria',
@@ -424,8 +424,8 @@ export const it: Dictionary = {
     nextReview: 'Ritorno',
     none: 'Ancora nessun collegamento',
     notYet: 'Non ancora richiamato',
-    dueSoon: 'Ora dovuto nel piano di ripasso FSRS',
-    fsrsScheduled: 'FSRS sceglierà il prossimo momento adatto',
+    dueSoon: 'Da ripassare adesso',
+    fsrsScheduled: 'La prossima data dipende dalle tue risposte',
     close: 'Chiudere il dettaglio',
     clusters: 'Mondi di ricordi',
     allClusters: 'Mondo intero',
@@ -447,7 +447,7 @@ export const it: Dictionary = {
   },
   sync: {
     heading: 'Sincronizzare / Uscire',
-    intro: 'I tuoi dati vanno in una cartella app del tuo Google Drive — lo stesso file del backup. Nessun account da noi, nessun database ANITEW in mezzo: i contenuti viaggiano direttamente tra questo dispositivo e Google; solo l’accesso Google passa per il piccolo punto di accesso di ANITEW, che non ne salva nulla. In Drive l’app vede solo la propria cartella.',
+    intro: 'I tuoi dati vanno nella cartella «Anitew» del tuo Google Drive — lo stesso file del backup. Nessun account da noi, nessun database ANITEW in mezzo: i contenuti viaggiano direttamente tra questo dispositivo e Google; solo l’accesso Google passa per il piccolo punto di accesso di ANITEW, che non ne salva nulla. In Drive l’app vede solo la propria cartella.',
     how: 'Sincronizzare significa: prima si prende ciò che sta lì e lo si fonde secondo le regole del backup — non si cancella nulla. Poi lo stato unito viene caricato. Due dispositivi andati per conto loro hanno dopo entrambi tutto.',
     start: 'Accedere con Google e sincronizzare',
     again: 'Sincronizzare ora',
@@ -514,7 +514,7 @@ export const it: Dictionary = {
   },
   summary: {
     heading: 'Rimasto',
-    note: 'Parole che hai potuto richiamare liberamente dopo averle codificate. Cosa dica questo della tua memoria nel complesso lo misurerà più avanti la misurazione — non questo numero.',
+    note: 'Quello che hai saputo richiamare liberamente dopo averlo memorizzato. Questo numero non dice com’è la tua memoria nel complesso — lo mostra solo la misurazione.',
     missed:'Non ancora',
     fromBefore: 'Da prima',
     back: 'Indietro',
@@ -550,8 +550,8 @@ export const it: Dictionary = {
     failed: 'Il caricamento non è andato a buon fine. Non è stato cambiato nulla.',
   },
   check: {
-    heading: 'Fondamenta',
-    note: 'Pannello provvisorio finché non c’è allenamento. Tutti i valori sono misurati, nessuno inventato.',
+    heading: 'Stato del sistema',
+    note: 'Aiuta quando qualcosa si blocca. Tutti i valori sono misurati su questo dispositivo.',
     storage: 'Memoria sul dispositivo',
     storageOk: 'pronta',
     storageFail: 'non disponibile',
@@ -572,7 +572,7 @@ export const it: Dictionary = {
   onboarding: {
     welcomeTitle: 'La tua memoria, allenata.',
     welcomeNote: 'ANITEW allena il richiamo, non il QI. Bastano cinque minuti. Impara da risposte vere, tiene se vuoi le tue informazioni, e separa sempre la pratica dalla misurazione onesta.',
-    promise: 'RICORDARE · NON IL QI · LOCAL FIRST',
+    promise: 'RICORDARE · NON IL QI · SUL TUO DISPOSITIVO',
     memoryQuestion: 'Cosa vuoi conservare davvero?',
     memoryPlaceholder: 'Daniel lavora al museo, viene da Madrid e suona la chitarra.',
     memoryNote: 'Da qui nascono su questo dispositivo i tuoi primi ricordi e collegamenti. Solo il tuo tocco su «Tenere» li salva.',
@@ -653,7 +653,7 @@ export const itExtras = {
     reminderNote: 'Nessun account. Il push salva indirizzo del dispositivo, ora, fuso orario e il testo generico — nessun dato di allenamento.',
     whileOpen: 'Qui solo **finché è aperto**. iPhone/iPad: dopo la chiusura, solo come app della schermata iniziale.',
     scheduled: 'Arriva come notifica di sistema, anche quando ANITEW è chiuso.',
-    privacyLead: 'ANITEW resta local-first.',
+    privacyLead: 'I tuoi dati restano con te.',
     privacyLocal: 'Allenamento, ricordi, misurazioni e profilo restano su questo dispositivo.',
     privacyPush:
       'Per il push ANITEW salva solo l’indirizzo push tecnico di questo dispositivo, la scadenza, il fuso orario e il testo generico di notifica. Nessun contenuto di allenamento o di memoria.',
@@ -663,7 +663,7 @@ export const itExtras = {
   },
   memoryForecast: {
     label: 'Previsione di oblio',
-    value: 'FSRS stima circa {days} giorni fino alla soglia del 90% — da almeno tre ritorni veri.',
+    value: 'Tra circa {days} giorni la probabilità che tu lo sappia ancora scende sotto il 90% — stima da almeno tre ripassi veri.',
   },
   memoryCount: {
     memoryOne: 'ricordo',

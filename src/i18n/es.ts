@@ -232,7 +232,7 @@ export const es: Dictionary = {
     sourceBenchmark: 'Fuente: medición científica',
     sourceNone: 'Fuente: aún no hay medición',
     benchmarkChange: 'Cambio más allá de la incertidumbre de recuento: margen de {low} a {high} puntos porcentuales.',
-    benchmarkNoChange: 'Cambio dentro de la incertidumbre de recuento (margen de {low} a {high}).',
+    benchmarkNoChange: 'Cambio dentro de la incertidumbre de recuento (margen de {low} a {high} puntos porcentuales).',
     note: 'Solo se cuenta el reencuentro: cuántas veces volvió una información después de días y seguía ahí. Qué tal te va el mismo día de aprender no está aquí a propósito — eso es práctica, no memoria.',
     names: {
       words: 'Palabras',
@@ -258,7 +258,7 @@ export const es: Dictionary = {
     focus: 'Hoy con foco en:',
     focusWhy: 'De lo que volvió, ahí quedó lo mínimo. Cambia en cuanto cambien los números.',
     focusWhyGoal: 'Porque te lo propusiste. En cuanto tus propios números digan algo, mandan ellos.',
-    focusWhyDue: 'FSRS programó estos contenidos para hoy. El compositor los encaja en el tiempo disponible.',
+    focusWhyDue: 'Estos contenidos tocan hoy. La sesión toma tantos como quepan en el tiempo.',
     focusWhyPersonal: 'Los contenidos propios sin primer entrenamiento reciben hoy primero una conexión recuperable.',
     focusWhyInterference: 'En las últimas respuestas lo parecido se mezcló varias veces. Hoy se separa justo eso.',
     focusWhyUndertrained: 'Esta dimensión de entrenamiento tuvo hasta ahora las menos ocasiones reales.',
@@ -308,11 +308,11 @@ export const es: Dictionary = {
   },
   privacy: {
     heading: 'Privacidad',
-    lead: 'ANITEW sigue siendo local-first.',
+    lead: 'Tus datos se quedan contigo.',
     points: [
       'Sin cuenta con nosotros, sin publicidad, sin rastreadores.',
       'Todo lo que produce el entrenamiento se queda en este dispositivo — hasta que tú mismo elijas otra cosa: la sincronización con tu propio Google Drive, una pregunta al coach con tu propia clave o compartir cuatro números de forma anónima. Todo está apagado hasta que lo toques.',
-      'La copia es un archivo que tú guardas; la sincronización pone ese mismo archivo en tu propia carpeta de app en Drive. En ambos casos, a nosotros no fluye nada.',
+      'La copia es un archivo que tú guardas; la sincronización pone ese mismo archivo en la carpeta «Anitew» de tu propio Google Drive. En ambos casos, a nosotros no fluye nada.',
       'Para push, ANITEW guarda solo la dirección push técnica de este dispositivo, el vencimiento, la zona horaria y el texto genérico de notificación. Ningún contenido de entrenamiento o memoria.',
       'Borrar significa: vaciar el almacenamiento del navegador o quitar la app. Después ya no está — tampoco para nosotros, porque nunca lo tuvimos. Solo los números compartidos de forma anónima quedan en el total de todos.',
     ],
@@ -374,7 +374,7 @@ export const es: Dictionary = {
     practiced: '{count} recuerdos se entrenaron en las últimas 24 horas.',
     newNodes: '{count} recuerdos nuevos nacieron hoy en tu sistema.',
     stale: '«{label}» lleva mucho sin aparecer.',
-    quiet: 'Tu sistema está tranquilo. La próxima misión traza huellas nuevas.',
+    quiet: 'Hoy no toca ninguno de tus propios recuerdos.',
   },
   memory: {
     heading: 'Mi memoria',
@@ -424,8 +424,8 @@ export const es: Dictionary = {
     nextReview: 'Reencuentro',
     none: 'Aún sin conexión',
     notYet: 'Aún sin recuperar',
-    dueSoon: 'Ahora pendiente en el plan de repaso FSRS',
-    fsrsScheduled: 'FSRS elegirá el próximo momento adecuado',
+    dueSoon: 'Ahora toca repasarlo',
+    fsrsScheduled: 'La próxima fecha depende de tus respuestas',
     close: 'Cerrar detalle',
     clusters: 'Mundos de recuerdos',
     allClusters: 'Mundo entero',
@@ -447,7 +447,7 @@ export const es: Dictionary = {
   },
   sync: {
     heading: 'Sincronizar / Cerrar sesión',
-    intro: 'Tus datos van a una carpeta de app en tu propio Google Drive — el mismo archivo que la copia. Sin cuenta con nosotros, sin base de datos ANITEW en medio: los contenidos viajan directamente entre este dispositivo y Google; solo el inicio de sesión de Google pasa por el pequeño punto de acceso de ANITEW, que no guarda nada de ello. En Drive la app solo ve su propia carpeta.',
+    intro: 'Tus datos van a la carpeta «Anitew» de tu propio Google Drive — el mismo archivo que la copia. Sin cuenta con nosotros, sin base de datos ANITEW en medio: los contenidos viajan directamente entre este dispositivo y Google; solo el inicio de sesión de Google pasa por el pequeño punto de acceso de ANITEW, que no guarda nada de ello. En Drive la app solo ve su propia carpeta.',
     how: 'Sincronizar significa: primero se recoge lo que hay allí y se mezcla según las reglas de la copia — no se borra nada. Luego se sube el estado unido. Dos dispositivos que iban por separado tienen después ambos todo.',
     start: 'Iniciar sesión con Google y sincronizar',
     again: 'Sincronizar ahora',
@@ -514,7 +514,7 @@ export const es: Dictionary = {
   },
   summary: {
     heading: 'Se quedó',
-    note: 'Palabras que pudiste recuperar libremente tras codificarlas. Qué dice eso de tu memoria en conjunto lo medirá más tarde la medición — no este número.',
+    note: 'Lo que pudiste recordar libremente tras memorizarlo. Este número no dice cómo es tu memoria en conjunto — eso solo lo muestra la medición.',
     missed: 'Aún no',
     fromBefore: 'De antes',
     back: 'Atrás',
@@ -550,8 +550,8 @@ export const es: Dictionary = {
     failed: 'La carga no se completó. No se cambió nada.',
   },
   check: {
-    heading: 'Fundamento',
-    note: 'Panel provisional mientras no haya entrenamiento. Todos los valores están medidos, ninguno inventado.',
+    heading: 'Estado del sistema',
+    note: 'Ayuda cuando algo se atasca. Todos los valores se miden en este dispositivo.',
     storage: 'Almacenamiento en el dispositivo',
     storageOk: 'listo',
     storageFail: 'no disponible',
@@ -572,7 +572,7 @@ export const es: Dictionary = {
   onboarding: {
     welcomeTitle: 'Tu memoria, entrenada.',
     welcomeNote: 'ANITEW entrena la recuperación, no el CI. Cinco minutos bastan. Aprende de respuestas reales, guarda si quieres tu propia información, y separa siempre la práctica de la medición honesta.',
-    promise: 'RECORDAR · NO EL CI · LOCAL FIRST',
+    promise: 'RECORDAR · NO EL CI · EN TU DISPOSITIVO',
     memoryQuestion: '¿Qué quieres conservar de verdad?',
     memoryPlaceholder: 'Daniel trabaja en el museo, viene de Madrid y toca la guitarra.',
     memoryNote: 'De ahí nacen en este dispositivo tus primeros recuerdos y conexiones. Solo tu toque en «Conservar» los guarda.',
@@ -653,7 +653,7 @@ export const esExtras = {
     reminderNote: 'Sin cuenta. El push guarda dirección del dispositivo, hora, zona horaria y el texto genérico — ningún dato de entrenamiento.',
     whileOpen: 'Aquí solo **mientras está abierto**. iPhone/iPad: tras cerrar, solo como app de la pantalla de inicio.',
     scheduled: 'Llega como notificación del sistema, aunque ANITEW esté cerrado.',
-    privacyLead: 'ANITEW sigue siendo local-first.',
+    privacyLead: 'Tus datos se quedan contigo.',
     privacyLocal: 'Entrenamiento, recuerdos, mediciones y perfil se quedan en este dispositivo.',
     privacyPush:
       'Para push, ANITEW guarda solo la dirección push técnica de este dispositivo, el vencimiento, la zona horaria y el texto genérico de notificación. Ningún contenido de entrenamiento o memoria.',
@@ -663,7 +663,7 @@ export const esExtras = {
   },
   memoryForecast: {
     label: 'Pronóstico de olvido',
-    value: 'FSRS estima unos {days} días hasta el umbral del 90 % — a partir de al menos tres reencuentros reales.',
+    value: 'En unos {days} días, la probabilidad de que aún lo sepas baja del 90 % — estimado a partir de al menos tres repasos reales.',
   },
   memoryCount: {
     memoryOne: 'recuerdo',

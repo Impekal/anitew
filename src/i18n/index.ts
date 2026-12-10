@@ -163,7 +163,7 @@ const PUSH_TRUTH: Partial<Record<Language, PushTruthCopy>> = {
     reminderNote: 'Kein Konto. Push speichert Geräteadresse, Zeit, Zeitzone und den generischen Text — keine Trainingsdaten.',
     whileOpen: 'Hier nur **solange es offen ist**. iPhone/iPad: nach dem Schließen nur als Home-Screen-App.',
     scheduled: 'Kommt als Systemmitteilung an, auch wenn ANITEW geschlossen ist.',
-    privacyLead: 'ANITEW bleibt local-first.',
+    privacyLead: 'Deine Daten bleiben bei dir.',
     privacyLocal: 'Training, Erinnerungen, Messungen und Profil bleiben auf diesem Gerät.',
     privacyPush:
       'Für Push speichert ANITEW nur die technische Push-Adresse dieses Geräts, Fälligkeit, Zeitzone und den generischen Benachrichtigungstext. Keine Trainings- oder Gedächtnisinhalte.',
@@ -175,7 +175,7 @@ const PUSH_TRUTH: Partial<Record<Language, PushTruthCopy>> = {
     reminderNote: 'No account. Push stores device address, time, time zone and the generic text — no training data.',
     whileOpen: 'Here only **while it is open**. iPhone/iPad: after closing, only as a Home Screen app.',
     scheduled: 'Arrives as a system notification even when ANITEW is closed.',
-    privacyLead: 'ANITEW stays local-first.',
+    privacyLead: 'Your data stays with you.',
     privacyLocal: 'Training, memories, measurements and profile stay on this device.',
     privacyPush:
       'For push, ANITEW stores only this device’s technical push address, due time, time zone and the generic notification text. No training or memory content.',
@@ -193,11 +193,11 @@ export interface MemoryForecastCopy {
 const MEMORY_FORECAST_COPY: Partial<Record<Language, MemoryForecastCopy>> = {
   de: {
     label: 'Vergessensprognose',
-    value: 'FSRS schätzt etwa {days} Tage bis zur 90%-Schwelle — aus mindestens drei echten Wiedersehen.',
+    value: 'In etwa {days} Tagen sinkt die Chance, dass du es noch weißt, unter 90 % — geschätzt aus mindestens drei echten Wiedersehen.',
   },
   en: {
     label: 'Forgetting forecast',
-    value: 'FSRS estimates about {days} days to the 90% threshold — based on at least three real returns.',
+    value: 'In about {days} days the chance that you still know it drops below 90% — estimated from at least three real reviews.',
   },
 }
 
@@ -301,7 +301,7 @@ export function memoryForecastCopyFor(language: string): MemoryForecastCopy {
     MEMORY_FORECAST_COPY[language as Language] ??
     MEMORY_FORECAST_COPY[FALLBACK_LANGUAGE] ??
     MEMORY_FORECAST_COPY.de
-  return copy ?? { label: 'Forgetting forecast', value: 'FSRS: about {days} days.' }
+  return copy ?? { label: 'Forgetting forecast', value: 'About {days} days.' }
 }
 
 export function memoryCountCopyFor(language: string): MemoryCountCopy {

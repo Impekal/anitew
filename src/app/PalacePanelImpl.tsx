@@ -10,6 +10,7 @@ import {
   isOwnPalace,
 } from '../core/index.ts'
 import { walkLengthsFor, type WalkLength } from '../core/content/walkLength.ts'
+import { RemoveButton } from './RemoveButton.tsx'
 import { createOwnPalace, removeOwnPalace, saveOwnPalace } from '../data/palace.ts'
 import { scheduleDriveSync } from './driveSync.ts'
 import { ownPalaceCopyFor } from '../i18n/ownPalaceCopy.ts'
@@ -379,10 +380,9 @@ function PalaceEditor({
           {palace === undefined ? o.ownCreate : o.ownSave}
         </button>
         {palace !== undefined && (
-          <button
-            type="button"
-            className="quiet"
-            onClick={() => {
+          <RemoveButton
+            label={o.ownDiscard}
+            onRemove={() => {
               /*
                * Weggeworfen wird nur das Schild, nicht die Geschichte: Die
                * abgelegten Gegenstände bleiben in der Datenbank stehen. Ein
@@ -396,9 +396,7 @@ function PalaceEditor({
                 .catch(() => undefined)
                 .finally(onChange)
             }}
-          >
-            {o.ownDiscard}
-          </button>
+          />
         )}
         {palace === undefined && onCancel !== undefined && (
           <button type="button" className="quiet" onClick={onCancel}>

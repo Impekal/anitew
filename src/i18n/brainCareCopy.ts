@@ -54,7 +54,7 @@ const DE: BrainCareCopy = {
       Vorbeigehen liest.
     */
     heading: 'Geistig aktiv bleiben',
-    note: 'Was mit einem wachen Kopf zusammenhängt — und wie gut das jeweils belegt ist. Dieselbe Skala wie auf „Was belegt ist".',
+    note: 'Was mit einem wachen Kopf zusammenhängt — und wie gut das jeweils belegt ist. Dieselbe Skala wie auf „Was belegt ist“.',
     honest: 'Das hier sind Zusammenhänge aus Bevölkerungsdaten, keine Zusagen für dich. Kein Punkt auf dieser Seite ist ein Ersatz für ärztlichen Rat, und keiner davon macht ANITEW zu einer Gesundheitsanwendung.',
     daily: 'Tipp des Tages',
     dailyOff: 'Keinen Tipp mehr zeigen',
@@ -65,7 +65,7 @@ const DE: BrainCareCopy = {
   tips: {
       sleep: {
         title: 'Schlaf räumt auf, was du gelernt hast',
-        body: 'Während du schläfst, wird Gelerntes im Gedächtnis gefestigt — das ist einer der bestuntersuchten Befunde der Gedächtnisforschung. Praktisch heisst das: Eine Einheit am Abend und danach ordentlich Schlaf ist mehr wert als dieselbe Einheit in einer durchwachten Nacht.',
+        body: 'Während du schläfst, wird Gelerntes im Gedächtnis gefestigt — das ist einer der bestuntersuchten Befunde der Gedächtnisforschung. Praktisch heißt das: Eine Einheit am Abend und danach ordentlich Schlaf ist mehr wert als dieselbe Einheit in einer durchwachten Nacht.',
         daily: 'Nach dem Lernen schlafen — Schlaf festigt, was tagsüber dazukam.',
       },
       move: {
@@ -99,7 +99,7 @@ const DE: BrainCareCopy = {
 const EN: BrainCareCopy = {
 
     heading: 'Staying mentally active',
-    note: 'What goes together with a clear head — and how well each of it is supported. The same scale as on „What the evidence says".',
+    note: 'What goes together with a clear head — and how well each of it is supported. The same scale as on “What the evidence says”.',
     honest: 'These are associations from population data, not promises for you. Nothing on this page replaces medical advice, and none of it makes ANITEW a health application.',
     daily: 'Tip of the day',
     dailyOff: 'Stop showing tips',
@@ -145,7 +145,7 @@ const FR: BrainCareCopy = {
 
     heading: 'Rester actif mentalement',
     note: 'Ce qui va de pair avec un esprit clair — et la solidité des preuves. La même échelle que sur « Ce qui est établi ».',
-    honest: 'Ce sont des associations issues de données de population, pas des promesses pour vous. Rien ici ne remplace un avis médical, et rien ne fait d’ANITEW une application de santé.',
+    honest: 'Ce sont des associations issues de données de population, pas des promesses pour toi. Rien ici ne remplace un avis médical, et rien ne fait d’ANITEW une application de santé.',
     daily: 'Conseil du jour',
     dailyOff: 'Ne plus afficher de conseil',
     dailyOn: 'Afficher le conseil du jour',

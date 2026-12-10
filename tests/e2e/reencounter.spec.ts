@@ -114,7 +114,7 @@ test('zeigt eine wirklich fällige persönliche Erinnerung als RETURN statt als 
   await expect(page.locator('.memory-reencounter-live')).toBeVisible()
   await expect(page.locator('.memory-reencounter-live .memory-pulse-label')).toHaveText('RETURN')
   await expect(page.locator('.memory-return-name')).toContainText('Madrid')
-  await expect(page.locator('.memory-return-status')).toContainText('FSRS')
+  await expect(page.locator('.memory-return-status')).toContainText('zum Wiedersehen fällig')
   await expect(page.locator('.memory-return-context')).toContainText('Daniel')
   await expect(page.locator('.memory-return-glyph')).toBeVisible()
 

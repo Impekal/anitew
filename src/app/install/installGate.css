@@ -64,7 +64,7 @@
   display: grid;
   gap: 7px;
   margin-bottom: 18px;
-  color: rgb(235 239 233 / 74%);
+  color: var(--ink-soft);
   font-size: .9rem;
 }
 
@@ -72,10 +72,10 @@
   width: 100%;
   min-height: 48px;
   padding: 0 13px;
-  border: 1px solid rgb(142 231 208 / 18%);
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #0b1411;
-  color: #f4f1e7;
+  background: var(--card);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -167,3 +167,10 @@
     transition: none !important;
   }
 }
+
+/* Auf der Seite „App installieren“ (nicht in der dunklen Vollbildkarte) gelten die Farben des
+   gewählten Designs – sonst stand im Hellen fast weiße Schrift auf Papier. */
+.install-page .install-gate-time { color: var(--accent); }
+.install-page .install-gate-steps :is(p, li),
+.install-page .install-gate-browser-note { color: var(--ink-soft); }
+.install-page .install-gate-secondary { border-color: var(--line); color: var(--ink-soft); }

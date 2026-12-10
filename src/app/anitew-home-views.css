@@ -288,9 +288,13 @@ main.app.app-tabs:has(> .brand) > .home-editor { order: 1; }
   border-bottom: 0;
 }
 
+/* Die Grundregel des Menüs hebt das Symbol um 3 px an — in der Liste steht es auf Höhe der Schrift. */
 .home-link svg,
 .home-link .menu-icon {
   flex: 0 0 1.4rem;
+  margin: 0;
+  transform: none;
+  top: 0;
   width: 1.4rem;
   height: 1.4rem;
   color: var(--ink-soft);

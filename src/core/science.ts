@@ -251,7 +251,7 @@ export const SCIENCE: readonly ScienceClaim[] = [
   },
   {
     /*
-     * Warum ANITEW keine Punkte, Level und Freischaltungen hat.
+     * Warum Punkte und Level hier nur Übung zählen und nichts freischalten.
      *
      * Der Befund ist echt und alt: Erwartete äußere Belohnungen können die
      * eigene Motivation für eine Tätigkeit verdrängen, die jemand ohnehin

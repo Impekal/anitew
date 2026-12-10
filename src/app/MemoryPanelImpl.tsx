@@ -1,4 +1,5 @@
 import '../anitew-memory-edit.css'
+import { RemoveButton } from './RemoveButton.tsx'
 
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 
@@ -542,13 +543,7 @@ export function MemoryPanel({
                       aria-hidden="true"
                       style={{ width: `${Math.round(8 + node.strength * 92)}%` }}
                     />
-                    <button
-                      type="button"
-                      className="quiet memory-remove"
-                      onClick={() => remove(node.id)}
-                    >
-                      {texts.remove}
-                    </button>
+                    <RemoveButton label={texts.remove} className="quiet memory-remove" onRemove={() => remove(node.id)} />
                   </li>
                 ))}
               </ul>

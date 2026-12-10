@@ -79,16 +79,23 @@ export function profileOf(
      * Der Standardfehler eines Anteils. Dieselbe grobe Schätzung wie bei der
      * Messung: Sie sagt, wie stark dieselbe Person allein durch Zufall
      * schwanken kann — nicht, wie gut ihr Gedächtnis ist.
+     *
+     * Nach Wilson, nicht „Anteil ± Fehler“: Die einfache Formel wird bei 58 von 58
+     * zu „Spanne 100–100 %“ und behauptet damit genau die Gewissheit, die die Spanne
+     * verhindern soll (Durchgang 10.12.2026).
      */
-    const error = Math.sqrt((rate * (1 - rate)) / entry.chances)
+    const n = entry.chances
+    const z2 = SPREAD * SPREAD
+    const middle = (rate + z2 / (2 * n)) / (1 + z2 / n)
+    const half = (SPREAD / (1 + z2 / n)) * Math.sqrt((rate * (1 - rate)) / n + z2 / (4 * n * n))
     return {
       kind: 'measured',
       id,
       held,
       chances: entry.chances,
       rate: Math.round(rate * 100),
-      low: Math.max(0, Math.round((rate - SPREAD * error) * 100)),
-      high: Math.min(100, Math.round((rate + SPREAD * error) * 100)),
+      low: Math.max(0, Math.round((middle - half) * 100)),
+      high: Math.min(100, Math.round((middle + half) * 100)),
     } as const
   })
 }

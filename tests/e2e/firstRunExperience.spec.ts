@@ -68,7 +68,7 @@ test('der erste Eindruck trägt die englische Marke sechs Sekunden und erklärt 
   await expect(page.getByText('Coach', { exact: true })).toBeVisible()
   await expect(page.getByText('Deine Daten. Deine Kontrolle.', { exact: true }).first()).toBeVisible()
   await expect(page.locator('.first-run-highlight-icon')).toHaveCount(7)
-  await expect(page.getByText('PRIVAT · LOKAL ZUERST · DEINE DATEN, DEINE KONTROLLE')).toBeVisible()
+  await expect(page.getByText('PRIVAT · AUF DEINEM GERÄT · DEINE DATEN, DEINE KONTROLLE')).toBeVisible()
 
   await expect(page.getByText('Anmelden / Daten im Google Drive speichern', { exact: true })).toBeVisible()
   await expect(page.getByText(/sichtbaren Ordner „Anitew“/)).toBeVisible()

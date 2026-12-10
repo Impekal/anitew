@@ -56,7 +56,7 @@ export function CourseCoachPanel({ platform, locale, courses, selected, onChange
       <fieldset disabled={!ready || saving}>
         <legend className="course-sr-only">{t.mode}</legend>
         <label htmlFor="course-coach-mode">{t.mode}</label>
-        <select id="course-coach-mode" value={preferences.mode} onChange={event => void save(coachPreferences({...preferences, mode:event.target.value}))}>
+        <select id="course-coach-mode" aria-label={t.mode} value={preferences.mode} onChange={event => void save(coachPreferences({...preferences, mode:event.target.value}))}>
           <option value="default">{t.standard}</option><option value="global">{t.global}</option><option value="custom">{t.custom}</option>
         </select>
         {preferences.mode === 'global' && <><label htmlFor="course-coach-all">{t.all}</label><select id="course-coach-all" value={preferences.global} onChange={event => void save(coachPreferences({...preferences,global:event.target.value}))}>{options}</select></>}

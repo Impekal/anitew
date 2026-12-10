@@ -4,9 +4,7 @@ import type { Dictionary } from '../i18n/index.ts'
 import { useFoundation } from './useFoundation.ts'
 
 /**
- * Die vorläufige Anzeige aus M0 (siehe useFoundation.ts).
- *
- * Sie zeigt nur Gemessenes und verschwindet, sobald das Training da ist.
+ * Der Systemstatus (aus M0, siehe useFoundation.ts): nur Gemessenes, für den Fall, dass etwas klemmt.
  */
 export function FoundationPanel({
   platform,
@@ -35,7 +33,7 @@ export function FoundationPanel({
         <Row label={t.storage} value={storage} bad={state.storage === 'failed'} />
         <Row label={t.offline} value={offline} />
         <Row label={t.installed} value={state.installed ? t.yes : t.no} />
-        <Row label={t.today} value={state.today ?? '…'} hint={t.todayHint} />
+        <Row label={t.today} value={state.today === undefined ? '…' : formatDate(new Date(`${state.today}T12:00:00`).getTime())} hint={t.todayHint} />
         {state.firstSeenAt !== undefined && (
           <Row label={t.firstSeen} value={formatDate(state.firstSeenAt)} />
         )}

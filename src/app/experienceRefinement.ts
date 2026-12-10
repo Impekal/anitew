@@ -240,8 +240,12 @@ function applyTheme(theme: ThemeChoice): void {
 }
 
 function enhanceThemeControl(): void {
-  const group = document.querySelector<HTMLElement>('.menu-group-device')
-  if (group === null || group.querySelector('.theme-control') !== null) return
+  // Dieselbe Wahl steht im Menü und auf der Seite „Einstellungen“ – dort führt auch die Suche nach „dunkel“ hin.
+  document.querySelectorAll<HTMLElement>('.menu-group-device, .settings-page').forEach(addThemeControl)
+}
+
+function addThemeControl(group: HTMLElement): void {
+  if (group.querySelector('.theme-control') !== null) return
   const t = copy()
   const control = element('section', 'theme-control')
   control.setAttribute('aria-label', t.appearance)
@@ -261,7 +265,8 @@ function enhanceThemeControl(): void {
   const groupLabel = group.querySelector('.menu-label')
   if (groupLabel?.nextSibling !== null && groupLabel?.nextSibling !== undefined) {
     group.insertBefore(control, groupLabel.nextSibling)
-  } else group.append(control)
+  } else if (group.matches('.settings-page')) group.prepend(control)
+  else group.append(control)
 }
 
 let identityLookupRunning = false

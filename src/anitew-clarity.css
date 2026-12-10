@@ -1,0 +1,100 @@
+/* ANITEW — Klarheits-Schicht (Durchgang 10.12.2026)
+ *
+ * Keine neuen Farben und kein neuer Stil: Hier steht nur, was beim Durchgang durch alle Seiten
+ * schief stand, abgeschnitten war oder sich nicht lesen ließ. Lädt nachgelagert (Kaltstart P4).
+ */
+
+/* Der große Kreis steht in der Einheit und beim Ankommen in der Mitte, nicht am linken Rand. */
+.session :is(.prompted-form, .recall) > .start { align-self: center; }
+.prompted > .hint,
+.spatial-recall > .hint { max-width: none; text-align: center; }
+.onboarding .arrival-actions { justify-content: center; }
+
+/* Zwei gleichwertige Knöpfe, gleiche Höhe. */
+.summary-actions { align-items: center; margin-top: 1.25rem; }
+.summary-actions .summary-back { margin-top: 0; }
+
+/* Unter dem zentrierten Kreis steht auch der Rest zentriert. */
+.app-tabs .challenge > .hint { margin-inline: auto; text-align: center; }
+
+/* Serie und Wiedersehen: zwei Zeilen untereinander statt ineinander. */
+.today-history { display: flex; flex-direction: column; gap: 1.1rem; }
+.today-history > .training-journey { margin-bottom: 0; }
+.today-history > .streak { margin: 0; align-items: center; text-align: center; }
+
+/* Lange Wörter brechen um, statt die Knöpfe aus dem Bild zu schieben. */
+.own-card { flex-wrap: wrap; }
+.own-card-text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.memory-label { min-width: 0; overflow-wrap: anywhere; }
+.quiet.memory-remove { justify-self: end; width: auto; padding: .3rem .9rem; }
+
+/* Felder, die bisher das nackte Aussehen des Browsers hatten. */
+.own-field :is(input, select),
+.memory-deadline-field input,
+.coach-model select,
+.coach-key-label input,
+.wipe-confirm-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.memory-deadline-field input { color-scheme: inherit; }
+
+/* Links in der Farbe der App statt im Blau des Browsers. */
+.page-body a:not([class*='button']):not(.quiet) { color: var(--accent); text-underline-offset: .18em; }
+
+/* Luft zwischen Feld, Liste und Knopf. */
+.own-palace-entry { display: flex; flex-direction: column; gap: .9rem; }
+.own-palace-entry > * { margin-block: 0; }
+.coach-model-row { margin-top: .6rem; }
+
+/* Aufklappzeilen sind Tippziele. */
+.page-body summary,
+.note summary { min-height: 24px; padding-block: .35rem; }
+
+/* Kleinstschrift auf lesbare Größe. */
+main.app #challenge-heading { font-size: 11px; letter-spacing: .14em; }
+.mode .mode-range { font-size: .8em; opacity: 1; }
+main.app .start .start-label { font-size: 12px !important; letter-spacing: .24em !important; }
+
+/* Hell/Dunkel: dieselbe Wahl auch in den Einstellungen, in lesbarer Größe. */
+.settings-page .theme-control { margin: 0 0 1.1rem; }
+.settings-page .theme-label { color: var(--ink-soft); font-size: 11px; }
+.settings-page .theme-choice { min-height: 44px; font-size: 14px; }
+
+/* „Wirklich entfernen?“ hebt sich ab, ohne zu schreien. */
+.quiet.remove-asking { border-color: var(--bad); color: var(--bad); }
+
+/* Was ausgewählt ist, muss man auch im hellen Design sehen: Dort malte die Regel für alle Knöpfe
+   einer Seite (`anitew-sensory-light.css`, mit !important) jede Auswahl wieder zu. */
+html[data-anitew-theme='light'] .page .quiet.sound-area[aria-pressed='true'] {
+  background: var(--accent-soft) !important;
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent) !important;
+}
+html[data-anitew-theme='light'] .page :is(.habit-choices .quiet[aria-pressed='true'], .coach-providers .quiet[aria-pressed='true'], .guide-providers .quiet[aria-pressed='true'], .admin-tabs .quiet[aria-pressed='true'], .support-tile.support-monatlich) {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}
+html[data-anitew-theme='light'] .page :is(.habit-choices .quiet[aria-pressed='true'], .coach-providers .quiet[aria-pressed='true'], .guide-providers .quiet[aria-pressed='true'], .admin-tabs .quiet[aria-pressed='true'], .support-tile.support-monatlich) :is(.hint, small, span) { color: inherit !important; }
+@media (prefers-color-scheme: light) {
+  html[data-anitew-theme='system'] .page .quiet.sound-area[aria-pressed='true'] {
+    background: var(--accent-soft) !important;
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent) !important;
+  }
+  html[data-anitew-theme='system'] .page :is(.habit-choices .quiet[aria-pressed='true'], .coach-providers .quiet[aria-pressed='true'], .guide-providers .quiet[aria-pressed='true'], .admin-tabs .quiet[aria-pressed='true'], .support-tile.support-monatlich) {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent-ink) !important;
+  }
+  html[data-anitew-theme='system'] .page :is(.habit-choices .quiet[aria-pressed='true'], .coach-providers .quiet[aria-pressed='true'], .guide-providers .quiet[aria-pressed='true'], .admin-tabs .quiet[aria-pressed='true'], .support-tile.support-monatlich) :is(.hint, small, span) { color: inherit !important; }
+}
+
+/* Der kleine Satz auf dem eingeschalteten Ton: auf getöntem Grund lesbar. */
+.sound-area[aria-pressed='true'] .hint { color: var(--ink-soft); }

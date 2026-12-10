@@ -24,6 +24,8 @@ export interface ScienceCopy {
   claims: Readonly<Record<ScienceClaimId, { title: string; body: string }>>
   sources: string
   restsOn: string
+  /** Was in der App darauf aufbaut, in Worten der Nutzer (nicht die internen Kennungen). */
+  rests: Readonly<Partial<Record<ScienceClaimId, string>>>
   nothingRests: string
 }
 
@@ -81,7 +83,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     rewards: {
       title: 'Belohnungen können die eigene Motivation verdrängen',
-      body: 'Deshalb gibt es hier keine Punkte, keine Level und nichts Freizuschalten. Der Befund ist gut untersucht — allerdings an Aufgaben im Labor, nicht an Apps: Dass eine App **ohne** Punkte besser wirkt, ist nirgends gezeigt, und ANITEW behauptet es nicht. Die Entscheidung ist eine Haltung, keine Ableitung: Wiederkommen soll sich lohnen, weil etwas bleibt — nicht, weil eine Zahl sonst kaputtgeht. Was stattdessen da ist, kommt aus deinen echten Zahlen: die Serie mit Schutztagen, die wachsende Memory World und die Messung.',
+      body: 'Deshalb bleiben Punkte und Level hier klein: Sie zählen nur, was du geübt hast, schalten nichts frei und gehen in Pausen nicht verloren. Der Befund ist gut untersucht — allerdings an Aufgaben im Labor, nicht an Apps. Ob eine App mit oder ohne Punkte besser wirkt, ist nirgends gezeigt, und ANITEW behauptet es nicht. Unsere Haltung: Wiederkommen soll sich lohnen, weil etwas bleibt — nicht, weil eine Zahl sonst kaputtgeht. Ob du dir mehr merkst, zeigt allein die Messung.',
     },
     everyday: {
       title: 'Ob ANITEW deinem Alltag hilft',
@@ -90,6 +92,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Quellen',
   restsOn: 'Daran hängt in der App:',
+  rests: { spacing: 'der Wiederholungsplan', retrieval: 'die freie Eingabe beim Üben', forgetting: 'die Vorhersage, wann du etwas vergisst', mnemonics: 'der Gedächtnispalast und die Merktechniken', rewards: 'AP, Level und Serie ohne Druck' },
   nothingRests: 'Darauf ist in der App nichts gebaut.',
 
   },
@@ -134,7 +137,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     rewards: {
       title: 'Rewards can crowd out your own motivation',
-      body: 'That is why there are no points, no levels and nothing to unlock here. The finding is well studied — but on laboratory tasks, not on apps: that an app **without** points works better has not been shown anywhere, and ANITEW does not claim it. The decision is a stance, not a deduction: coming back should be worth it because something stays — not because a number would otherwise break. What is here instead comes from your real numbers: the streak with protected days, the growing Memory World and the measurement.',
+      body: 'That is why points and levels stay small here: they only count what you have practised, unlock nothing and are not lost when you take a break. The finding is well studied — but on laboratory tasks, not on apps. It does not show whether an app works better with or without points, and ANITEW does not claim to know. Our stance: coming back should be worth it because something stays — not because a number would otherwise break. Only the measurement shows whether you remember more.',
     },
     everyday: {
       title: 'Whether ANITEW helps your everyday life',
@@ -143,6 +146,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Sources',
   restsOn: 'What rests on it in the app:',
+  rests: { spacing: 'the review schedule', retrieval: 'typing answers from memory', forgetting: 'the forecast of when you will forget something', mnemonics: 'the memory palace and the memory techniques', rewards: 'AP, levels and the streak without pressure' },
   nothingRests: 'Nothing in the app is built on it.',
 
   },
@@ -183,11 +187,11 @@ const COPY: Record<string, ScienceCopy> = {
     },
     dementiaPrevention: {
       title: '« L’entraînement cérébral réduit le risque de démence »',
-      body: 'Vous rencontrerez ce titre, c’est pourquoi il figure ici. Deux analyses de **la même** étude ont trouvé un risque plus faible après l’entraînement à la vitesse. Mais : la démence n’était pas le critère pour lequel l’étude avait été conçue ; le premier résultat était juste sous le seuil de signification ; aucun essai indépendant ne l’a répété ; et une réanalyse publiée montre qu’après correction pour tests multiples, tous les intervalles incluent 1. Les auteurs contestent. Le débat est ouvert — ANITEW ne construit rien dessus.',
+      body: 'Tu rencontreras ce titre, c’est pourquoi il figure ici. Deux analyses de **la même** étude ont trouvé un risque plus faible après l’entraînement à la vitesse. Mais : la démence n’était pas le critère pour lequel l’étude avait été conçue ; le premier résultat était juste sous le seuil de signification ; aucun essai indépendant ne l’a répété ; et une réanalyse publiée montre qu’après correction pour tests multiples, tous les intervalles incluent 1. Les auteurs contestent. Le débat est ouvert — ANITEW ne construit rien dessus.',
     },
     rewards: {
       title: 'Les récompenses peuvent évincer la motivation propre',
-      body: 'C’est pourquoi il n’y a ici ni points, ni niveaux, ni rien à débloquer. Le résultat est bien étudié — mais sur des tâches de laboratoire, pas sur des apps : qu’une app **sans** points fonctionne mieux n’a été montré nulle part, et ANITEW ne l’affirme pas. La décision est une posture, pas une déduction : revenir doit valoir la peine parce que quelque chose reste — pas parce qu’un chiffre se casserait sinon. Ce qui existe à la place vient de tes vrais chiffres : la série avec ses jours de protection, la Memory World qui grandit et la mesure.',
+      body: 'C’est pourquoi les points et les niveaux restent discrets ici : ils comptent seulement ce que tu as pratiqué, ne débloquent rien et ne se perdent pas pendant une pause. Le résultat est bien étudié — mais sur des tâches de laboratoire, pas sur des apps. Il ne montre pas si une app fonctionne mieux avec ou sans points, et ANITEW ne l’affirme pas. Notre position : revenir doit valoir la peine parce que quelque chose reste — pas parce qu’un chiffre se casserait sinon. Seule la mesure montre si tu retiens davantage.',
     },
     everyday: {
       title: 'Si ANITEW aide ton quotidien',
@@ -196,6 +200,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Sources',
   restsOn: 'Ce qui en dépend dans l’app :',
+  rests: { spacing: 'le plan de révision', retrieval: 'la réponse libre pendant l’entraînement', forgetting: 'la prévision du moment où tu oublieras', mnemonics: 'le palais de la mémoire et les techniques de mémorisation', rewards: 'AP, niveaux et série sans pression' },
   nothingRests: 'Rien dans l’app n’est construit dessus.',
 
   },
@@ -240,7 +245,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     rewards: {
       title: 'Las recompensas pueden desplazar la motivación propia',
-      body: 'Por eso aquí no hay puntos, ni niveles, ni nada que desbloquear. El hallazgo está bien estudiado — aunque en tareas de laboratorio, no en apps: que una app **sin** puntos funcione mejor no se ha demostrado en ningún sitio, y ANITEW no lo afirma. La decisión es una postura, no una deducción: volver debe valer la pena porque algo se queda — no porque si no se rompa un número. Lo que hay en su lugar sale de tus números reales: la racha con días de protección, la Memory World que crece y la medición.',
+      body: 'Por eso aquí los puntos y los niveles son discretos: solo cuentan lo que has practicado, no desbloquean nada y no se pierden en las pausas. El hallazgo está bien estudiado — aunque en tareas de laboratorio, no en apps. No muestra si una app funciona mejor con puntos o sin ellos, y ANITEW no lo afirma. Nuestra postura: volver debe valer la pena porque algo se queda — no porque si no se rompa un número. Solo la medición muestra si recuerdas más.',
     },
     everyday: {
       title: 'Si ANITEW ayuda a tu día a día',
@@ -249,6 +254,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Fuentes',
   restsOn: 'Lo que depende de ello en la app:',
+  rests: { spacing: 'el plan de repaso', retrieval: 'la respuesta libre al practicar', forgetting: 'la previsión de cuándo olvidarás algo', mnemonics: 'el palacio de la memoria y las técnicas de memorización', rewards: 'AP, niveles y racha sin presión' },
   nothingRests: 'Sobre esto no está construido nada en la app.',
 
   },
@@ -293,7 +299,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     rewards: {
       title: 'I premi possono spiazzare la motivazione propria',
-      body: 'Per questo qui non ci sono punti, né livelli, né nulla da sbloccare. Il risultato è ben studiato — però su compiti di laboratorio, non su app: che un’app **senza** punti funzioni meglio non è dimostrato da nessuna parte, e ANITEW non lo afferma. La decisione è una postura, non una deduzione: tornare deve valere la pena perché qualcosa resta — non perché altrimenti si rompe un numero. Ciò che c’è al suo posto viene dai tuoi numeri veri: la serie con i giorni di protezione, la Memory World che cresce e la misurazione.',
+      body: 'Per questo qui punti e livelli restano discreti: contano solo ciò che hai esercitato, non sbloccano nulla e non si perdono nelle pause. Il risultato è ben studiato — però su compiti di laboratorio, non su app. Non mostra se un’app funzioni meglio con o senza punti, e ANITEW non lo afferma. La nostra posizione: tornare deve valere la pena perché qualcosa resta — non perché altrimenti si rompe un numero. Solo la misurazione mostra se ricordi di più.',
     },
     everyday: {
       title: 'Se ANITEW aiuta la tua vita quotidiana',
@@ -302,6 +308,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Fonti',
   restsOn: 'Cosa ne dipende nell’app:',
+  rests: { spacing: 'il piano di ripasso', retrieval: 'la risposta libera durante l’esercizio', forgetting: 'la previsione di quando dimenticherai qualcosa', mnemonics: 'il palazzo della memoria e le tecniche di memorizzazione', rewards: 'AP, livelli e serie senza pressione' },
   nothingRests: 'Su questo nell’app non è costruito nulla.',
 
   },
@@ -346,7 +353,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     rewards: {
       title: 'As recompensas podem afastar a motivação própria',
-      body: 'Por isso aqui não há pontos, nem níveis, nem nada para desbloquear. O resultado está bem estudado — mas em tarefas de laboratório, não em apps: que uma app **sem** pontos funcione melhor não está demonstrado em lado nenhum, e a ANITEW não o afirma. A decisão é uma postura, não uma dedução: voltar deve valer a pena porque algo fica — não porque senão um número se parte. O que existe em vez disso vem dos teus números reais: a série com dias de proteção, a Memory World que cresce e a medição.',
+      body: 'Por isso aqui os pontos e os níveis são discretos: só contam o que praticaste, não desbloqueiam nada e não se perdem nas pausas. O resultado está bem estudado — mas em tarefas de laboratório, não em apps. Não mostra se uma app funciona melhor com ou sem pontos, e a ANITEW não o afirma. A nossa posição: voltar deve valer a pena porque algo fica — não porque senão um número se parte. Só a medição mostra se te lembras de mais.',
     },
     everyday: {
       title: 'Se a ANITEW ajuda o teu dia a dia',
@@ -355,6 +362,7 @@ const COPY: Record<string, ScienceCopy> = {
   },
   sources: 'Fontes',
   restsOn: 'O que depende disto na app:',
+  rests: { spacing: 'o plano de revisão', retrieval: 'a resposta livre ao praticar', forgetting: 'a previsão de quando vais esquecer algo', mnemonics: 'o palácio da memória e as técnicas de memorização', rewards: 'AP, níveis e série sem pressão' },
   nothingRests: 'Sobre isto nada na app está construído.',
 
   },

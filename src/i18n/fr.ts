@@ -232,7 +232,7 @@ export const fr: Dictionary = {
     sourceBenchmark: 'Source : mesure scientifique',
     sourceNone: 'Source : pas encore de mesure',
     benchmarkChange: 'Changement au-delà de l’incertitude de comptage : marge de {low} à {high} points de pourcentage.',
-    benchmarkNoChange: 'Changement dans l’incertitude de comptage (marge de {low} à {high}).',
+    benchmarkNoChange: 'Changement dans l’incertitude de comptage (marge de {low} à {high} points de pourcentage).',
     note: 'Seul le retour est compté : combien de fois une information est revenue après des jours et était encore là. Ta réussite le jour même de l’apprentissage n’est volontairement pas ici — c’est de la pratique, pas de la mémoire.',
     names: {
       words: 'Mots',
@@ -258,7 +258,7 @@ export const fr: Dictionary = {
     focus: 'Aujourd’hui avec un accent sur :',
     focusWhy: 'De ce qui est revenu, c’est là qu’il en est resté le moins. Cela change dès que les chiffres changent.',
     focusWhyGoal: 'Parce que tu te l’es proposé. Dès que tes propres chiffres disent quelque chose, ce sont eux qui comptent.',
-    focusWhyDue: 'FSRS a programmé ces contenus pour aujourd’hui. Le composeur les glisse dans le temps disponible.',
+    focusWhyDue: 'Ces contenus sont à revoir aujourd’hui. La séance en prend autant que le temps le permet.',
     focusWhyPersonal: 'Les contenus personnels sans premier entraînement reçoivent d’abord aujourd’hui un lien rappelable.',
     focusWhyInterference: 'Dans les dernières réponses, du semblable s’est mélangé plusieurs fois. Aujourd’hui, c’est exactement cela qu’on sépare.',
     focusWhyUndertrained: 'Cette dimension d’entraînement a eu jusqu’ici le moins d’occasions réelles.',
@@ -308,11 +308,11 @@ export const fr: Dictionary = {
   },
   privacy: {
     heading: 'Confidentialité',
-    lead: 'ANITEW reste local-first.',
+    lead: 'Tes données restent chez toi.',
     points: [
       'Pas de compte chez nous, pas de publicité, pas de traceurs.',
       'Tout ce que produit l’entraînement reste sur cet appareil — jusqu’à ce que tu choisisses toi-même autre chose : la synchronisation avec ton propre Google Drive, une question au coach avec ta propre clé ou le partage anonyme de quatre nombres. Tout cela est coupé tant que tu n’y touches pas.',
-      'La sauvegarde est un fichier que tu enregistres ; la synchronisation dépose ce même fichier dans ton propre dossier d’app Drive. Dans les deux cas, rien ne circule vers nous.',
+      'La sauvegarde est un fichier que tu enregistres ; la synchronisation dépose ce même fichier dans le dossier « Anitew » de ton propre Google Drive. Dans les deux cas, rien ne circule vers nous.',
       'Pour le push, ANITEW n’enregistre que l’adresse push technique de cet appareil, l’échéance, le fuseau horaire et le texte générique de notification. Aucun contenu d’entraînement ou de mémoire.',
       'Supprimer veut dire : vider le stockage du navigateur ou retirer l’app. Après, c’est parti — pour nous aussi, car nous ne l’avons jamais eu. Seuls les nombres partagés anonymement restent dans le total de tous.',
     ],
@@ -374,7 +374,7 @@ export const fr: Dictionary = {
     practiced: '{count} souvenirs ont été entraînés dans les dernières 24 heures.',
     newNodes: '{count} nouveaux souvenirs sont nés aujourd’hui dans ton système.',
     stale: '« {label} » n’est pas apparu depuis longtemps.',
-    quiet: 'Ton système est calme. La prochaine mission pose de nouvelles traces.',
+    quiet: 'Aucun de tes propres souvenirs n’est à revoir aujourd’hui.',
   },
   memory: {
     heading: 'Ma mémoire',
@@ -424,8 +424,8 @@ export const fr: Dictionary = {
     nextReview: 'Retour',
     none: 'Pas encore de lien',
     notYet: 'Pas encore rappelé',
-    dueSoon: 'Dû maintenant dans le plan de révision FSRS',
-    fsrsScheduled: 'FSRS choisira le prochain moment adapté',
+    dueSoon: 'À revoir maintenant',
+    fsrsScheduled: 'La prochaine date dépend de tes réponses',
     close: 'Fermer le détail',
     clusters: 'Mondes de souvenirs',
     allClusters: 'Monde entier',
@@ -447,7 +447,7 @@ export const fr: Dictionary = {
   },
   sync: {
     heading: 'Synchroniser / Se déconnecter',
-    intro: 'Tes données vont dans un dossier d’app de ton propre Google Drive — le même fichier que la sauvegarde. Pas de compte chez nous, pas de base ANITEW entre les deux : les contenus circulent directement entre cet appareil et Google ; seule la connexion Google passe par le petit point de connexion d’ANITEW, qui n’en garde rien. Dans Drive, l’app ne voit que son propre dossier.',
+    intro: 'Tes données vont dans le dossier « Anitew » de ton propre Google Drive — le même fichier que la sauvegarde. Pas de compte chez nous, pas de base ANITEW entre les deux : les contenus circulent directement entre cet appareil et Google ; seule la connexion Google passe par le petit point de connexion d’ANITEW, qui n’en garde rien. Dans Drive, l’app ne voit que son propre dossier.',
     how: 'Synchroniser veut dire : d’abord on va chercher ce qui s’y trouve et on le fusionne selon les règles de la sauvegarde — rien n’est supprimé. Puis l’état réuni est déposé. Deux appareils qui ont vécu séparés ont ensuite tous les deux tout.',
     start: 'Se connecter avec Google et synchroniser',
     again: 'Synchroniser maintenant',
@@ -514,7 +514,7 @@ export const fr: Dictionary = {
   },
   summary: {
     heading: 'Resté',
-    note: 'Les mots que tu as pu rappeler librement après l’encodage. Ce que cela dit de ta mémoire dans l’ensemble, c’est la mesure qui le mesurera plus tard — pas ce chiffre.',
+    note: 'Ce que tu as pu rappeler librement après l’avoir mémorisé. Ce chiffre ne dit pas ce que vaut ta mémoire dans l’ensemble — seule la mesure le montre.',
     missed: 'Pas encore là',
     fromBefore: 'D’avant',
     back: 'Retour',
@@ -550,8 +550,8 @@ export const fr: Dictionary = {
     failed: 'Le chargement n’a pas abouti. Rien n’a été modifié.',
   },
   check: {
-    heading: 'Fondation',
-    note: 'Affichage provisoire tant qu’aucun entraînement ne tourne. Toutes les valeurs sont mesurées, aucune n’est inventée.',
+    heading: 'État du système',
+    note: 'Utile quand quelque chose coince. Toutes les valeurs sont mesurées sur cet appareil.',
     storage: 'Stockage sur l’appareil',
     storageOk: 'prêt',
     storageFail: 'indisponible',
@@ -572,7 +572,7 @@ export const fr: Dictionary = {
   onboarding: {
     welcomeTitle: 'Ta mémoire, entraînée.',
     welcomeNote: 'ANITEW entraîne le rappel, pas le QI. Cinq minutes suffisent. Il apprend de vraies réponses, retient si tu veux tes propres informations, et sépare toujours la pratique de la mesure honnête.',
-    promise: 'RETENIR · PAS LE QI · LOCAL FIRST',
+    promise: 'RETENIR · PAS LE QI · SUR TON APPAREIL',
     memoryQuestion: 'Que veux-tu vraiment retenir ?',
     memoryPlaceholder: 'Daniel travaille au musée, vient de Madrid et joue de la guitare.',
     memoryNote: 'De là naissent sur cet appareil tes premiers souvenirs et liens. Seul ton toucher sur « Garder » les enregistre.',
@@ -653,7 +653,7 @@ export const frExtras = {
     reminderNote: 'Pas de compte. Le push enregistre l’adresse de l’appareil, l’heure, le fuseau horaire et le texte générique — aucune donnée d’entraînement.',
     whileOpen: 'Ici seulement **tant que c’est ouvert**. iPhone/iPad : après la fermeture, seulement comme app de l’écran d’accueil.',
     scheduled: 'Arrive comme notification système, même quand ANITEW est fermé.',
-    privacyLead: 'ANITEW reste local-first.',
+    privacyLead: 'Tes données restent chez toi.',
     privacyLocal: 'Entraînement, souvenirs, mesures et profil restent sur cet appareil.',
     privacyPush:
       'Pour le push, ANITEW n’enregistre que l’adresse push technique de cet appareil, l’échéance, le fuseau horaire et le texte générique de notification. Aucun contenu d’entraînement ou de mémoire.',
@@ -663,7 +663,7 @@ export const frExtras = {
   },
   memoryForecast: {
     label: 'Prévision d’oubli',
-    value: 'FSRS estime environ {days} jours jusqu’au seuil de 90 % — à partir d’au moins trois vrais retours.',
+    value: 'Dans environ {days} jours, la chance que tu le saches encore passe sous 90 % — estimation à partir d’au moins trois vraies révisions.',
   },
   memoryCount: {
     memoryOne: 'souvenir',

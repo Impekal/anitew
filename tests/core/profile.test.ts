@@ -137,6 +137,14 @@ describe('was das Profil sagt — und was nicht', () => {
     expect(words.high).toBeLessThanOrEqual(100)
   })
 
+  it('behauptet auch bei lauter Treffern keine Gewissheit', () => {
+    const [all] = profileOf({ words: full(58, 0) })
+    const [none] = profileOf({ words: full(58, 58) })
+    if (all?.kind !== 'measured' || none?.kind !== 'measured') throw new Error('nicht gemessen')
+    expect([all.low, all.high]).toEqual([94, 100])
+    expect([none.low, none.high]).toEqual([0, 6])
+  })
+
   it('wird enger, je mehr Gelegenheiten es gab', () => {
     const few = profileOf({ words: full(20, 4) })[0]
     const many = profileOf({ words: full(200, 40) })[0]

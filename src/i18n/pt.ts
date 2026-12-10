@@ -100,7 +100,7 @@ export const pt: Dictionary = {
       facts: 'O teu cartão: pergunta e resposta. Constrói uma ponte — uma imagem onde entram as duas.',
       memory: 'A tua memória. Vê tudo junto — uma imagem em que tudo está pendurado na âncora.',
       people: 'Alguém que muita gente conhece. Ano, área, origem — pendura os três no nome.',
-      math: 'Uma operação e o seu resultado. Não calcule — memorize: 7 × 8 é 56, tal como «Paris é a capital».',
+      math: 'Uma operação e o seu resultado. Não calcules — memoriza: 7 × 8 é 56, tal como «Paris é a capital».',
       // Querabruf (D13): Bis zum 06.09. stand hier nichts — das Modul war
       // nie zu sehen, also fiel die leere Zeile niemandem auf.
       associative: 'Duas coisas que andam juntas. Daqui a pouco a pergunta vem do outro lado.',
@@ -234,7 +234,7 @@ export const pt: Dictionary = {
     sourceBenchmark: 'Fonte: medição científica',
     sourceNone: 'Fonte: ainda sem medição',
     benchmarkChange: 'Mudança para lá da incerteza de contagem: margem de {low} a {high} pontos percentuais.',
-    benchmarkNoChange: 'Mudança dentro da incerteza de contagem (margem de {low} a {high}).',
+    benchmarkNoChange: 'Mudança dentro da incerteza de contagem (margem de {low} a {high} pontos percentuais).',
     note: 'Só se conta o reencontro: quantas vezes uma informação voltou passados dias e ainda lá estava. Como te sais no próprio dia de aprender não está aqui de propósito — isso é prática, não memória.',
     names: {
       words: 'Palavras',
@@ -260,7 +260,7 @@ export const pt: Dictionary = {
     focus: 'Hoje com foco em:',
     focusWhy: 'Do que voltou, foi aí que menos ficou. Muda assim que os números mudarem.',
     focusWhyGoal: 'Porque assim o quiseste. Assim que os teus próprios números disserem algo, contam eles.',
-    focusWhyDue: 'O FSRS marcou estes conteúdos para hoje. O compositor encaixa-os no tempo disponível.',
+    focusWhyDue: 'Estes conteúdos estão para rever hoje. A sessão leva tantos quantos couberem no tempo.',
     focusWhyPersonal: 'Conteúdos próprios sem primeiro treino recebem hoje primeiro uma ligação recuperável.',
     focusWhyInterference: 'Nas últimas respostas o parecido misturou-se várias vezes. Hoje separa-se exatamente isso.',
     focusWhyUndertrained: 'Esta dimensão de treino teve até agora as menos ocasiões reais.',
@@ -310,11 +310,11 @@ export const pt: Dictionary = {
   },
   privacy: {
     heading: 'Privacidade',
-    lead: 'A ANITEW continua local-first.',
+    lead: 'Os teus dados ficam contigo.',
     points: [
       'Sem conta connosco, sem publicidade, sem rastreadores.',
       'Tudo o que o treino produz fica neste aparelho — até tu próprio escolheres outra coisa: a sincronização com o teu próprio Google Drive, uma pergunta ao coach com a tua própria chave ou a partilha anónima de quatro números. Tudo está desligado até lhe tocares.',
-      'A cópia é um ficheiro que tu guardas; a sincronização põe esse mesmo ficheiro na tua própria pasta de app no Drive. Em ambos os casos, nada flui para nós.',
+      'A cópia é um ficheiro que tu guardas; a sincronização põe esse mesmo ficheiro na pasta «Anitew» do teu próprio Google Drive. Em ambos os casos, nada flui para nós.',
       'Para o push, a ANITEW guarda só o endereço push técnico deste aparelho, o vencimento, o fuso horário e o texto genérico de notificação. Nenhum conteúdo de treino ou de memória.',
       'Apagar significa: esvaziar o armazenamento do navegador ou remover a app. Depois desapareceu — para nós também, porque nunca o tivemos. Só os números partilhados de forma anónima ficam no total de todos.',
     ],
@@ -376,7 +376,7 @@ export const pt: Dictionary = {
     practiced: '{count} memórias foram treinadas nas últimas 24 horas.',
     newNodes: '{count} memórias novas nasceram hoje no teu sistema.',
     stale: '«{label}» há muito que não aparece.',
-    quiet: 'O teu sistema está tranquilo. A próxima missão traça pistas novas.',
+    quiet: 'Hoje nenhuma das tuas próprias memórias está para rever.',
   },
   memory: {
     heading: 'A minha memória',
@@ -426,8 +426,8 @@ export const pt: Dictionary = {
     nextReview: 'Reencontro',
     none: 'Ainda sem ligação',
     notYet: 'Ainda não recuperado',
-    dueSoon: 'Agora devido no plano de revisão FSRS',
-    fsrsScheduled: 'O FSRS escolherá o próximo momento adequado',
+    dueSoon: 'Para rever agora',
+    fsrsScheduled: 'A próxima data depende das tuas respostas',
     close: 'Fechar o detalhe',
     clusters: 'Mundos de memórias',
     allClusters: 'Mundo inteiro',
@@ -449,7 +449,7 @@ export const pt: Dictionary = {
   },
   sync: {
     heading: 'Sincronizar / Terminar sessão',
-    intro: 'Os teus dados vão para uma pasta de app no teu próprio Google Drive — o mesmo ficheiro da cópia. Sem conta connosco, sem base de dados ANITEW pelo meio: os conteúdos viajam diretamente entre este aparelho e a Google; só o início de sessão Google passa pelo pequeno ponto de acesso da ANITEW, que não guarda nada disso. No Drive a app só vê a sua própria pasta.',
+    intro: 'Os teus dados vão para a pasta «Anitew» do teu próprio Google Drive — o mesmo ficheiro da cópia. Sem conta connosco, sem base de dados ANITEW pelo meio: os conteúdos viajam diretamente entre este aparelho e a Google; só o início de sessão Google passa pelo pequeno ponto de acesso da ANITEW, que não guarda nada disso. No Drive a app só vê a sua própria pasta.',
     how: 'Sincronizar significa: primeiro vai-se buscar o que lá está e mistura-se pelas regras da cópia — nada é apagado. Depois o estado unido é carregado. Dois aparelhos que andaram separados ficam depois ambos com tudo.',
     start: 'Iniciar sessão com a Google e sincronizar',
     again: 'Sincronizar agora',
@@ -516,7 +516,7 @@ export const pt: Dictionary = {
   },
   summary: {
     heading: 'Ficou',
-    note: 'Palavras que conseguiste recuperar livremente depois de as codificar. O que isso diz da tua memória no conjunto, medi-lo-á mais tarde a medição — não este número.',
+    note: 'O que conseguiste recordar livremente depois de memorizar. Este número não diz como é a tua memória no conjunto — só a medição o mostra.',
     missed: 'Ainda não',
     fromBefore: 'De antes',
     back: 'Voltar',
@@ -552,8 +552,8 @@ export const pt: Dictionary = {
     failed: 'O carregamento não se concluiu. Nada foi alterado.',
   },
   check: {
-    heading: 'Fundação',
-    note: 'Painel provisório enquanto não há treino. Todos os valores são medidos, nenhum é inventado.',
+    heading: 'Estado do sistema',
+    note: 'Ajuda quando algo emperra. Todos os valores são medidos neste aparelho.',
     storage: 'Armazenamento no aparelho',
     storageOk: 'pronto',
     storageFail: 'indisponível',
@@ -574,7 +574,7 @@ export const pt: Dictionary = {
   onboarding: {
     welcomeTitle: 'A tua memória, treinada.',
     welcomeNote: 'A ANITEW treina a recuperação, não o QI. Cinco minutos chegam. Aprende com respostas reais, guarda se quiseres a tua própria informação, e separa sempre a prática da medição honesta.',
-    promise: 'LEMBRAR · NÃO O QI · LOCAL FIRST',
+    promise: 'LEMBRAR · NÃO O QI · NO TEU APARELHO',
     memoryQuestion: 'O que queres guardar de verdade?',
     memoryPlaceholder: 'O Daniel trabalha no museu, vem de Madrid e toca guitarra.',
     memoryNote: 'Daí nascem neste aparelho as tuas primeiras memórias e ligações. Só o teu toque em «Guardar» as grava.',
@@ -655,7 +655,7 @@ export const ptExtras = {
     reminderNote: 'Sem conta. O push guarda endereço do aparelho, hora, fuso horário e o texto genérico — nenhum dado de treino.',
     whileOpen: 'Aqui só **enquanto está aberta**. iPhone/iPad: depois de fechar, só como app do ecrã inicial.',
     scheduled: 'Chega como notificação do sistema, mesmo com a ANITEW fechada.',
-    privacyLead: 'A ANITEW continua local-first.',
+    privacyLead: 'Os teus dados ficam contigo.',
     privacyLocal: 'Treino, memórias, medições e perfil ficam neste aparelho.',
     privacyPush:
       'Para o push, a ANITEW guarda só o endereço push técnico deste aparelho, o vencimento, o fuso horário e o texto genérico de notificação. Nenhum conteúdo de treino ou de memória.',
@@ -665,7 +665,7 @@ export const ptExtras = {
   },
   memoryForecast: {
     label: 'Previsão de esquecimento',
-    value: 'O FSRS estima cerca de {days} dias até ao limiar de 90% — a partir de pelo menos três reencontros reais.',
+    value: 'Dentro de cerca de {days} dias, a probabilidade de ainda o saberes desce abaixo dos 90% — estimativa a partir de pelo menos três revisões reais.',
   },
   memoryCount: {
     memoryOne: 'memória',

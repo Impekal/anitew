@@ -9,7 +9,7 @@
 .support-ways { display: grid; gap: 0.6rem; }
 .support-way-title { margin: 0.4rem 0 0; font-weight: 600; color: var(--ink); }
 .support-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; }
-.support-tile { min-height: 52px; justify-content: center; flex-direction: column; gap: 0.25rem; }
+.support-tile { display: flex; align-items: center; min-height: 52px; justify-content: center; flex-direction: column; gap: 0.25rem; }
 .support-tile .pay-logos { margin-right: 0; }
 .support-tile.support-monatlich { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .support-coffee { min-height: 48px; }

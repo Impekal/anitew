@@ -636,14 +636,6 @@
   box-shadow: 0 0 18px rgb(216 168 90 / 38%), 0 0 0 7px rgb(216 168 90 / 4%);
 }
 
-/* Secondary controls recede; daily interaction belongs to the world. */
-.footer {
-  opacity: .58;
-  transition: opacity 240ms ease;
-}
-.footer:focus-within,
-.footer:hover { opacity: 1; }
-
 /* ── Motion -------------------------------------------------------------- */
 @keyframes living-orbit {
   to { transform: rotate(360deg); }

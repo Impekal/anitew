@@ -1,4 +1,5 @@
 import '../anitew-memory-edit.css'
+import { RemoveButton } from './RemoveButton.tsx'
 
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 
@@ -554,9 +555,7 @@ export function OwnPanel({
                     >
                       {e.edit}
                     </button>
-                    <button type="button" className="quiet" onClick={() => remove(fact.prompt)}>
-                      {texts.remove}
-                    </button>
+                    <RemoveButton label={texts.remove} onRemove={() => remove(fact.prompt)} />
                   </>
                 )}
               </li>

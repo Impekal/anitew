@@ -341,7 +341,7 @@ const COPY: Record<string, LearnCopy> = {
     nextDigit: 'A seguir: o {digit}',
     hooksHeading: 'Algarismo e som',
     orderWhy:
-      'Porquê não 0, 1, 2…? Porque vêm primeiro os algarismos cuja ponte se vê: 1, 2 e 3 dependem do número de hastes, 4 e 5 de uma palavra e de um número, 9 e 8 da forma. O 0 e o 6 ficam no fim — a sua ponte é a mais fraca, e começar por aí faz toda a técnica parecer arbitrária.',
+      'Porque não 0, 1, 2…? Porque vêm primeiro os algarismos cuja ponte se vê: 1, 2 e 3 dependem do número de hastes, 4 e 5 de uma palavra e de um número, 9 e 8 da forma. O 0 e o 6 ficam no fim — a sua ponte é a mais fraca, e começar por aí faz toda a técnica parecer arbitrária.',
     practiseHeading: 'Praticar',
     practiseWhat: {
       story: 'Uma série de palavras para memorizar e recordar — nada mais.',

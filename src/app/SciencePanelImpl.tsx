@@ -49,7 +49,7 @@ export function SciencePanelImpl({ language }: { language: string }) {
 
                 <p className="rests">
                   {claim.restsOn.length > 0
-                    ? `${t.restsOn} ${claim.restsOn.join(' · ')}`
+                    ? `${t.restsOn} ${t.rests[claim.id] ?? ''}`
                     : t.nothingRests}
                 </p>
 

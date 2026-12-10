@@ -4,7 +4,7 @@ import { openPage, startButton, visit } from './helpers.ts'
 
 /** Der Systemcheck liegt zusammengeklappt am Fuß (D-011/G-2). */
 async function openFoundation(page: Page) {
-  await openPage(page, 'Fundament')
+  await openPage(page, 'Systemstatus')
   await expect(page.locator('.foundation')).toBeVisible()
 }
 
@@ -115,7 +115,7 @@ test('kennt den Trainingstag, mit der Grenze um 4 Uhr', async ({ page }) => {
   await visit(page)
   await openFoundation(page)
   const day = page.locator('.foundation .row', { hasText: 'Trainingstag' }).locator('dd')
-  await expect(day).toHaveText(/^\d{4}-\d{2}-\d{2}$/)
+  await expect(day).toHaveText(/^(\d{1,2}\. \p{L}+|\p{L}+ \d{1,2},) \d{4}$/u)
 })
 
 test('hält den ersten Bildschirm frei von Technik', async ({ page }) => {
@@ -147,7 +147,7 @@ test('ist als App installierbar', async ({ page, request }) => {
 
   // Der Service Worker ist die Bedingung für „ohne Netz nutzbar“ — die
   // Anzeige dazu steht seit dem Menü-Umbau auf ihrer eigenen Seite.
-  await openPage(page, 'Fundament')
+  await openPage(page, 'Systemstatus')
   await expect(page.locator('.foundation .row', { hasText: 'Ohne Netz' }).locator('dd')).toHaveText(
     /bereit|wird eingerichtet/,
   )

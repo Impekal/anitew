@@ -7,7 +7,7 @@ test('sagt knapp, was lokal bleibt und was Push technisch braucht', async ({ pag
   await expect(startButton(page)).toBeVisible()
   await openPage(page, 'Datenschutz')
 
-  await expect(page.locator('.privacy-lead')).toHaveText('ANITEW bleibt local-first.')
+  await expect(page.locator('.privacy-lead')).toHaveText('Deine Daten bleiben bei dir.')
   await expect(page.locator('.privacy-points li')).toHaveCount(5)
   await expect(page.getByText(/Training, Erinnerungen, Messungen und Profil bleiben auf diesem Gerät/)).toBeVisible()
   await expect(page.getByText(/technische Push-Adresse dieses Geräts/)).toBeVisible()

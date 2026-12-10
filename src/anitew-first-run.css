@@ -35,11 +35,11 @@
    und die Pillen darunter zentriert bleiben. */
 .onboarding .arrival-language-caption {
   flex-basis: 100%;
-  color: rgb(180 205 188 / 46%);
+  color: var(--ink-soft);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 650;
-  letter-spacing: .24em;
+  letter-spacing: .16em;
   text-align: center;
   text-transform: uppercase;
 }
@@ -55,19 +55,19 @@
   padding: 0 13px;
   border: 1px solid rgb(140 207 192 / 18%);
   border-radius: 999px;
-  background: rgb(8 14 12 / 58%);
-  color: rgb(180 205 188 / 68%);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  color: var(--ink-soft);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .onboarding .arrival-language-choice-active {
   border-color: rgb(216 168 90 / 48%);
-  background: rgb(216 168 90 / 10%);
-  color: rgb(255 226 169 / 96%);
+  background: var(--accent-soft);
+  color: var(--ink);
   box-shadow: 0 0 22px rgb(216 168 90 / 10%);
 }
 .onboarding .arrival-language-choice:disabled {
@@ -84,7 +84,7 @@
 }
 .first-run-philosophy {
   margin: 8px auto 0;
-  color: rgb(216 168 90 / 78%);
+  color: var(--accent);
   font-family: var(--serif);
   font-size: 13px;
   letter-spacing: .04em;
@@ -107,7 +107,7 @@
 .first-run-adaptive {
   max-width: 50ch;
   margin: 18px auto 0;
-  color: rgb(140 207 192 / 86%);
+  color: var(--calm);
   font-family: var(--serif);
   font-size: 15px;
   line-height: 1.48;
@@ -116,9 +116,9 @@
 }
 .first-run-different {
   margin: 34px 0 15px;
-  color: rgb(216 168 90 / 68%);
+  color: var(--accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .28em;
   text-align: center;
   text-transform: uppercase;
@@ -148,7 +148,7 @@
 }
 .first-run-highlight strong {
   display: block;
-  color: rgb(240 238 228 / 92%);
+  color: var(--ink);
   font-family: var(--serif);
   font-size: 14px;
   font-weight: 540;
@@ -156,22 +156,22 @@
 }
 .first-run-highlight p {
   margin: 6px 0 0;
-  color: rgb(180 205 188 / 62%);
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
   line-height: 1.45;
 }
 .first-run-trust {
   margin: 18px auto 0;
-  color: rgb(140 207 192 / 56%);
+  color: var(--calm);
   font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: .2em;
+  font-size: 10px;
+  letter-spacing: .12em;
   text-align: center;
 }
 .first-run-questions {
   max-width: 54ch;
   margin: 26px auto 8px;
-  color: rgb(240 238 228 / 68%);
+  color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
@@ -215,9 +215,9 @@
 }
 .first-run-guide-counter {
   margin: 0 0 9px;
-  color: rgb(140 207 192 / 56%);
+  color: var(--calm);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .22em;
 }
 .first-run-guide-title {
@@ -230,7 +230,7 @@
 .first-run-guide-body {
   max-width: 56ch;
   margin: 9px 0 0;
-  color: rgb(220 226 217 / 72%);
+  color: var(--ink-soft);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -251,15 +251,15 @@
   border: 0;
   padding: 0 8px;
   background: transparent;
-  color: rgb(180 205 188 / 52%);
-  font-size: 11px;
+  color: var(--ink-soft);
+  font-size: 13px;
 }
 .first-run-guide-next {
   border: 1px solid rgb(216 168 90 / 30%);
   padding: 0 18px;
-  background: rgb(216 168 90 / 9%);
-  color: rgb(255 226 169 / 92%);
-  font-size: 12px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13px;
   letter-spacing: .04em;
   box-shadow: 0 0 28px rgb(216 168 90 / 8%);
 }
@@ -291,10 +291,10 @@
   border-radius: 999px;
   background:
     radial-gradient(circle at 50% 0%, rgb(216 168 90 / 10%), transparent 70%),
-    rgb(8 14 12 / 68%);
-  color: rgb(255 226 169 / 94%);
+    var(--card);
+  color: var(--ink);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .15em;
   text-transform: uppercase;
   box-shadow: 0 0 30px rgb(216 168 90 / 8%);
