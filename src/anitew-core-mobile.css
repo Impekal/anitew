@@ -88,7 +88,6 @@
   .drawer .drawer-item .menu-icon {
     width: 36px !important;
     height: 36px !important;
-    justify-self: start;
   }
 
   .drawer .drawer-item > span,

@@ -537,7 +537,6 @@ body::before {
 .constellation:not(.constellation-tappable) .constellation-reise {
   animation: node-drift 97s ease-in-out infinite;
 }
-}
 
 
 .constellation-node-anchor {

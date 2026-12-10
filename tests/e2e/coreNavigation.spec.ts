@@ -118,3 +118,27 @@ test.describe('verbundenes Konto im mobilen Core', () => {
     expect(accountBox!.y - (closeBox!.y + closeBox!.height)).toBeGreaterThanOrEqual(12)
   })
 })
+
+/*
+ * Fund vom 10.12.2026 im iOS-Simulator: Sieben Zeichen unter „App & Gerät“ saßen auf dem Handy rund 5 px
+ * zu weit links in ihrem Feld, weil eine alte Regel sie an den Rand schob.
+ */
+test('jedes Menüzeichen sitzt mittig in seinem Feld', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 790 })
+  await visit(page)
+  await page.locator('button.hamburger').click()
+  await expect(page.locator('.drawer')).toBeVisible()
+  const offsets = await page.locator('.drawer .menu-glyph-wrap').evaluateAll((tiles) =>
+    tiles.map((tile) => {
+      const outer = tile.getBoundingClientRect()
+      const inner = tile.querySelector('svg')!.getBoundingClientRect()
+      return {
+        kind: (tile as HTMLElement).dataset.iconKind,
+        x: Math.abs(inner.x + inner.width / 2 - outer.x - outer.width / 2),
+        y: Math.abs(inner.y + inner.height / 2 - outer.y - outer.height / 2),
+      }
+    }),
+  )
+  expect(offsets.length).toBeGreaterThan(15)
+  expect(offsets.filter(({ x, y }) => x > 1 || y > 1)).toEqual([])
+})
