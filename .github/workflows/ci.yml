@@ -113,7 +113,15 @@ jobs:
           name: dist
           path: dist
       - name: Browser für die E2E-Tests
-        run: npx playwright install --with-deps chromium
+        # Nur die Installation wird wiederholt, nie ein Test: Am 10.12.2026 waren die Paketlisten des
+        # CI-Rechners kurz nicht erreichbar, und eine fertige Korrektur blieb deshalb liegen.
+        run: |
+          for versuch in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "::warning::Browser-Installation, Versuch $versuch fehlgeschlagen"
+            sleep 20
+          done
+          exit 1
       - name: ${{ matrix.name }}
         run: npx playwright test ${{ matrix.args }}
 
