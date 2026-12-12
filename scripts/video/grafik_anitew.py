@@ -8,7 +8,7 @@ dieselbe Fläche wie Kurse und Schlussbild (`bildsprache.hintergrund()`), Avenir
 Messing. Ruhig: Der Hintergrund steht still, keine Kamerafahrt — Bewegung kommt nur aus der App.
 Schreibt nach `<W>/grafik/` (gemeinsam) und `<W>/<film>/grafik/text-handy-<n>.png` (durchsichtig).
 """
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 
 W, FILM = Path(sys.argv[1]), sys.argv[2]
@@ -18,17 +18,28 @@ sys.path.insert(0, str(PILOT))
 import bildsprache as B
 from PIL import Image, ImageDraw
 
-LAYOUT = json.loads((HIER / 'layout.json').read_text())
+# Hochkant (ANITEW_HOCH=1, Nutzer 13.12.2026): 1080×1920, Titel oben, Gerät groß; Dateien mit „hoch-“ davor.
+HOCH = os.environ.get('ANITEW_HOCH') == '1'
+LAYOUT = {k: v for k, v in json.loads((HIER / ('layout-hoch.json' if HOCH else 'layout.json')).read_text()).items() if not k.startswith('_')}
+BW, BH = (1080, 1920) if HOCH else (1920, 1080)
+VOR = 'hoch-' if HOCH else ''
 G = W / 'grafik'; G.mkdir(parents=True, exist_ok=True)
 
-# Hintergrund: die Kursfläche, still.
-B.hintergrund().convert('RGB').resize((1920, 1080)).save(G / 'hintergrund.png')
+# Hintergrund: die Kursfläche, still. Hochkant: die Mitte der Fläche, in die Höhe gezogen (ein Verlauf, kein Motiv).
+if HOCH:
+    # Hochkant: die Mitte der Fläche (1080×1080), oben und unten gespiegelt angesetzt — nahtlos, nichts verzerrt.
+    from PIL import ImageOps
+    mitte = B.hintergrund().convert('RGB').resize((1920, 1080)).crop((420, 0, 1500, 1080))
+    turm = Image.new('RGB', (1080, 3240)); turm.paste(ImageOps.flip(mitte), (0, 0)); turm.paste(mitte, (0, 1080)); turm.paste(ImageOps.flip(mitte), (0, 2160))
+    turm.crop((0, 660, 1080, 2580)).save(G / 'hoch-hintergrund.png')
+else:
+    B.hintergrund().convert('RGB').resize((1920, 1080)).save(G / 'hintergrund.png')
 
 # Gerätrahmen mit durchsichtigem Bildschirm: Handy (Statusleiste, Kamerainsel), Tablet (Statusleiste),
 # Laptop (Unterteil). Wie die AKIYES-Rahmen, in den Farben der Kursbilder.
 for g, L in LAYOUT.items():
     x, y, w, h, rand, r = L['x'], L['y'], L['w'], L['h'], L['rand'], L['radius']
-    rahmen = Image.new('RGBA', (1920, 1080), (0, 0, 0, 0))
+    rahmen = Image.new('RGBA', (BW, BH), (0, 0, 0, 0))
     d = ImageDraw.Draw(rahmen)
     d.rounded_rectangle((x - rand, y - rand, x + w + rand, y + h + rand), radius=r + rand, fill=(17, 19, 22, 255), outline=(58, 63, 70, 255), width=2)
     d.rounded_rectangle((x, y, x + w, y + h), radius=r, fill=(0, 0, 0, 0))
@@ -36,13 +47,15 @@ for g, L in LAYOUT.items():
     if st:
         d.rounded_rectangle((x, y, x + w, y + st + r), radius=r, fill=(12, 17, 16, 255))
         d.rectangle((x, y + st, x + w, y + st + r), fill=(0, 0, 0, 0))
-        B.beschriften(d, x + (34 if g == 'handy' else 26), y + st / 2 + 1, '9:41', 15 if g == 'handy' else 13, B.TINTE, B.MITTEL, anker='lm')
+        k = w / 412 if g == 'handy' else 1   # Hochkant ist das Handy größer: Uhr und Kamerainsel wachsen mit.
+        B.beschriften(d, x + (34 * k if g == 'handy' else 26), y + st / 2 + 1, '9:41', round(15 * k) if g == 'handy' else 13, B.TINTE, B.MITTEL, anker='lm')
     if g == 'handy':
-        d.rounded_rectangle((x + w / 2 - 50, y + 9, x + w / 2 + 50, y + 37), radius=14, fill=(5, 6, 7, 255))
+        k = w / 412
+        d.rounded_rectangle((x + w / 2 - 50 * k, y + 9 * k, x + w / 2 + 50 * k, y + 37 * k), radius=14 * k, fill=(5, 6, 7, 255))
     if g == 'laptop':
         d.rounded_rectangle((x - rand - 120, y + h + rand, x + w + rand + 120, y + h + rand + 26), radius=18, fill=(160, 163, 169, 255))
         d.rounded_rectangle((x + w / 2 - 110, y + h + rand, x + w / 2 + 110, y + h + rand + 10), radius=8, fill=(122, 125, 131, 255))
-    rahmen.save(G / f'rahmen-{g}.png')
+    rahmen.save(G / f'{VOR}rahmen-{g}.png')
 
 # Bildtexte je Abschnitt.
 film = json.loads(subprocess.run(['node', '-e', f"const f=require('{HIER}/filme/{FILM}.cjs');process.stdout.write(JSON.stringify(f.abschnitte.map(a=>a.bild)))"],
@@ -64,8 +77,24 @@ def zeilen(d, text, groesse, schnitt, max_breite):
 
 for g, L in LAYOUT.items():
   for i, t in enumerate(film, 1):
-    im = Image.new('RGBA', (1920, 1080), (0, 0, 0, 0))
+    im = Image.new('RGBA', (BW, BH), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
+    if L['text'] == 'hoch':
+        # Wie PRODIGENIO: oben mittig die Kapitälchenzeile, darunter groß der Titel, dann die Unterzeile.
+        B.beschriften(d, BW / 2, 150, t['oben'].upper(), 30, B.MESSING, B.MITTEL, sperr=.22)
+        titel = zeilen(d, t['titel'], 78, B.LEICHT, BW - 120)
+        if len(titel) == 2:   # ausgewogen umbrechen statt ein Wort allein in der zweiten Zeile
+            w_ = t['titel'].split(); fnt = B.f(78, B.LEICHT)
+            titel = min(([' '.join(w_[:n]), ' '.join(w_[n:])] for n in range(1, len(w_))),
+                        key=lambda zz: max(d.textlength(z, font=fnt) for z in zz))
+        yy = 240
+        for z in titel:
+            B.beschriften(d, BW / 2, yy, z, 78, B.TINTE, B.LEICHT); yy += 90
+        for z in zeilen(d, t['zeile'], 40, B.LEICHT, BW - 160):
+            B.beschriften(d, BW / 2, yy - 4, z, 40, B.TINTE, B.LEICHT, deckkraft=.78); yy += 50
+        assert yy < L['y'] - L['rand'] + 40, f'Bildtext {i} zu lang für hochkant: {t}'
+        im.save(Z / f'text-{VOR}{g}-{i}.png')
+        continue
     if L['text'] == 'oben':
         # Laptop: eine Zeile über dem Bildschirm, mittig; „tap“ heißt hier „click“ (wie die Laptop-Ansagen).
         t = {k: re.sub(r'\btap\b', 'click', re.sub(r'\bTap\b', 'Click', v)) for k, v in t.items()}

@@ -11,7 +11,7 @@ wird aus dem Produktcode erzeugt (`erzeuge-tonsignatur.py`) und muss bitgleich m
 Länge: die Signatur plus 1,4 s Stand, damit die Adresse lesbar bleibt.
 Schreibt `<W>/abspann/abspann.mp4` (1920×1080, 30 fps, Ton 48 kHz) und `abspann.json`.
 """
-import importlib.util, json, math, subprocess, sys
+import importlib.util, json, math, os, subprocess, sys
 from pathlib import Path
 
 W = Path(sys.argv[1])
@@ -22,7 +22,10 @@ S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 B, KB, TS = S.B, S.KB, S.TS
 from PIL import Image, ImageDraw
 
-AUS = W / 'abspann'; AUS.mkdir(parents=True, exist_ok=True)
+# Hochkant (ANITEW_HOCH=1, Nutzer 13.12.2026): dasselbe Schlussbild, die Mitte (Zeichen, Wortmarke) aus dem
+# Querbild geschnitten und auf die gespiegelte Kursfläche gesetzt; Motto, Adresse, Plaketten darunter, größer.
+HOCH = os.environ.get('ANITEW_HOCH') == '1'
+AUS = W / ('abspann-hoch' if HOCH else 'abspann'); AUS.mkdir(parents=True, exist_ok=True)
 SIG = AUS / 'signatur.wav'
 KURS_SIG = PILOT.parents[1] / 'outputs/tonsignatur-2026-11-25/signatur-schluss.wav'
 subprocess.run([str(PILOT / 'venv/bin/python'), str(PILOT / 'erzeuge-tonsignatur.py'), '--ziel', str(SIG)], check=True, capture_output=True)
@@ -42,16 +45,49 @@ PLAK = AUS / 'plaketten.png'
 subprocess.run(['node', str(Path(__file__).with_name('plaketten.cjs')), str(PLAK)], check=True, capture_output=True)
 plak = Image.open(PLAK).convert('RGBA')
 
+from PIL import ImageOps
+_grund = None
+
+
+def hochkant(quer, t):
+    """Querbild → 1080×1920: Mitte 1080×1080 mit Zeichen und Wortmarke, oben und unten gespiegelt fortgesetzt
+    (wie `grafik_anitew.py`), damit der Übergang vom Film ins Schlussbild ohne Naht bleibt."""
+    mitte = quer.convert('RGB').crop((420, 0, 1500, 1080))
+    # Oben und unten nur die Fläche desselben Augenblicks (ohne Zeichen und Wortmarke), gespiegelt angesetzt.
+    from PIL import ImageChops
+    flaeche = B.kamera(ImageChops.add(B.hintergrund().copy(), B.aurora(t)), t).convert('RGB').crop((420, 0, 1500, 1080))
+    turm = Image.new('RGB', (1080, 3240)); turm.paste(ImageOps.flip(flaeche), (0, 0)); turm.paste(mitte, (0, 1080)); turm.paste(ImageOps.flip(flaeche), (0, 2160))
+    # Zeichen bei y = B.H/2 - 60 = 480 im Querbild → im Hochbild bei M = 760: Ausschnitt ab 1080 + 480 - 760.
+    bild = turm.crop((0, 800, 1080, 2720))
+    return bild
+
+
 stumm = AUS / 'abspann-stumm.mp4'
-p = subprocess.Popen([S.FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{B.W}x{B.H}', '-r', str(B.FPS),
+BW, BH = (1080, 1920) if HOCH else (B.W, B.H)
+p = subprocess.Popen([S.FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{BW}x{BH}', '-r', str(B.FPS),
                       '-i', '-', '-an', '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', str(stumm)],
                      stdin=subprocess.PIPE)
 for n in range(bilder):
     t = n / B.FPS
     im = S.schlussbild(t, laenge)
-    d = ImageDraw.Draw(im)
     aus = min(1.0, max(0.0, (laenge - t) / .4))
     ein = lambda ab: max(0.0, min(1.0, (t - ab) / .6)) * aus
+    if HOCH:
+        im = hochkant(im, t)
+        d = ImageDraw.Draw(im)
+        M = 760   # Mitte des Zeichens im Hochbild (Querbild: B.H/2 - 60 → hier M)
+        B.beschriften(d, BW / 2, M + 60 + 262, MOTTO, 52, B.TINTE, B.LEICHT, deckkraft=ein(1.0) * .92)
+        B.beschriften(d, BW / 2, M + 60 + 340, ADRESSE, 36, B.MESSING, B.LEICHT, sperr=.12, deckkraft=ein(1.6) * .78)
+        ep = ein(2.0)
+        B.beschriften(d, BW / 2, M + 60 + 430, BALD.upper(), 22, B.MESSING, B.MITTEL, sperr=.24, deckkraft=ep * .9)
+        if ep > 0:
+            schicht = plak.resize((round(plak.width * 1.4), round(plak.height * 1.4)), Image.LANCZOS)
+            schicht.putalpha(schicht.getchannel('A').point(lambda a: int(a * ep)))
+            im.paste(schicht, (int(BW / 2 - schicht.width / 2), int(M + 60 + 458 + (1 - ep) * 14)), schicht)
+        B.beschriften(d, BW / 2, BH - 70, POWERED, 26, B.TINTE, B.LEICHT, sperr=.08, deckkraft=ein(3.9) * .5)
+        p.stdin.write(im.convert('RGB').tobytes())
+        continue
+    d = ImageDraw.Draw(im)
     # Motto unter der Wortmarke (ab 1,0 s, zugleich gesprochen), dann Adresse, Plaketten, ganz unten „powered by“.
     B.beschriften(d, B.W / 2, B.H / 2 + 212, MOTTO, 40, B.TINTE, B.LEICHT, deckkraft=ein(1.0) * .92)
     B.beschriften(d, B.W / 2, B.H / 2 + 270, ADRESSE, 28, B.MESSING, B.LEICHT, sperr=.12, deckkraft=ein(1.6) * .78)

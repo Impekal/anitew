@@ -16,25 +16,31 @@ import json, os, subprocess, sys
 W, FILM, g = sys.argv[1], sys.argv[2], sys.argv[3]
 HIER = os.path.dirname(os.path.abspath(__file__))
 F = f'{W}/{FILM}'
-L = json.load(open(f'{HIER}/layout.json'))[g]
-A = json.load(open(f'{F}/aufnahme-{g}.json'))
+# Hochkant (ANITEW_HOCH=1, Nutzer 13.12.2026): 1080×1920, Titel oben; Grafik/Abspann/Ausgabe mit „hoch“.
+HOCH = os.environ.get('ANITEW_HOCH') == '1'
+VOR = 'hoch-' if HOCH else ''
+L = json.load(open(f'{HIER}/{"layout-hoch" if HOCH else "layout"}.json'))[g]
+A = json.load(open(f'{F}/aufnahme-{g}{"-hoch" if HOCH else ""}.json'))
 TON = f'{F}/ton'
 alle_texte = json.load(open(f'{TON}/texte.json'))
 # Englisch ist die Vorgabe (Nutzer 3.12.2026: „Videos sind auch per Default in Englisch“), Deutsch die zweite Spur.
 SPRACHEN = [l for l in ('en', 'de', 'fr') if os.path.exists(f'{TON}/dauer-{l}.json') and l in alle_texte]
+# Nur bestimmte Sprachen (z. B. Musterfilm Deutsch): ANITEW_SPRACHEN=de — die erste ist dann die Tonspur im MP4.
+if os.environ.get('ANITEW_SPRACHEN'):
+    SPRACHEN = [l for l in os.environ['ANITEW_SPRACHEN'].split(',') if l in SPRACHEN]
 ABTON = f'{W}/abspann/ton'
 abtexte = json.load(open(f'{ABTON}/texte.json'))
 ISO = {'en': 'eng', 'de': 'deu', 'fr': 'fra'}
 NAME = {'en': 'English — Atta', 'de': 'Deutsch — Atta', 'fr': 'Français — Atta'}
-out = f'{F}/out'; os.makedirs(out, exist_ok=True)
+out = f'{F}/out' + ('-hoch' if HOCH else ''); os.makedirs(out, exist_ok=True)
 FPS = 30
 z = A['zeiten']; t0 = z[0]
 LETZTES = max(z[-1], A.get('ende', 0) - 1.1)
 T = LETZTES - t0 + 0.4
 keys = A['reihenfolge']
 start = {k: A['abschnitte'][k] - t0 for k in keys}
-ABSPANN = f'{W}/abspann/abspann.mp4'
-AB_DAUER = json.load(open(f'{W}/abspann/abspann.json'))['sekunden']
+ABSPANN = f'{W}/abspann{"-hoch" if HOCH else ""}/abspann.mp4'
+AB_DAUER = json.load(open(f'{W}/abspann{"-hoch" if HOCH else ""}/abspann.json'))['sekunden']
 
 
 def run(cmd):
@@ -46,12 +52,13 @@ def run(cmd):
 # 1) Bildschirm
 w, h = L['w'], L['h'] - L['status']
 w -= w % 2; h -= h % 2
-bilder = sorted(os.listdir(f'{F}/frames-{g}'))
+BILDER = f'{F}/frames-{g}' + ('-hoch' if HOCH else '')
+bilder = sorted(os.listdir(BILDER))
 with open(f'{out}/{g}-liste.txt', 'w') as f:
     for i, name in enumerate(bilder):
         d = (z[i + 1] - z[i]) if i + 1 < len(z) else LETZTES - z[i] + 0.4
-        f.write(f"file '{F}/frames-{g}/{name}'\nduration {max(d, 0.001):.4f}\n")
-    f.write(f"file '{F}/frames-{g}/{bilder[-1]}'\n")
+        f.write(f"file '{BILDER}/{name}'\nduration {max(d, 0.001):.4f}\n")
+    f.write(f"file '{BILDER}/{bilder[-1]}'\n")
 run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{out}/{g}-liste.txt', '-vf',
      f'scale={w}:{h}:flags=lanczos,fps={FPS},format=yuv420p', '-c:v', 'libx264', '-crf', '15', '-preset', 'medium', f'{out}/{g}-bildschirm.mp4'])
 
@@ -61,10 +68,10 @@ for i, k in enumerate(keys):
     a = max(0, start[k] - 0.1)
     b = start[keys[i + 1]] - 0.1 if i + 1 < len(keys) else T
     abschnitt.append((a, b))
-inp = ['-loop', '1', '-framerate', str(FPS), '-t', f'{T:.3f}', '-i', f'{W}/grafik/hintergrund.png', '-i', f'{out}/{g}-bildschirm.mp4',
-       '-loop', '1', '-framerate', '1', '-t', f'{T:.3f}', '-i', f'{W}/grafik/rahmen-{g}.png']
+inp = ['-loop', '1', '-framerate', str(FPS), '-t', f'{T:.3f}', '-i', f'{W}/grafik/{VOR}hintergrund.png', '-i', f'{out}/{g}-bildschirm.mp4',
+       '-loop', '1', '-framerate', '1', '-t', f'{T:.3f}', '-i', f'{W}/grafik/{VOR}rahmen-{g}.png']
 for i, (a, b) in enumerate(abschnitt):
-    inp += ['-loop', '1', '-framerate', str(FPS), '-t', f'{b - a:.3f}', '-i', f'{F}/grafik/text-{g}-{i + 1}.png']
+    inp += ['-loop', '1', '-framerate', str(FPS), '-t', f'{b - a:.3f}', '-i', f'{F}/grafik/text-{VOR}{g}-{i + 1}.png']
 fil = [f"[2]fps={FPS}[rahmen]", f"[0][1]overlay={L['x']}:{L['y'] + L['status']}:shortest=0[a0]", "[a0][rahmen]overlay=0:0[b0]"]
 last = 'b0'
 for i, (a, b) in enumerate(abschnitt):

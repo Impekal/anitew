@@ -20,7 +20,8 @@ const GERAETE = {
 }
 const G = GERAETE[GERAET]
 const MAUS = !G.hasTouch
-const BILDER = `${F}/frames-${GERAET}`
+const HOCH_ = process.env.ANITEW_HOCH === '1' ? '-hoch' : ''
+const BILDER = `${F}/frames-${GERAET}${HOCH_}`
 fs.mkdirSync(BILDER, { recursive: true })
 for (const f of fs.readdirSync(BILDER)) fs.unlinkSync(`${BILDER}/${f}`)
 const dauer = JSON.parse(fs.readFileSync(`${F}/ton/dauer.json`, 'utf8'))
@@ -32,7 +33,9 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
    * ist erteilt, eine Nachfrage erscheint nicht im Bild.
    */
   const kamera = FILM.kamera ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-video-capture=${FILM.kamera(W)}`] : []
-  const b = await chromium.launch({ ...(FILM.chrome ? { channel: 'chrome' } : {}), args: kamera })
+  // Hochkant (ANITEW_HOCH=1): das Gerät erscheint groß, also volle Geräteauflösung statt CSS-Pixeln im Screencast.
+  const scharf = process.env.ANITEW_HOCH === '1' ? [`--force-device-scale-factor=${G.deviceScaleFactor}`] : []
+  const b = await chromium.launch({ ...(FILM.chrome ? { channel: 'chrome' } : {}), args: [...kamera, ...scharf] })
   const ctx = await b.newContext({ locale: FILM.oberflaeche === 'de' ? 'de-DE' : 'en-US', viewport: G.viewport, deviceScaleFactor: G.deviceScaleFactor, isMobile: G.isMobile, hasTouch: G.hasTouch, serviceWorkers: 'block', ...(G.ua ? { userAgent: G.ua } : {}), ...(FILM.kamera ? { permissions: ['camera'] } : {}), ...(FILM.rechte ? { permissions: FILM.rechte } : {}) })
   const p = await ctx.newPage()
   await p.addInitScript(({ maus, alsWebseite }) => {
@@ -359,7 +362,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
   await warte(800)
   await cdp.send('Page.stopScreencast')
   await warte(300)
-  fs.writeFileSync(`${F}/aufnahme-${GERAET}.json`, JSON.stringify({ zeiten, abschnitte, reihenfolge, ende: Date.now() / 1000 }, null, 1))
+  fs.writeFileSync(`${F}/aufnahme-${GERAET}${HOCH_}.json`, JSON.stringify({ zeiten, abschnitte, reihenfolge, ende: Date.now() / 1000 }, null, 1))
   console.log('Bilder', zeiten.length, 'Dauer', (zeiten[zeiten.length - 1] - zeiten[0]).toFixed(1))
   await b.close()
 })()
