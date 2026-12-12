@@ -79,12 +79,12 @@ export const es: Dictionary = {
     settleHint: 'Toca cuando estés a punto',
     round: 'Ronda',
     phases: {
-      focus: 'FOCUS',
-      encode: 'ENCODE',
-      connect: 'CONNECT',
-      retrieve: 'RETRIEVE',
-      interfere: 'INTERFERE',
-      return: 'RETURN',
+      focus: 'ENFOQUE',
+      encode: 'MEMORIZAR',
+      connect: 'CONECTAR',
+      retrieve: 'RECORDAR',
+      interfere: 'DISTRAER',
+      return: 'REENCUENTRO',
     },
     encodeHints: {
       words: 'Mira. Una palabra tras otra.',

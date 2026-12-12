@@ -120,12 +120,12 @@ export const de = {
     settleHint: 'Antippen, wenn du bereit bist',
     round: 'Runde',
     phases: {
-      focus: 'FOCUS',
-      encode: 'ENCODE',
-      connect: 'CONNECT',
-      retrieve: 'RETRIEVE',
-      interfere: 'INTERFERE',
-      return: 'RETURN',
+      focus: 'FOKUS',
+      encode: 'EINPRÄGEN',
+      connect: 'VERBINDEN',
+      retrieve: 'ABRUFEN',
+      interfere: 'ABLENKEN',
+      return: 'WIEDERSEHEN',
     },
     /*
       Je Modul ein eigener Satz, als Verzeichnis und nicht als Kette von

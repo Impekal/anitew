@@ -80,11 +80,11 @@ export const it: Dictionary = {
     round: 'Turno',
     phases: {
       focus: 'FOCUS',
-      encode: 'ENCODE',
-      connect: 'CONNECT',
-      retrieve: 'RETRIEVE',
-      interfere: 'INTERFERE',
-      return: 'RETURN',
+      encode: 'MEMORIZZARE',
+      connect: 'COLLEGARE',
+      retrieve: 'RICHIAMARE',
+      interfere: 'DISTRARRE',
+      return: 'RITROVARE',
     },
     encodeHints: {
       words: 'Guarda. Una parola alla volta.',

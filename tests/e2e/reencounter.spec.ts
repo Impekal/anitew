@@ -112,7 +112,7 @@ test('zeigt eine wirklich fällige persönliche Erinnerung als RETURN statt als 
 
   await page.reload()
   await expect(page.locator('.memory-reencounter-live')).toBeVisible()
-  await expect(page.locator('.memory-reencounter-live .memory-pulse-label')).toHaveText('RETURN')
+  await expect(page.locator('.memory-reencounter-live .memory-pulse-label')).toHaveText('WIEDERSEHEN')
   await expect(page.locator('.memory-return-name')).toContainText('Madrid')
   await expect(page.locator('.memory-return-status')).toContainText('zum Wiedersehen fällig')
   await expect(page.locator('.memory-return-context')).toContainText('Daniel')
@@ -131,7 +131,7 @@ test('reagiert nach einem echten Abruf kurz mit der betroffenen Memory World', a
 
   await page.reload()
   await expect(page.locator('.memory-afterglow-live')).toBeVisible()
-  await expect(page.locator('.memory-afterglow-live .memory-pulse-label')).toHaveText('RETRIEVE')
+  await expect(page.locator('.memory-afterglow-live .memory-pulse-label')).toHaveText('ABRUFEN')
   await expect(page.locator('.memory-return-name')).toContainText('Daniel')
   await expect(page.locator('.memory-return-status')).toContainText('2 Erinnerungen')
 })

@@ -80,11 +80,11 @@ export const fr: Dictionary = {
     round: 'Manche',
     phases: {
       focus: 'FOCUS',
-      encode: 'ENCODE',
-      connect: 'CONNECT',
-      retrieve: 'RETRIEVE',
-      interfere: 'INTERFERE',
-      return: 'RETURN',
+      encode: 'MÉMORISER',
+      connect: 'RELIER',
+      retrieve: 'RAPPELER',
+      interfere: 'DISTRAIRE',
+      return: 'RETROUVER',
     },
     encodeHints: {
       words: 'Regarde. Un mot après l’autre.',
