@@ -9,6 +9,8 @@ export { Verwaltung } from './admin.js'
 const APP_ORIGIN = 'https://anitew.impekal.com'
 const OLD_ORIGIN = 'https://anitew.impekaltech.workers.dev'
 const APP_ORIGINS = [APP_ORIGIN, OLD_ORIGIN]
+/** Was auf der alten Adresse zur Hauptadresse umgeleitet wird (wrangler.jsonc, run_worker_first). */
+const PAGE_PATHS = ['/', '/index.html']
 /** Die Adresse dieser Anfrage, wenn sie eine der App ist — sonst die Hauptadresse. */
 function appOrigin(request) {
   const origin = new URL(request.url).origin
@@ -1004,6 +1006,15 @@ async function nvidiaModels(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    /*
+     * Alte Adresse aus (Nutzer 13.12.2026: „du kannst alte worker.dev adresse ausschalten“). Wer sie
+     * aufruft, landet auf der Hauptadresse. Nur die Seite selbst wird umgeleitet: Anmeldung, Drive und
+     * Push bleiben dort erreichbar, damit eine schon installierte alte App ihre Daten noch über Drive
+     * mitnehmen kann (ihr Service Worker zeigt weiter den Umzugshinweis).
+     */
+    if (url.origin === OLD_ORIGIN && PAGE_PATHS.includes(url.pathname) && (request.method === 'GET' || request.method === 'HEAD')) {
+      return Response.redirect(`${APP_ORIGIN}${url.pathname === '/index.html' ? '/' : url.pathname}${url.search}`, 301)
+    }
     if (url.pathname === '/oauth/google/callback' && request.method === 'GET') {
       return handleCallback(request, env)
     }

@@ -13,14 +13,15 @@
   "compatibility_date": "2026-08-23",
   "main": "./worker/index.js",
   // Umzug (Nutzer 2.12.2026): die Hauptadresse am Worker, wie AKIYES. Die alte Adresse
-  // (anitew.impekaltech.workers.dev) bleibt an, bis alles mitgenommen ist.
+  // (anitew.impekaltech.workers.dev) leitet seit 13.12.2026 auf die Hauptadresse um (worker/index.js);
+  // sie bleibt technisch an, damit Anmeldung und Drive für den Umzug alter Daten weiter gehen.
   "routes": [{ "pattern": "anitew.impekal.com", "custom_domain": true }],
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/videos/*", "/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/fortschritt", "/api/verwaltung/*"]
+    "run_worker_first": ["/", "/index.html", "/videos/*", "/oauth/google/*", "/push/*", "/api/nvidia/models", "/api/nvidia/chat/completions", "/api/unterstuetzen", "/api/unterstuetzen/bestaetigen", "/api/fortschritt", "/api/verwaltung/*"]
   },
   "durable_objects": {
     "bindings": [

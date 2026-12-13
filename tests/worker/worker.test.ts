@@ -1075,3 +1075,21 @@ describe('das PushReminder-Durable-Object', () => {
     }
   })
 })
+
+describe('die alte Adresse', () => {
+  it('leitet die Seite auf die Hauptadresse um, mit Suchteil – die neue Adresse liefert die App selbst', async () => {
+    for (const [path, target] of [['/', 'https://anitew.impekal.com/'], ['/index.html', 'https://anitew.impekal.com/'], ['/?umzugHinweis=1', 'https://anitew.impekal.com/?umzugHinweis=1']]) {
+      const response = await workerModule.fetch(new Request(`${ORIGIN}${path}`), stubEnv())
+      expect(response.status).toBe(301)
+      expect(response.headers.get('location')).toBe(target)
+    }
+    const fresh = await workerModule.fetch(new Request('https://anitew.impekal.com/'), stubEnv())
+    expect(fresh.status).toBe(200)
+    expect(await fresh.text()).toBe('asset')
+  })
+
+  it('lässt Anmeldung und Drive dort weiterlaufen, damit eine alte App ihre Daten noch mitnehmen kann', async () => {
+    const token = await workerModule.fetch(post('/oauth/google/access-token', {}), stubEnv())
+    expect(token.status).not.toBe(301)
+  })
+})
