@@ -36,6 +36,21 @@ test('bietet beim ersten Öffnen „Mit Google anmelden – Daten holen“ an', 
   expect(target.searchParams.get('scope')).toContain('drive.file')
 })
 
+test('der Hinweis wechselt mit der Sprache des Willkommensbildschirms', async ({ page }) => {
+  // Nutzer 13.12.2026, iPhone: „Auch wenn man die Sprache ändert, ändert sich das hier nicht.“
+  await page.goto('/?ankunft=1')
+  const notice = page.locator('.arrival-notice')
+  await expect(notice).toContainText('Schon ANITEW benutzt?')
+  await page.locator('.arrival-language:not(.arrival-language-training) .arrival-language-choice', { hasText: /^EN$/ }).click()
+  await expect(notice).toContainText('Used ANITEW before?')
+  await expect(notice.getByRole('button', { name: 'Sign in with Google – get my data' })).toBeVisible()
+  await expect(notice.getByRole('button', { name: 'I’m new here' })).toBeVisible()
+  await page.locator('.arrival-language:not(.arrival-language-training) .arrival-language-choice', { hasText: /^FR$/ }).click()
+  await expect(notice).toContainText('Tu as déjà utilisé ANITEW ?')
+  await page.locator('.arrival-language:not(.arrival-language-training) .arrival-language-choice', { hasText: /^DE$/ }).click()
+  await expect(notice).toContainText('Schon ANITEW benutzt?')
+})
+
 test('„Ich bin neu hier“ schließt den Hinweis für immer; ohne Prüfschalter bleibt das Ankommen wie bisher', async ({ page }) => {
   await page.goto('/')
   await page.locator('.onboarding').first().waitFor()

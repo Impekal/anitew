@@ -25,7 +25,30 @@ export function arrivalNoticeCopy(language: string) {
 
 const FRESH = 'anitew.arrival.fresh'
 
+/*
+ * Der Hinweis steht außerhalb von React. Wechselt jemand auf dem Willkommensbildschirm die Sprache,
+ * zieht er deshalb nicht von selbst mit (Nutzer 13.12.2026, iPhone: „Auch wenn man die Sprache ändert,
+ * ändert sich das hier nicht“). Er hört darum auf `<html lang>`, das useLanguage setzt.
+ */
+let languageWatch: MutationObserver | undefined
+
+function currentCopy() {
+  return arrivalNoticeCopy(document.documentElement.lang || navigator.language || 'de')
+}
+
+function relabel(box: Element): void {
+  const copy = currentCopy()
+  const text = box.querySelector('p')
+  if (text !== null) text.textContent = copy.text
+  const go = box.querySelector('.arrival-notice-google')
+  if (go !== null) go.textContent = copy.go
+  const fresh = box.querySelector('.arrival-notice-fresh')
+  if (fresh !== null) fresh.textContent = copy.fresh
+}
+
 export function hideArrivalNotice(): void {
+  languageWatch?.disconnect()
+  languageWatch = undefined
   document.querySelector('.arrival-notice')?.remove()
 }
 
@@ -37,7 +60,7 @@ export function showArrivalNotice(): void {
     if (localStorage.getItem(FRESH) === '1') return
   } catch { /* dann eben zeigen */ }
   if (document.querySelector('.arrival-notice') !== null) return
-  const copy = arrivalNoticeCopy(document.documentElement.lang || navigator.language || 'de')
+  const copy = currentCopy()
   const go = quietButton('arrival-notice-google', copy.go, () => {
     void (async () => {
       const [{ createWebPlatform }, { resolveClientId }, { beginDriveAuthorization }] = await Promise.all([
@@ -52,5 +75,11 @@ export function showArrivalNotice(): void {
     try { localStorage.setItem(FRESH, '1') } catch { /* egal */ }
     hideArrivalNotice()
   })
-  noticeBox('arrival-notice', 'Google Drive', copy.text, [go, fresh])
+  const box = noticeBox('arrival-notice', 'Google Drive', copy.text, [go, fresh])
+  languageWatch?.disconnect()
+  languageWatch = new MutationObserver(() => {
+    if (box.isConnected) relabel(box)
+    else hideArrivalNotice()
+  })
+  languageWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
 }
