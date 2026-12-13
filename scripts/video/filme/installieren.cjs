@@ -1,33 +1,42 @@
 /**
- * **Install** — erster Besuch im Browser (iPhone): Startbild, die Installieren-Sperre (gewollt, Nutzer
- * 1.12.2026), Gerät wählen, die Schritte, und der zweite Knopf für den Browser. Nichts wird installiert.
+ * **Install** — seit 8.12.2026 gibt es keine Sperre mehr vor dem Start (Nutzer: „Keine Sperre“); Installieren ist
+ * ein Angebot im Menü, auf Heute und unter Ich. Der Film zeigt die App im Browser (nicht als installierte App):
+ * Menü → Install, warum (iOS räumt ungenutzte Seiten nach sieben Tagen), Gerät, die Schritte, sonst Sicherung.
+ * Nichts wird installiert. Neu gefasst 13.12.2026.
  */
 module.exports = {
   id: 'installieren',
   titel: 'Install',
-  alsWebseite: true,
-  geraete: ['handy', 'tablet'],   // Schritte gelten für iPhone / iPad; Mac/Windows bekommen eigene Texte, falls gewünscht
+  imBrowser: true,
+  geraete: ['handy', 'tablet'],   // Schritte gelten für iPhone / iPad
   abschnitte: [
     {
       key: 'i1',
-      en: 'Open the address shown here in your browser. The first time, the app asks you to install it.',
-      de: 'Öffne die Adresse, die hier steht, im Browser. Beim ersten Mal bittet dich die App, sie zu installieren.',
-      fr: 'Ouvre l’adresse affichée ici dans ton navigateur. La première fois, l’application te demande de l’installer.',
-      bild: { oben: 'Install', titel: 'Open it once in the browser', zeile: 'anitew.impekal.com' },
-      tun: async ({ p, warte }) => {
-        await p.goto('http://localhost:4292/')
-        await warte(5200)
+      en: 'Using the app in the browser? Then install it: open the menu and tap Install.',
+      de: 'Du nutzt die App im Browser? Dann installiere sie: Öffne das Menü und tippe auf Installieren.',
+      fr: 'Tu utilises l’application dans le navigateur ? Alors installe-la : ouvre le menu et touche Installer.',
+      bild: { oben: 'Install', titel: 'Menu → Install', zeile: 'When you use the browser.' },
+      tun: async ({ p, warte, tippe }) => {
+        await warte(1600)
+        await tippe(p.locator('.hamburger').first())
+        await warte(1500)
+        const k = p.locator('button.drawer-item', { hasText: /^Install/ }).first()
+        await k.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        await warte(900)
+        await tippe(k)
+        await warte(1200)
       },
     },
     {
       key: 'i2',
-      en: 'As an app, it starts from your home screen, works offline, and can remind you even when it is closed.',
-      de: 'Als App startet sie vom Home-Bildschirm, läuft ohne Netz und kann dich erinnern, auch wenn sie geschlossen ist.',
-      fr: 'En tant qu’application, elle démarre depuis l’écran d’accueil, fonctionne hors ligne et peut te rappeler même fermée.',
-      bild: { oben: 'Why an app', titel: 'Home screen, offline, reminders', zeile: 'Takes less than a minute.' },
+      en: 'Why? In the browser, the iPhone clears a site’s data after seven days without use, and your training with it. From the home screen, that does not happen.',
+      de: 'Warum? Im Browser löscht das iPhone die Daten einer Seite nach sieben Tagen ohne Nutzung, und dein Training mit. Vom Home-Bildschirm aus passiert das nicht.',
+      fr: 'Pourquoi ? Dans le navigateur, l’iPhone efface les données d’un site après sept jours sans usage, et ton entraînement avec. Depuis l’écran d’accueil, cela n’arrive pas.',
+      bild: { oben: 'Why an app', titel: 'Your training stays', zeile: 'Unused sites are cleared after 7 days.' },
       tun: async (h) => {
-        await h.warte(1200)
-        await h.langsamRollen(260, 2200)
+        await h.warte(800)
+        await h.hervorheben(h.p.getByText(/clears the storage/).first(), 3200)
+        await h.warte(800)
       },
     },
     {
@@ -37,7 +46,6 @@ module.exports = {
       fr: 'Choisis ton appareil. Sur l’iPhone : touche Partager, puis Sur l’écran d’accueil, et confirme avec Ajouter.',
       bild: { oben: 'Your device', titel: 'Three steps', zeile: 'Share → Add to Home Screen → Add' },
       tun: async (h) => {
-        // „Your device“ ist eine Auswahl; auf dem iPhone ist sie schon richtig vorgewählt.
         const geraet = h.p.locator('select').filter({ has: h.p.locator('option[value="iphone"]') }).first()
         await geraet.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
         await h.warte(1000)
@@ -49,15 +57,15 @@ module.exports = {
     },
     {
       key: 'i4',
-      en: 'Then open the new icon. If you would rather stay in the browser, use the second button below.',
-      de: 'Dann öffne das neue Symbol. Wer lieber im Browser bleibt, nimmt den zweiten Knopf darunter.',
-      fr: 'Ensuite, ouvre la nouvelle icône. Si tu préfères rester dans le navigateur, prends le deuxième bouton en dessous.',
-      bild: { oben: 'Done', titel: 'Open the new icon', zeile: 'Or continue in the browser.' },
+      en: 'Then open the new icon. If you would rather not install, save a backup regularly.',
+      de: 'Dann öffne das neue Symbol. Wer nicht installieren will, speichert regelmäßig eine Sicherung.',
+      fr: 'Ensuite, ouvre la nouvelle icône. Si tu ne veux pas installer, fais régulièrement une sauvegarde.',
+      bild: { oben: 'Done', titel: 'Open the new icon', zeile: 'Or save a backup regularly.' },
       tun: async (h) => {
-        const weiter = h.p.getByRole('button', { name: /continue in the browser/ })
-        await weiter.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+        const notiz = h.p.getByText(/save a backup regularly/).first()
+        await notiz.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }))
         await h.warte(1100)
-        await h.hervorheben(weiter, 1800)
+        await h.hervorheben(notiz, 2400)
       },
     },
   ],

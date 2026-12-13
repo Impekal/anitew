@@ -6,11 +6,13 @@
 set -e
 REPO=${0:A:h:h:h}
 W=${REPO:h}/anleitungsvideos
+# Seit 13.12.2026 (Nutzer: „länglich und alle Titel sind oben“, „Eigene je Gerät“) die Hochkant-Fassungen.
+OUT=${ANLEITUNG_OUT:-out-hoch}
 for FILM in "$@"; do
   mkdir -p $REPO/public/videos/$FILM
   for g in handy tablet laptop; do
-    [[ -f $W/$FILM/out/$FILM-$g.mp4 ]] || continue
-    for f in $W/$FILM/out/$FILM-$g.mp4 $W/$FILM/out/$FILM-$g.{de,fr}.m4a $W/$FILM/out/$FILM-$g.{en,de,fr}.vtt; do
+    [[ -f $W/$FILM/$OUT/$FILM-$g.mp4 ]] || continue
+    for f in $W/$FILM/$OUT/$FILM-$g.mp4 $W/$FILM/$OUT/$FILM-$g.{de,fr}.m4a $W/$FILM/$OUT/$FILM-$g.{en,de,fr}.vtt; do
       # Eine Sprache, die es (noch) nicht gibt, fehlt einfach — das Verzeichnis lässt sie dann weg.
       [[ -f $f ]] || { echo "  (nicht da: ${f:t})"; continue }
       size=$(stat -f %z $f)

@@ -39,7 +39,12 @@ export function ensureGuideStyle(): void {
     '.guide-card{max-width:56rem;margin:0 auto;display:flex;flex-direction:column;gap:.8rem;color:var(--ink)}',
     '.guide-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}',
     '.guide-head h2{margin:0;font-size:1.25rem;font-weight:500}',
-    '.guide-card video{width:100%;max-height:68vh;border-radius:14px;border:1px solid var(--line);background:var(--card)}',
+    // Hochkant-Filme (Nutzer 13.12.2026, wie PRODIGENIO): so groß wie der Bildschirm erlaubt, ganz zu sehen, mittig.
+    '.guide-stage{display:flex;flex-direction:column;align-items:center;gap:.8rem}',
+    '.guide-card video{display:block;aspect-ratio:9/16;height:min(calc(100dvh - 9.5rem),calc((100vw - 1.6rem) * 16 / 9));width:auto;max-width:100%;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:var(--card)}',
+    '.guide-side{display:flex;flex-direction:column;gap:.8rem;align-self:stretch}',
+    // Breite Bildschirme: Film links, Bedienung rechts daneben — so bleibt der Film hoch.
+    '@media (min-width: 760px) and (min-aspect-ratio: 1/1){.guide-stage{flex-direction:row;align-items:flex-start;justify-content:center;gap:1.4rem}.guide-card video{height:calc(100dvh - 6.5rem)}.guide-side{align-self:auto;flex:0 1 22rem;min-width:16rem}.guide-side .guide-row{flex-direction:column;align-items:stretch}}',
     '.guide-row{display:flex;flex-wrap:wrap;gap:.5rem}',
     '.guide-row .quiet{min-height:44px}',
     '.guide-card .language{min-height:44px}',
@@ -222,7 +227,8 @@ export function openGuide(id: string): void {
   const all = el('button', { type: 'button', className: 'quiet guide-all', textContent: copy.all }); all.addEventListener('click', openGuideList)
   nav.append(all, share)
 
-  root.append(el('div', { className: 'guide-card' }, head(root, titleOf(film, lang)), video, controls, nav, status))
+  root.append(el('div', { className: 'guide-card' }, head(root, titleOf(film, lang)),
+    el('div', { className: 'guide-stage' }, video, el('div', { className: 'guide-side' }, controls, nav, status))))
   load(false)
 }
 

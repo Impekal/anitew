@@ -10,7 +10,7 @@ teil-000.ts
 teil-001.ts
 #EXTINF:8.333333,
 teil-002.ts
-#EXTINF:7.866667,
+#EXTINF:8.333333,
 teil-003.ts
 #EXTINF:8.333333,
 teil-004.ts
@@ -22,6 +22,10 @@ teil-006.ts
 teil-007.ts
 #EXTINF:8.333333,
 teil-008.ts
-#EXTINF:8.100000,
+#EXTINF:8.333333,
 teil-009.ts
+#EXTINF:8.333333,
+teil-010.ts
+#EXTINF:4.433333,
+teil-011.ts
 #EXT-X-ENDLIST

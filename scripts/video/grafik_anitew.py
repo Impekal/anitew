@@ -47,13 +47,14 @@ for g, L in LAYOUT.items():
     if st:
         d.rounded_rectangle((x, y, x + w, y + st + r), radius=r, fill=(12, 17, 16, 255))
         d.rectangle((x, y + st, x + w, y + st + r), fill=(0, 0, 0, 0))
-        k = w / 412 if g == 'handy' else 1   # Hochkant ist das Handy größer: Uhr und Kamerainsel wachsen mit.
-        B.beschriften(d, x + (34 * k if g == 'handy' else 26), y + st / 2 + 1, '9:41', round(15 * k) if g == 'handy' else 13, B.TINTE, B.MITTEL, anker='lm')
+        k = w / 412 if g == 'handy' else w / 620   # Hochkant ist das Gerät größer: Uhr und Kamerainsel wachsen mit.
+        B.beschriften(d, x + (34 if g == 'handy' else 26) * k, y + st / 2 + 1, '9:41', round((15 if g == 'handy' else 13) * k), B.TINTE, B.MITTEL, anker='lm')
     if g == 'handy':
         k = w / 412
         d.rounded_rectangle((x + w / 2 - 50 * k, y + 9 * k, x + w / 2 + 50 * k, y + 37 * k), radius=14 * k, fill=(5, 6, 7, 255))
     if g == 'laptop':
-        d.rounded_rectangle((x - rand - 120, y + h + rand, x + w + rand + 120, y + h + rand + 26), radius=18, fill=(160, 163, 169, 255))
+        ueber = min(120, (BW - w - 2 * rand) / 2 - 12)   # hochkant ist kein Platz für das breite Unterteil
+        d.rounded_rectangle((x - rand - ueber, y + h + rand, x + w + rand + ueber, y + h + rand + 26), radius=18, fill=(160, 163, 169, 255))
         d.rounded_rectangle((x + w / 2 - 110, y + h + rand, x + w / 2 + 110, y + h + rand + 10), radius=8, fill=(122, 125, 131, 255))
     rahmen.save(G / f'{VOR}rahmen-{g}.png')
 
@@ -80,6 +81,8 @@ for g, L in LAYOUT.items():
     im = Image.new('RGBA', (BW, BH), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if L['text'] == 'hoch':
+        if g == 'laptop':   # am Laptop heißt „tap“ „click“ (wie die Laptop-Ansagen)
+            t = {k: re.sub(r'\btap\b', 'click', re.sub(r'\bTap\b', 'Click', v)) for k, v in t.items()}
         # Wie PRODIGENIO: oben mittig die Kapitälchenzeile, darunter groß der Titel, dann die Unterzeile.
         B.beschriften(d, BW / 2, 150, t['oben'].upper(), 30, B.MESSING, B.MITTEL, sperr=.22)
         titel = zeilen(d, t['titel'], 78, B.LEICHT, BW - 120)

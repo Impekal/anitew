@@ -40,3 +40,23 @@ test('die Hilfe führt zu allen Videos; ein geteilter Link öffnet einen Film oh
   await page.goto('/?anleitung=videos&film=suche')
   await expect(page.locator('.guide-overlay').getByRole('heading', { name: 'Suche' })).toBeVisible()
 })
+
+/** Hochkant-Filme (Nutzer 13.12.2026: „länglich und alle Titel sind oben“): ganz zu sehen und groß — am Handy wie am Laptop. */
+for (const [name, viewport] of [['Handy', { width: 390, height: 844 }], ['Laptop', { width: 1440, height: 900 }]] as const) {
+  test(`der Film steht hochkant, groß und ganz im Bild (${name})`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/?anleitung=videos&film=person')
+    const video = page.locator('.guide-overlay video')
+    await expect(video).toBeVisible()
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoHeight)).toBeGreaterThan(0)
+    const { w, h } = await video.evaluate((v: HTMLVideoElement) => ({ w: v.videoWidth, h: v.videoHeight }))
+    expect(h).toBeGreaterThan(w)
+    const box = (await video.boundingBox())!
+    expect(box.y).toBeGreaterThanOrEqual(0)
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1)
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1)
+    // Groß: am Handy fast die ganze Breite, am Laptop fast die ganze Höhe.
+    if (name === 'Handy') expect(box.width).toBeGreaterThan(viewport.width * 0.8)
+    else expect(box.height).toBeGreaterThan(viewport.height * 0.8)
+  })
+}

@@ -21,6 +21,9 @@ const GERAETE = {
 const G = GERAETE[GERAET]
 const MAUS = !G.hasTouch
 const HOCH_ = process.env.ANITEW_HOCH === '1' ? '-hoch' : ''
+// Hochkant ist der Laptop schmal im Bild; ein kleineres Fenster (gleiches Seitenverhältnis 16:10, weiter das
+// Laptop-Layout der App) macht die Inhaltsspalte der App größer und lesbar.
+if (HOCH_ && GERAETE.laptop) Object.assign(GERAETE.laptop, { viewport: { width: 1024, height: 640 }, max: [2048, 1280] })
 const BILDER = `${F}/frames-${GERAET}${HOCH_}`
 fs.mkdirSync(BILDER, { recursive: true })
 for (const f of fs.readdirSync(BILDER)) fs.unlinkSync(`${BILDER}/${f}`)
@@ -75,7 +78,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms))
       requestAnimationFrame(() => { d.style.transform = 'scale(1.5)'; d.style.opacity = '0' })
       setTimeout(() => d.remove(), 700)
     }, true)
-  }, { maus: MAUS, alsWebseite: !!FILM.alsWebseite })
+  }, { maus: MAUS, alsWebseite: !!(FILM.alsWebseite || FILM.imBrowser) })   // imBrowser: wie Website, aber normaler Start (Install-Film seit 8.12.)
   /*
    * **KI-Filme mit Beispielantworten** (Entscheidung des Eigentümers,
    * 2026-11-24, Weg 2): Ein Drehbuch mit `ki` bekommt einen Platzhalter-

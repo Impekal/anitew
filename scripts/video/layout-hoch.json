@@ -1,4 +1,33 @@
 {
  "_": "Hochkant 1080×1920 wie PRODIGENIO (Nutzer 13.12.2026: „länglich und alle Titel sind oben, nicht rechts“). Gerät so groß wie möglich, Titel oben.",
- "handy": { "x": 241, "y": 490, "w": 598, "h": 1360, "status": 64, "rand": 20, "radius": 72, "text": "hoch" }
+ "handy": {
+  "x": 241,
+  "y": 490,
+  "w": 598,
+  "h": 1360,
+  "status": 64,
+  "rand": 20,
+  "radius": 72,
+  "text": "hoch"
+ },
+ "tablet": {
+  "x": 90,
+  "y": 500,
+  "w": 900,
+  "h": 1335,
+  "status": 40,
+  "rand": 26,
+  "radius": 36,
+  "text": "hoch"
+ },
+ "laptop": {
+  "x": 70,
+  "y": 860,
+  "w": 940,
+  "h": 588,
+  "status": 0,
+  "rand": 20,
+  "radius": 12,
+  "text": "hoch"
+ }
 }
