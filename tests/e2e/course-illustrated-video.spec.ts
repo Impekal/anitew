@@ -50,6 +50,14 @@ for(const spoken of ['fr','de','en'] as const)test.describe(`${spoken} illustrat
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(.2)
   expect(Date.now()-introStarted).toBeGreaterThanOrEqual(1300)
   await video.evaluate((el:HTMLVideoElement)=>el.pause())
+  // Auf dem Handy öffnet das Abspielen das Vollbild, und dort gibt es keine Kapitel (courses.css).
+  // Wer springen will, verlässt es — genau das tut der Test hier, statt einen versteckten Knopf zu suchen.
+  if(test.info().project.name==='mobile'){
+   await expect(page.locator('.course-playback.course-fullscreen')).toHaveCount(1)
+   await expect(page.locator('.course-media-chapters')).toBeHidden()
+   await page.locator('.course-stage-full').click()
+   await expect(page.locator('.course-playback.course-fullscreen')).toHaveCount(0)
+  }
   await page.locator('.course-media-chapters button').nth(1).click()
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeCloseTo(asset.cues[9].start+.01,1)
   await page.locator('#course-speed').selectOption('1.5')
