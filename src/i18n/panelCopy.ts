@@ -21,6 +21,12 @@ export interface ResetCopy {
   keepCloud: string
   type: string
   cloudFailed: string
+  /** Löschen in Drive ohne gültige Google-Anmeldung auf diesem Gerät (Nutzer 13.12.2026, iPhone). */
+  cloudSignedOut: string
+  /** Google nicht erreichbar: offline oder Frist abgelaufen. */
+  cloudOffline: string
+  /** Knopf: zur Google-Anmeldung, danach hier noch einmal löschen. */
+  signIn: string
   /** Steht sichtbar da, solange gelöscht wird — sonst sieht Warten wie Kaputt aus. */
   working: string
 }
@@ -47,6 +53,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Ohne diesen Haken bleibt die Drive-Sicherung erhalten und kann bei einer späteren Anmeldung wieder eingelesen werden.',
     type: 'Zur endgültigen Bestätigung ANITEW eingeben.',
+    cloudSignedOut: "Zum Löschen in Google Drive musst du auf diesem Gerät mit Google angemeldet sein – das bist du gerade nicht. Lokal wurde noch nichts gelöscht. Melde dich an und lösche danach hier noch einmal. Oder nimm den Haken heraus: Dann löscht ANITEW nur auf diesem Gerät, und die Datei „anitew-sicherung.json“ im Drive-Ordner „Anitew“ löschst du selbst.",
+    cloudOffline: "Google war nicht erreichbar (offline oder zu langsam). Lokal wurde noch nichts gelöscht. Versuch es mit Internet noch einmal – oder nimm den Haken heraus und lösche die Datei „anitew-sicherung.json“ im Drive-Ordner „Anitew“ später selbst.",
+    signIn: "Mit Google anmelden",
     working: 'Wird gelöscht … Google kann einen Moment brauchen. Abbrechen geht jederzeit.',
     cloudFailed:
       'Die ANITEW-Sicherung in Google Drive konnte nicht gelöscht werden. Lokal wurde deshalb noch nichts gelöscht.',
@@ -61,6 +70,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Without this tick the Drive backup stays and can be read back on a later sign-in.',
     type: 'Type ANITEW to confirm permanently.',
+    cloudSignedOut: "To delete in Google Drive, you need to be signed in with Google on this device – you are not right now. Nothing has been deleted locally yet. Sign in, then delete here again. Or untick the box: ANITEW then deletes only on this device, and you delete the file “anitew-sicherung.json” in the Drive folder “Anitew” yourself.",
+    cloudOffline: "Google could not be reached (offline or too slow). Nothing has been deleted locally yet. Try again with internet – or untick the box and delete the file “anitew-sicherung.json” in the Drive folder “Anitew” yourself later.",
+    signIn: "Sign in with Google",
     working: 'Deleting … Google may take a moment. You can cancel at any time.',
     cloudFailed:
       'The ANITEW backup in Google Drive could not be deleted. Nothing was deleted locally.',
@@ -75,6 +87,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Sans cette case, la sauvegarde Drive reste et pourra être relue lors d’une prochaine connexion.',
     type: 'Saisis ANITEW pour confirmer définitivement.',
+    cloudSignedOut: "Pour supprimer dans Google Drive, tu dois être connecté à Google sur cet appareil – ce n’est pas le cas en ce moment. Rien n’a encore été supprimé localement. Connecte-toi, puis supprime à nouveau ici. Ou décoche la case : ANITEW supprime alors seulement sur cet appareil, et tu supprimes toi-même le fichier « anitew-sicherung.json » dans le dossier Drive « Anitew ».",
+    cloudOffline: "Google n’était pas joignable (hors ligne ou trop lent). Rien n’a encore été supprimé localement. Réessaie avec Internet – ou décoche la case et supprime plus tard toi-même le fichier « anitew-sicherung.json » dans le dossier Drive « Anitew ».",
+    signIn: "Se connecter avec Google",
     working: 'Suppression en cours … Google peut prendre un moment. Tu peux annuler à tout instant.',
     cloudFailed:
       'La sauvegarde ANITEW dans Google Drive n’a pas pu être supprimée. Rien n’a donc encore été supprimé en local.',
@@ -89,6 +104,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Sin esta casilla, la copia en Drive se mantiene y podrá leerse de nuevo en un inicio de sesión posterior.',
     type: 'Escribe ANITEW para confirmar de forma definitiva.',
+    cloudSignedOut: "Para borrar en Google Drive tienes que haber iniciado sesión con Google en este dispositivo, y ahora no es así. Todavía no se ha borrado nada en el dispositivo. Inicia sesión y vuelve a borrar aquí. O quita la marca: ANITEW borra entonces solo en este dispositivo, y el archivo «anitew-sicherung.json» de la carpeta «Anitew» de Drive lo borras tú.",
+    cloudOffline: "No se pudo contactar con Google (sin conexión o demasiado lento). Todavía no se ha borrado nada en el dispositivo. Vuelve a intentarlo con internet, o quita la marca y borra tú más tarde el archivo «anitew-sicherung.json» de la carpeta «Anitew» de Drive.",
+    signIn: "Iniciar sesión con Google",
     working: 'Borrando … Google puede tardar un momento. Puedes cancelar en cualquier momento.',
     cloudFailed:
       'No se pudo borrar la copia de ANITEW en Google Drive. Por eso todavía no se ha borrado nada en local.',
@@ -103,6 +121,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Senza questa spunta il backup su Drive resta e potrà essere riletto a un accesso successivo.',
     type: 'Scrivi ANITEW per confermare in modo definitivo.',
+    cloudSignedOut: "Per eliminare in Google Drive devi aver effettuato l’accesso con Google su questo dispositivo, e ora non è così. Sul dispositivo non è ancora stato eliminato nulla. Accedi e poi elimina di nuovo qui. Oppure togli la spunta: ANITEW elimina allora solo su questo dispositivo, e il file «anitew-sicherung.json» nella cartella Drive «Anitew» lo elimini tu.",
+    cloudOffline: "Google non era raggiungibile (offline o troppo lento). Sul dispositivo non è ancora stato eliminato nulla. Riprova con Internet, oppure togli la spunta ed elimina più tardi tu stesso il file «anitew-sicherung.json» nella cartella Drive «Anitew».",
+    signIn: "Accedi con Google",
     working: 'Cancellazione in corso … Google può metterci un attimo. Puoi annullare quando vuoi.',
     cloudFailed:
       'Non è stato possibile cancellare il backup ANITEW in Google Drive. Per questo in locale non è stato ancora cancellato nulla.',
@@ -117,6 +138,9 @@ const RESET: Record<string, ResetCopy> = {
     keepCloud:
       'Sem esta marca, a cópia no Drive mantém-se e pode ser lida de novo num início de sessão posterior.',
     type: 'Escreve ANITEW para confirmar definitivamente.',
+    cloudSignedOut: "Para apagar no Google Drive, tens de ter sessão iniciada com o Google neste dispositivo – e agora não tens. Ainda não foi apagado nada no dispositivo. Inicia sessão e depois apaga aqui outra vez. Ou tira o visto: a ANITEW apaga então só neste dispositivo, e o ficheiro «anitew-sicherung.json» na pasta «Anitew» do Drive apagas tu.",
+    cloudOffline: "Não foi possível contactar o Google (offline ou demasiado lento). Ainda não foi apagado nada no dispositivo. Tenta outra vez com internet – ou tira o visto e apaga mais tarde tu próprio o ficheiro «anitew-sicherung.json» na pasta «Anitew» do Drive.",
+    signIn: "Iniciar sessão com o Google",
     working: 'A apagar … O Google pode demorar um momento. Podes cancelar a qualquer altura.',
     cloudFailed:
       'Não foi possível apagar a cópia da ANITEW no Google Drive. Por isso ainda não foi apagado nada em local.',

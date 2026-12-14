@@ -1,7 +1,8 @@
 import '../anitew-first-run.css'
 
 import { GUIDE_DONE_KEY, GUIDE_PENDING_KEY } from './firstRunGuideState.ts'
-import { type FirstRunCopy, firstRunCopyFor } from './firstRunLayerCopy.ts'
+import { type FirstRunCopy, firstRunCopyFor, refinementCopyFor } from './firstRunLayerCopy.ts'
+import { arrowOffset, cardPlace } from './guideArrow.ts'
 
 // Die Schlüssel liegen in firstRunGuideState.ts — eine Quelle für dieses
 // Modul und coreRitual.ts, damit eine Versionierung nicht an einer der
@@ -42,7 +43,53 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string)
   return element
 }
 
+/*
+ * Hell oder dunkel schon beim allerersten Start (Nutzer 13.12.2026: „rechts oben ganz kleines Symbol zum
+ * Switchen in den Hellmodus, wenn man will“). Dieselbe Ablage wie die Wahl unter „Darstellung“
+ * (experienceRefinement), damit beide immer dasselbe zeigen.
+ */
+const THEME_KEY = 'anitew.theme.v1'
+function shownTheme(): 'light' | 'dark' {
+  const theme = document.documentElement.dataset.anitewTheme
+  if (theme === 'light' || theme === 'dark') return theme
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+function labelThemeToggle(button: HTMLButtonElement): void {
+  const t = refinementCopyFor(document.documentElement.lang)
+  const next = shownTheme() === 'light' ? 'dark' : 'light'
+  const symbol = next === 'light' ? '☀︎' : '☾'
+  const label = `${t.appearance}: ${t.themes[next]}`
+  // Nur bei echter Änderung schreiben: Der Beobachter unten ruft hierher zurück, jede Änderung wäre ein neuer Anlass.
+  if (button.textContent !== symbol) button.textContent = symbol
+  if (button.getAttribute('aria-label') !== label) {
+    button.setAttribute('aria-label', label)
+    button.title = label
+  }
+}
+function addWelcomeThemeToggle(): void {
+  if (document.querySelector('.first-run-theme') !== null) return
+  const button = node('button', 'first-run-theme')
+  button.type = 'button'
+  labelThemeToggle(button)
+  button.addEventListener('click', () => {
+    const next = shownTheme() === 'light' ? 'dark' : 'light'
+    document.documentElement.dataset.anitewTheme = next
+    write(THEME_KEY, next)
+    labelThemeToggle(button)
+  })
+  document.querySelector('.onboarding')?.append(button)
+}
+
 function enhanceWelcome(): void {
+  // Nur auf dem Willkommensbildschirm; danach steht die Wahl unter „Darstellung“.
+  const welcomeShown = document.querySelector('.onboarding .arrival-begin') !== null
+  if (!welcomeShown) document.querySelector('.first-run-theme')?.remove()
+  else {
+    addWelcomeThemeToggle()
+    const toggle = document.querySelector<HTMLButtonElement>('.first-run-theme')
+    if (toggle !== null) labelThemeToggle(toggle)
+  }
+
   const begin = document.querySelector<HTMLButtonElement>('.onboarding .arrival-begin')
   if (begin === null) return
   const arrival = begin.closest<HTMLElement>('.arrival')
@@ -123,6 +170,64 @@ function enhanceLesson(): void {
   lesson.append(button)
 }
 
+/*
+ * Ein Pfeil zeigt auf die genaue Stelle (Nutzer 13.12.2026: „wie bei Ganewa einen Pfeil … der die genaue
+ * Stelle zeigt“). Die Karte rückt über oder unter das erklärte Element und richtet ihre Spitze auf dessen
+ * Mitte; auf breiten Bildschirmen steht sie neben einem schmalen, hohen Element. Ohne Ziel bleibt sie unten.
+ */
+function placeCard(): void {
+  const card = document.querySelector<HTMLElement>('.first-run-guide-card')
+  const arrow = card?.querySelector<HTMLElement>('.first-run-guide-arrow')
+  if (card === null || card === undefined || arrow === null || arrow === undefined) return
+  const target = focusedTarget instanceof HTMLElement ? focusedTarget.getBoundingClientRect() : undefined
+  const guide = card.closest<HTMLElement>('.first-run-guide')
+  const frame = guide?.querySelector<HTMLElement>('.first-run-guide-frame')
+  if (target === undefined || target.width < 4 || target.height < 4) {
+    card.removeAttribute('data-side')
+    card.style.cssText = ''
+    arrow.hidden = true
+    guide?.classList.remove('first-run-guide-framed')
+    return
+  }
+  /*
+   * Der Rahmen lässt die gemeinte Stelle klar und hell, alles andere dunkel (wie Ganewa). Vorher lag
+   * der Schleier samt Unschärfe auch über dem Ziel: Das Hervorheben kam gegen ihn nicht an.
+   */
+  if (frame !== null && frame !== undefined) {
+    const pad = 6
+    const left = Math.max(4, target.left - pad)
+    const top = Math.max(4, target.top - pad)
+    Object.assign(frame.style, {
+      left: `${left}px`,
+      top: `${top}px`,
+      width: `${Math.min(window.innerWidth - 4, target.right + pad) - left}px`,
+      height: `${Math.min(window.innerHeight - 4, target.bottom + pad) - top}px`,
+    })
+    guide?.classList.add('first-run-guide-framed')
+  }
+  const view = { width: window.innerWidth, height: window.innerHeight }
+  const place = cardPlace(target, view, { width: 620, height: Math.max(150, Math.round(card.offsetHeight) || 190) })
+  card.dataset.side = place.side
+  Object.assign(card.style, { left: `${place.left}px`, right: 'auto', width: `${place.width}px`, margin: '0', top: `${place.top}px`, bottom: 'auto' })
+  arrow.hidden = false
+  const box = card.getBoundingClientRect()
+  if (place.side === 'right') {
+    arrow.style.left = ''
+    arrow.style.top = `${arrowOffset(target.top + target.height / 2, box.top + card.clientTop, card.clientHeight)}px`
+  } else {
+    arrow.style.top = ''
+    arrow.style.left = `${arrowOffset(target.left + target.width / 2, box.left + card.clientLeft, card.clientWidth)}px`
+  }
+}
+
+let placing = 0
+function placeSoon(): void {
+  cancelAnimationFrame(placing)
+  placing = requestAnimationFrame(() => {
+    if (guideOpen) placeCard()
+  })
+}
+
 function clearFocus(): void {
   focusedTarget?.classList.remove('first-run-focus')
   focusedTarget = undefined
@@ -166,6 +271,9 @@ function showTourStep(guide: HTMLElement): void {
   if (body !== null) body.textContent = step.body
   if (counter !== null) counter.textContent = `${tourIndex + 1} / ${t.tour.length}`
   if (next !== null) next.textContent = tourIndex + 1 === t.tour.length ? t.done : t.next
+  placeSoon()
+  // Das sanfte Scrollen dauert etwas; danach noch einmal genau ausrichten.
+  window.setTimeout(placeSoon, 450)
 }
 
 function startGuide(): void {
@@ -204,12 +312,19 @@ function startGuide(): void {
   })
 
   actions.append(skip, next)
-  card.append(counter, title, body, actions)
-  guide.append(veil, card)
+  const arrow = node('span', 'first-run-guide-arrow')
+  arrow.setAttribute('aria-hidden', 'true')
+  card.append(counter, title, body, actions, arrow)
+  const frame = node('div', 'first-run-guide-frame')
+  frame.setAttribute('aria-hidden', 'true')
+  guide.append(veil, frame, card)
   document.body.append(guide)
   showTourStep(guide)
   next.focus({ preventScroll: true })
 }
+
+window.addEventListener('resize', placeSoon)
+window.addEventListener('scroll', placeSoon, { passive: true })
 
 function refresh(): void {
   enhanceWelcome()

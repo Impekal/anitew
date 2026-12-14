@@ -263,6 +263,39 @@
   letter-spacing: .04em;
   box-shadow: 0 0 28px rgb(216 168 90 / 8%);
 }
+/* Der Pfeil zur genauen Stelle (Nutzer 13.12.2026, wie Ganewa): eine Spitze in Farbe und Rand der Karte. */
+.first-run-guide-arrow {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 1px solid rgb(216 168 90 / 55%);
+  background: var(--v4-surface-strong, rgb(5 10 8));
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.first-run-guide-frame {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  border-radius: 16px;
+  outline: 2px solid rgb(216 168 90 / 70%);
+  box-shadow: 0 0 0 200vmax color-mix(in oklab, var(--paper, #050a08) 48%, rgb(0 0 0 / 55%)), 0 0 28px rgb(216 168 90 / 30%);
+  pointer-events: none;
+  transition: left 200ms ease, top 200ms ease, width 200ms ease, height 200ms ease;
+}
+.first-run-guide-framed .first-run-guide-frame { display: block; }
+.first-run-guide-framed .first-run-guide-veil { background: transparent !important; backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) { .first-run-guide-frame { transition: none; } }
+.first-run-guide-card[data-side] {
+  animation: none;
+  border-color: rgb(216 168 90 / 55%) !important;
+}
+.first-run-guide-card[data-side='below'] .first-run-guide-arrow { top: -10px; border-right: 0; border-bottom: 0; }
+.first-run-guide-card[data-side='above'] .first-run-guide-arrow { bottom: -10px; border-left: 0; border-top: 0; }
+.first-run-guide-card[data-side='right'] .first-run-guide-arrow { left: -10px; margin-left: 0; margin-top: -9px; border-top: 0; border-right: 0; }
+.first-run-guide-card:not([data-side]) .first-run-guide-arrow { display: none; }
+
 .first-run-focus {
   position: relative !important;
   z-index: 2201 !important;
@@ -407,4 +440,30 @@ main.app:has(> .drawer-veil) > .drawer-veil .drawer-close {
   .onboarding .arrival-language-choice {
     transition: none !important;
   }
+}
+
+/* Hell/Dunkel beim allerersten Start (Nutzer 13.12.2026): klein, oben rechts, nur auf dem Willkommensbildschirm. */
+.first-run-theme {
+  position: fixed;
+  z-index: 60;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.first-run-theme::after {
+  /* Fingerfläche 44 px, sichtbar bleibt das kleine Symbol. */
+  content: '';
+  position: absolute;
+  inset: -4px;
 }

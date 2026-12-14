@@ -273,3 +273,61 @@ test('drei Sekunden beim Wiederkommen — und gar kein Splash, wenn die App scho
     await fresh.close()
   }
 })
+
+test('die Einführung zeigt mit einem Pfeil auf die genaue Stelle und lässt sie hell', async ({ page }) => {
+  // Nutzer 13.12.2026: „wie bei Ganewa einen Pfeil, der die genaue Stelle zeigt“.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.locator('#anitew-launch')).toBeHidden({ timeout: 6_000 })
+  await page.locator('.arrival .quiet').click()
+  await expect(startButton(page)).toBeVisible({ timeout: 15_000 })
+  await expect(page.locator('.first-run-guide')).toBeVisible({ timeout: 8_000 })
+
+  const card = page.locator('.first-run-guide-card')
+  const arrow = page.locator('.first-run-guide-arrow')
+  const frame = page.locator('.first-run-guide-frame')
+  await expect(card).toHaveAttribute('data-side', 'below')
+  await expect(arrow).toBeVisible()
+  await expect(frame).toBeVisible()
+
+  // Die Spitze sitzt über dem Core-Knopf und der Rahmen umschließt ihn.
+  await expect.poll(async () => {
+    const [a, f, core] = await Promise.all([arrow.boundingBox(), frame.boundingBox(), page.locator('.hamburger').boundingBox()])
+    if (a === null || f === null || core === null) return 'fehlt'
+    const tip = a.x + a.width / 2
+    const inside = f.x <= core.x && f.y <= core.y && f.x + f.width >= core.x + core.width && f.y + f.height >= core.y + core.height
+    const aimed = tip >= core.x && tip <= core.x + core.width + 4 && a.y > core.y + core.height - 4
+    return inside && aimed ? 'trifft' : `daneben: Spitze ${Math.round(tip)}, Core ${Math.round(core.x)}–${Math.round(core.x + core.width)}`
+  }, { timeout: 5_000 }).toBe('trifft')
+
+  // Der Schleier liegt nicht mehr verschwommen über der gemeinten Stelle.
+  expect(await page.locator('.first-run-guide-veil').evaluate((veil) => getComputedStyle(veil).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+
+  // Auch beim nächsten Schritt zeigt er auf sein Ziel.
+  await page.locator('.first-run-guide-next').click()
+  await expect(arrow).toBeVisible()
+  await expect(card).toHaveAttribute('data-side', /below|above|right/)
+})
+
+test('auf dem Willkommensbildschirm schaltet ein kleines Symbol oben rechts auf hell und zurück', async ({ page }) => {
+  // Nutzer 13.12.2026: „rechts oben ganz kleines Symbol zum Switchen in den Hellmodus, wenn man will“.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const toggle = page.locator('.first-run-theme')
+  await expect(toggle).toBeVisible({ timeout: 15_000 })
+  await expect(toggle).toHaveAttribute('aria-label', 'Darstellung: Hell')
+  const box = (await toggle.boundingBox())!
+  expect(box.x + box.width).toBeGreaterThan(390 - 60)
+
+  await toggle.click()
+  await expect(page.locator('html')).toHaveAttribute('data-anitew-theme', 'light')
+  await expect(toggle).toHaveAttribute('aria-label', 'Darstellung: Dunkel')
+  expect(await page.evaluate(() => localStorage.getItem('anitew.theme.v1'))).toBe('light')
+
+  await toggle.click()
+  await expect(page.locator('html')).toHaveAttribute('data-anitew-theme', 'dark')
+
+  // Nach dem Willkommensbildschirm steht die Wahl unter „Darstellung“, das Symbol geht.
+  await page.locator('.arrival .quiet').click()
+  await expect(toggle).toHaveCount(0)
+})

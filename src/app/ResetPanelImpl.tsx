@@ -52,6 +52,9 @@ async function mitFrist<T>(arbeit: Promise<T>, ms: number): Promise<T> {
   }
 }
 
+/** Was beim Löschen schiefging – je Fall eine eigene, handlungsfähige Meldung. */
+type Failure = 'local' | 'signedOut' | 'offline' | 'cloud'
+
 export function ResetPanelImpl({
   platform,
   dictionary,
@@ -73,7 +76,7 @@ export function ResetPanelImpl({
    * weder eine Fehlermeldung noch springt er auf die nackte App.
    */
   const laufenderVersuch = useRef(0)
-  const [failed, setFailed] = useState<string | undefined>(undefined)
+  const [failed, setFailed] = useState<Failure | undefined>(undefined)
   const phraseField = useRef<HTMLInputElement>(null)
   const goButton = useRef<HTMLButtonElement>(null)
 
@@ -216,10 +219,19 @@ export function ResetPanelImpl({
       if (laufenderVersuch.current !== versuch) return
       // Neustart auf der nackten App — wie nach der ersten Installation.
       window.location.replace('/')
-    } catch {
+    } catch (fehler) {
       // Wer inzwischen abgebrochen hat, will keine Fehlermeldung mehr sehen.
       if (laufenderVersuch.current !== versuch) return
-      setFailed(wipeDrive ? reset.cloudFailed : t.failed)
+      /*
+       * Sagen, was zu tun ist (Nutzer 13.12.2026, iPhone: „Warum konnte nicht gelöscht werden? Was mache
+       * ich dann …?“). Ohne Google-Anmeldung auf diesem Gerät gibt es den Weg zur Anmeldung; offline oder
+       * nach der Frist den Hinweis aufs Internet. Beide nennen den Weg ohne Haken und die Datei in Drive.
+       */
+      const grund = typeof fehler === 'object' && fehler !== null ? (fehler as { reason?: unknown; message?: unknown }) : {}
+      const kind: Failure = !wipeDrive ? 'local'
+        : grund.reason === 'denied' ? 'signedOut'
+          : grund.reason === 'offline' || grund.message === 'drive_timeout' ? 'offline' : 'cloud'
+      setFailed(kind)
       setBusy(false)
     }
   }
@@ -346,8 +358,19 @@ export function ResetPanelImpl({
       )}
       {failed !== undefined && (
         <p className="coach-failure" role="alert">
-          {failed}
+          {failed === 'local' ? t.failed : failed === 'signedOut' ? reset.cloudSignedOut : failed === 'offline' ? reset.cloudOffline : reset.cloudFailed}
         </p>
+      )}
+      {failed === 'signedOut' && (
+        <div className="backup-actions">
+          <button
+            type="button"
+            className="quiet wipe-sign-in"
+            onClick={() => void resolveClientId(platform.settings).then(async (clientId) => (await import('../platform/web/drive.ts')).beginDriveAuthorization(clientId))}
+          >
+            {reset.signIn}
+          </button>
+        </div>
       )}
     </div>
   )

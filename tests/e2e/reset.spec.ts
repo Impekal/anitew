@@ -475,6 +475,9 @@ test('sagt nach einer Frist, dass Google nicht antwortet — und bietet den Ausw
    * Endzustand, nicht die Zahl: Es steht ein Satz da, und die Knöpfe leben.
    */
   await expect(page.locator('.wipe-reset .coach-failure')).toBeVisible({ timeout: 45_000 })
+  // Nutzer 13.12.2026: Die Meldung sagt, woran es lag und was jetzt geht.
+  await expect(page.locator('.wipe-reset .coach-failure')).toContainText('Google war nicht erreichbar')
+  await expect(page.locator('.wipe-reset .coach-failure')).toContainText('anitew-sicherung.json')
   await expect(page.locator('.wipe-reset .wipe-go')).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Abbrechen' })).toBeEnabled()
 })
@@ -592,4 +595,31 @@ test('bricht den Löschschritt wirklich ab — auch wenn Google danach doch antw
     })
   })
   expect(marke, 'abgebrochen und trotzdem gelöscht').toBeDefined()
+})
+
+test('ohne Google-Anmeldung auf dem Gerät: sagt es, löscht nichts und bietet die Anmeldung an', async ({ page }) => {
+  // Nutzer 13.12.2026, iPhone: „Warum konnte nicht gelöscht werden? Was mache ich dann …?“
+  test.setTimeout(120_000)
+  await page.route('**/oauth/google/access-token', (route) =>
+    route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"oauth_session_missing"}' }),
+  )
+  await page.route('https://accounts.google.com/**', (route) => route.fulfill({ body: 'google' }))
+  await visit(page)
+  await openPage(page, 'Einstellungen')
+  await page.getByRole('button', { name: 'Alles löschen' }).click()
+  await expect(page.locator('.wipe-confirm-input')).toBeVisible({ timeout: 15_000 })
+  await page.locator('.wipe-reset input[type="checkbox"]').check()
+  await page.locator('.wipe-confirm-input').fill('ANITEW')
+  await page.locator('.wipe-reset .wipe-go').click()
+
+  const failure = page.locator('.wipe-reset .coach-failure')
+  await expect(failure).toContainText('mit Google angemeldet sein', { timeout: 30_000 })
+  await expect(failure).toContainText('Lokal wurde noch nichts gelöscht')
+  await expect(failure).toContainText('anitew-sicherung.json')
+  // Wirklich nichts gelöscht: Der Startbildschirm ist noch der eines bekannten Profils.
+  expect(await page.evaluate(() => localStorage.length)).toBeGreaterThan(0)
+
+  await page.locator('.wipe-reset .wipe-sign-in').click()
+  await page.waitForURL(/accounts\.google\.com/)
+  expect(new URL(page.url()).searchParams.get('scope')).toContain('drive.file')
 })
