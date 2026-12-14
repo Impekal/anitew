@@ -183,7 +183,7 @@ export interface SharedProgress { readonly 4: Summary | null; readonly 12: Summa
 export const SHARE_ON = 'share.on'
 /** Schon gesendete Zeitpunkte – reist mit, damit ein zweites Gerät nicht noch einmal sendet. */
 export const SHARE_SENT = 'share.sent'
-/** Die Einladung wurde beantwortet – reist mit, damit niemand zweimal gefragt wird. */
+/** „Nicht mehr fragen“ (Häkchen, Einstellung oder Ja) – reist mit, damit ein zweites Gerät nicht wieder fragt. */
 export const SHARE_ASKED = 'share.asked'
 
 export function readSent(value: unknown): Milestone[] {

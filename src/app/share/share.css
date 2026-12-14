@@ -9,3 +9,15 @@
 .share-progress summary { display: flex; align-items: center; gap: 0.3rem; min-height: 44px; }
 .share-progress details ul { margin: 0.4rem 0; padding-left: 1.1rem; }
 .share-progress details li { margin: 0.3rem 0; color: var(--ink-soft); font-size: 0.92rem; }
+/* Die Frage als Fenster (14.12.2026) – Schleier und Karte wie bei der Suche. */
+.share-ask-veil { position: fixed; inset: 0; z-index: 80000; display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 14px 16px; background: rgb(0 0 0 / 55%); overflow: auto; }
+.share-ask { width: min(100%, 30rem); display: grid; gap: 0.5rem; padding: 1.1rem; border: 1px solid var(--line);
+  border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / 40%); }
+.share-ask h2 { margin: 0; font-size: 1.2rem; }
+.share-ask p { margin: 0; }
+.share-ask summary { display: flex; align-items: center; gap: 0.3rem; min-height: 44px; }
+.share-ask details ul { margin: 0.2rem 0; padding-left: 1.1rem; }
+.share-ask details li { margin: 0.3rem 0; color: var(--ink-soft); font-size: 0.92rem; }
+.share-ask .note-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.share-ask-setting { margin-top: 0.6rem; }

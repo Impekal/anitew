@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { openPage, visit } from './helpers.ts'
+import { closeFirstRunGuide, openPage, visit } from './helpers.ts'
 
 /**
  * „Fortschritt anonym teilen“ (Nutzer 9.12.2026: „ja muster bauen. und anonym“, „CEO kann das natürlich
@@ -64,50 +64,97 @@ async function openSupport(page: Page) {
   await page.getByRole('navigation', { name: 'Bereiche' }).getByRole('button', { name: 'Ich', exact: true }).click()
   await page.locator('.home-link', { hasText: 'ANITEW unterstützen' }).click()
 }
-const invite = (page: Page) => page.locator('.share-invite')
-
-test('lädt erst nach der dritten fertigen Messung ein, führt zum Schalter und fragt nie wieder', async ({ page }) => {
-  await visit(page)
-  await put(page, 'benchmarks', [measured(28, 1, 7), measured(14, 2, 8)])
+const ask = (page: Page) => page.getByRole('dialog', { name: 'Fortschritt anonym teilen?' })
+const DAY = 86_400_000
+/** Das Fenster ist in Testbrowsern sonst still – hier wird es ausdrücklich verlangt. */
+async function wantAsk(page: Page, start: number) {
+  await page.addInitScript(() => window.localStorage.setItem('anitew.test.share-ask', '1'))
+  await page.clock.setFixedTime(start)
+}
+async function reopen(page: Page, at: number) {
+  await page.clock.setFixedTime(at)
   await page.reload()
   await page.locator('.challenge').first().waitFor()
-  await openPage(page, 'Messung')
-  await expect(page.locator('.measure')).toBeVisible()
-  await expect(invite(page)).toHaveCount(0)
+}
 
-  await seed(page)
-  await openPage(page, 'Messung')
-  await expect(invite(page)).toContainText('Magst du dein Ergebnis anonym beitragen?')
-  await invite(page).getByRole('button', { name: 'Ansehen und entscheiden' }).click()
-  await expect(page.locator('.page-title')).toHaveText('Sicherung')
-  const box = page.getByRole('checkbox', { name: 'Anonym teilen' })
-  await expect(box).toBeFocused()
-  await expect(box).toBeInViewport()
-  await expect(box).not.toBeChecked()
+test('fragt nach der Einrichtung, dann alle 15 Tage, und erst beim dritten Mal mit „Nicht mehr fragen“', async ({ page }) => {
+  const server = await fakeServer(page)
+  const start = Date.parse('2026-12-14T09:00:00Z')
+  await wantAsk(page, start)
+  await page.goto('/')
+  await page.locator('.arrival .quiet').click()
+  await page.locator('.challenge').waitFor()
+  // Während der Einführung bleibt es still.
+  if (await page.locator('.first-run-guide').isVisible()) {
+    await page.waitForTimeout(2_500)
+    await expect(ask(page)).toHaveCount(0)
+  }
+  await closeFirstRunGuide(page)
 
-  await page.reload()
-  await page.locator('.challenge').first().waitFor()
-  await openPage(page, 'Messung')
-  await expect(page.locator('.measure')).toBeVisible()
-  await page.waitForTimeout(500)
-  await expect(invite(page)).toHaveCount(0)
+  await expect(ask(page)).toBeVisible()
+  await expect(ask(page)).toContainText('Ohne Namen, ohne Kennung')
+  // Ganz auf dem Bildschirm – nicht irgendwo auf der langen Startseite.
+  await expect(ask(page)).toBeInViewport({ ratio: 1 })
+  await expect(ask(page).getByRole('button', { name: 'Ja, anonym teilen' })).toBeInViewport({ ratio: 1 })
+  await expect(ask(page).getByRole('checkbox', { name: 'Nicht mehr fragen' })).toHaveCount(0)
+  await ask(page).getByRole('button', { name: 'Jetzt nicht' }).click()
+  await expect(ask(page)).toHaveCount(0)
+  expect(await setting(page, 'share.on')).toBeUndefined()
+
+  await reopen(page, start + 14 * DAY)
+  await page.waitForTimeout(2_500)
+  await expect(ask(page)).toHaveCount(0)
+
+  await reopen(page, start + 15 * DAY)
+  await expect(ask(page)).toBeVisible()
+  await expect(ask(page).getByRole('checkbox', { name: 'Nicht mehr fragen' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(ask(page)).toHaveCount(0)
+
+  await reopen(page, start + 30 * DAY)
+  await expect(ask(page)).toBeVisible()
+  const stop = ask(page).getByRole('checkbox', { name: 'Nicht mehr fragen' })
+  await expect(stop).not.toBeChecked()
+  await stop.check()
+  await ask(page).getByRole('button', { name: 'Jetzt nicht' }).click()
+  await expect.poll(() => setting(page, 'share.asked')).toBe(true)
+
+  await reopen(page, start + 60 * DAY)
+  await page.waitForTimeout(2_500)
+  await expect(ask(page)).toHaveCount(0)
+  expect(await setting(page, 'share.on')).toBeUndefined()
+  expect(server.posts).toHaveLength(0)
 })
 
-test('nimmt ein Nein an und sendet nichts', async ({ page }) => {
-  const server = await fakeServer(page)
-  await page.clock.install()
+test('nur „Ja, anonym teilen“ schaltet das Teilen ein', async ({ page }) => {
+  await wantAsk(page, Date.parse('2026-12-14T09:00:00Z'))
   await visit(page)
-  await seed(page)
-  await openPage(page, 'Messung')
-  await invite(page).getByRole('button', { name: 'Nein danke' }).click()
-  await expect(page.locator('.benchmark-page')).toContainText('Wir fragen nicht noch einmal.')
-  expect(await setting(page, 'share.asked')).toBe(true)
-  await page.reload()
-  await page.locator('.challenge').first().waitFor()
-  await page.clock.fastForward(30_000)
-  await page.waitForTimeout(500)
-  expect(server.posts).toHaveLength(0)
-  expect(server.gets()).toBe(0)
+  await ask(page).getByRole('button', { name: 'Ja, anonym teilen' }).click()
+  await expect(ask(page)).toHaveCount(0)
+  await expect.poll(() => setting(page, 'share.on')).toBe(true)
+  await openPage(page, 'Sicherung')
+  await expect(page.getByRole('checkbox', { name: 'Anonym teilen' })).toBeChecked()
+})
+
+test('in den Einstellungen ist das Fragen ab Werk an und lässt sich ausschalten', async ({ page }) => {
+  const start = Date.parse('2026-12-14T09:00:00Z')
+  await wantAsk(page, start)
+  await visit(page)
+  await ask(page).getByRole('button', { name: 'Jetzt nicht' }).click()
+  await openPage(page, 'Einstellungen')
+  const asking = page.getByRole('checkbox', { name: 'Nach dem anonymen Teilen fragen' })
+  await expect(asking).toBeChecked()
+  await asking.uncheck()
+  await expect.poll(() => setting(page, 'share.asked')).toBe(true)
+  await reopen(page, start + 20 * DAY)
+  await page.waitForTimeout(2_500)
+  await expect(ask(page)).toHaveCount(0)
+  // Wieder an: Dann fragt die App wieder, weil 15 Tage vorbei sind.
+  await openPage(page, 'Einstellungen')
+  await page.getByRole('checkbox', { name: 'Nach dem anonymen Teilen fragen' }).check()
+  await expect.poll(() => setting(page, 'share.asked')).toBe(false)
+  await reopen(page, start + 21 * DAY)
+  await expect(ask(page)).toBeVisible()
 })
 
 test('zeigt genau das Paket, sendet es nach dem Einschalten einmal und danach nicht mehr', async ({ page }) => {

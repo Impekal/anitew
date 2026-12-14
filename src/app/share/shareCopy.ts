@@ -1,6 +1,6 @@
 /** „Fortschritt anonym teilen“ in den sechs App-Sprachen – lädt nur mit Einladung oder Schalter. */
 export interface ShareCopy {
-  inviteTitle: string; inviteText: string; look: string; no: string; never: string
+  askTitle: string; askText: string; yes: string; later: string; stop: string; askSetting: string; askSettingNote: string
   heading: string; note: string; toggle: string
   off: string; offAfter: string; onDue: string; onWaiting: string; allSent: string; failed: string
   preview: string; nothing: string; when: string; baseline: string; now: string; training: string
@@ -11,10 +11,10 @@ export interface ShareCopy {
 
 export const SHARE_COPY: Record<string, ShareCopy> = {
   de: {
-    inviteTitle: 'Magst du dein Ergebnis anonym beitragen?',
-    inviteText: 'So sehen wir, ob Training mit ANITEW im Schnitt etwas verändert. Geteilt werden vier Zahlen, ohne Namen und ohne Kennung.',
-    look: 'Ansehen und entscheiden', no: 'Nein danke',
-    never: 'In Ordnung. Wir fragen nicht noch einmal. Du findest den Schalter jederzeit unter „Sicherung“.',
+    askTitle: 'Fortschritt anonym teilen?',
+    askText: 'Damit sehen wir, ob Training mit ANITEW im Schnitt etwas bringt. Geteilt werden höchstens zweimal vier Zahlen: nach etwa vier und nach etwa zwölf Wochen. Ohne Namen, ohne Kennung. Ausschalten kannst du es jederzeit unter „Sicherung“.',
+    yes: 'Ja, anonym teilen', later: 'Jetzt nicht', stop: 'Nicht mehr fragen',
+    askSetting: 'Nach dem anonymen Teilen fragen', askSettingNote: 'Alle 15 Tage, solange „Anonym teilen“ aus ist.',
     heading: 'Fortschritt anonym teilen',
     note: 'Freiwillig und ab Werk aus. Wenn du es einschaltest, schickt die App höchstens zweimal vier Zahlen: nach etwa vier und nach etwa zwölf Wochen.',
     toggle: 'Anonym teilen',
@@ -36,10 +36,10 @@ export const SHARE_COPY: Record<string, ShareCopy> = {
     ],
   },
   en: {
-    inviteTitle: 'Would you like to contribute your result anonymously?',
-    inviteText: 'This shows us whether training with ANITEW changes anything on average. Four numbers are shared, without a name and without an identifier.',
-    look: 'Look and decide', no: 'No thanks',
-    never: 'All right. We will not ask again. You can find the switch under “Backup” at any time.',
+    askTitle: 'Share your progress anonymously?',
+    askText: 'This shows us whether training with ANITEW helps on average. Four numbers are shared at most twice: after about four and after about twelve weeks. No name, no identifier. You can switch it off under “Backup” at any time.',
+    yes: 'Yes, share anonymously', later: 'Not now', stop: 'Don’t ask again',
+    askSetting: 'Ask about anonymous sharing', askSettingNote: 'Every 15 days, as long as “Share anonymously” is off.',
     heading: 'Share progress anonymously',
     note: 'Voluntary and off by default. If you switch it on, the app sends four numbers at most twice: after about four and after about twelve weeks.',
     toggle: 'Share anonymously',
@@ -61,10 +61,10 @@ export const SHARE_COPY: Record<string, ShareCopy> = {
     ],
   },
   fr: {
-    inviteTitle: 'Veux-tu partager ton résultat de façon anonyme ?',
-    inviteText: 'Nous voyons ainsi si l’entraînement avec ANITEW change quelque chose en moyenne. Quatre nombres sont partagés, sans nom et sans identifiant.',
-    look: 'Voir et décider', no: 'Non merci',
-    never: 'D’accord. Nous ne te le demanderons plus. Tu trouveras l’interrupteur à tout moment sous « Sauvegarde ».',
+    askTitle: 'Partager tes progrès anonymement ?',
+    askText: 'Nous voyons ainsi si l’entraînement avec ANITEW aide en moyenne. Quatre nombres sont partagés, deux fois au maximum : après environ quatre et après environ douze semaines. Sans nom, sans identifiant. Tu peux le désactiver à tout moment sous « Sauvegarde ».',
+    yes: 'Oui, partager anonymement', later: 'Pas maintenant', stop: 'Ne plus demander',
+    askSetting: 'Demander pour le partage anonyme', askSettingNote: 'Tous les 15 jours, tant que « Partager anonymement » est désactivé.',
     heading: 'Partager ses progrès anonymement',
     note: 'Facultatif et désactivé par défaut. Si tu l’actives, l’app envoie quatre nombres, deux fois au maximum : après environ quatre et après environ douze semaines.',
     toggle: 'Partager anonymement',
@@ -86,10 +86,10 @@ export const SHARE_COPY: Record<string, ShareCopy> = {
     ],
   },
   es: {
-    inviteTitle: '¿Quieres aportar tu resultado de forma anónima?',
-    inviteText: 'Así vemos si entrenar con ANITEW cambia algo de media. Se comparten cuatro números, sin nombre y sin identificador.',
-    look: 'Ver y decidir', no: 'No, gracias',
-    never: 'De acuerdo. No volveremos a preguntar. Encontrarás el interruptor en «Copia de seguridad» cuando quieras.',
+    askTitle: '¿Compartir tu progreso de forma anónima?',
+    askText: 'Así vemos si entrenar con ANITEW ayuda de media. Se comparten cuatro números, como máximo dos veces: tras unas cuatro y tras unas doce semanas. Sin nombre ni identificador. Puedes desactivarlo cuando quieras en «Copia de seguridad».',
+    yes: 'Sí, compartir de forma anónima', later: 'Ahora no', stop: 'No volver a preguntar',
+    askSetting: 'Preguntar por compartir de forma anónima', askSettingNote: 'Cada 15 días, mientras «Compartir de forma anónima» esté desactivado.',
     heading: 'Compartir el progreso de forma anónima',
     note: 'Voluntario y desactivado de fábrica. Si lo activas, la app envía cuatro números como máximo dos veces: tras unas cuatro y tras unas doce semanas.',
     toggle: 'Compartir de forma anónima',
@@ -111,10 +111,10 @@ export const SHARE_COPY: Record<string, ShareCopy> = {
     ],
   },
   it: {
-    inviteTitle: 'Vuoi contribuire con il tuo risultato in forma anonima?',
-    inviteText: 'Così vediamo se allenarsi con ANITEW cambia qualcosa in media. Vengono condivisi quattro numeri, senza nome e senza identificativo.',
-    look: 'Guarda e decidi', no: 'No, grazie',
-    never: 'Va bene. Non lo chiederemo più. Trovi l’interruttore in qualsiasi momento in «Backup».',
+    askTitle: 'Condividere i progressi in forma anonima?',
+    askText: 'Così vediamo se l’allenamento con ANITEW aiuta in media. Vengono condivisi quattro numeri, al massimo due volte: dopo circa quattro e dopo circa dodici settimane. Senza nome, senza identificativo. Puoi disattivarlo in qualsiasi momento in «Backup».',
+    yes: 'Sì, condividi in forma anonima', later: 'Non ora', stop: 'Non chiedere più',
+    askSetting: 'Chiedi della condivisione anonima', askSettingNote: 'Ogni 15 giorni, finché «Condividi in forma anonima» è disattivato.',
     heading: 'Condividere i progressi in forma anonima',
     note: 'Volontario e disattivato per impostazione predefinita. Se lo attivi, l’app invia quattro numeri al massimo due volte: dopo circa quattro e dopo circa dodici settimane.',
     toggle: 'Condividi in forma anonima',
@@ -136,10 +136,10 @@ export const SHARE_COPY: Record<string, ShareCopy> = {
     ],
   },
   pt: {
-    inviteTitle: 'Queres contribuir com o teu resultado de forma anónima?',
-    inviteText: 'Assim vemos se treinar com a ANITEW muda alguma coisa em média. São partilhados quatro números, sem nome e sem identificador.',
-    look: 'Ver e decidir', no: 'Não, obrigado',
-    never: 'Está bem. Não voltamos a perguntar. Encontras o interruptor a qualquer momento em «Cópia de segurança».',
+    askTitle: 'Partilhar o teu progresso de forma anónima?',
+    askText: 'Assim vemos se treinar com a ANITEW ajuda em média. São partilhados quatro números, no máximo duas vezes: após cerca de quatro e após cerca de doze semanas. Sem nome, sem identificador. Podes desligar a qualquer momento em «Cópia de segurança».',
+    yes: 'Sim, partilhar de forma anónima', later: 'Agora não', stop: 'Não perguntar mais',
+    askSetting: 'Perguntar sobre a partilha anónima', askSettingNote: 'A cada 15 dias, enquanto «Partilhar de forma anónima» estiver desligado.',
     heading: 'Partilhar o progresso de forma anónima',
     note: 'Voluntário e desligado de origem. Se o ligares, a app envia quatro números no máximo duas vezes: ao fim de cerca de quatro e de cerca de doze semanas.',
     toggle: 'Partilhar de forma anónima',

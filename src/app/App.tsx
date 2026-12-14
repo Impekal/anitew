@@ -147,7 +147,8 @@ import { BenchmarkPanel } from './benchmark/BenchmarkPanel.tsx'
 // Messung nachgeladen (9.12.2026): Das Startbündel lag auf dem Byte genau am Budget von 167 KB.
 const BenchmarkScreen = lazy(() => import('./benchmark/BenchmarkScreen.tsx').then(module => ({ default: module.BenchmarkScreen })))
 const OwnRetention = lazy(async () => ({ default: (await import('./benchmark/OwnRetention.tsx')).OwnRetention }))
-const ShareInvite = lazy(async () => ({ default: (await import('./share/ShareInvite.tsx')).ShareInvite }))
+const ShareAsk = lazy(async () => ({ default: (await import('./share/ShareAsk.tsx')).ShareAsk }))
+const ShareAskSetting = lazy(async () => ({ default: (await import('./share/ShareAsk.tsx')).ShareAskSetting }))
 const TodayPreview = lazy(async () => ({ default: (await import('./TodayPreview.tsx')).TodayPreview }))
 const SessionScreen = lazy(() => import('./session/SessionScreen.tsx').then(module => ({ default: module.SessionScreen })))
 import { useLanguage } from './useLanguage.ts'
@@ -163,6 +164,7 @@ const MODE_RANGES: Record<TrainingMode, string> = { emergency: '60–120 s', sho
 
 export function App() {
   const platform = useMemo(() => createWebPlatform(), [])
+  const nowFn = useCallback(() => platform.clock.now(), [platform])
   const {
     language,
     dictionary: baseDictionary,
@@ -1288,8 +1290,6 @@ export function App() {
               <BenchmarkPanel runs={runs} language={training} dictionary={dictionary} />
               {/* Ausbau Schritt 5: eigener Stoff nach 7 und 30 Tagen – getrennt vom Benchmark. */}
               <Suspense fallback={null}><OwnRetention language={language} now={platform.clock.now()} /></Suspense>
-              {/* „Fortschritt anonym teilen“: einmal gefragt, erst ab der dritten fertigen Messung. */}
-              {runs.length > 2 && <Suspense fallback={null}><ShareInvite settings={platform.settings} onLook={() => openPage('backup')} /></Suspense>}
               {!runs.some(isComplete) && (
                 <p className="hint">{dictionary.benchmark.noneYet}</p>
               )}
@@ -1518,6 +1518,8 @@ export function App() {
               saveFailed={languageSaveFailed || trainingSaveFailed || sound.saveFailed || tempo.saveFailed}
             />
             <p className="hint">{dictionary.settings.note}</p>
+            {/* Nach dem anonymen Teilen fragen – ab Werk an (Nutzer 14.12.2026). */}
+            <Suspense fallback={null}><ShareAskSetting settings={platform.settings} /></Suspense>
             {/*
               Der Weg zurück auf null gehört dorthin, wo Menschen ihn suchen
               (Runde 4, Nutzerwunsch) — dieselbe Komponente wie unter
@@ -1647,6 +1649,8 @@ export function App() {
       {searchOpen && <SearchMount language={language} dictionary={dictionary} onClose={closeSearch}
         onPage={(page, mark) => { openPage(page); if (mark) void import('./search/SearchDialog.tsx').then(({ markOnPage }) => markOnPage(mark)) }}
         onCourse={(course) => { if (pageId !== undefined) closePage(); setTab('courses'); setCourseToOpen(course); window.scrollTo(0, 0) }} />}
+      {/* Die Frage nach dem anonymen Teilen: nach der Einrichtung, dann alle 15 Tage (Nutzer 14.12.2026). */}
+      <Suspense fallback={null}><ShareAsk settings={platform.settings} now={nowFn} /></Suspense>
       <header className="brand">
         <div className="brand-row">
           <h1>{dictionary.app.name}</h1>
