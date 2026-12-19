@@ -9,13 +9,13 @@ Information pursuant to § 5 of the German Digital Services Act (DDG).
 
 ## Service provider
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Owner: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Hamburg  
 Germany
 
-E-mail: impekaltech+anitew@gmail.com  
+E-mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Phone: +49 151 12784951
 
 ## Responsible for this service

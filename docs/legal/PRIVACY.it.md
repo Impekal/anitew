@@ -20,13 +20,13 @@ Questo documento descrive ciò che la versione attuale di ANITEW fa davvero.
 
 Titolare ai sensi del Regolamento generale sulla protezione dei dati (GDPR):
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Titolare: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Amburgo  
 Germania
 
-E-mail: impekaltech+anitew@gmail.com  
+E-mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Telefono: +49 151 12784951
 
 Ulteriori dati del fornitore sono riportati nelle [note legali](/impressum.it.html).

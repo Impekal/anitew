@@ -20,6 +20,11 @@ test('der erste Eindruck trägt die englische Marke sechs Sekunden und erklärt 
   await expect(tagline).toHaveText('Train the memory you actually use. Remember what matters.')
   await expect(tagline).toBeVisible()
   await expect(powered).toHaveText('Powered by Impekal')
+  // Der Startbildschirm ist aria-hidden: Der Link ist antippbar, aber nicht fokussierbar.
+  const impekal = powered.locator('a')
+  await expect(impekal).toHaveText('Impekal')
+  await expect(impekal).toHaveAttribute('href', 'https://impekal.com')
+  await expect(impekal).toHaveAttribute('tabindex', '-1')
   await expect(powered).toBeVisible()
 
   // Claim direkt unter der Marke, Impekal bewusst als Absender ganz unten.

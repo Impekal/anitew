@@ -20,13 +20,13 @@ Este documento descreve o que a versão atual da ANITEW faz realmente.
 
 Responsável na aceção do Regulamento Geral sobre a Proteção de Dados (RGPD):
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Titular: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Hamburgo  
 Alemanha
 
-Correio eletrónico: impekaltech+anitew@gmail.com  
+Correio eletrónico: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Telefone: +49 151 12784951
 
 Mais indicações sobre o prestador constam da [informação legal](/impressum.pt.html).

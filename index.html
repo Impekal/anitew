@@ -333,6 +333,16 @@
         opacity: 0;
         animation: anitew-launch-copy .58s .76s ease forwards;
       }
+      .anitew-launch-powered a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: rgb(205 211 205 / 28%);
+        text-underline-offset: 3px;
+        /* Kleine Schrift, aber eine Trefferfläche von 44 px Höhe. */
+        display: inline-block;
+        padding: 16px 4px;
+        margin: -16px -4px;
+      }
       .anitew-launch-powered {
         grid-row: 6;
         align-self: end;
@@ -466,7 +476,7 @@
       </svg>
       <div class="anitew-launch-name">ANITEW</div>
       <div class="anitew-launch-tagline">Train the memory you actually use. Remember what matters.</div>
-      <div class="anitew-launch-powered">Powered by Impekal</div>
+      <div class="anitew-launch-powered">Powered by <a href="https://impekal.com" target="_blank" rel="noopener" tabindex="-1">Impekal</a></div>
     </div>
     <script>
       // A suspended CSS animation must not leave a permanent input blocker.

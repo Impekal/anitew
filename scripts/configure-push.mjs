@@ -3,7 +3,7 @@ import { generateKeyPairSync } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 
 const WORKER = 'anitew'
-const SUBJECT = process.env.VAPID_SUBJECT ?? 'mailto:impekaltech@gmail.com'
+const SUBJECT = process.env.VAPID_SUBJECT ?? 'mailto:anitew@impekal.com'
 
 function base64Url(buffer) {
   return Buffer.from(buffer).toString('base64url')

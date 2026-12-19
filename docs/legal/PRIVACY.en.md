@@ -19,13 +19,13 @@ This document describes what the current version of ANITEW actually does.
 
 Controller within the meaning of the General Data Protection Regulation (GDPR):
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Owner: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Hamburg  
 Germany
 
-E-mail: impekaltech+anitew@gmail.com  
+E-mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Phone: +49 151 12784951
 
 Further provider details are given in the [legal notice](/impressum.en.html).

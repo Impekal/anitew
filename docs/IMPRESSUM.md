@@ -6,13 +6,13 @@ Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).
 
 ## Diensteanbieter
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Inhaber: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Hamburg  
 Deutschland
 
-E-Mail: impekaltech+anitew@gmail.com  
+E-Mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Telefon: +49 151 12784951
 
 ## Verantwortlich für dieses Angebot

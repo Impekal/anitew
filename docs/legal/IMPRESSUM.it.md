@@ -9,13 +9,13 @@ Informazioni ai sensi del § 5 della legge tedesca sui servizi digitali (DDG).
 
 ## Fornitore del servizio
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Titolare: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Amburgo  
 Germania
 
-E-mail: impekaltech+anitew@gmail.com  
+E-mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Telefono: +49 151 12784951
 
 ## Responsabile di questa offerta

@@ -17,13 +17,13 @@ Dieses Dokument beschreibt, was die aktuelle Fassung von ANITEW tatsächlich tut
 
 Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO):
 
-**ANITEW by Impekal**  
+**ANITEW by [Impekal](https://impekal.com)**  
 Inhaber: **Dr. Mèhèza Kalibani**  
 Holstenwall 24  
 20335 Hamburg  
 Deutschland
 
-E-Mail: impekaltech+anitew@gmail.com  
+E-Mail: [anitew@impekal.com](mailto:anitew@impekal.com)  
 Telefon: +49 151 12784951
 
 Weitere Anbieterangaben stehen im [Impressum](/impressum.html).
