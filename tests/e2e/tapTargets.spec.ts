@@ -72,6 +72,29 @@ async function zuKlein(page: import('@playwright/test').Page) {
   })
 }
 
+/**
+ * Schrift ab 11 Pixel (Muster vom 23.12.2026 freigegeben). Gemessen wird die
+ * berechnete Größe jedes sichtbaren Textes — so fallen auch Kurzschreibweisen
+ * (`font: .65rem …`) und relative Größen (`.8em` in einem kleinen Umfeld) auf,
+ * die eine Suche im Quelltext übersieht. Ausgenommen sind Grafiken (SVG); für Bildschirmleser ausgeblendeter Text zählt mit, denn man sieht ihn.
+ */
+async function zuKleineSchrift(page: import('@playwright/test').Page) {
+  return await page.evaluate(() => {
+    const funde = new Set<string>()
+    for (const e of Array.from(document.body.querySelectorAll('*'))) {
+      if (e.closest('svg')) continue
+      const eigenerText = Array.from(e.childNodes).some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== '')
+      if (!eigenerText) continue
+      const s = getComputedStyle(e)
+      const r = e.getBoundingClientRect()
+      if (s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || r.height === 0) continue
+      const groesse = parseFloat(s.fontSize)
+      if (groesse < 10.95) funde.add(`${(e.textContent ?? '').trim().slice(0, 24)} (${Math.round(groesse * 10) / 10} px)`)
+    }
+    return [...funde]
+  })
+}
+
 test('Bedienelemente sind mindestens 44 Pixel zu treffen', async ({ page }) => {
   await visit(page)
 
@@ -80,6 +103,7 @@ test('Bedienelemente sind mindestens 44 Pixel zu treffen', async ({ page }) => {
     klein,
     `auf dem Startbildschirm zu klein: ${klein.map((x) => `${x.was} (${x.breite}×${x.hoehe})`).join(', ')}`,
   ).toEqual([])
+  expect(await zuKleineSchrift(page), 'Schrift unter 11 px auf dem Startbildschirm').toEqual([])
 
   // Das offene Menü mit seiner Hell/Dunkel-Wahl (Prüfung 23.12.2026: 40 Pixel).
   await page.locator('button.hamburger').click()
@@ -89,6 +113,7 @@ test('Bedienelemente sind mindestens 44 Pixel zu treffen', async ({ page }) => {
   })
   const imMenue = await zuKlein(page)
   expect(imMenue, `im Menü zu klein: ${imMenue.map((x) => `${x.was} (${x.breite}×${x.hoehe})`).join(', ')}`).toEqual([])
+  expect(await zuKleineSchrift(page), 'Schrift unter 11 px im Menü').toEqual([])
 
   for (const seite of SEITEN) {
     await openPage(page, seite)
@@ -111,6 +136,7 @@ test('Bedienelemente sind mindestens 44 Pixel zu treffen', async ({ page }) => {
       zuKleinHier,
       `auf „${seite}" zu klein: ${zuKleinHier.map((x) => `${x.was} (${x.breite}×${x.hoehe})`).join(', ')}`,
     ).toEqual([])
+    expect(await zuKleineSchrift(page), `Schrift unter 11 px auf „${seite}“`).toEqual([])
 
     /*
      * Zurück führt in den Core, und die Schublade öffnet animiert. Wer hier

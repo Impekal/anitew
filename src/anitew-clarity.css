@@ -60,7 +60,7 @@
 
 /* Kleinstschrift auf lesbare Größe. */
 main.app #challenge-heading { font-size: 11px; letter-spacing: .14em; }
-.mode .mode-range { font-size: .8em; opacity: 1; }
+.mode .mode-range { font-size: 11px; opacity: 1; }
 main.app .start .start-label { font-size: 12px !important; letter-spacing: .24em !important; }
 
 /* Hell/Dunkel: dieselbe Wahl auch in den Einstellungen, in lesbarer Größe. */

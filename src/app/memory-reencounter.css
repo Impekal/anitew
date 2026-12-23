@@ -75,7 +75,7 @@
   border: 1px solid rgba(216, 168, 90, .28);
   border-radius: 999px;
   color: var(--an-gold);
-  font: .61rem var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .08em;
 }
 

@@ -424,7 +424,7 @@ body::before {
   translate: -50% 0;
   bottom: 9%;
   color: var(--an-dim);
-  font: .65rem var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .08em;
 }
 
@@ -433,7 +433,7 @@ body::before {
   border-left: 1px solid var(--an-cyan);
   animation: word-in var(--motion-quick) var(--ease) both;
 }
-.memory-detail-kicker { margin: 0; color: var(--an-cyan); font: .68rem var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.memory-detail-kicker { margin: 0; color: var(--an-cyan); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .memory-detail h3 { margin: .25rem 0 .75rem; color: var(--an-text); font: 1.45rem var(--serif); }
 .memory-detail dl { margin: 0 0 .8rem; }
 .memory-detail dl div { display: grid; grid-template-columns: minmax(7rem, .7fr) 1.3fr; gap: .75rem; padding: .45rem 0; border-top: 1px solid var(--an-line); }
@@ -830,7 +830,7 @@ body::before {
 .today-system {
   margin: 0 0 .9rem;
   color: var(--an-gold);
-  font: .68rem var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .24em;
 }
 .today .constellation { border: 0; border-radius: 50% 50% 18px 18px; background: radial-gradient(circle, rgba(140,207,192,.1), transparent 64%); }
@@ -841,7 +841,7 @@ body::before {
    Ausschnitt, dessen Enden niemand je sah. */
 .today-mission { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin: 1rem 0 .65rem; }
 .today-mission-label { margin: 0; color: var(--an-text); font: clamp(1.45rem, 5vw, 2.2rem) var(--serif); }
-.today-duration { margin: 0; color: var(--an-dim); font: .68rem var(--mono); text-align: right; }
+.today-duration { margin: 0; color: var(--an-dim); font: 11px var(--mono); text-align: right; }
 .today-resolved .constellation { animation: system-resolved 1.4s var(--ease) both; }
 @keyframes system-resolved {
   0% { filter: brightness(1); }
@@ -910,10 +910,10 @@ body::before {
    `backdrop-filter`. Jede Bewegung darin lässt den Weichzeichner in jedem
    Bild neu rechnen — für einen Ring, der still genauso aussieht. */
 .memory-pulse-mark::after { width: 1.5rem; height: 1.5rem; border: 1px solid rgba(140,207,192,.35); }
-.memory-pulse-label { margin: 0 0 .25rem; color: var(--an-cyan); font: .65rem var(--mono); letter-spacing: .18em; }
+.memory-pulse-label { margin: 0 0 .25rem; color: var(--an-cyan); font: 11px var(--mono); letter-spacing: .18em; }
 .memory-pulse-line { margin: .15rem 0; color: var(--an-text); font: 1rem var(--serif); }
 
-.axis-source { display: block; margin-top: .15rem; color: var(--an-dim); font: .62rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.axis-source { display: block; margin-top: .15rem; color: var(--an-dim); font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 
 .session-phase {
   display: flex;
@@ -921,7 +921,7 @@ body::before {
   gap: .55rem;
   margin: .65rem 0 0;
   color: var(--an-cyan);
-  font: .66rem var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .22em;
 }
 .session-phase span { width: 1.6rem; height: 1px; background: currentColor; animation: phase-signal var(--motion-quick) var(--ease) both; }
@@ -929,5 +929,5 @@ body::before {
 .session-phase-encode { color: var(--an-gold); }
 @keyframes phase-signal { from { width: 0; opacity: 0; } }
 
-.arrival-system { color: var(--an-cyan); font: .65rem var(--mono); letter-spacing: .15em; }
+.arrival-system { color: var(--an-cyan); font: 11px var(--mono); letter-spacing: .15em; }
 .arrival-memory h2 { font-family: var(--serif); font-weight: 400; }

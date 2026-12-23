@@ -12,4 +12,4 @@
 .journey-path { list-style: none; padding: 0; display: grid; gap: .5rem; font-size: .8rem; }
 .journey-path li { display: flex; flex-wrap: wrap; gap: .4rem; opacity: .85; }
 .journey-path .journey-reached { opacity: 1; }
-.journey-path small { margin-left: auto; }
+.journey-path small { margin-left: auto; font-size: 11px; }
