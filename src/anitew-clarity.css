@@ -56,7 +56,7 @@
 
 /* Aufklappzeilen sind Tippziele. */
 .page-body summary,
-.note summary { min-height: 24px; padding-block: .35rem; }
+.note summary { min-height: 44px; box-sizing: border-box; padding-block: max(.35rem, calc((44px - 1lh) / 2)); }
 
 /* Kleinstschrift auf lesbare Größe. */
 main.app #challenge-heading { font-size: 11px; letter-spacing: .14em; }

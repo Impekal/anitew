@@ -164,7 +164,7 @@
   margin: 18px auto 0;
   color: var(--calm);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .12em;
   text-align: center;
 }
@@ -416,7 +416,7 @@ main.app:has(> .drawer-veil) > .drawer-veil .drawer-close {
   }
   .first-run-guide-skip,
   .first-run-guide-next {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 

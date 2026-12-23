@@ -317,7 +317,7 @@ html[data-focus='on'] .neural {
   margin: 10px auto 0 !important;
   color: var(--v4-gold) !important;
   font-family: var(--mono) !important;
-  font-size: 9px !important;
+  font-size: 11px !important;
   font-weight: 650;
   letter-spacing: .17em !important;
   text-transform: uppercase;
@@ -348,7 +348,7 @@ html[data-focus='on'] .neural {
 .first-run-different {
   margin: 28px 0 12px !important;
   color: var(--ink-faint) !important;
-  font-size: 8px !important;
+  font-size: 11px !important;
   letter-spacing: .25em !important;
 }
 .first-run-highlights {
@@ -424,7 +424,7 @@ html[data-focus='on'] .neural {
   z-index: 1;
   margin: 6px 0 0 !important;
   color: var(--ink-soft) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   line-height: 1.4 !important;
 }
 .first-run-highlight-badge {
@@ -435,7 +435,7 @@ html[data-focus='on'] .neural {
   padding-top: 9px;
   color: var(--v4-gold) !important;
   font-family: var(--mono);
-  font-size: 7px !important;
+  font-size: 11px !important;
   font-weight: 650;
   letter-spacing: .11em !important;
   text-transform: uppercase;
@@ -443,7 +443,7 @@ html[data-focus='on'] .neural {
 .first-run-trust {
   margin: 17px auto 0 !important;
   color: var(--v4-mint) !important;
-  font-size: 7.5px !important;
+  font-size: 11px !important;
   font-weight: 650;
   letter-spacing: .15em !important;
 }
@@ -487,7 +487,7 @@ html[data-focus='on'] .neural {
 .first-run-drive-kicker {
   margin: 0 !important;
   color: var(--v4-gold) !important;
-  font-size: 7px !important;
+  font-size: 11px !important;
   font-weight: 650;
   letter-spacing: .15em !important;
 }
@@ -500,7 +500,7 @@ html[data-focus='on'] .neural {
 .first-run-drive-body {
   margin: 5px 0 0 !important;
   color: var(--ink-soft) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   line-height: 1.42 !important;
 }
 .first-run-drive-actions {
@@ -511,20 +511,20 @@ html[data-focus='on'] .neural {
   margin-top: 11px !important;
 }
 .first-run-drive-connect {
-  min-height: 42px !important;
+  min-height: 44px !important;
   padding: 0 16px !important;
   border: 1px solid color-mix(in oklab, var(--v4-gold) 42%, transparent) !important;
   border-radius: 999px;
   background: color-mix(in oklab, var(--v4-gold) 11%, var(--card)) !important;
   color: var(--ink) !important;
-  font: 600 10px/1 var(--sans) !important;
+  font: 600 11px/1 var(--sans) !important;
   box-shadow: 0 0 24px color-mix(in oklab, var(--v4-gold) 12%, transparent);
 }
 .first-run-drive-connect:disabled { opacity: .58; }
 .first-run-drive-status {
   margin: 0;
   color: var(--v4-mint) !important;
-  font-size: 9px !important;
+  font-size: 11px !important;
   line-height: 1.35;
 }
 .first-run-drive-status[data-error='true'] { color: var(--bad) !important; }
@@ -578,7 +578,7 @@ html[data-focus='on'] .neural {
 }
 .first-run-scroll-label {
   font-family: var(--mono);
-  font-size: 6.5px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -612,7 +612,7 @@ html[data-focus='on'] .neural {
   padding-top: 9px;
   border-top: 1px solid var(--v4-line);
   color: var(--v4-mint) !important;
-  font-size: 9.5px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
@@ -629,7 +629,7 @@ html[data-focus='on'] .neural {
   max-width: min(70vw, 220px);
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.2;
   letter-spacing: .17em;
   text-transform: uppercase;
@@ -673,7 +673,7 @@ html[data-focus='on'] .neural {
 .drawer-google-copy small {
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -689,7 +689,7 @@ html[data-focus='on'] .neural {
 .drawer-google-copy span {
   overflow: hidden;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -707,7 +707,7 @@ html[data-focus='on'] .neural {
   margin: 0 0 8px;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -722,12 +722,12 @@ html[data-focus='on'] .neural {
 .theme-choice {
   position: relative;
   z-index: 1;
-  min-height: 38px;
+  min-height: 44px;
   border: 1px solid color-mix(in oklab, var(--v4-mint) 18%, var(--line));
   border-radius: 12px;
   background: transparent;
   color: var(--ink-soft);
-  font: 600 9px/1 var(--sans);
+  font: 600 11px/1 var(--sans);
   cursor: pointer;
   pointer-events: auto;
 }
@@ -779,7 +779,7 @@ html[data-focus='on'] .neural {
 .sync-identity-copy small {
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -792,7 +792,7 @@ html[data-focus='on'] .neural {
 }
 .sync-account {
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 @keyframes anitew-neural-node {
@@ -844,8 +844,8 @@ html[data-focus='on'] .neural {
     height: 18px;
   }
   .first-run-highlight strong { font-size: 12px !important; }
-  .first-run-highlight p { font-size: 9.5px !important; }
-  .first-run-highlight-badge { font-size: 6.3px !important; }
+  .first-run-highlight p { font-size: 11px !important; }
+  .first-run-highlight-badge { font-size: 11px !important; }
   .first-run-drive-card {
     grid-template-columns: 1fr;
     padding: 15px !important;

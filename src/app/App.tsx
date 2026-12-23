@@ -1511,7 +1511,7 @@ export function App() {
               ))}
             </ul>
             <p className="hint">{dictionary.privacy.honest}</p>
-            <a href="/portraits/credits.html">{dictionary.portraitCredits}</a>
+            <a className="privacy-credits" href="/portraits/credits.html">{dictionary.portraitCredits}</a>
           </div>
         ),
       },

@@ -185,12 +185,12 @@
 }
 .today-mission-label {
   color: var(--an-gold) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
 }
 .today-duration {
   color: var(--an-dim) !important;
   font-family: var(--mono) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   letter-spacing: .08em;
   text-align: right;
 }
@@ -360,7 +360,7 @@
 .start-label {
   margin-top: -16px;
   color: var(--living-core-hot) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   letter-spacing: .34em !important;
 }
 #challenge-heading {
@@ -605,7 +605,7 @@
 }
 .menu-group-device .drawer-item > span:last-child {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .04em;
 }
 

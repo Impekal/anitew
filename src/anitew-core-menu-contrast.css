@@ -19,7 +19,7 @@
 .drawer .menu-label {
   margin: 0 0 7px !important;
   color: var(--ink-soft) !important;
-  font-size: 8.5px !important;
+  font-size: 11px !important;
   font-weight: 760 !important;
   letter-spacing: .18em !important;
   opacity: 1 !important;
@@ -148,11 +148,12 @@
 
 .drawer .theme-label {
   color: var(--ink-soft) !important;
-  font-size: 8px !important;
+  font-size: 11px !important;
   opacity: 1 !important;
 }
 
 .drawer .theme-choice {
+  min-height: 44px;
   color: var(--ink-soft) !important;
   border-color: color-mix(in oklab, var(--v4-mint) 28%, var(--line)) !important;
   background: color-mix(in oklab, var(--card) 82%, transparent) !important;

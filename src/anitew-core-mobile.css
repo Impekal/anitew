@@ -42,7 +42,7 @@
   .drawer .menu-label {
     grid-column: 1 / -1 !important;
     margin-bottom: 6px !important;
-    font-size: 9px !important;
+    font-size: 11px !important;
   }
 
   /* The injected theme switch is a section, not a destination. It must never
@@ -60,9 +60,9 @@
 
   .drawer .theme-choice {
     min-width: 0 !important;
-    min-height: 40px !important;
+    min-height: 44px !important;
     padding-inline: 7px !important;
-    font-size: 9px !important;
+    font-size: 11px !important;
   }
 
   .drawer .menu-group .drawer-item,
@@ -106,7 +106,7 @@
 
   .drawer .menu-group-device .drawer-item > span,
   .drawer .menu-group-device .drawer-item > span:last-child {
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     letter-spacing: .015em !important;
   }
 

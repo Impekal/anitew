@@ -16,7 +16,19 @@ import { openPage, visit } from './helpers.ts'
  * mit negativen Rändern über das Element hinausragt, zählt diese größere
  * Fläche. So darf ein Ton-Schalter klein aussehen, ohne klein zu sein.
  */
-const SEITEN = ['Atta KI', 'Einstellungen', 'Der Gedächtnispalast', 'Über dich'] as const
+const SEITEN = [
+  'Atta KI',
+  'Einstellungen',
+  'Der Gedächtnispalast',
+  'Über dich',
+  // Prüfung 23.12.2026: Aufklapper („Quellen“, „Woher die Zahlen kommen“),
+  // Wochentag-Auswahl und Bildnachweis-Link lagen hier unter 44 Pixel.
+  'Messung',
+  'Geistig aktiv bleiben',
+  'Gewohnheiten fürs Gedächtnis',
+  'Was belegt ist',
+  'Datenschutz',
+] as const
 
 test.use({ viewport: { width: 393, height: 852 } })
 
@@ -27,10 +39,14 @@ async function zuKlein(page: import('@playwright/test').Page) {
       const r = e.getBoundingClientRect()
       return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0
     }
-    return Array.from(document.querySelectorAll('button, a[href], select, input, textarea, [role=button]'))
+    return Array.from(document.querySelectorAll('button, a[href], select, input, textarea, [role=button], summary'))
       .filter(sichtbar)
+      // Ein Link mitten im Fließtext ist von der 44-Pixel-Regel ausgenommen (WCAG 2.5.8).
+      .filter((e) => !(e.tagName === 'A' && getComputedStyle(e).display === 'inline'))
       .map((e) => {
-        const r = e.getBoundingClientRect()
+        // Ein Kästchen in seinem Label wird über das ganze Label getroffen.
+        const label = e.matches('input[type=checkbox], input[type=radio]') ? e.closest('label') : null
+        const r = (label ?? e).getBoundingClientRect()
         let breite = r.width
         let hoehe = r.height
         // Eine ausgelagerte Trefferfläche zählt mit — aber nur, wenn sie
@@ -64,6 +80,15 @@ test('Bedienelemente sind mindestens 44 Pixel zu treffen', async ({ page }) => {
     klein,
     `auf dem Startbildschirm zu klein: ${klein.map((x) => `${x.was} (${x.breite}×${x.hoehe})`).join(', ')}`,
   ).toEqual([])
+
+  // Das offene Menü mit seiner Hell/Dunkel-Wahl (Prüfung 23.12.2026: 40 Pixel).
+  await page.locator('button.hamburger').click()
+  await page.locator('.drawer').waitFor({ state: 'visible' })
+  await page.locator('.drawer').evaluate(async (el) => {
+    await Promise.all(el.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined)))
+  })
+  const imMenue = await zuKlein(page)
+  expect(imMenue, `im Menü zu klein: ${imMenue.map((x) => `${x.was} (${x.breite}×${x.hoehe})`).join(', ')}`).toEqual([])
 
   for (const seite of SEITEN) {
     await openPage(page, seite)

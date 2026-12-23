@@ -173,7 +173,7 @@ main.app.app-tabs:has(> .brand) > .home-editor { order: 1; }
 }
 
 .first-step:not(.first-step-now):not(.first-step-done) {
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 /* Karten auf „Heute“ */
@@ -430,3 +430,17 @@ main.app.home-custom > .home-card[data-card="palace"] { order: var(--home-order-
 main.app.home-custom > .home-card[data-card="memories"] { order: var(--home-order-memories) !important; }
 main.app.home-custom > .home-customise-row { order: 900 !important; }
 main.app.home-custom > .footer { order: 901 !important; }
+
+.privacy-credits {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Aufklapper sind Tippziele wie Knöpfe: mindestens 44 px hoch (Prüfung 23.12.2026). */
+:where(summary) {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-block: max(0px, calc((44px - 1lh) / 2));
+  cursor: pointer;
+}

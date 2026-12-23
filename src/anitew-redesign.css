@@ -98,7 +98,7 @@ body::before {
 .brand h1::after {
   content: '  /  MEMORY SYSTEM';
   color: var(--an-dim);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .18em;
   font-weight: 500;
 }
@@ -189,7 +189,7 @@ body::before {
   bottom: 18px;
   color: var(--an-gold);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .24em;
 }
 .start:hover {
@@ -236,7 +236,7 @@ body::before {
 .focus strong { color: var(--an-gold); font-weight: 500; }
 .focus-why { text-align: center; color: var(--an-dim); }
 
-#challenge-heading { margin: 28px 0 12px; color: var(--an-muted); font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+#challenge-heading { margin: 28px 0 12px; color: var(--an-muted); font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
 .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .mode {
   min-height: 40px;
@@ -245,7 +245,7 @@ body::before {
   background: rgba(255,255,255,.02);
   color: var(--an-muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   transition: .2s ease;
 }
 .mode:hover { border-color: var(--an-line-strong); color: var(--an-text); }
@@ -295,7 +295,7 @@ body::before {
   color: var(--an-dim) !important;
   font-family: var(--mono) !important;
   letter-spacing: .16em !important;
-  font-size: 9px !important;
+  font-size: 11px !important;
 }
 .drawer-item {
   border-radius: 12px !important;
