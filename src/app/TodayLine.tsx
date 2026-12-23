@@ -67,10 +67,7 @@ export function TodayLine({
       const graph = await loadMemoryGraph()
       setGraph(graph)
       const pool = composeMemoryPool(graph)
-      // „Am schwächsten“ braucht einen Vergleich: Bei nur einer Person oder
-      // einem Thema wäre der Satz leer (Prüfung 23.12.2026).
-      const subjects = new Set(pool.map((entry) => memorySubjectOf(entry)))
-      setWeakest(subjects.size >= 2 ? memorySubjectOf(pool[0] as string) : undefined)
+      setWeakest(pool.length > 0 ? memorySubjectOf(pool[0] as string) : undefined)
       /*
         K5 bleibt aus dem Kaltstartpfad: Erst die sichtbare Today-Fläche lädt
         den kleinen Fakten-Bridge. Das Ergebnis ist `undefined`, wenn kein

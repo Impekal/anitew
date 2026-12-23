@@ -263,7 +263,8 @@ function showTourStep(guide: HTMLElement): void {
     return
   }
 
-  stepShownAt = performance.now()
+  // Nur nach „Weiter“ wandert die Karte; der erste Schritt lässt Tipps sofort durch.
+  stepShownAt = tourIndex > 0 ? performance.now() : 0
   const target = document.querySelector(step.selector)
   if (target instanceof HTMLElement) {
     focusedTarget = target
