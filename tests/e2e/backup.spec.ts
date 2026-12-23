@@ -254,3 +254,62 @@ test('exportiert Support- und Beta-Berichte nur auf ausdrücklichen Fingertipp',
   expect(beta.metrics).toHaveProperty('completedSessions')
   expect(beta.metrics).toHaveProperty('trainingDays')
 })
+
+test('eine ältere Sicherung ersetzt keine eigenen Karten und Gewohnheiten, die seither dazukamen', async ({ page }, testInfo) => {
+  // Prüfung 23.12.2026: Der Bildschirm verspricht „Zusammengeführt wird, nicht
+  // ersetzt“ — eigene Inhalte wurden aber durch den Stand der Datei ersetzt.
+  await visit(page)
+  const put = (rows: { key: string; value: unknown }[]) =>
+    page.evaluate(async (rows) => {
+      const open = indexedDB.open('anitew')
+      const database: IDBDatabase = await new Promise((resolve, reject) => {
+        open.onsuccess = () => resolve(open.result)
+        open.onerror = () => reject(open.error)
+      })
+      for (const row of rows) {
+        await new Promise<void>((resolve, reject) => {
+          const request = database.transaction('settings', 'readwrite').objectStore('settings').put(row)
+          request.onsuccess = () => resolve()
+          request.onerror = () => reject(request.error)
+        })
+      }
+    }, rows)
+  const read = (key: string) =>
+    page.evaluate(async (key) => {
+      const open = indexedDB.open('anitew')
+      const database: IDBDatabase = await new Promise((resolve, reject) => {
+        open.onsuccess = () => resolve(open.result)
+        open.onerror = () => reject(open.error)
+      })
+      return new Promise<unknown>((resolve, reject) => {
+        const request = database.transaction('settings').objectStore('settings').get(key)
+        request.onsuccess = () => resolve((request.result as { value?: unknown } | undefined)?.value)
+        request.onerror = () => reject(request.error)
+      })
+    }, key)
+
+  await put([
+    { key: 'own.facts.de', value: [{ prompt: 'Hauptstadt von Peru', answer: 'Lima' }] },
+    { key: 'habits.log', value: { '2026-12-20': { moved: true } } },
+  ])
+  await openBackupPanel(page)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Sicherung speichern' }).click(),
+  ])
+  const file = fixturePath(testInfo, 'aeltere-sicherung.json')
+  await download.saveAs(file)
+
+  // Danach kommt Neues dazu …
+  await put([
+    { key: 'own.facts.de', value: [{ prompt: 'Hauptstadt von Peru', answer: 'Lima' }, { prompt: 'Ordnungszahl von Gold', answer: '79' }] },
+    { key: 'habits.log', value: { '2026-12-20': { moved: true }, '2026-12-22': { breathed: true } } },
+  ])
+  // … und die ältere Datei wird eingelesen.
+  await page.locator('input[type=file]').setInputFiles(file)
+  await expect(page.getByText(/Eingelesen:/)).toBeVisible({ timeout: 30_000 })
+
+  const facts = (await read('own.facts.de')) as { prompt: string }[]
+  expect(facts.map((fact) => fact.prompt).sort()).toEqual(['Hauptstadt von Peru', 'Ordnungszahl von Gold'])
+  expect(await read('habits.log')).toEqual({ '2026-12-20': { moved: true }, '2026-12-22': { breathed: true } })
+})

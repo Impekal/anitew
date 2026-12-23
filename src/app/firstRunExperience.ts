@@ -12,6 +12,13 @@ const GUIDE_PENDING = GUIDE_PENDING_KEY
 let guideOpen = false
 let tourIndex = 0
 let focusedTarget: Element | undefined
+// Nach „Weiter“ scrollt die Seite weich zum nächsten Ziel, und die Karte
+// rückt erst danach an ihren Platz. Ein Tipp in dieser Zeit sollte „Weiter“
+// treffen und landet sonst in der App dahinter — die Führung wäre vorbei und
+// eine fremde Seite offen. Darum zählt ein Tipp neben die Karte erst, wenn sie
+// wieder stillsteht.
+const SETTLE_MS = 800
+let stepShownAt = 0
 
 function copy(): FirstRunCopy {
   // Alle übersetzten Sprachen aus einer Quelle (firstRunLayerCopy) — das
@@ -252,6 +259,7 @@ function showTourStep(guide: HTMLElement): void {
     return
   }
 
+  stepShownAt = performance.now()
   const target = document.querySelector(step.selector)
   if (target instanceof HTMLElement) {
     focusedTarget = target
@@ -348,6 +356,11 @@ document.addEventListener(
     const target = event.target
     if (!(target instanceof Element)) return
     if (target.closest('.first-run-guide-card') !== null) return
+    if (performance.now() - stepShownAt < SETTLE_MS) {
+      event.preventDefault()
+      event.stopPropagation()
+      return
+    }
     closeGuide(true)
   },
   true,

@@ -331,3 +331,27 @@ test('auf dem Willkommensbildschirm schaltet ein kleines Symbol oben rechts auf 
   await page.locator('.arrival .quiet').click()
   await expect(toggle).toHaveCount(0)
 })
+
+test('ein Tipp neben die Karte, während sie nach „Weiter“ noch wandert, beendet die Einführung nicht', async ({ page }) => {
+  // Live-Durchgang 23.12.2026: Die Karte rückt nach dem weichen Scrollen erst
+  // später an ihren Platz. Ein schneller zweiter Tipp traf die App dahinter,
+  // die Einführung war vorbei und „Mein Gedächtnis“ stand offen.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.locator('#anitew-launch')).toBeHidden({ timeout: 6_000 })
+  await page.locator('.arrival .quiet').click()
+  await expect(startButton(page)).toBeVisible({ timeout: 15_000 })
+  const guide = page.locator('.first-run-guide')
+  await expect(guide).toBeVisible({ timeout: 8_000 })
+
+  await page.locator('.first-run-guide-next').click()
+  await page.mouse.click(195, 12)
+  await expect(guide).toBeVisible()
+  await expect(page.locator('.page')).toHaveCount(0)
+  await expect(page.locator('.first-run-guide-counter')).toHaveText(/^2 \//)
+
+  // Steht die Karte still, bleibt ein Tipp in die App ein bewusstes Beenden.
+  await page.waitForTimeout(1_000)
+  await page.mouse.click(195, 12)
+  await expect(guide).toBeHidden()
+})

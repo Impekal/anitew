@@ -2,6 +2,8 @@ import { DIMENSIONS } from '../profile/dimensions.ts'
 import { mergeOwnFacts, mergeOwnPalaces, mergeRemovedMarks } from './ownContent.ts'
 import { type Talk, mergeTalks } from '../content/talk.ts'
 import { type ContrastPair, mergePairs } from '../content/contrast.ts'
+import { type OcclusionSet, cleanOcclusionSets } from '../content/occlusion.ts'
+import { type HabitDay, cleanHabitDay } from '../habits.ts'
 import {
   PROFILE_HISTORY_LIMIT,
   readProfileHistory,
@@ -142,8 +144,57 @@ function mergeLearned(
  * Monotoner Lernfortschritt wird dagegen vereinigt, damit kein Gerät bereits
  * Gelerntes wieder „vergisst“.
  */
+/** Gewohnheiten (23.12.2026): tageweise vereinigt; am selben Tag gilt je Feld das hiesige Gerät. */
+function mergeHabitLog(local: unknown, remote: unknown): Record<string, HabitDay> {
+  const out: Record<string, HabitDay> = {}
+  for (const source of [remote, local]) {
+    if (typeof source !== 'object' || source === null || Array.isArray(source)) continue
+    for (const [day, value] of Object.entries(source as Record<string, unknown>)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/u.test(day)) continue
+      const clean = cleanHabitDay({ ...out[day], ...(typeof value === 'object' && value !== null ? value : {}) })
+      if (clean !== undefined) out[day] = clean
+    }
+  }
+  return out
+}
+
+/** Bildkarten (23.12.2026): je Karte gewinnt die jüngste Änderung, Reihenfolge des hiesigen Geräts zuerst. */
+function mergeOcclusionSets(local: unknown, remote: unknown): readonly OcclusionSet[] {
+  const mine = cleanOcclusionSets(local)
+  const theirs = cleanOcclusionSets(remote)
+  const byId = new Map<string, OcclusionSet>()
+  for (const set of [...mine, ...theirs]) {
+    const known = byId.get(set.id)
+    if (known === undefined || set.updatedAt > known.updatedAt) byId.set(set.id, set)
+  }
+  const order = [...mine, ...theirs].map((set) => set.id)
+  return [...new Set(order)].map((id) => byId.get(id) as OcclusionSet)
+}
+
+/**
+ * Eigene Inhalte und Lerngeschichte sind keine Vorlieben: Sie werden
+ * vereinigt — beim Drive-Abgleich wie beim Einlesen einer Sicherung.
+ * `undefined` heißt: kein Inhalt, sondern eine Vorliebe (Sprache, Ton …).
+ */
+export function mergeContentSetting(key: string, local: unknown, remote: unknown): { readonly value: unknown } | undefined {
+  const value = contentValue(key, local, remote)
+  return value === NOT_CONTENT ? undefined : { value }
+}
+
+const NOT_CONTENT = Symbol('not-content')
+
 export function mergeDriveSettingValue(key: string, local: unknown, remote: unknown): unknown {
   if (key === 'memory.graph') return remote
+  const content = contentValue(key, local, remote)
+  // Sprache, Ton, Trainingssprache, Profil, Erinnerungszeit und technische
+  // Scheduler-Parameter bleiben auf einem bereits eingerichteten Gerät lokal.
+  // Fehlt der Schlüssel lokal, übernimmt der Datenadapter unten Remote normal.
+  return content === NOT_CONTENT ? local : content
+}
+
+function contentValue(key: string, local: unknown, remote: unknown): unknown {
+  if (key === 'habits.log') return mergeHabitLog(local, remote)
+  if (key === 'occlusion.sets.v1') return mergeOcclusionSets(local, remote)
 
   /*
    * Eigene Inhalte sind keine Vorlieben (G3 · I). Sie werden vereinigt, und
@@ -186,8 +237,5 @@ export function mergeDriveSettingValue(key: string, local: unknown, remote: unkn
     return local
   }
 
-  // Sprache, Ton, Trainingssprache, Profil, Erinnerungszeit und technische
-  // Scheduler-Parameter bleiben auf einem bereits eingerichteten Gerät lokal.
-  // Fehlt der Schlüssel lokal, übernimmt der Datenadapter unten Remote normal.
-  return local
+  return NOT_CONTENT
 }

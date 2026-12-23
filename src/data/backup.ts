@@ -25,6 +25,7 @@ import {
 
 import { db } from './db.ts'
 import { mergeSent, SHARE_SENT } from '../core/share/contribution.ts'
+import { mergeContentSetting } from '../core/sync/settings.ts'
 import { COURSE_PROGRESS_KEY } from '../core/courses/progress.ts'
 import { COURSE_STAGES_KEY, mergeCourseHistory } from '../core/courses/stages.ts'
 
@@ -153,6 +154,12 @@ export async function importBackup(file: BackupFile): Promise<ImportReport> {
         const mine = await db.settings.get(setting.key)
         // Was irgendwo gesendet wurde, ist gesendet: Eine ältere Sicherung darf das nicht vergessen machen.
         if (setting.key === SHARE_SENT) setting.value = mergeSent(mine?.value, setting.value)
+        // Eigene Karten, Paläste, Vorträge, Bildkarten, Gewohnheiten (23.12.2026):
+        // vereinigen statt ersetzen — so wie es der Bildschirm verspricht.
+        else if (mine !== undefined) {
+          const content = mergeContentSetting(setting.key, mine.value, setting.value)
+          if (content !== undefined) setting.value = content.value
+        }
         if (mine === undefined) {
           await db.settings.put(setting)
           added['settings'] = (added['settings'] as number) + 1
