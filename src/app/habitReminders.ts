@@ -25,7 +25,7 @@ export async function scheduleHabitReminder(
 ): Promise<boolean> {
   const copy = habitsCopyFor(language).reminders[id]
   const now = platform.clock.now()
-  const at = nextHabitReminderAt(id, setting, now, platform.clock.offsetMinutes(now))
+  const at = nextHabitReminderAt(id, setting, now, (at) => platform.clock.offsetMinutes(at))
   return platform.reminders.schedule({ id, at, title: copy.title, body: copy.body })
 }
 

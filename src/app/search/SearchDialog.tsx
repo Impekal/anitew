@@ -14,6 +14,7 @@ import { MenuIcon, type MenuIconKind } from '../MenuIcon.tsx'
 import { supportHeading } from '../support/supportHeading.ts'
 import { PAGE_KEYWORDS, search, type SearchEntry, type SearchHit } from './searchModel.ts'
 import { searchCopyFor } from './searchCopy.ts'
+import { trapFocus } from '../focusTrap.ts'
 
 /**
  * Die Suche (Nutzer 2.12.2026: „jederzeit alles in der App suchen … wie bei AKIYES und Ganewa“).
@@ -33,6 +34,8 @@ export function SearchDialog({ language, dictionary, onClose, onPage, onCourse }
   const [query, setQuery] = useState('')
   const [memories, setMemories] = useState<SearchEntry[]>([])
   const input = useRef<HTMLInputElement>(null)
+  const dialog = useRef<HTMLElement>(null)
+  useEffect(() => (dialog.current === null ? undefined : trapFocus(dialog.current)), [])
 
   useEffect(() => {
     input.current?.focus()
@@ -85,7 +88,7 @@ export function SearchDialog({ language, dictionary, onClose, onPage, onCourse }
   </li>
 
   return <div className="search-veil" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
-    <section className="search-dialog" role="dialog" aria-modal="true" aria-label={copy.open}>
+    <section ref={dialog} className="search-dialog" role="dialog" aria-modal="true" aria-label={copy.open}>
       <form className="search-bar" role="search" onSubmit={(event) => {
         event.preventDefault()
         const first = found.groups[0]?.[1][0]

@@ -36,7 +36,7 @@ export const en: Dictionary = {
     'Forgetting is not a defect. It is predictable.',
   ],
   start: {
-    answerTime: 'The small time ranges help you choose. Answer times include an extra 25%. The exact planned duration appears when you start.',
+    answerTime: 'The small time ranges help you choose; some time to answer is already included. The exact planned duration appears when you start.',
     heading: 'How much time do you have?',
     start: 'Begin',
     modes: {
@@ -304,7 +304,7 @@ export const en: Dictionary = {
     points: [
       'No account with us, no ads, no trackers.',
       'Everything the training produces stays on this device — until you yourself choose otherwise: syncing with your own Google Drive, a coach question with your own key, or anonymously sharing four numbers. All of it is off until you touch it.',
-      'The backup is a file you save; sync puts that same file into the “Anitew” folder in your own Google Drive. Nothing flows to us either way.',
+      'The backup is a file you save; sync puts that same file into the “Anitew” folder in your own Google Drive. Your content never flows to us; only the Google sign-in passes through ANITEW’s server, which stores none of it.',
       'For push, ANITEW stores only this device’s technical push address, due time, time zone and the generic notification text. No training or memory content.',
       'Deleting means: clear the browser storage or remove the app. Then it is gone — for us too, because we never had it. Only anonymously shared numbers remain in the total of everyone.',
     ],
@@ -506,7 +506,7 @@ export const en: Dictionary = {
   },
   summary: {
     heading: 'Stayed',
-    note: 'What you could recall freely after memorising it. This number does not say how good your memory is overall — only the measurement shows that.',
+    note: 'What you could recall or tell apart correctly after memorising it. This number does not say how good your memory is overall — only the measurement shows that.',
     missed: 'Not yet',
     fromBefore: 'From earlier',
     back: 'Back',
@@ -520,7 +520,7 @@ export const en: Dictionary = {
   },
   backup: {
     heading: 'Backup',
-    note: 'Everything lives on this device and nowhere else. Clear the browser storage or switch devices, and this file is what you need. Put it somewhere you will find it again — your cloud, your mail, anywhere.',
+    note: 'Without Drive sync, everything lives only on this device. Clear the browser storage or switch devices, and this file is what you need. Put it somewhere you will find it again — your cloud, your mail, anywhere.',
     save: 'Save a backup',
     load: 'Load a backup',
     saved: 'Saved:',
@@ -567,7 +567,7 @@ export const en: Dictionary = {
     promise: 'REMEMBERING · NOT IQ · ON YOUR DEVICE',
     memoryQuestion: 'What do you genuinely want to remember?',
     memoryPlaceholder: 'Daniel works at the museum, comes from Madrid and plays guitar.',
-    memoryNote: 'This creates your first memories and connections on this device. Nothing is stored until you choose “Keep”.',
+    memoryNote: 'This creates your first memories and connections on this device. Nothing is stored until you keep it.',
     keepMemory: 'Keep as my first memory',
     begin: 'Let’s go',
     skipAll: 'Start without questions',

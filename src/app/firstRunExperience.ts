@@ -3,6 +3,7 @@ import '../anitew-first-run.css'
 import { GUIDE_DONE_KEY, GUIDE_PENDING_KEY } from './firstRunGuideState.ts'
 import { type FirstRunCopy, firstRunCopyFor, refinementCopyFor } from './firstRunLayerCopy.ts'
 import { arrowOffset, cardPlace } from './guideArrow.ts'
+import { trapFocus } from './focusTrap.ts'
 
 // Die Schlüssel liegen in firstRunGuideState.ts — eine Quelle für dieses
 // Modul und coreRitual.ts, damit eine Versionierung nicht an einer der
@@ -19,6 +20,7 @@ let focusedTarget: Element | undefined
 // wieder stillsteht.
 const SETTLE_MS = 800
 let stepShownAt = 0
+let releaseFocus = (): void => undefined
 
 function copy(): FirstRunCopy {
   // Alle übersetzten Sprachen aus einer Quelle (firstRunLayerCopy) — das
@@ -243,6 +245,8 @@ function clearFocus(): void {
 function closeGuide(markDone: boolean): void {
   clearFocus()
   document.querySelector('.first-run-guide')?.remove()
+  if (guideOpen) releaseFocus()
+  releaseFocus = () => undefined
   guideOpen = false
   if (markDone) {
     write(GUIDE_DONE, '1')
@@ -329,6 +333,7 @@ function startGuide(): void {
   document.body.append(guide)
   showTourStep(guide)
   next.focus({ preventScroll: true })
+  releaseFocus = trapFocus(guide, { onEscape: () => closeGuide(true), initial: () => next })
 }
 
 window.addEventListener('resize', placeSoon)

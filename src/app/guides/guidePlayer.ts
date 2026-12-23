@@ -8,6 +8,7 @@ import {
   isDelivered, shareLink, titleOf, videoSrc, type GuideAudio, type GuideDevice, type GuideFilm,
 } from './guideCatalog.ts'
 import { guideCopy } from './guideCopy.ts'
+import { trapFocus } from '../focusTrap.ts'
 
 const STYLE_ID = 'guide-style'
 const PREFS = 'anitew.guides.v1'
@@ -78,11 +79,11 @@ function overlay(): HTMLDivElement {
   const root = el('div', { className: 'guide-overlay' })
   root.setAttribute('role', 'dialog')
   root.setAttribute('aria-modal', 'true')
-  const close = (): void => { root.remove(); document.removeEventListener('keydown', key) }
-  const key = (event: KeyboardEvent): void => { if (event.key === 'Escape') close() }
-  document.addEventListener('keydown', key)
+  let release = (): void => undefined
+  const close = (): void => { root.remove(); release() }
   ;(root as HTMLDivElement & { close?: () => void }).close = close
   document.body.append(root)
+  release = trapFocus(root, { onEscape: close })
   return root
 }
 

@@ -44,7 +44,7 @@ export const es: Dictionary = {
     'Olvidar no es un defecto. Es previsible.',
   ],
   start: {
-    answerTime: "Los intervalos breves ayudan a elegir. Los tiempos de respuesta incluyen un 25 % adicional. La duración exacta prevista aparece al empezar.",
+    answerTime: "Los intervalos breves ayudan a elegir; ya incluyen algo de tiempo para responder. La duración exacta prevista aparece al empezar.",
     heading: '¿Cuánto tiempo tienes?',
     start: 'Empezar',
     modes: {
@@ -312,7 +312,7 @@ export const es: Dictionary = {
     points: [
       'Sin cuenta con nosotros, sin publicidad, sin rastreadores.',
       'Todo lo que produce el entrenamiento se queda en este dispositivo — hasta que tú mismo elijas otra cosa: la sincronización con tu propio Google Drive, una pregunta al coach con tu propia clave o compartir cuatro números de forma anónima. Todo está apagado hasta que lo toques.',
-      'La copia es un archivo que tú guardas; la sincronización pone ese mismo archivo en la carpeta «Anitew» de tu propio Google Drive. En ambos casos, a nosotros no fluye nada.',
+      'La copia es un archivo que tú guardas; la sincronización pone ese mismo archivo en la carpeta «Anitew» de tu propio Google Drive. En ambos casos, tu contenido nunca llega a nosotros; solo el inicio de sesión de Google pasa por el servidor de ANITEW, que no guarda nada.',
       'Para push, ANITEW guarda solo la dirección push técnica de este dispositivo, el vencimiento, la zona horaria y el texto genérico de notificación. Ningún contenido de entrenamiento o memoria.',
       'Borrar significa: vaciar el almacenamiento del navegador o quitar la app. Después ya no está — tampoco para nosotros, porque nunca lo tuvimos. Solo los números compartidos de forma anónima quedan en el total de todos.',
     ],
@@ -514,7 +514,7 @@ export const es: Dictionary = {
   },
   summary: {
     heading: 'Se quedó',
-    note: 'Lo que pudiste recordar libremente tras memorizarlo. Este número no dice cómo es tu memoria en conjunto — eso solo lo muestra la medición.',
+    note: 'Lo que pudiste recordar o distinguir correctamente tras memorizarlo. Este número no dice cómo es tu memoria en conjunto — eso solo lo muestra la medición.',
     missed: 'Aún no',
     fromBefore: 'De antes',
     back: 'Atrás',
@@ -528,7 +528,7 @@ export const es: Dictionary = {
   },
   backup: {
     heading: 'Copia de seguridad',
-    note: 'Todo está en este dispositivo y en ningún otro sitio. Quien vacía el almacenamiento del navegador o cambia de dispositivo necesita este archivo. Ponlo donde lo vayas a encontrar — en tu nube, en tu correo, donde sea.',
+    note: 'Sin sincronización con Drive, todo está solo en este dispositivo. Quien vacía el almacenamiento del navegador o cambia de dispositivo necesita este archivo. Ponlo donde lo vayas a encontrar — en tu nube, en tu correo, donde sea.',
     save: 'Guardar copia',
     load: 'Cargar copia',
     saved: 'Guardado:',
@@ -575,7 +575,7 @@ export const es: Dictionary = {
     promise: 'RECORDAR · NO EL CI · EN TU DISPOSITIVO',
     memoryQuestion: '¿Qué quieres conservar de verdad?',
     memoryPlaceholder: 'Daniel trabaja en el museo, viene de Madrid y toca la guitarra.',
-    memoryNote: 'De ahí nacen en este dispositivo tus primeros recuerdos y conexiones. Solo tu toque en «Conservar» los guarda.',
+    memoryNote: 'De ahí nacen en este dispositivo tus primeros recuerdos y conexiones. No se guarda nada hasta que los conserves.',
     keepMemory: 'Conservar como primer recuerdo',
     begin: 'Vamos',
     skipAll: 'Empezar sin preguntas',

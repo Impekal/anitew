@@ -84,7 +84,7 @@ export const de = {
     'Vergessen ist kein Defekt. Es ist planbar.',
   ],
   start: {
-    answerTime: 'Die kleinen Zeitspannen helfen bei der Auswahl. Die Antwortzeiten enthalten 25 % mehr Zeit. Beim Start siehst du die genaue geplante Dauer.',
+    answerTime: 'Die kleinen Zeitspannen helfen bei der Auswahl; etwas Zeit zum Antworten ist schon eingerechnet. Beim Start siehst du die genaue geplante Dauer.',
     // Die Frage steht über den Knöpfen, nicht auf jedem einzelnen: „Ich habe
     // 15 Minuten“ bricht auf einem Telefon um, und vier umbrechende Knöpfe
     // sind vier Unruheherde (D-011/G-2).
@@ -470,7 +470,7 @@ export const de = {
     benchmarkBody: 'Zwanzig Minuten sind um. Was ist geblieben?',
   },
   coursesHeading: 'Lernkurse',
-  portraitCredits: 'Portraits und Bildnachweise',
+  portraitCredits: 'Porträts und Bildnachweise',
   privacy: {
     /*
       Datenschutz in der App (R4).
@@ -484,7 +484,7 @@ export const de = {
     points: [
       'Kein Konto bei uns, keine Werbung, keine Tracker.',
       'Alles, was beim Training entsteht, bleibt auf diesem Gerät — bis du selbst etwas anderes wählst: den Abgleich mit deinem eigenen Google Drive, eine Coach-Frage mit eigenem Schlüssel oder das anonyme Teilen von vier Zahlen. Alles davon ist aus, bis du es anfasst.',
-      'Die Sicherung ist eine Datei, die du speicherst; der Abgleich legt dieselbe Datei in den Ordner „Anitew“ in deinem eigenen Google Drive. Zu uns fließt in beiden Fällen nichts.',
+      'Die Sicherung ist eine Datei, die du speicherst; der Abgleich legt dieselbe Datei in den Ordner „Anitew“ in deinem eigenen Google Drive. Deine Inhalte fließen in beiden Fällen nicht zu uns; nur die Google-Anmeldung läuft über ANITEWs Server, der davon nichts speichert.',
       'Für Push speichert ANITEW nur die technische Push-Adresse dieses Geräts, Fälligkeit, Zeitzone und den generischen Benachrichtigungstext. Keine Trainings- oder Gedächtnisinhalte.',
       'Löschen heißt: Browserspeicher leeren oder die App entfernen. Danach ist es weg — auch für uns, denn wir hatten es nie. Nur anonym geteilte Zahlen bleiben in der Summe aller.',
     ],
@@ -788,7 +788,7 @@ export const de = {
     heading: 'Geblieben',
     // Bewusst keine Prozentzahl und kein „Memory Strength“ — die käme aus dem
     // Benchmark, und den gibt es noch nicht (D-006, Regel R-1, D-011/G-6).
-    note: 'Was du nach dem Einprägen frei abrufen konntest. Wie gut dein Gedächtnis insgesamt ist, sagt diese Zahl nicht — das zeigt nur die Messung.',
+    note: 'Was du nach dem Einprägen abrufen oder richtig unterscheiden konntest. Wie gut dein Gedächtnis insgesamt ist, sagt diese Zahl nicht — das zeigt nur die Messung.',
     // G-5: kein „falsch“, kein „verpasst“ — die Wörter waren einfach noch
     // nicht dabei.
     missed: 'Noch nicht dabei',
@@ -807,7 +807,7 @@ export const de = {
     heading: 'Sicherung',
     // Ohne Server ist die Datei der einzige Weg. Das wird gesagt, nicht
     // verschwiegen — und zwar bevor jemand seine Wochen verliert (N2, D-009).
-    note: 'Alles liegt auf diesem Gerät und nirgends sonst. Wer den Browserspeicher löscht oder das Gerät wechselt, braucht diese Datei. Leg sie dorthin, wo du sie wiederfindest — in deine Cloud, in deine Mails, egal wohin.',
+    note: 'Ohne Drive-Abgleich liegt alles nur auf diesem Gerät. Wer den Browserspeicher löscht oder das Gerät wechselt, braucht diese Datei. Leg sie dorthin, wo du sie wiederfindest — in deine Cloud, in deine Mails, egal wohin.',
     save: 'Sicherung speichern',
     load: 'Sicherung einlesen',
     saved: 'Gespeichert:',
@@ -866,7 +866,7 @@ export const de = {
     promise: 'ERINNERN · NICHT IQ · AUF DEINEM GERÄT',
     memoryQuestion: 'Was möchtest du wirklich behalten?',
     memoryPlaceholder: 'Daniel arbeitet im Museum, kommt aus Madrid und spielt Gitarre.',
-    memoryNote: 'Daraus entstehen auf diesem Gerät deine ersten Erinnerungen und Verbindungen. Erst dein Tipp auf „Behalten“ speichert sie.',
+    memoryNote: 'Daraus entstehen auf diesem Gerät deine ersten Erinnerungen und Verbindungen. Gespeichert wird erst, wenn du sie behältst.',
     keepMemory: 'Als erste Erinnerung behalten',
     begin: 'Los geht’s',
     skipAll: 'Ohne Fragen anfangen',

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import type { SettingsStore } from '../../core/ports.ts'
@@ -6,6 +6,7 @@ import { offersStop, readPrompt, shouldAsk, shown, SHARE_PROMPT, type PromptLog 
 import { MILESTONES, readSent, SHARE_ASKED, SHARE_ON, SHARE_SENT } from '../../core/share/contribution.ts'
 import { firstRunGuidePending } from '../firstRunGuideState.ts'
 import { SHARE_COPY, shareLanguage } from './shareCopy.ts'
+import { trapFocus } from '../focusTrap.ts'
 import './share.css'
 
 /** Nur ein Test, der das Fenster prüft, sieht es im Testbrowser – sonst stünde es vor jedem anderen Test. */
@@ -45,6 +46,12 @@ export function ShareAsk({ settings, now }: { settings: SettingsStore; now: () =
       }, () => undefined)
     return () => { alive = false; window.clearTimeout(timer) }
   }, [settings, now])
+  const dialog = useRef<HTMLElement>(null)
+  const open = log !== undefined
+  useEffect(() => {
+    if (!open || dialog.current === null) return
+    return trapFocus(dialog.current)
+  }, [open])
   useEffect(() => {
     if (log === undefined) return
     const key = (event: KeyboardEvent) => { if (event.key === 'Escape') setLog(undefined) }
@@ -63,7 +70,7 @@ export function ShareAsk({ settings, now }: { settings: SettingsStore; now: () =
   // Direkt an <body>: Die Startseite ist verschoben eingebaut, ein festes Fenster darin säße mitten auf der langen Seite.
   return createPortal(
     <div className="share-ask-veil">
-      <section className="share-ask" role="dialog" aria-modal="true" aria-labelledby="share-ask-title">
+      <section ref={dialog} className="share-ask" role="dialog" aria-modal="true" aria-labelledby="share-ask-title">
         <h2 id="share-ask-title">{t.askTitle}</h2>
         <p>{t.askText}</p>
         <details className="details">

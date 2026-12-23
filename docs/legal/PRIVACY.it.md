@@ -5,7 +5,7 @@
 <!-- verbindlich: de -->
 > **La versione tedesca è quella vincolante.** Questa traduzione è fornita per comodità. In caso di divergenza prevale il testo tedesco su [/datenschutz.html](/datenschutz.html).
 
-> Prima l'essenziale: **ANITEW resta local-first.** Non esiste **alcun account
+> Prima l'essenziale: **ANITEW salva prima di tutto sul tuo dispositivo.** Non esiste **alcun account
 > ANITEW**, nessuna pubblicità, nessun servizio di analisi esterno e nessun
 > tracciatore. Allenamento, ricordi, misurazioni e profilo restano sul tuo
 > dispositivo. Solo le funzioni che attivi o avvii espressamente —

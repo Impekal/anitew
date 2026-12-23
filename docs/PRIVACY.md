@@ -1,8 +1,8 @@
 # Datenschutzerklärung
 
-**Stand: 2026-12-10** · Backlog R4
+**Stand: 2026-12-10**
 
-> Der kurze Teil zuerst: **ANITEW bleibt local-first.** Es gibt **kein Konto bei ANITEW**,
+> Der kurze Teil zuerst: **ANITEW speichert zuerst auf deinem Gerät.** Es gibt **kein Konto bei ANITEW**,
 > keine Werbung, keine externen Analyse-Dienste und keine Tracker. Training,
 > Erinnerungen, Messungen und Profil bleiben auf deinem Gerät. Nur Funktionen,
 > die du ausdrücklich einschaltest oder auslöst — Google-Drive-Abgleich, KI-

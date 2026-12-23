@@ -21,6 +21,18 @@ import { COURSE_POSITION_KEY, cleanCoursePosition, positionAfter, type CoursePos
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
 import './courses.css'
 
+// Lesekurse gibt es bisher auf Deutsch, Englisch und Französisch; der Hinweis spricht die Sprache der Oberfläche (Prüfung 23.12.2026).
+const COURSE_LANGUAGE_HINT: Readonly<Record<string, string>> = {
+  es: 'Por ahora, estos cursos de lectura están disponibles en inglés, alemán y francés.',
+  it: 'Per ora questi corsi di lettura sono disponibili in inglese, tedesco e francese.',
+  pt: 'Por agora, estes cursos de leitura estão disponíveis em inglês, alemão e francês.',
+}
+function courseLanguageHint(language: string): string | undefined {
+  const tag = language.slice(0, 2)
+  if (tag === 'de' || tag === 'en' || tag === 'fr') return undefined
+  return COURSE_LANGUAGE_HINT[tag] ?? 'These reading courses are currently available in English, German and French.'
+}
+
 export function CoursesPanelImpl({ language, platform, dictionary, onPractise, onOpenPalace, onOpenCoach, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; initialCourse?: CourseId }) {
   const locale = courseLanguage(language)
   const copy = (german: string, english: Parameters<typeof courseCopy>[2]) => courseCopy(locale, german, english)
@@ -142,7 +154,7 @@ export function CoursesPanelImpl({ language, platform, dictionary, onPractise, o
   const course = baseCourse && (studyStage === 2 ? {...baseCourse, ...advancedExample(locale, baseCourse.id), allowOwn:false} : studyStage === 3 ? {...baseCourse, allowOwn:true, ownCriteria:[...stageCopy.criteria]} : baseCourse)
   return <section className="courses" lang={locale} dir="ltr">
     <p className="hint">{copy('Lesen, selbst abrufen, vergleichen. Die Übungen funktionieren ohne Netz. Die bisherigen Trainingslektionen bleiben verfügbar.', 'Read, recall and compare. These exercises work offline. The existing training lessons remain available.')}</p>
-    {language !== 'de' && language !== 'en' && language !== 'fr' && <p className="hint">These reading courses are currently available in English, German and French.</p>}
+    {courseLanguageHint(language) !== undefined && <p className="hint">{courseLanguageHint(language)}</p>}
     {!course && <CourseIntroduction platform={platform} locale={locale} />}
     <p role="status">{notice}</p>
     <CourseCoachPanel key={coachVersion} platform={platform} locale={locale} courses={courses} selected={selected} onChange={setCoach} />

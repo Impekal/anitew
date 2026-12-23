@@ -26,6 +26,8 @@ export interface ParsedTable {
   /** Ob die erste Zeile von `rows` die Kopfzeile ist (dann gehört sie nicht in die Karten). */
   readonly headerRow: boolean
   readonly anki: boolean
+  /** Ankis Verwaltungsspalten (`#guid column:1` …), 0-basiert: nie Frage oder Antwort. */
+  readonly metaColumns?: readonly number[]
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
@@ -140,6 +142,7 @@ export function parseTable(text: string): ParsedTable {
   let html = false
   let anki = false
   let columns: string[] | undefined
+  const metaColumns: number[] = []
   let body = 0
   // Ankis Kopfzeilen stehen ganz oben und beginnen mit „#Schlüssel:“.
   for (; body < lines.length; body += 1) {
@@ -151,16 +154,19 @@ export function parseTable(text: string): ParsedTable {
     if (key === 'separator') delimiter = ANKI_SEPARATORS[value.toLowerCase()] ?? delimiter
     if (key === 'html') html = value.toLowerCase() === 'true'
     if (key === 'columns') columns = value.split(/\t|;|,/u)
+    // Anki zählt ab 1. Diese Spalten tragen Kennung, Notiztyp, Stapel, Schlagwörter.
+    if (/^(guid|notetype|deck|tags) column$/u.test(key) && /^\d+$/u.test(value) && Number(value) >= 1) metaColumns.push(Number(value) - 1)
   }
   const rest = lines.slice(body).join('\n')
   const chosen = delimiter ?? guessDelimiter(lines.slice(body))
   const rows = splitDelimited(rest, chosen)
     .map((row) => row.map((cell) => cleanCell(html || /<[a-z/][^>]*>/iu.test(cell) ? htmlToText(cell) : cell)))
     .filter((row) => row.some((cell) => cell !== ''))
-  if (columns !== undefined) return { rows, delimiter: chosen, header: columns.map(cleanCell), headerRow: false, anki }
+  const meta = metaColumns.length > 0 ? { metaColumns } : {}
+  if (columns !== undefined) return { rows, delimiter: chosen, header: columns.map(cleanCell), headerRow: false, anki, ...meta }
   const first = rows[0]
-  if (first !== undefined && looksLikeHeader(first)) return { rows, delimiter: chosen, header: first, headerRow: true, anki }
-  return { rows, delimiter: chosen, headerRow: false, anki }
+  if (first !== undefined && looksLikeHeader(first)) return { rows, delimiter: chosen, header: first, headerRow: true, anki, ...meta }
+  return { rows, delimiter: chosen, headerRow: false, anki, ...meta }
 }
 
 export interface ColumnChoice {
@@ -176,8 +182,9 @@ export function suggestColumns(table: ParsedTable): ColumnChoice {
   const answer = named(ANSWER_NAMES)
   const data = table.headerRow ? table.rows.slice(1) : table.rows
   const width = Math.max(0, ...data.map((row) => row.length))
+  const skip = new Set(table.metaColumns ?? [])
   const filled = Array.from({ length: width }, (_, column) => column).filter((column) =>
-    data.some((row) => (row[column] ?? '') !== ''),
+    !skip.has(column) && data.some((row) => (row[column] ?? '') !== ''),
   )
   const firstPrompt = prompt >= 0 ? prompt : (filled.find((column) => column !== answer) ?? 0)
   const firstAnswer = answer >= 0 && answer !== firstPrompt ? answer : (filled.find((column) => column !== firstPrompt) ?? 1)

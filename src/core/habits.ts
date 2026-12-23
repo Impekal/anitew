@@ -1,5 +1,5 @@
 import { BRAIN_TIPS, type BrainTipId } from './brainCare.ts'
-import { nextDailyAt, isTimeOfDay, type TimeOfDay } from './reminders.ts'
+import { nextDailyAt, isTimeOfDay, type OffsetAt, type TimeOfDay } from './reminders.ts'
 import type { EvidenceStanding, Source } from './science.ts'
 import { addDays, daysBetween, type DayKey, type Instant } from './time.ts'
 
@@ -134,12 +134,13 @@ export function nextWeeklyAt(
   weekday: Weekday,
   time: TimeOfDay,
   now: Instant,
-  offsetMinutes: number,
+  offsetMinutes: OffsetAt,
 ): Instant {
+  const offset = typeof offsetMinutes === 'function' ? offsetMinutes : () => offsetMinutes
   let at = nextDailyAt(time, now, offsetMinutes)
   for (let step = 0; step < 7; step++) {
-    if (new Date(at + offsetMinutes * 60_000).getUTCDay() === weekday) return at
-    at += 86_400_000
+    if (new Date(at + offset(at) * 60_000).getUTCDay() === weekday) return at
+    at = nextDailyAt(time, at, offsetMinutes)
   }
   return at
 }
@@ -148,7 +149,7 @@ export function nextHabitReminderAt(
   id: HabitReminderId,
   setting: HabitReminderSetting,
   now: Instant,
-  offsetMinutes: number,
+  offsetMinutes: OffsetAt,
 ): Instant {
   if (isWeeklyReminder(id)) {
     return nextWeeklyAt(setting.weekday ?? 0, setting.time, now, offsetMinutes)

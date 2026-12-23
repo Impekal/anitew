@@ -92,7 +92,12 @@ function addScrollCue(arrival: HTMLElement, t: RefinementCopy): void {
   cue.append(label, arrow)
   cue.addEventListener('click', () => target.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   const update = () => {
-    cue.dataset.hidden = window.scrollY > 96 ? 'true' : 'false'
+    const hidden = window.scrollY > 96
+    cue.dataset.hidden = hidden ? 'true' : 'false'
+    // Unsichtbar heißt auch: nicht mit der Tastatur erreichbar.
+    cue.tabIndex = hidden ? -1 : 0
+    if (hidden) cue.setAttribute('aria-hidden', 'true')
+    else cue.removeAttribute('aria-hidden')
   }
   window.addEventListener('scroll', update, { passive: true, signal: lifecycle.signal })
   update()

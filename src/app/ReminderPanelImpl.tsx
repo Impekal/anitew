@@ -130,7 +130,7 @@ export function ReminderPanelImpl({
                   // in dem IndexedDB bereits „Gemerkt.“ meldete, während ein
                   // kaputter Pushpfad erst in einem separaten Effect scheiterte.
                   const now = platform.clock.now()
-                  const at = nextDailyAt(time, now, platform.clock.offsetMinutes(now))
+                  const at = nextDailyAt(time, now, (at) => platform.clock.offsetMinutes(at))
                   return platform.reminders.schedule({
                     id: DAILY_REMINDER_ID,
                     at,

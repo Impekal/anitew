@@ -5,7 +5,7 @@
 <!-- verbindlich: de -->
 > **La versión alemana es la vinculante.** Esta traducción se ofrece por comodidad. En caso de discrepancia, prevalece el texto alemán en [/datenschutz.html](/datenschutz.html).
 
-> Primero lo esencial: **ANITEW sigue siendo local-first.** No hay **ninguna
+> Primero lo esencial: **ANITEW guarda primero todo en tu dispositivo.** No hay **ninguna
 > cuenta de ANITEW**, ni publicidad, ni servicios de análisis externos, ni
 > rastreadores. El entrenamiento, los recuerdos, las mediciones y el perfil se
 > quedan en tu dispositivo. Solo las funciones que activas o desencadenas

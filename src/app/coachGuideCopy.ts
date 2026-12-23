@@ -341,7 +341,7 @@ export const coachGuideCopy = {
     "anl.kosten_frei": "de uso gratuito",
     "anl.kosten_bezahlt": "pago",
     "anl.foto_anbieter": "Captura de ecrã de {provider}, feita em {datum} — a página pode ter mudado desde então.",
-    "anl.halt_zahlung": "Pare: a partir daqui {provider} pede dados de pagamento. As imagens terminam aqui — pagar ou não é decisão sua.",
+    "anl.halt_zahlung": "Pare: a partir daqui {provider} pede dados de pagamento. As imagens terminam aqui — pagar ou não é decisão tua.",
     "anl.anbieter_waehlen": "👇 Escolhe o teu fornecedor de IA para ver o guia passo a passo:",
     "anl.empfehlung_1": "1.ª escolha",
     "anl.empfehlung_2": "2.ª escolha",

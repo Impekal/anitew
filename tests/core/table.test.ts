@@ -65,3 +65,15 @@ describe('Stapelimport aus Tabellen (Punkt 5)', () => {
     expect(rows[1]?.existing).toBe('Lissabon')
   })
 })
+
+describe('Anki mit Verwaltungsspalten (Prüfung 23.12.2026)', () => {
+  it('schlägt Frage und Antwort vor, nicht Kennung und Notiztyp', () => {
+    const table = parseTable(
+      '#separator:tab\n#html:true\n#guid column:1\n#notetype column:2\n#deck column:3\n' +
+        'abc123\tBasic\tErdkunde\tHauptstadt von Peru\tLima\n' +
+        'def456\tBasic\tErdkunde\tHauptstadt von Chile\tSantiago\n',
+    )
+    expect(table.metaColumns).toEqual([0, 1, 2])
+    expect(suggestColumns(table)).toEqual({ prompt: 3, answer: 4 })
+  })
+})

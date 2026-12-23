@@ -22,7 +22,7 @@ Anschrift wie oben.
 
 ## Hinweise
 
-Soweit für den Diensteanbieter gesetzlich weitere Pflichtangaben bestehen — etwa Registereintrag, Registernummer, Umsatzsteuer-Identifikationsnummer oder Angaben zu einer erlaubnispflichtigen Tätigkeit — werden sie hier ergänzt, sobald sie tatsächlich vorliegen. Es werden keine Nummern oder Eigenschaften erfunden.
+Soweit für den Diensteanbieter gesetzlich weitere Pflichtangaben bestehen — etwa Registereintrag, Registernummer, Umsatzsteuer-Identifikationsnummer oder Angaben zu einer erlaubnispflichtigen Tätigkeit — werden sie hier ergänzt, sobald sie tatsächlich vorliegen.
 
 ## Datenschutz
 

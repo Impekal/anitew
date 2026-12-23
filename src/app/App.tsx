@@ -409,9 +409,10 @@ export function App() {
     return () => { active = false }
   }, [platform, pageId, tab])
   const [trainingDays, setTrainingDays] = useState<readonly string[]>([])
+  const [trainingDaysLoaded, setTrainingDaysLoaded] = useState(false)
   useEffect(() => {
     void loadTrainingDays()
-      .then(setTrainingDays)
+      .then((days) => { setTrainingDays(days); setTrainingDaysLoaded(true) })
       .catch(() => undefined)
   }, [running])
 
@@ -938,10 +939,30 @@ export function App() {
     scheduleDriveSync(platform)
   }, [platform])
 
-  const today = useMemo(() => {
+  // Bleibt die App über die Tagesgrenze offen (oder kommt eine installierte
+  // App am nächsten Morgen zurück), muss „heute“ mitgehen — sonst landen die
+  // Gewohnheiten unter gestern und der Folgetag der Messung wartet weiter
+  // (Prüfung 23.12.2026).
+  const computeToday = useCallback(() => {
     const now = platform.clock.now()
     return dayKeyOf(now, { offsetMinutes: platform.clock.offsetMinutes(now) })
   }, [platform])
+  const [today, setToday] = useState(computeToday)
+  useEffect(() => {
+    const tick = () => setToday((previous) => {
+      const next = computeToday()
+      return next === previous ? previous : next
+    })
+    tick()
+    const timer = window.setInterval(tick, 60_000)
+    document.addEventListener('visibilitychange', tick)
+    window.addEventListener('focus', tick)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', tick)
+      window.removeEventListener('focus', tick)
+    }
+  }, [computeToday])
 
   const streak = useMemo(() => streakOf(trainingDays, today), [trainingDays, today])
 
@@ -953,20 +974,25 @@ export function App() {
    * geübt hat, obwohl sie es weiß, ist lästig und wirkt dumm.
    */
   const [daily, setDaily] = useState<TimeOfDay | undefined>(undefined)
+  const [dailyLoaded, setDailyLoaded] = useState(false)
   const reloadDaily = useCallback(() => {
     void loadDailyTime()
-      .then(setDaily)
+      .then((time) => { setDaily(time); setDailyLoaded(true) })
       .catch(() => undefined)
   }, [])
   useEffect(reloadDaily, [reloadDaily, running])
 
   useEffect(() => {
+    // Erst entscheiden, wenn Uhrzeit und Trainingstage gelesen sind: Ein
+    // vorschnelles „Absagen“ beim Start konnte eine gleich danach gesetzte
+    // Erinnerung überholen und sie auf morgen schieben (Prüfung 23.12.2026).
+    if (!dailyLoaded || !trainingDaysLoaded) return
     if (daily === undefined) {
       void platform.reminders.cancel(DAILY_REMINDER_ID).catch(() => undefined)
       return
     }
     const now = platform.clock.now()
-    const at = nextDailyAt(daily, now, platform.clock.offsetMinutes(now))
+    const at = nextDailyAt(daily, now, (at) => platform.clock.offsetMinutes(at))
     if (!needsDailyReminder(trainingDays, reminderDay(at, platform.clock.offsetMinutes(at)))) {
       void platform.reminders.cancel(DAILY_REMINDER_ID).catch(() => undefined)
       return
@@ -979,7 +1005,7 @@ export function App() {
         body: dictionary.reminder.dailyBody,
       })
       .catch(() => undefined)
-  }, [daily, dictionary, platform, trainingDays])
+  }, [daily, dailyLoaded, dictionary, platform, trainingDays, trainingDaysLoaded])
 
   /*
    * Gewohnheits-Erinnerungen (Nutzerwunsch 30.11.2026) nach dem Start einmal

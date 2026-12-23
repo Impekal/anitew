@@ -25,7 +25,7 @@ Adresse comme ci-dessus.
 
 ## Remarques
 
-Dans la mesure où d'autres mentions obligatoires sont légalement exigées du fournisseur — par exemple une inscription au registre du commerce, un numéro de registre, un numéro de TVA intracommunautaire ou des indications sur une activité soumise à autorisation — elles seront ajoutées ici dès qu'elles existeront réellement. Aucun numéro ni aucune qualité n'est inventé.
+Dans la mesure où d'autres mentions obligatoires sont légalement exigées du fournisseur — par exemple une inscription au registre du commerce, un numéro de registre, un numéro de TVA intracommunautaire ou des indications sur une activité soumise à autorisation — elles seront ajoutées ici dès qu'elles existeront réellement.
 
 ## Protection des données
 

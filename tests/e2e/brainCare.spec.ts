@@ -130,6 +130,8 @@ test('der Tipp des Tages kommt einmal, geht weg und blockiert nichts', async ({ 
   await visit(page)
   const tip = page.locator('.daily-tip')
   await expect(tip).toBeVisible({ timeout: 10_000 })
+  // Er schwebt am Bildschirm, nicht am Seitenende (Prüfung 23.12.2026).
+  await expect(tip).toBeInViewport({ ratio: 1 })
 
   // Er versperrt den Weg nicht: Der Startknopf bleibt bedienbar.
   await expect(startButton(page)).toBeVisible()

@@ -5,7 +5,7 @@
 <!-- verbindlich: de -->
 > **The German version is the legally binding one.** This translation is provided for convenience. In case of any discrepancy, the German text at [/datenschutz.html](/datenschutz.html) applies.
 
-> The short part first: **ANITEW stays local-first.** There is **no ANITEW account**,
+> The short part first: **ANITEW stores everything on your device first.** There is **no ANITEW account**,
 > no advertising, no external analytics services and no trackers. Training,
 > memories, measurements and profile stay on your device. Only features you
 > explicitly switch on or trigger — Google Drive sync, AI features, anonymous

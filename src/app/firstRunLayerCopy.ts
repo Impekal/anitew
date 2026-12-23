@@ -112,7 +112,7 @@ const REFINEMENT_DE: RefinementCopy = {
       kind: 'privacy',
       title: 'Deine Daten. Deine Kontrolle.',
       body: 'Lokal auf deinem Gerät — oder in deinem eigenen Google Drive.',
-      badge: 'Private by design',
+      badge: 'Privat von Anfang an',
     },
   ],
   trust: 'PRIVAT · AUF DEINEM GERÄT · DEINE DATEN, DEINE KONTROLLE',
@@ -132,7 +132,7 @@ const REFINEMENT_DE: RefinementCopy = {
   themes: { system: 'System', light: 'Hell', dark: 'Dunkel' },
   connectedAccount: 'Angemeldetes Google-Konto',
   guideContext: [
-    'Im Core liegen Coach, Memory DNA, eigene Inhalte, Gedächtnispalast, Google Drive, Backup und Einstellungen.',
+    'Im Core liegen Coach, Memory DNA, eigene Inhalte, Gedächtnispalast, Google Drive, Sicherung und Einstellungen.',
     'Eigene Fakten, Lernstoff und persönliche Erinnerungen bekommen echte Verbindungen und Wiederholungen.',
     'Der Coach liest dieselben realen Signale und macht daraus konkrete Hinweise.',
     'Gedächtnispalast, Major-System, Geschichten und Verknüpfungen werden erklärt und angewandt.',
@@ -252,7 +252,7 @@ const REFINEMENT_FR: RefinementCopy = {
       kind: 'privacy',
       title: 'Tes données. Ton contrôle.',
       body: 'En local sur ton appareil — ou dans ton propre Google Drive.',
-      badge: 'Private by design',
+      badge: 'Privé dès la conception',
     },
   ],
   trust: 'PRIVÉ · SUR TON APPAREIL · TES DONNÉES, TON CONTRÔLE',
@@ -322,7 +322,7 @@ const REFINEMENT_ES: RefinementCopy = {
       kind: 'privacy',
       title: 'Tus datos. Tu control.',
       body: 'Local en tu dispositivo — o en tu propio Google Drive.',
-      badge: 'Private by design',
+      badge: 'Privado desde el diseño',
     },
   ],
   trust: 'PRIVADO · EN TU DISPOSITIVO · TUS DATOS, TU CONTROL',
@@ -342,7 +342,7 @@ const REFINEMENT_ES: RefinementCopy = {
   themes: { system: 'Sistema', light: 'Claro', dark: 'Oscuro' },
   connectedAccount: 'Cuenta de Google conectada',
   guideContext: [
-    'En el Core están Coach, Memory DNA, tu contenido, palacio de la memoria, Google Drive, copia y ajustes.',
+    'En el Core están Coach, Memory DNA, tu contenido, palacio de la memoria, Google Drive, copia de seguridad y ajustes.',
     'Tus hechos, materia y recuerdos personales reciben conexiones reales y repasos planificados.',
     'El Coach lee esas mismas señales reales y las convierte en indicaciones concretas.',
     'Palacio de la memoria, sistema Major, historias y vínculos se enseñan y se aplican.',
@@ -392,7 +392,7 @@ const REFINEMENT_IT: RefinementCopy = {
       kind: 'privacy',
       title: 'I tuoi dati. Il tuo controllo.',
       body: 'In locale sul tuo dispositivo — o nel tuo Google Drive.',
-      badge: 'Private by design',
+      badge: 'Privato fin dall’inizio',
     },
   ],
   trust: 'PRIVATO · SUL TUO DISPOSITIVO · I TUOI DATI, IL TUO CONTROLLO',
@@ -462,7 +462,7 @@ const REFINEMENT_PT: RefinementCopy = {
       kind: 'privacy',
       title: 'Os teus dados. O teu controlo.',
       body: 'Local no teu aparelho — ou no teu próprio Google Drive.',
-      badge: 'Private by design',
+      badge: 'Privado desde a conceção',
     },
   ],
   trust: 'PRIVADO · NO TEU APARELHO · OS TEUS DADOS, O TEU CONTROLO',
@@ -482,7 +482,7 @@ const REFINEMENT_PT: RefinementCopy = {
   themes: { system: 'Sistema', light: 'Claro', dark: 'Escuro' },
   connectedAccount: 'Conta Google ligada',
   guideContext: [
-    'No Core estão Coach, Memory DNA, os teus conteúdos, palácio da memória, Google Drive, cópia e definições.',
+    'No Core estão Coach, Memory DNA, os teus conteúdos, palácio da memória, Google Drive, cópia de segurança e definições.',
     'Os teus factos, matéria e memórias pessoais recebem ligações reais e revisões planeadas.',
     'O Coach lê esses mesmos sinais reais e transforma-os em indicações concretas.',
     'Palácio da memória, sistema Major, histórias e ligações são ensinados e aplicados.',
@@ -530,7 +530,7 @@ const FIRSTRUN_DE: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'Der ANITEW Core',
-      body: 'Das ist dein Zugang zum ganzen Gedächtnissystem. Kein Hamburger-Menü: Der Core entfaltet Memory DNA, eigene Inhalte, Coach, Palast, Backup und mehr.',
+      body: 'Das ist dein Zugang zum ganzen Gedächtnissystem. Hier öffnest du Memory DNA, eigene Inhalte, Coach, Palast, Sicherung und mehr.',
     },
     {
       selector: '.today',
@@ -595,7 +595,7 @@ const FIRSTRUN_EN: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'The ANITEW Core',
-      body: 'Your access to the whole memory system. No hamburger menu: the Core unfolds Memory DNA, your content, Coach, palace, backup and more.',
+      body: 'Your access to the whole memory system. Here you open Memory DNA, your content, Coach, palace, backup and more.',
     },
     {
       selector: '.today',
@@ -660,7 +660,7 @@ const FIRSTRUN_FR: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'Le Core ANITEW',
-      body: 'Ton accès à tout le système de mémoire. Pas un menu hamburger : le Core déploie Memory DNA, tes contenus, Coach, palais, sauvegarde et plus.',
+      body: 'Ton accès à tout le système de mémoire. Ici, tu ouvres Memory DNA, tes contenus, Coach, palais, sauvegarde et plus.',
     },
     {
       selector: '.today',
@@ -725,7 +725,7 @@ const FIRSTRUN_ES: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'El Core de ANITEW',
-      body: 'Tu acceso a todo el sistema de memoria. No es un menú hamburguesa: el Core despliega Memory DNA, tu contenido, Coach, palacio, copia y más.',
+      body: 'Tu acceso a todo el sistema de memoria. Aquí abres Memory DNA, tu contenido, Coach, palacio, copia de seguridad y más.',
     },
     {
       selector: '.today',
@@ -790,7 +790,7 @@ const FIRSTRUN_IT: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'Il Core di ANITEW',
-      body: 'Il tuo accesso a tutto il sistema di memoria. Niente menu hamburger: il Core dispiega Memory DNA, i tuoi contenuti, Coach, palazzo, backup e altro.',
+      body: 'Il tuo accesso a tutto il sistema di memoria. Qui apri Memory DNA, i tuoi contenuti, Coach, palazzo, backup e altro.',
     },
     {
       selector: '.today',
@@ -855,7 +855,7 @@ const FIRSTRUN_PT: FirstRunCopy = {
     {
       selector: '.hamburger',
       title: 'O Core da ANITEW',
-      body: 'O teu acesso a todo o sistema de memória. Não é um menu hambúrguer: o Core desdobra Memory DNA, os teus conteúdos, Coach, palácio, cópia e mais.',
+      body: 'O teu acesso a todo o sistema de memória. Aqui abres Memory DNA, os teus conteúdos, Coach, palácio, cópia de segurança e mais.',
     },
     {
       selector: '.today',

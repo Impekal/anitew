@@ -25,7 +25,7 @@ Dirección como arriba.
 
 ## Observaciones
 
-En la medida en que la ley exija al prestador otros datos obligatorios —por ejemplo, inscripción registral, número de registro, número de identificación fiscal a efectos del IVA o datos sobre una actividad sujeta a autorización—, se añadirán aquí en cuanto existan realmente. No se inventa ningún número ni ninguna cualidad.
+En la medida en que la ley exija al prestador otros datos obligatorios —por ejemplo, inscripción registral, número de registro, número de identificación fiscal a efectos del IVA o datos sobre una actividad sujeta a autorización—, se añadirán aquí en cuanto existan realmente.
 
 ## Protección de datos
 

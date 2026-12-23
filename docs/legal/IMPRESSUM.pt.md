@@ -25,7 +25,7 @@ Morada como acima.
 
 ## Notas
 
-Na medida em que a lei exija ao prestador outras indicações obrigatórias — por exemplo registo comercial, número de registo, número de identificação para efeitos de IVA ou indicações sobre uma atividade sujeita a licença —, serão acrescentadas aqui assim que existirem realmente. Não se inventa qualquer número nem qualquer qualidade.
+Na medida em que a lei exija ao prestador outras indicações obrigatórias — por exemplo registo comercial, número de registo, número de identificação para efeitos de IVA ou indicações sobre uma atividade sujeita a licença —, serão acrescentadas aqui assim que existirem realmente.
 
 ## Proteção de dados
 

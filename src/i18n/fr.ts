@@ -44,7 +44,7 @@ export const fr: Dictionary = {
     'Oublier n’est pas un défaut. C’est prévisible.',
   ],
   start: {
-    answerTime: "Les petites plages de temps aident à choisir. Les temps de réponse comprennent une réserve de 25 %. La durée exacte prévue apparaît au démarrage.",
+    answerTime: "Les petites plages de temps aident à choisir ; un peu de temps pour répondre est déjà compté. La durée exacte prévue apparaît au démarrage.",
     heading: 'Combien de temps as-tu ?',
     start: 'Commencer',
     modes: {
@@ -312,7 +312,7 @@ export const fr: Dictionary = {
     points: [
       'Pas de compte chez nous, pas de publicité, pas de traceurs.',
       'Tout ce que produit l’entraînement reste sur cet appareil — jusqu’à ce que tu choisisses toi-même autre chose : la synchronisation avec ton propre Google Drive, une question au coach avec ta propre clé ou le partage anonyme de quatre nombres. Tout cela est coupé tant que tu n’y touches pas.',
-      'La sauvegarde est un fichier que tu enregistres ; la synchronisation dépose ce même fichier dans le dossier « Anitew » de ton propre Google Drive. Dans les deux cas, rien ne circule vers nous.',
+      'La sauvegarde est un fichier que tu enregistres ; la synchronisation dépose ce même fichier dans le dossier « Anitew » de ton propre Google Drive. Dans les deux cas, tes contenus ne viennent jamais chez nous ; seule la connexion Google passe par le serveur d’ANITEW, qui n’en garde rien.',
       'Pour le push, ANITEW n’enregistre que l’adresse push technique de cet appareil, l’échéance, le fuseau horaire et le texte générique de notification. Aucun contenu d’entraînement ou de mémoire.',
       'Supprimer veut dire : vider le stockage du navigateur ou retirer l’app. Après, c’est parti — pour nous aussi, car nous ne l’avons jamais eu. Seuls les nombres partagés anonymement restent dans le total de tous.',
     ],
@@ -514,7 +514,7 @@ export const fr: Dictionary = {
   },
   summary: {
     heading: 'Resté',
-    note: 'Ce que tu as pu rappeler librement après l’avoir mémorisé. Ce chiffre ne dit pas ce que vaut ta mémoire dans l’ensemble — seule la mesure le montre.',
+    note: 'Ce que tu as pu rappeler ou distinguer correctement après l’avoir mémorisé. Ce chiffre ne dit pas ce que vaut ta mémoire dans l’ensemble — seule la mesure le montre.',
     missed: 'Pas encore là',
     fromBefore: 'D’avant',
     back: 'Retour',
@@ -528,7 +528,7 @@ export const fr: Dictionary = {
   },
   backup: {
     heading: 'Sauvegarde',
-    note: 'Tout est sur cet appareil et nulle part ailleurs. Qui vide le stockage du navigateur ou change d’appareil a besoin de ce fichier. Mets-le là où tu le retrouveras — dans ton cloud, dans tes mails, où tu veux.',
+    note: 'Sans synchronisation Drive, tout reste uniquement sur cet appareil. Qui vide le stockage du navigateur ou change d’appareil a besoin de ce fichier. Mets-le là où tu le retrouveras — dans ton cloud, dans tes mails, où tu veux.',
     save: 'Enregistrer une sauvegarde',
     load: 'Charger une sauvegarde',
     saved: 'Enregistré :',
@@ -575,7 +575,7 @@ export const fr: Dictionary = {
     promise: 'RETENIR · PAS LE QI · SUR TON APPAREIL',
     memoryQuestion: 'Que veux-tu vraiment retenir ?',
     memoryPlaceholder: 'Daniel travaille au musée, vient de Madrid et joue de la guitare.',
-    memoryNote: 'De là naissent sur cet appareil tes premiers souvenirs et liens. Seul ton toucher sur « Garder » les enregistre.',
+    memoryNote: 'De là naissent sur cet appareil tes premiers souvenirs et liens. Rien n’est enregistré tant que tu ne les gardes pas.',
     keepMemory: 'Garder comme premier souvenir',
     begin: 'C’est parti',
     skipAll: 'Commencer sans questions',

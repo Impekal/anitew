@@ -25,7 +25,7 @@ Indirizzo come sopra.
 
 ## Note
 
-Qualora la legge richieda al fornitore ulteriori indicazioni obbligatorie — per esempio iscrizione al registro delle imprese, numero di registro, partita IVA o indicazioni su un'attività soggetta ad autorizzazione — verranno aggiunte qui non appena esisteranno davvero. Non viene inventato alcun numero né alcuna qualità.
+Qualora la legge richieda al fornitore ulteriori indicazioni obbligatorie — per esempio iscrizione al registro delle imprese, numero di registro, partita IVA o indicazioni su un'attività soggetta ad autorizzazione — verranno aggiunte qui non appena esisteranno davvero.
 
 ## Protezione dei dati
 

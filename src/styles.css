@@ -204,7 +204,11 @@ body::before {
      Nebensächliche sinkt nach unten (siehe .footer). */
   min-height: 100vh;
   min-height: 100dvh;
-  animation: settle-in 420ms var(--ease) both;
+  /* `backwards`, nicht `both`: Eine nach dem Ende gehaltene transform-
+     Animation macht `.app` zum Bezugsrahmen für `position: fixed` — der Tipp
+     des Tages und „Mehr entdecken“ hingen dann am Seitenende statt am
+     Bildschirm (Prüfung 23.12.2026). Das Endbild ist ohnehin der Normalzustand. */
+  animation: settle-in 420ms var(--ease) backwards;
 }
 
 /* ── Kopf ─────────────────────────────────────────────────────────────── */

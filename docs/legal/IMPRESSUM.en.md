@@ -25,7 +25,7 @@ Address as above.
 
 ## Notes
 
-Where further mandatory information is legally required of the service provider — such as a commercial register entry, register number, VAT identification number or details of a licensed activity — it will be added here as soon as it actually exists. No numbers or attributes are invented.
+Where further mandatory information is legally required of the service provider — such as a commercial register entry, register number, VAT identification number or details of a licensed activity — it will be added here as soon as it actually exists.
 
 ## Data protection
 

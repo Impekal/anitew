@@ -54,19 +54,35 @@ export function isTimeOfDay(value: unknown): value is TimeOfDay {
  * gebildet wird (D-008) — zwei Zeitrechnungen in einer App wären eine zu
  * viel.
  */
-export function nextDailyAt(time: TimeOfDay, now: Instant, offsetMinutes: number): Instant {
+export type OffsetAt = number | ((at: Instant) => number)
+
+/**
+ * Der Versatz kann eine Zahl sein oder — besser — eine Funktion des
+ * Zeitpunkts (`clock.offsetMinutes`). Nur dann stimmt die Uhrzeit auch über
+ * eine Zeitumstellung hinweg: Um 21 Uhr am Samstag vor der Sommerzeit liegt
+ * „morgen 19:30“ bereits in einem anderen Versatz (Prüfung 23.12.2026).
+ */
+export function nextDailyAt(time: TimeOfDay, now: Instant, offsetMinutes: OffsetAt): Instant {
   const match = TIME.exec(time)
   if (match === null) return now
   const hour = Number(match[1])
   const minute = Number(match[2])
+  const offset = typeof offsetMinutes === 'function' ? offsetMinutes : () => offsetMinutes
 
-  const local = now + offsetMinutes * 60_000
+  const local = now + offset(now) * 60_000
   const startOfLocalDay = Math.floor(local / 86_400_000) * 86_400_000
-  const at = startOfLocalDay + hour * 3_600_000 + minute * 60_000 - offsetMinutes * 60_000
+  const wall = startOfLocalDay + hour * 3_600_000 + minute * 60_000
+  // Wanduhr → Zeitpunkt: zuerst mit dem Versatz von jetzt schätzen, dann mit
+  // dem Versatz an genau diesem Zeitpunkt berichtigen.
+  const instantOf = (wallClock: number): Instant => {
+    const guess = wallClock - offset(now) * 60_000
+    return wallClock - offset(guess) * 60_000
+  }
 
   // Ist die Uhrzeit für heute vorbei, gilt sie für morgen. Eine Erinnerung in
   // der Vergangenheit ist keine.
-  return at > now ? at : at + 86_400_000
+  const today = instantOf(wall)
+  return today > now ? today : instantOf(wall + 86_400_000)
 }
 
 /**

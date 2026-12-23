@@ -5,7 +5,7 @@
 <!-- verbindlich: de -->
 > **La version allemande fait foi.** Cette traduction est fournie à titre de commodité. En cas de divergence, le texte allemand sur [/datenschutz.html](/datenschutz.html) prévaut.
 
-> D'abord l'essentiel : **ANITEW reste local-first.** Il n'y a **aucun compte
+> D'abord l'essentiel : **ANITEW enregistre d'abord tout sur ton appareil.** Il n'y a **aucun compte
 > ANITEW**, aucune publicité, aucun service d'analyse externe et aucun traceur.
 > L'entraînement, les souvenirs, les mesures et le profil restent sur ton
 > appareil. Seules les fonctions que tu actives ou déclenches expressément —

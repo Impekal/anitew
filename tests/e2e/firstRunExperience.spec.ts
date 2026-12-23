@@ -78,6 +78,7 @@ test('der erste Eindruck trägt die englische Marke sechs Sekunden und erklärt 
   await expect(explanation).toContainText('Zwei kurze, freiwillige Fragen')
   await expect(explanation).toContainText('was du behalten willst')
   await expect(page.locator('.first-run-scroll-cue')).toBeVisible()
+  await expect(page.locator('.first-run-scroll-cue')).toBeInViewport({ ratio: 1 })
 
   await expect(page.getByText('Los geht’s', { exact: true })).toBeVisible()
   await expect(page.getByText('Direkt starten', { exact: true })).toBeVisible()
@@ -353,5 +354,21 @@ test('ein Tipp neben die Karte, während sie nach „Weiter“ noch wandert, bee
   // Steht die Karte still, bleibt ein Tipp in die App ein bewusstes Beenden.
   await page.waitForTimeout(1_000)
   await page.mouse.click(195, 12)
+  await expect(guide).toBeHidden()
+})
+
+test('die Einführung hält die Tastatur bei sich und schließt mit Escape', async ({ page }) => {
+  // Prüfung 23.12.2026: Tab sprang hinter den Schleier, Escape tat nichts.
+  await page.goto('/')
+  await expect(page.locator('#anitew-launch')).toBeHidden({ timeout: 6_000 })
+  await page.locator('.arrival .quiet').click()
+  await expect(startButton(page)).toBeVisible({ timeout: 15_000 })
+  const guide = page.locator('.first-run-guide')
+  await expect(guide).toBeVisible({ timeout: 8_000 })
+  for (let step = 0; step < 4; step++) {
+    await page.keyboard.press('Tab')
+    expect(await page.evaluate(() => document.activeElement?.closest('.first-run-guide') !== null)).toBe(true)
+  }
+  await page.keyboard.press('Escape')
   await expect(guide).toBeHidden()
 })

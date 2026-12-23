@@ -79,7 +79,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     dementiaPrevention: {
       title: '„Gehirntraining senkt das Demenzrisiko“',
-      body: 'Diese Schlagzeile werden Sie finden, deshalb steht sie hier. Zwei Auswertungen **derselben** Studie fanden ein geringeres Risiko nach Geschwindigkeitstraining. Aber: Demenz war nicht der Endpunkt, für den die Studie gebaut war; das erste Ergebnis lag knapp unter der Signifikanzschwelle; kein unabhängiger Versuch hat es wiederholt; und eine veröffentlichte Gegenanalyse zeigt, dass nach Korrektur für mehrfaches Testen alle Intervalle die 1 einschließen. Die Autoren widersprechen. Der Streit läuft — ANITEW baut darauf nichts.',
+      body: 'Diese Schlagzeile wirst du finden, deshalb steht sie hier. Zwei Auswertungen **derselben** Studie fanden ein geringeres Risiko nach Geschwindigkeitstraining. Aber: Demenz war nicht der Endpunkt, für den die Studie gebaut war; das erste Ergebnis lag knapp unter der Signifikanzschwelle; kein unabhängiger Versuch hat es wiederholt; und eine veröffentlichte Gegenanalyse zeigt, dass nach Korrektur für mehrfaches Testen alle Intervalle die 1 einschließen. Die Autoren widersprechen. Der Streit läuft — ANITEW baut darauf nichts.',
     },
     rewards: {
       title: 'Belohnungen können die eigene Motivation verdrängen',
@@ -87,7 +87,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Ob ANITEW deinem Alltag hilft',
-      body: 'Dazu gibt es keine Studie, weil es diese App noch keine gibt. Was wir messen können, misst die Messung: wie viele von zwanzig Wörtern am Folgetag noch da sind. Alles darüber hinaus wäre geraten — und geraten wird hier nicht.',
+      body: 'Dazu gibt es keine Studie, weil es zu dieser App noch keine gibt. Was wir messen können, misst die Messung: wie viele von zwanzig Wörtern am Folgetag noch da sind. Alles darüber hinaus wäre geraten — und geraten wird hier nicht.',
     },
   },
   sources: 'Quellen',
@@ -141,7 +141,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Whether ANITEW helps your everyday life',
-      body: 'There is no study, because there is no study of this app yet. What we can measure, the measurement measures: how many of twenty words are still there the next day. Anything beyond that would be a guess — and guessing is not done here.',
+      body: 'There is no study, because this app is too new to have been studied. What we can measure, the measurement measures: how many of twenty words are still there the next day. Anything beyond that would be a guess — and guessing is not done here.',
     },
   },
   sources: 'Sources',
@@ -195,7 +195,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Si ANITEW aide ton quotidien',
-      body: 'Il n’y a pas d’étude là-dessus, parce qu’il n’y a pas encore d’étude de cette app. Ce que nous pouvons mesurer, la mesure le mesure : combien de vingt mots sont encore là le lendemain. Tout au-delà serait deviné — et ici, on ne devine pas.',
+      body: 'Il n’y a pas d’étude là-dessus : cette app est trop récente pour avoir été étudiée. Ce que nous pouvons mesurer, la mesure le mesure : combien de vingt mots sont encore là le lendemain. Tout au-delà serait deviné — et ici, on ne devine pas.',
     },
   },
   sources: 'Sources',
@@ -241,7 +241,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     dementiaPrevention: {
       title: '«El entrenamiento cerebral reduce el riesgo de demencia»',
-      body: 'Se encontrará con este titular, y por eso está aquí. Dos análisis del **mismo** estudio hallaron menor riesgo tras el entrenamiento de velocidad. Pero: la demencia no era el objetivo para el que se diseñó el estudio; el primer resultado quedó justo por debajo del umbral de significación; ningún ensayo independiente lo ha repetido; y un reanálisis publicado muestra que, tras corregir por pruebas múltiples, todos los intervalos incluyen el 1. Los autores discrepan. La disputa sigue abierta — ANITEW no construye nada sobre ella.',
+      body: 'Te encontrarás con este titular, y por eso está aquí. Dos análisis del **mismo** estudio hallaron menor riesgo tras el entrenamiento de velocidad. Pero: la demencia no era el objetivo para el que se diseñó el estudio; el primer resultado quedó justo por debajo del umbral de significación; ningún ensayo independiente lo ha repetido; y un reanálisis publicado muestra que, tras corregir por pruebas múltiples, todos los intervalos incluyen el 1. Los autores discrepan. La disputa sigue abierta — ANITEW no construye nada sobre ella.',
     },
     rewards: {
       title: 'Las recompensas pueden desplazar la motivación propia',
@@ -249,7 +249,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Si ANITEW ayuda a tu día a día',
-      body: 'No hay estudio sobre eso, porque todavía no hay estudio de esta app. Lo que podemos medir, lo mide la medición: cuántas de veinte palabras siguen ahí al día siguiente. Todo lo demás sería adivinar — y aquí no se adivina.',
+      body: 'No hay estudio sobre eso: esta app es demasiado nueva para haber sido estudiada. Lo que podemos medir, lo mide la medición: cuántas de veinte palabras siguen ahí al día siguiente. Todo lo demás sería adivinar — y aquí no se adivina.',
     },
   },
   sources: 'Fuentes',
@@ -295,7 +295,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     dementiaPrevention: {
       title: '«L’allenamento cerebrale riduce il rischio di demenza»',
-      body: 'Incontrerete questo titolo, ed è per questo che sta qui. Due analisi dello **stesso** studio hanno trovato un rischio minore dopo l’allenamento della velocità. Ma: la demenza non era l’esito per cui lo studio era stato costruito; il primo risultato stava appena sotto la soglia di significatività; nessuna sperimentazione indipendente lo ha ripetuto; e una rianalisi pubblicata mostra che, corretti i test multipli, tutti gli intervalli includono 1. Gli autori dissentono. La disputa è aperta — ANITEW non ci costruisce nulla sopra.',
+      body: 'Incontrerai questo titolo, ed è per questo che sta qui. Due analisi dello **stesso** studio hanno trovato un rischio minore dopo l’allenamento della velocità. Ma: la demenza non era l’esito per cui lo studio era stato costruito; il primo risultato stava appena sotto la soglia di significatività; nessuna sperimentazione indipendente lo ha ripetuto; e una rianalisi pubblicata mostra che, corretti i test multipli, tutti gli intervalli includono 1. Gli autori dissentono. La disputa è aperta — ANITEW non ci costruisce nulla sopra.',
     },
     rewards: {
       title: 'I premi possono spiazzare la motivazione propria',
@@ -303,7 +303,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Se ANITEW aiuta la tua vita quotidiana',
-      body: 'Su questo non c’è uno studio, perché di questa app non c’è ancora uno studio. Ciò che possiamo misurare lo misura la misurazione: quante di venti parole ci sono ancora il giorno dopo. Tutto il resto sarebbe indovinare — e qui non si indovina.',
+      body: 'Su questo non c’è uno studio: questa app è troppo nuova per essere stata studiata. Ciò che possiamo misurare lo misura la misurazione: quante di venti parole ci sono ancora il giorno dopo. Tutto il resto sarebbe indovinare — e qui non si indovina.',
     },
   },
   sources: 'Fonti',
@@ -349,7 +349,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     dementiaPrevention: {
       title: '«O treino cerebral reduz o risco de demência»',
-      body: 'Vai encontrar este título, e é por isso que está aqui. Duas análises do **mesmo** estudo encontraram menor risco após o treino de velocidade. Mas: a demência não era o desfecho para o qual o estudo foi construído; o primeiro resultado ficou mesmo abaixo do limiar de significância; nenhum ensaio independente o repetiu; e uma reanálise publicada mostra que, corrigidos os testes múltiplos, todos os intervalos incluem o 1. Os autores discordam. A disputa continua — a ANITEW não constrói nada sobre isso.',
+      body: 'Vais encontrar este título, e é por isso que está aqui. Duas análises do **mesmo** estudo encontraram menor risco após o treino de velocidade. Mas: a demência não era o desfecho para o qual o estudo foi construído; o primeiro resultado ficou mesmo abaixo do limiar de significância; nenhum ensaio independente o repetiu; e uma reanálise publicada mostra que, corrigidos os testes múltiplos, todos os intervalos incluem o 1. Os autores discordam. A disputa continua — a ANITEW não constrói nada sobre isso.',
     },
     rewards: {
       title: 'As recompensas podem afastar a motivação própria',
@@ -357,7 +357,7 @@ const COPY: Record<string, ScienceCopy> = {
     },
     everyday: {
       title: 'Se a ANITEW ajuda o teu dia a dia',
-      body: 'Sobre isso não há estudo, porque ainda não há estudo desta app. O que podemos medir, mede-o a medição: quantas de vinte palavras ainda lá estão no dia seguinte. Tudo para além disso seria adivinhar — e aqui não se adivinha.',
+      body: 'Sobre isso não há estudo: esta app é demasiado recente para ter sido estudada. O que podemos medir, mede-o a medição: quantas de vinte palavras ainda lá estão no dia seguinte. Tudo para além disso seria adivinhar — e aqui não se adivinha.',
     },
   },
   sources: 'Fontes',

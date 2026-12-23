@@ -5,7 +5,7 @@
 <!-- verbindlich: de -->
 > **A versão alemã é a vinculativa.** Esta tradução é fornecida por conveniência. Em caso de divergência, prevalece o texto alemão em [/datenschutz.html](/datenschutz.html).
 
-> Primeiro o essencial: **a ANITEW mantém-se local-first.** Não há **qualquer
+> Primeiro o essencial: **a ANITEW guarda primeiro tudo no teu aparelho.** Não há **qualquer
 > conta ANITEW**, nem publicidade, nem serviços de análise externos, nem
 > rastreadores. Treino, memórias, medições e perfil ficam no teu aparelho. Só as
 > funções que ligas ou desencadeias expressamente — sincronização com o Google
