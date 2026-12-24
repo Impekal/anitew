@@ -22,7 +22,7 @@ async function firstItem(page: Page): Promise<{ moduleId?: string; item?: string
 }
 
 async function rememberWerner(page: Page) {
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   const capture = page.locator('.person-capture')
   await expect(capture.getByRole('heading', { name: 'Person merken' })).toBeVisible()
   await capture.getByLabel('Name').fill('Werner')
@@ -102,7 +102,7 @@ test('„Lösung zeigen“ zeigt den Namen und hält fest, dass er gezeigt wurde
 
 test('ohne Merkmal und Ort wird nichts gespeichert – die App sagt, warum', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   const capture = page.locator('.person-capture')
   await capture.getByLabel('Name').fill('Anna')
   await capture.getByRole('button', { name: 'Ohne Merkhilfe merken' }).click()

@@ -160,7 +160,7 @@ test('benennt einen Begriff um und laesst seine Verbindung stehen', async ({ pag
       }),
   )
   await page.reload()
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
 
   await page.locator('.constellation-memory').first().click()
   const detail = page.locator('.memory-detail')
@@ -224,7 +224,7 @@ test('nimmt eine einzelne Verbindung weg, ohne den Begriff zu opfern', async ({ 
       }),
   )
   await page.reload()
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
 
   await page.locator('.constellation-memory').first().click()
   const detail = page.locator('.memory-detail')

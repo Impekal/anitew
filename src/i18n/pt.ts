@@ -368,7 +368,7 @@ export const pt: Dictionary = {
     dueNone: 'Nenhum reencontro devido — hoje cresce o novo.',
     weakest: '«{label}» está mais fraco — as missões praticam primeiro o fraco.',
     invite: 'Novo: a ANITEW pode memorizar coisas reais da tua vida — e treiná-las contigo.',
-    inviteOpen: 'Ver «A minha memória»',
+    inviteOpen: 'Ver «Memory World»',
   },
   pulse: {
     heading: 'MEMORY PULSE',
@@ -379,7 +379,7 @@ export const pt: Dictionary = {
     quiet: 'Hoje nenhuma das tuas próprias memórias está para rever.',
   },
   memory: {
-    heading: 'A minha memória',
+    heading: 'Memory World',
     intro: 'O que queres guardar torna-se aqui uma rede: pessoas, lugares, factos da tua vida — ligados, treináveis, com reencontros passados dias.',
     counts: '{nodes} memórias · {edges} ligações',
     empty: 'Ainda nada aqui. A primeira frase em baixo será a tua primeira memória.',

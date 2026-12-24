@@ -260,7 +260,7 @@ test('gleicht unsichtbar ab: nach dem Merken wandert der Graph still in Anitew',
     })
   })
 
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await page
     .locator('.remember-input')
     .fill('Daniel arbeitet im Museum, kommt aus Madrid und spielt Gitarre.')

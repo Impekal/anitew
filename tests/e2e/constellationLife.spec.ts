@@ -275,7 +275,7 @@ test('verbindet zwei Erinnerungen von Hand — und zieht die Linie', async ({ pa
   test.setTimeout(120_000)
   await visit(page)
   await saeeUnverbundenes(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
 
   // Vorher: kein einziger Strich, weil es keine einzige Verbindung gibt.
   await expect(page.locator('.memoryzone .constellation-edge')).toHaveCount(0, { timeout: 30_000 })
@@ -294,7 +294,7 @@ test('verbindet zwei Erinnerungen von Hand — und zieht die Linie', async ({ pa
 
   // Und sie überlebt das Neuladen — sie steht in der Datenbank, nicht im Bild.
   await page.reload()
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memoryzone .constellation-edge')).toHaveCount(1, { timeout: 30_000 })
 })
 

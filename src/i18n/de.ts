@@ -573,7 +573,7 @@ export const de = {
     dueNone: 'Kein Wiedersehen fällig — heute wächst Neues.',
     weakest: '„{label}“ steht am schwächsten — Missionen üben Schwaches zuerst.',
     invite: 'Neu: ANITEW kann sich echte Dinge aus deinem Leben merken — und sie mit dir trainieren.',
-    inviteOpen: '„Mein Gedächtnis“ ansehen',
+    inviteOpen: '„Memory World“ ansehen',
   },
   pulse: {
     heading: 'MEMORY PULSE',
@@ -590,7 +590,7 @@ export const de = {
       Messung bleibt die einzige Quelle für Aussagen über das Gedächtnis
       (R-1). Und nichts wird gespeichert, was nicht bestätigt wurde.
     */
-    heading: 'Mein Gedächtnis',
+    heading: 'Memory World',
     intro: 'Was du behalten willst, wird hier ein Netz: Menschen, Orte, Fakten aus deinem Leben — verbunden, trainierbar, mit Wiedersehen nach Tagen.',
     counts: '{nodes} Erinnerungen · {edges} Verbindungen',
     empty: 'Noch ist hier nichts. Der erste Satz unten wird deine erste Erinnerung.',

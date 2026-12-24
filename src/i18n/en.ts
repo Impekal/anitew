@@ -358,7 +358,7 @@ export const en: Dictionary = {
     dueNone: 'No reviews due — today is for new ground.',
     weakest: '“{label}” is weakest right now — missions train weak memories first.',
     invite: 'New: ANITEW can remember real things from your life — and train them with you.',
-    inviteOpen: 'Open “My memory”',
+    inviteOpen: 'Open “Memory World”',
   },
   pulse: {
     heading: 'MEMORY PULSE',
@@ -369,7 +369,7 @@ export const en: Dictionary = {
     quiet: 'None of your own memories is due today.',
   },
   memory: {
-    heading: 'My memory',
+    heading: 'Memory World',
     intro: 'What you want to keep becomes a network here: people, places, facts from your life — connected, trainable, with reunions after days.',
     counts: '{nodes} memories · {edges} connections',
     empty: 'Nothing here yet. The first sentence below becomes your first memory.',

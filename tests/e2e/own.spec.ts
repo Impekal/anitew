@@ -159,7 +159,7 @@ test('Foto-Auswertung sendet erst auf Tap und speichert erst nach Memory-Bestät
   await expect(page.locator('.own-photo-preview')).toHaveCount(0)
 
   await leavePage(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toHaveText('2 Erinnerungen · 1 Verbindung')
 })
 
@@ -184,7 +184,7 @@ test('MEMORY MODE übernimmt den Entwurf über dieselbe Bestätigungstür in den
   await expect(page.locator('.own-input')).toHaveValue('')
 
   await leavePage(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toHaveText('4 Erinnerungen · 3 Verbindungen')
 })
 
@@ -211,7 +211,7 @@ test('Neue Menschen bleiben getrennte persönliche Abrufanker und werden erst na
   await expect(page.locator('.people-saved')).toBeVisible()
 
   await leavePage(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toHaveText('6 Erinnerungen · 4 Verbindungen')
   await expect(page.locator('.memoryzone')).toContainText('Mira')
   await expect(page.locator('.memoryzone')).toContainText('Daniel')

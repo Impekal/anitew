@@ -190,7 +190,7 @@ test('erzeugt in unter drei Schritten die erste echte Erinnerung, ohne ein Urtei
   await expect(page.locator('.mode-active .mode-range')).toHaveText('3–4 Min')
 
   // … und der echten ersten Erinnerung im lokalen Graphen.
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toContainText('3 Erinnerungen')
 })
 

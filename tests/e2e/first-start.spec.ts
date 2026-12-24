@@ -49,7 +49,7 @@ test('neue Person: erste Erinnerung, erster Abruf mit Hinweis – erst danach da
   }))
   expect(stored).toBe('hint')
   // Die Erinnerung liegt im lokalen Gedächtnis – wie bisher.
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toContainText('4 Erinnerungen')
 })
 

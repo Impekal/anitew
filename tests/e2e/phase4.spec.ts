@@ -6,7 +6,7 @@ const MEMORY = 'Daniel arbeitet im Museum, kommt aus Madrid und spielt Gitarre.'
 
 test('Phase 4 lässt echte Memory-World-Zustände sprechen, ohne Fake-Knoten', async ({ page }) => {
   await visit(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
 
   await page.locator('.remember-input').fill(MEMORY)
   await page.getByRole('button', { name: 'Vorschläge ansehen' }).click()
@@ -31,7 +31,7 @@ test('Phase 4 lässt echte Memory-World-Zustände sprechen, ohne Fake-Knoten', a
 test('Phase 4 reduced motion: die Signatur bleibt lesbar, aber die Welt steht still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await visit(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await page.locator('.remember-input').fill(MEMORY)
   await page.getByRole('button', { name: 'Vorschläge ansehen' }).click()
   await page.getByRole('button', { name: 'Bestätigen und merken' }).click()

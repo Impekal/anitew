@@ -120,7 +120,7 @@ test('zeigt eine wirklich fällige persönliche Erinnerung als RETURN statt als 
 
   // Dieselbe Wahrheit liegt nicht nur auf Today: In der echten Memory World
   // trägt genau dieser FSRS-fällige Knoten die RETURN-Signatur weiter.
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   const madrid = page.getByRole('button', { name: /Madrid/ })
   await expect(madrid).toHaveClass(/constellation-memory-due/)
 })

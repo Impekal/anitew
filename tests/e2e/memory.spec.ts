@@ -28,7 +28,7 @@ test('merkt echte Information: Vorschläge, Bestätigung, Constellation, Neulade
   // Gesehen heißt gesehen: Die Zeile kommt nicht wieder.
   await expect(page.locator('.today-invite')).toHaveCount(0)
 
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-empty')).toBeVisible()
 
   /*
@@ -73,7 +73,7 @@ test('merkt echte Information: Vorschläge, Bestätigung, Constellation, Neulade
 
   // Neuladen darf den Graphen nicht verlieren.
   await page.reload()
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.memory-counts')).toHaveText('4 Erinnerungen · 3 Verbindungen')
   await leavePage(page)
 
@@ -89,7 +89,7 @@ test('trainiert die Erinnerung in der Einheit — und FSRS bekommt die Termine',
   test.setTimeout(300_000)
 
   await visit(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await page.locator('.remember-input').fill(DANIEL)
   await page.getByRole('button', { name: 'Vorschläge ansehen' }).click()
   await page.getByRole('button', { name: 'Bestätigen und merken' }).click()
@@ -190,7 +190,7 @@ test('schlägt mit KI vor — nur mit Schlüssel, Anbieter gestubbt, bestätigt 
   await visit(page)
 
   // Ohne Schlüssel gibt es den KI-Knopf nicht — kein Pflichtpfad (M2).
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.remember-suggest')).toBeVisible()
   await expect(page.locator('.remember-ai')).toHaveCount(0)
   await leavePage(page)
@@ -203,7 +203,7 @@ test('schlägt mit KI vor — nur mit Schlüssel, Anbieter gestubbt, bestätigt 
   await leavePage(page)
 
   // Jetzt steht der KI-Weg offen — und sagt vorher, wohin der Text geht.
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   await expect(page.locator('.remember-ainote')).toContainText('Google Gemini')
   await page.locator('.remember-input').fill('Mira spielt Cello.')
   await page.getByRole('button', { name: 'Mit KI vorschlagen' }).click()

@@ -38,7 +38,7 @@ test('die Vorschau zeigt, was ansteht, und die Einheit ist genau die angekündig
 test('eine gemerkte Person steht in der Vorschau, sobald sie heute drankommt', async ({ page }) => {
   test.setTimeout(300_000)
   await visit(page)
-  await openPage(page, 'Mein Gedächtnis')
+  await openPage(page, 'Memory World')
   const capture = page.locator('.person-capture')
   await capture.getByLabel('Name').fill('Werner')
   await capture.getByLabel('Was fällt auf?').fill('rote Brille')
