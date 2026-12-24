@@ -1,5 +1,14 @@
-export type CourseLanguage = 'de' | 'en' | 'fr'
-export const courseLanguage = (language: string): CourseLanguage => language === 'de' || language === 'fr' ? language : 'en'
+import type { CourseText } from './courseTextType.ts'
+import { courseTextEs } from './courseTextEs.ts'
+import { courseTextIt } from './courseTextIt.ts'
+import { courseTextPt } from './courseTextPt.ts'
+export type CourseLanguage = 'de' | 'en' | 'fr' | 'es' | 'it' | 'pt'
+/** Sprachen mit übersetzten Kurstexten, aber ohne eigene Kursaufnahme (Ton und Video bleiben de/en/fr). */
+export type TranslatedCourseLanguage = 'es' | 'it' | 'pt'
+export const courseTexts: Record<TranslatedCourseLanguage, CourseText> = { es: courseTextEs, it: courseTextIt, pt: courseTextPt }
+export const isTranslatedCourseLanguage = (language: string): language is TranslatedCourseLanguage => language === 'es' || language === 'it' || language === 'pt'
+// Seit 24.12.2026 auch es/it/pt; alle übrigen Sprachen lesen die Kurse weiter auf Englisch.
+export const courseLanguage = (language: string): CourseLanguage => language === 'de' || language === 'fr' || isTranslatedCourseLanguage(language) ? language : 'en'
 const french = {
   "Saved progress is unavailable.": "La progression enregistrée est indisponible.",
   "Practise in training": "S’entraîner",
@@ -33,10 +42,11 @@ const french = {
   "Practise again": "S’entraîner à nouveau"
 } as const
 export function courseCopy(language: CourseLanguage, german: string, english: keyof typeof french): string {
-  return language === 'fr' ? french[english] : language === 'de' ? german : english
+  return language === 'fr' ? french[english] : language === 'de' ? german : isTranslatedCourseLanguage(language) ? courseTexts[language].courseUi[english] ?? english : english
 }
 export const courseStages = {
   de: { learn: 'Erklärung', recall: 'Selbst abrufen', compare: 'Vergleichen', done: 'Weiterüben' },
   en: { learn: 'Learn', recall: 'Recall', compare: 'Compare', done: 'Keep practising' },
   fr: { learn: 'Explication', recall: 'Rappel', compare: 'Comparaison', done: 'Poursuivre' },
+  es: courseTextEs.stages, it: courseTextIt.stages, pt: courseTextPt.stages,
 } as const

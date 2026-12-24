@@ -3,6 +3,9 @@ import type { CourseId } from '../core/courses/progress.ts'
 import type { CoachId } from '../core/courses/coaches.ts'
 import type { SpokenLanguage } from '../core/courses/media.ts'
 import type { DownloadAsset } from '../app/courseDownloads.ts'
+import { courseTextEs } from './courseTextEs.ts'
+import { courseTextIt } from './courseTextIt.ts'
+import { courseTextPt } from './courseTextPt.ts'
 /** Verified attribution for this video's actual production pipeline. */
 export interface CourseVideoCredit { name:string; url:string; license:string }
 export interface CourseVideo extends DownloadAsset {
@@ -11347,4 +11350,5 @@ export const courseVideoCopy={
  de:{illustratedNote:'Mit Illustrationen und der Kursstimme. Du kannst jederzeit zum Lesekurs oder zur Tonspur wechseln.',failed:'Das Video ist gerade nicht abspielbar. Ton und Lesekurs bleiben verfügbar.',format:'Darstellung',audio:'Ton und Illustration',video:'Videokurs',note:'Mit deinem gewählten KI-Coach und Illustrationen. Du kannst jederzeit zum Lesekurs oder zur Tonspur wechseln.'},
  en:{illustratedNote:'Illustrations with the course narration. You can switch to reading or audio at any time.',failed:'The video is unavailable right now. Audio and reading remain available.',format:'Presentation',audio:'Audio and illustration',video:'Video course',note:'With your selected AI coach and illustrations. You can switch to reading or audio at any time.'},
  fr:{illustratedNote:'Des illustrations avec la voix du cours. Tu peux passer à la lecture ou à l’audio à tout moment.',failed:'La vidéo est indisponible. L’audio et le cours écrit restent accessibles.',format:'Présentation',audio:'Audio et illustration',video:'Cours vidéo',note:'Avec le coach IA choisi et des illustrations. Tu peux passer à la lecture ou à l’audio à tout moment.'},
+ es:courseTextEs.videoCopy,it:courseTextIt.videoCopy,pt:courseTextPt.videoCopy,
 }

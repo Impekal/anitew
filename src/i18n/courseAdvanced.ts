@@ -1,12 +1,12 @@
 import type { CourseId } from '../core/courses/progress.ts'
-import type { CourseLanguage } from './courseUi.ts'
+import { courseTexts, isTranslatedCourseLanguage, type CourseLanguage } from './courseUi.ts'
 interface AdvancedExample { example:string; explanation:string; prompt:string; criteria:string[] }
 const review = {
  de:['Ich habe die gefragten Inhalte ohne Vorlage abgerufen.','Ich habe alle Teile meiner Antwort mit dem neuen Beispiel verglichen und Fehler korrigiert.','Ich habe die Anwendung der Methode mit eigenen Worten erklärt.'],
  en:['I recalled the requested information without looking.','I compared every part of my answer with the new example and corrected errors.','I explained how I used the method in my own words.'],
  fr:['J’ai rappelé les informations demandées sans modèle.','J’ai comparé toutes les parties de ma réponse avec le nouvel exemple et corrigé les erreurs.','J’ai expliqué avec mes propres mots comment j’ai utilisé la méthode.'],
 }
-const examples: Record<CourseLanguage,Record<CourseId,[string,string,string]>> = {
+const examples: Record<'de'|'en'|'fr',Record<CourseId,[string,string,string]>> = {
  de:{
  'text-meaning':['Eine Bibliothek verlängert mittwochs ihre Öffnungszeit. Eine Befragung hatte gezeigt, dass viele Berufstätige erst abends kommen können. Für einen dreimonatigen Versuch verschiebt das Team deshalb Arbeitsstunden vom wenig besuchten Vormittag auf den Abend. Es erhält kein zusätzliches Personal. Die Bibliothek zählt die Besuche und sammelt Rückmeldungen. Danach entscheidet sie, ob die längere Öffnung den Bedarf deckt und mit der verfügbaren Arbeitszeit vereinbar ist.','Gliedere in Anlass, Maßnahme, Einschränkung und Überprüfung. Die längere Öffnung gilt zunächst nur mittwochs und nur versuchsweise.','Erkläre Anlass, Änderung, Grenze und Entscheidungskriterium. Welche Informationen würden fehlen, wenn du nur „Die Bibliothek öffnet länger“ sagst?'],
  'text-verbatim':['Vor dem Aufbruch prüfe ich die Karte. Dann packe ich Wasser und eine Jacke ein. An der Kreuzung wähle ich den linken Weg. Nach der Brücke mache ich eine kurze Pause.','Lerne zwei kleine Abschnitte. Verbinde „Jacke ein“ mit „An der Kreuzung“. Beginne zusätzlich einmal beim dritten Satz. Prüfe anschließend jedes Wort, nicht nur den Sinn.','Schreibe den ganzen Text wortgetreu. Vergleiche danach Wörter, Reihenfolge und Satzzeichen getrennt.'],
@@ -57,6 +57,11 @@ const examples: Record<CourseLanguage,Record<CourseId,[string,string,string]>> =
  },
 }
 export function advancedExample(locale:CourseLanguage,id:CourseId):AdvancedExample {
+ if(isTranslatedCourseLanguage(locale)) {
+  const text=courseTexts[locale]
+  const [example,explanation,prompt]=text.advanced[id]
+  return {example,explanation,prompt,criteria:[...text.advancedReview]}
+ }
  const [example,explanation,prompt]=examples[locale][id]
  return {example,explanation,prompt,criteria:review[locale]}
 }

@@ -1,4 +1,8 @@
+import { courseTextEs } from './courseTextEs.ts'
+import { courseTextIt } from './courseTextIt.ts'
+import { courseTextPt } from './courseTextPt.ts'
 import type { CourseLanguage } from './courseUi.ts'
+const names = { noah: 'Noah', lin: 'Lin', atta: 'Atta' } as const
 export const courseCoachCopy = {
   de: {
     title: 'Deine Kurs-Coaches', mode: 'Coach-Zuordnung', standard: 'Standard je Kurs', global: 'Ein Coach für alle Kurse', custom: 'Selbst je Kurs auswählen',
@@ -21,4 +25,7 @@ export const courseCoachCopy = {
     saved: 'Choix du coach enregistré.', failed: 'Ce choix s’applique à cette visite, mais n’a pas pu être enregistré. Réessaie de l’enregistrer.',
     loadFailed: 'Ton choix enregistré est indisponible. Tu peux choisir un coach pour cette visite.', retry: 'Réessayer l’enregistrement', portrait: 'Coach IA',
   },
+  es: { ...courseTextEs.coaches, names },
+  it: { ...courseTextIt.coaches, names },
+  pt: { ...courseTextPt.coaches, names },
 } satisfies Record<CourseLanguage, unknown>

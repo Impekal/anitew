@@ -1,15 +1,20 @@
 import { useEffect,useRef,useState } from 'react'
 import { downloadAudio,downloaded,removeDownload,type DownloadAsset } from './courseDownloads.ts'
 import type { CourseLanguage } from '../i18n/courseUi.ts'
+import { courseTextEs } from '../i18n/courseTextEs.ts'
+import { courseTextIt } from '../i18n/courseTextIt.ts'
+import { courseTextPt } from '../i18n/courseTextPt.ts'
 const videoCopy={
  de:{remove:"Offline-Video entfernen",ready:"Dieses Video ist offline verfügbar.",network:"Dieses Video braucht noch eine Verbindung. Der Lesekurs funktioniert offline."},
  en:{remove:"Remove offline video",ready:"This video is available offline.",network:"This video still needs a connection. The reading course works offline."},
  fr:{remove:"Supprimer la vidéo hors ligne",ready:"Cette vidéo est disponible hors ligne.",network:"Cette vidéo nécessite encore une connexion. Le cours écrit fonctionne hors ligne."},
+ es:courseTextEs.downloadVideo,it:courseTextIt.downloadVideo,pt:courseTextPt.downloadVideo,
 }
 const copy={
  de:{download:'Für offline laden / fortsetzen',cancel:'Download anhalten',remove:'Offline-Tonspur entfernen',ready:'Diese Tonspur ist offline verfügbar.',network:'Diese Tonspur braucht noch eine Verbindung. Der Lesekurs funktioniert offline.',failed:'Der Download konnte nicht abgeschlossen werden. Prüfe Verbindung und freien Speicher; bereits geladene Teile können fortgesetzt werden.',paused:'Download angehalten. Du kannst ihn später fortsetzen.'},
  en:{download:'Download / resume for offline use',cancel:'Pause download',remove:'Remove offline audio',ready:'This audio track is available offline.',network:'This audio track still needs a connection. The reading course works offline.',failed:'The download could not finish. Check your connection and free storage; downloaded parts can be resumed.',paused:'Download paused. You can resume it later.'},
  fr:{download:'Télécharger / reprendre hors ligne',cancel:'Suspendre le téléchargement',remove:'Supprimer la piste hors ligne',ready:'Cette piste est disponible hors ligne.',network:'Cette piste nécessite encore une connexion. Le cours écrit fonctionne hors ligne.',failed:'Le téléchargement n’a pas abouti. Vérifie la connexion et l’espace libre ; les parties téléchargées peuvent être reprises.',paused:'Téléchargement suspendu. Tu peux le reprendre plus tard.'},
+ es:courseTextEs.download,it:courseTextIt.download,pt:courseTextPt.download,
 }
 export function CourseDownload({asset,locale}:{asset:DownloadAsset;locale:CourseLanguage}){
  const t={...copy[locale],...(asset.mime==='video/mp4'?videoCopy[locale]:{})},abort=useRef<AbortController>()

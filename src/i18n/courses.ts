@@ -1,6 +1,7 @@
 import type { CourseId } from '../core/courses/progress.ts'
+import { courseTexts, type CourseLanguage, type TranslatedCourseLanguage } from './courseUi.ts'
 export interface ReadingCourse { id: CourseId; title: string; purpose: string; limit: string; steps: string[]; example: string; explanation: string; prompt: string; criteria: string[]; transfer: string; ownCriteria?: string[]; allowOwn?: boolean }
-export const readingCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
+const recordedCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
   "de": [
     {
       "id": "text-meaning",
@@ -1049,3 +1050,8 @@ export const readingCourses: Record<'de' | 'en' | 'fr', ReadingCourse[]> = {
     }
   ]
 }
+// es/it/pt (24.12.2026): gleiche Reihenfolge und gleiche Kursform wie Englisch, Texte aus courseText*.ts.
+const translated = (language: TranslatedCourseLanguage): ReadingCourse[] => recordedCourses.en.map(course => ({
+  ...courseTexts[language].courses[course.id], id: course.id, ...(course.allowOwn === undefined ? {} : { allowOwn: course.allowOwn }),
+}))
+export const readingCourses: Record<CourseLanguage, ReadingCourse[]> = { ...recordedCourses, es: translated('es'), it: translated('it'), pt: translated('pt') }

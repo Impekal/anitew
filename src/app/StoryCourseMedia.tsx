@@ -16,7 +16,7 @@ import { courseLibraryMedia } from '../i18n/courseLibraryMedia.ts'
 import { CourseIllustration, CourseStepIllustration } from './CourseIllustration.tsx'
 import { CourseDownload } from './CourseDownload.tsx'
 import type { CourseId } from '../core/courses/progress.ts'
-import { courseLanguage, type CourseLanguage } from '../i18n/courseUi.ts'
+import { courseLanguage, courseTexts, isTranslatedCourseLanguage, type CourseLanguage } from '../i18n/courseUi.ts'
 import { playNextOnArrival, readAutoplay, takePlayNext, useCourseFullscreen, writeAutoplay } from './courseFullscreen.ts'
 
 /** Nachbarlektion für „Vorige“/„Nächste“ (Nutzer 3.12.2026). */
@@ -26,6 +26,7 @@ const NAV_COPY:Record<CourseLanguage,{previous:string;next:string;previousShort:
   de:{previous:'Vorige Lektion',next:'Nächste Lektion',previousShort:'Vorige',nextShort:'Nächste',autoplay:'Autoplay',autoplayHint:'Spielt nach einer Lektion gleich die nächste – ohne Übung dazwischen.',full:'Vollbild',leave:'Vollbild beenden',portrait:'Hochformat',landscape:'Querformat',tap:'Weiter abspielen'},
   en:{previous:'Previous lesson',next:'Next lesson',previousShort:'Previous',nextShort:'Next',autoplay:'Autoplay',autoplayHint:'Plays the next lesson right after this one – without the exercise in between.',full:'Full screen',leave:'Exit full screen',portrait:'Portrait',landscape:'Landscape',tap:'Keep playing'},
   fr:{previous:'Leçon précédente',next:'Leçon suivante',previousShort:'Précédente',nextShort:'Suivante',autoplay:'Lecture auto',autoplayHint:'Lit la leçon suivante juste après celle-ci – sans l’exercice entre les deux.',full:'Plein écran',leave:'Quitter le plein écran',portrait:'Portrait',landscape:'Paysage',tap:'Continuer la lecture'},
+  es:courseTexts.es.nav,it:courseTexts.it.nav,pt:courseTexts.pt.nav,
 }
 
 export interface NarratedLesson { example:string;prompt:string;language:Language;textLanguage:Language;purpose:string;limit:string;steps:string[];explanation:string }
@@ -67,6 +68,7 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
   const voiceName=courseCoachCopy[locale].names[(playingVideo?videoAsset?.coach:undefined)??narration?.coach??'noah']
   const mediaSrc=audio.kind==='missing'?undefined:audio.src
   const nav=NAV_COPY[locale]
+  const inline=isTranslatedCourseLanguage(locale)?courseTexts[locale].inline:undefined
   const [autoplay,setAutoplay]=useState(readAutoplay)
   const [tapToPlay,setTapToPlay]=useState(false)
   const stage=useCourseFullscreen(player,playingVideo&&enabled)
@@ -172,7 +174,7 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
   function seek(index:number){setShowIntro(false);if(player.current){const target=Math.min(playbackCues[index].start+.01,playbackCues[index].end);player.current.currentTime=target;lastTime.current=target;setTime(target)}}
   return <section className="course-media" aria-label={t.title}>
     <h4>{t.title}</h4><p className="hint">{playingVideo?(videoAsset?.presentation==='illustrated'?vt.illustratedNote:vt.note):t.note}</p>
-    {!missingRecording && <p className="hint">{playingVideo?(locale==='de'?'Videodauer':locale==='fr'?'Durée vidéo':'Video duration'):(locale==='de'?'Tonspur':locale==='fr'?'Piste audio':'Audio')}: {Math.floor(Math.ceil(playbackDuration/preferences.speed)/60)}:{String(Math.ceil(playbackDuration/preferences.speed)%60).padStart(2,'0')} · {locale==='de'?'Übungszeit zusätzlich':locale==='fr'?'temps de pratique en plus':'plus practice time'}</p>}
+    {!missingRecording && <p className="hint">{playingVideo?(inline?.videoDuration??(locale==='de'?'Videodauer':locale==='fr'?'Durée vidéo':'Video duration')):(inline?.audio??(locale==='de'?'Tonspur':locale==='fr'?'Piste audio':'Audio'))}: {Math.floor(Math.ceil(playbackDuration/preferences.speed)/60)}:{String(Math.ceil(playbackDuration/preferences.speed)%60).padStart(2,'0')} · {inline?.practiceTime??(locale==='de'?'Übungszeit zusätzlich':locale==='fr'?'temps de pratique en plus':'plus practice time')}</p>}
     <button type="button" aria-pressed={enabled} disabled={!ready||saving} onClick={()=>{player.current?.pause();setTime(0);setEnabled(!enabled);void save({...preferences,view:enabled?'read':'listen'})}}>{enabled?t.read:t.listen}</button>
     {/* Coach und gesprochene Sprache jederzeit, auch mitten in der Lektion (Nutzer 1.12.2026). */}
     <fieldset className="course-quick" disabled={!ready||saving}><legend className="course-sr-only">{t.title}</legend>
@@ -193,8 +195,8 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
           setSaving(true);void platform.settings.write(MEDIA_SETTINGS_KEY,{...preferences,speed}).catch(()=>setError(t.saveFailed)).finally(()=>setSaving(false))
         }}>{MEDIA_SPEEDS.map(speed=><option key={speed} value={speed}>{speed}×</option>)}</select>
       </fieldset>
-      {missingRecording ? coach!==null && <p role="alert" className="course-media-missing" data-missing-recording={`${courseId}/${spoken}/${coach}`}>{locale==='de'?`Fehler: Die Aufnahme mit ${courseCoachCopy.de.names[coach]} fehlt für diesen Kurs in dieser Sprache (${spoken.toUpperCase()}). Es wird bewusst keine Ersatzstimme abgespielt. Wähle eine andere gesprochene Sprache oder lies den Kurs.`:locale==='fr'?`Erreur : l’enregistrement avec ${courseCoachCopy.fr.names[coach]} manque pour ce cours dans cette langue (${spoken.toUpperCase()}). Aucune voix de remplacement n’est lue. Choisissez une autre langue parlée ou lisez le cours.`:`Error: the recording with ${courseCoachCopy.en.names[coach]} is missing for this course in this language (${spoken.toUpperCase()}). No substitute voice is played. Choose another spoken language or read the course.`}</p> : <>
-      <p className="hint">{locale==='de'?'Kursstimme':locale==='fr'?'Voix du cours':'Course voice'}: {voiceName}.</p>
+      {missingRecording ? coach!==null && <p role="alert" className="course-media-missing" data-missing-recording={`${courseId}/${spoken}/${coach}`}>{inline?inline.missingRecording.replace('{coach}',courseCoachCopy[locale].names[coach]).replace('{language}',spoken.toUpperCase()):locale==='de'?`Fehler: Die Aufnahme mit ${courseCoachCopy.de.names[coach]} fehlt für diesen Kurs in dieser Sprache (${spoken.toUpperCase()}). Es wird bewusst keine Ersatzstimme abgespielt. Wähle eine andere gesprochene Sprache oder lies den Kurs.`:locale==='fr'?`Erreur : l’enregistrement avec ${courseCoachCopy.fr.names[coach]} manque pour ce cours dans cette langue (${spoken.toUpperCase()}). Aucune voix de remplacement n’est lue. Choisissez une autre langue parlée ou lisez le cours.`:`Error: the recording with ${courseCoachCopy.en.names[coach]} is missing for this course in this language (${spoken.toUpperCase()}). No substitute voice is played. Choose another spoken language or read the course.`}</p> : <>
+      <p className="hint">{inline?.courseVoice??(locale==='de'?'Kursstimme':locale==='fr'?'Voix du cours':'Course voice')}: {voiceName}.</p>
       <p className="hint">{t.captions}: {subtitleLanguage.toUpperCase()} · {t.draft}</p>
       {videoAsset && <><label htmlFor="course-format">{vt.format}</label><select id="course-format" disabled={saving} value={playingVideo?'video':'audio'} onChange={e=>void save({...preferences,video:e.target.value==='video'})}><option value="audio">{vt.audio}</option><option value="video">{vt.video}</option></select></>}
       {downloadAsset && <CourseDownload key={`download-${downloadAsset.src}`} asset={downloadAsset} locale={locale} />}
@@ -231,7 +233,7 @@ export function StoryCourseMedia({coach,onCoach,language,platform,solution=false
         <g fill="none" stroke="currentColor" strokeWidth="3"><circle cx="247" cy="76" r="21"/><circle cx="303" cy="76" r="21"/><path d="m247 76 16-31 18 31h-34l37-25 19 25m-19-25-4-14h12m-35 8h17"/></g>
       </svg>}
       {!playingVideo && library && instructionIndices.includes(safeCue) && <CourseStepIllustration steps={instructionIndices.map(index=>captions[index])} current={instructionIndices.indexOf(safeCue)} locale={locale} language={subtitleLanguage} />}
-      {!playingVideo && library && safeCue>=exampleIndex && safeCue<recallIndex && <CourseIllustration id={courseId} locale={spoken} />}
+      {!playingVideo && library && safeCue>=exampleIndex && safeCue<recallIndex && <CourseIllustration id={courseId} locale={spoken==='en'&&isTranslatedCourseLanguage(locale)&&courseId!=='text-verbatim'?locale:spoken} />}
       <p className="course-caption" lang={subtitleLanguage} dir="auto">{!showIntro&&safeCue>=0?captions[safeCue]:''}</p>
       </div></div>
       <details><summary>{t.transcript}</summary><div lang={subtitleLanguage} dir={subtitleLanguage==='ar'?'rtl':'ltr'}>{captions.map((line,index)=><p key={index} dir="auto">{line}</p>)}</div></details>

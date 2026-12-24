@@ -4,7 +4,7 @@ import type { Dictionary } from '../i18n/index.ts'
 import { MODES } from '../core/index.ts'
 import { COURSE_IDS, COURSE_PROGRESS_KEY, courseProgress, type CourseId } from '../core/courses/progress.ts'
 import { readingCourses, type ReadingCourse } from '../i18n/courses.ts'
-import { courseLanguage, courseCopy, courseStages, type CourseLanguage } from '../i18n/courseUi.ts'
+import { courseLanguage, courseCopy, courseStages, courseTexts, isTranslatedCourseLanguage, type CourseLanguage } from '../i18n/courseUi.ts'
 import { pegsCopyFor } from './pegsCopy.ts'
 import { CourseCoachPanel } from './CourseCoachPanel.tsx'
 import { CourseIntroduction } from './CourseIntroduction.tsx'
@@ -21,16 +21,11 @@ import { COURSE_POSITION_KEY, cleanCoursePosition, positionAfter, type CoursePos
 import { chapterCourseIds } from '../i18n/courseChapters.ts'
 import './courses.css'
 
-// Lesekurse gibt es bisher auf Deutsch, Englisch und Französisch; der Hinweis spricht die Sprache der Oberfläche (Prüfung 23.12.2026).
-const COURSE_LANGUAGE_HINT: Readonly<Record<string, string>> = {
-  es: 'Por ahora, estos cursos de lectura están disponibles en inglés, alemán y francés.',
-  it: 'Per ora questi corsi di lettura sono disponibili in inglese, tedesco e francese.',
-  pt: 'Por agora, estes cursos de leitura estão disponíveis em inglês, alemão e francês.',
-}
+// Lesekurse gibt es auf Deutsch, Englisch, Französisch und seit 24.12.2026 auch auf Spanisch, Italienisch und Portugiesisch.
 function courseLanguageHint(language: string): string | undefined {
   const tag = language.slice(0, 2)
-  if (tag === 'de' || tag === 'en' || tag === 'fr') return undefined
-  return COURSE_LANGUAGE_HINT[tag] ?? 'These reading courses are currently available in English, German and French.'
+  if (tag === 'de' || tag === 'en' || tag === 'fr' || isTranslatedCourseLanguage(tag)) return undefined
+  return 'These reading courses are currently available in English, German, French, Spanish, Italian and Portuguese.'
 }
 
 export function CoursesPanelImpl({ language, platform, dictionary, onPractise, onOpenPalace, onOpenCoach, initialCourse }: { language: Language; platform: Platform; dictionary: Dictionary; onPractise: (module: ModuleId, mode: TrainingMode) => void; onOpenPalace: () => void; onOpenCoach?: () => void; initialCourse?: CourseId }) {
@@ -166,7 +161,7 @@ export function CoursesPanelImpl({ language, platform, dictionary, onPractise, o
     </section>}
     {/* Erst wenn klar ist, wo man war: sonst blitzt die Übersicht auf, bevor der Kurs aufgeht. */}
     {!course && !loaded ? null : !course ? <>
-      <p>{locale === 'fr' ? `${completed.length} exercices effectués sur ${courses.length}` : locale === 'de' ? `${completed.length} von ${courses.length} Übungen durchgeführt` : `${completed.length} of ${courses.length} exercises practised`}</p>
+      <p>{isTranslatedCourseLanguage(locale) ? courseTexts[locale].inline.exercisesPractised.replace('{done}', String(completed.length)).replace('{total}', String(courses.length)) : locale === 'fr' ? `${completed.length} exercices effectués sur ${courses.length}` : locale === 'de' ? `${completed.length} von ${courses.length} Übungen durchgeführt` : `${completed.length} of ${courses.length} exercises practised`}</p>
       <p className="hint">{copy('Der Abschluss dokumentiert eine Übung, keine gemessene Gedächtnisleistung.', 'Completion records practice, not measured memory performance.')}</p>
       <div className="course-list">{courseChapters(courses, locale).map(chapter => <section key={chapter.title} className="course-chapter" aria-labelledby={`course-chapter-${chapter.index}`}>
         <h3 id={`course-chapter-${chapter.index}`}><span className="course-chapter-number">{chapter.index}</span> {chapter.title}</h3>
@@ -203,6 +198,7 @@ const HERE_COPY: Record<CourseLanguage, { here: string; resume: string; elsewher
   de: { here: 'Hier warst du', resume: 'Dort weitermachen', elsewhere: 'Du warst zuletzt bei „{title}“, {stage}.', back: 'Zurück zu „{title}“', next: 'Weiter: „{title}“ · {stage}', nextCourse: 'Nächster Kurs: „{title}“' },
   en: { here: 'You were here', resume: 'Continue there', elsewhere: 'You were last at “{title}”, {stage}.', back: 'Back to “{title}”', next: 'Next: “{title}” · {stage}', nextCourse: 'Next course: “{title}”' },
   fr: { here: 'Tu étais ici', resume: 'Reprendre ici', elsewhere: 'Tu étais en dernier à « {title} », {stage}.', back: 'Revenir à « {title} »', next: 'Suivant : « {title} » · {stage}', nextCourse: 'Cours suivant : « {title} »' },
+  es: courseTexts.es.here, it: courseTexts.it.here, pt: courseTexts.pt.here,
 }
 const fillHere = (template: string, title: string, stage: string) => template.replace('{title}', title).replace('{stage}', stage)
 
@@ -237,7 +233,7 @@ function ReadingLesson({ previous, following, onCoach, coach, course, locale, on
       <h4>{copy('Was ist das und wozu dient es?', 'What is it for?')}</h4><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.purpose ?? course.purpose}</p>
       <h4>{copy('Grenzen und Voraussetzungen', 'Limits and prerequisites')}</h4><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.limit ?? course.limit}</p>
       <h4>{copy('So gehst du vor', 'How to practise')}</h4><ol lang={narrated?.textLanguage ?? locale} dir="auto">{(narrated?.steps ?? course.steps).map(step => <li key={step}>{step}</li>)}</ol>
-      {!personal && <><h4>{copy('Durchgearbeitetes Beispiel', 'Worked example')}</h4><blockquote lang={narrated?.language ?? locale}>{narrated?.example ?? course.example}</blockquote><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.explanation ?? course.explanation}</p>{mediaAvailable && <CourseIllustration id={course.id} locale={narrated?.language==='de'||narrated?.language==='fr'||narrated?.language==='en'?narrated.language:locale} />}</>}
+      {!personal && <><h4>{copy('Durchgearbeitetes Beispiel', 'Worked example')}</h4><blockquote lang={narrated?.language ?? locale}>{narrated?.example ?? course.example}</blockquote><p lang={narrated?.textLanguage ?? locale} dir="auto">{narrated?.explanation ?? course.explanation}</p>{mediaAvailable && <CourseIllustration id={course.id} locale={narrated?.language==='en'&&isTranslatedCourseLanguage(locale)&&course.id!=='text-verbatim'?locale:narrated?.language==='de'||narrated?.language==='fr'||narrated?.language==='en'?narrated.language:locale} />}</>}
       {course.allowOwn !== false && <details open={personal || undefined}><summary>{copy('Mit eigenem Material üben', 'Practise with your own material')}</summary>
         <p>{personal ? courseStageUi[locale].own : course.transfer}</p><label htmlFor="course-own">{copy('Eigener Text oder eigenes Wort (nur für diesen Versuch)', 'Your text or word (for this attempt only)')}</label>
         <textarea id="course-own" maxLength={6000} value={own} onChange={event => setOwn(event.target.value)} />
