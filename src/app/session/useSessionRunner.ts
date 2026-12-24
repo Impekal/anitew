@@ -85,7 +85,8 @@ export function useSessionRunner(
   const [answers, setAnswers] = useState<string[]>([])
   const [promptIndex, setPromptIndex] = useState(0)
   const [itemIndex, setItemIndex] = useState(0)
-  const [remaining, setRemaining] = useState(0)
+  // Gleich mit der Zeit des ersten Blocks starten — sonst zeigt die Uhr im ersten Bild 0:00.
+  const [remaining, setRemaining] = useState(() => initial.plan.blocks[initial.blockIndex]?.seconds ?? 0)
   const [landingPulse, setLandingPulse] = useState(false)
 
   const blockStartedRef = useRef(platform.clock.elapsed())
@@ -290,6 +291,9 @@ export function useSessionRunner(
 
       const nextIndex = blockIndex + 1
       persist(nextIndex, nextResults)
+      // Uhr und Block wechseln im selben Bild: Ohne das blitzte beim Übergang
+      // kurz 0:00 auf, bis der Effekt die neue Zeit setzte (Prüfung 24.12.2026).
+      setRemaining(plan.blocks[nextIndex]?.seconds ?? 0)
       setBlockIndex(nextIndex)
 
       // Ein Block endet hörbar (D-011/G-9): zwei Töne abwärts, wenn es

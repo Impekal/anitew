@@ -1,5 +1,7 @@
 import { type CSSProperties, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 
+import { roundClock } from '../../core/session/roundClock.ts'
+
 import {
   type BlockPlan,
   displayOf,
@@ -318,7 +320,8 @@ function RunningSession({
   if (block === undefined) return null
 
   const rounds = new Set(state.plan.blocks.map((b) => b.round)).size
-  const done = 1 - state.remaining / block.seconds
+  const clock = roundClock(state.plan.blocks, state.blockIndex, state.remaining)
+  const done = clock.total > 0 ? 1 - clock.remaining / clock.total : 0
   const phase =
     block.kind === 'teach'
       ? 'focus'
@@ -352,7 +355,7 @@ function RunningSession({
         <span>
           {t.round} {block.round}/{rounds}
         </span>
-        <span className="session-clock">{formatSeconds(state.remaining)}</span>
+        <span className="session-clock">{formatSeconds(clock.remaining)}</span>
       </header>
       <p className="hint session-duration">{t.plannedTime.replace('{time}', formatSeconds(progress.plan.totalSeconds))}</p>
       <div className={`session-phase session-phase-${phase}`} aria-live="polite">
@@ -364,8 +367,8 @@ function RunningSession({
         className="session-bar"
         role="progressbar"
         aria-valuemin={0}
-        aria-valuemax={block.seconds}
-        aria-valuenow={block.seconds - state.remaining}
+        aria-valuemax={clock.total}
+        aria-valuenow={clock.total - clock.remaining}
       >
         <span style={{ width: `${Math.min(100, done * 100)}%` }} />
       </div>
