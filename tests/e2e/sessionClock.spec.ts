@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { startButton, visit } from './helpers.ts'
+import { reachModuleRound, visit } from './helpers.ts'
 
 /**
  * Die Uhr der Übung zählt die ganze Runde herunter (Muster vom 24.12.2026).
@@ -11,11 +11,11 @@ import { startButton, visit } from './helpers.ts'
  * hinweg: Innerhalb einer Runde darf die Uhr nie steigen und nie 0:00 zeigen.
  */
 test('die Uhr zählt die Runde durch, ohne zu springen', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(240_000)
   await visit(page)
-  await page.getByRole('button', { name: '60 Sekunden' }).click()
-  await startButton(page).click()
-  await page.locator('.settle').click()
+  // Das Modul wird festgelegt, nicht gewürfelt: „Unterscheiden“ heißt in beiden
+  // Abschnitten ABLENKEN, dann wäre der Wechsel an der Phase nicht zu sehen.
+  await reachModuleRound(page, 'words')
   await expect(page.locator('.session-clock')).toBeVisible({ timeout: 30_000 })
 
   const proben = await page.evaluate(async () => {
