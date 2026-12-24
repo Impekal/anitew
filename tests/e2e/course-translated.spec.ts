@@ -37,7 +37,8 @@ for (const language of ['es', 'it', 'pt'] as const) {
     for (const english of englishTexts) expect(overview, `${language} overview`).not.toContain(english)
 
     await area.getByRole('button', { name: `${t.courseUi['Open course']} : ${t.courses['active-recall'].title}`, exact: true }).click()
-    await area.getByRole('button', { name: t.mediaUi.read, exact: true }).click()
+    // visitCourseReader öffnet Lektionen im Lesemodus; der Knopf bietet dann „Anhören und ansehen“ an.
+    await expect(area.getByRole('button', { name: t.mediaUi.listen, exact: true })).toBeVisible()
     await expect(area.getByRole('heading', { name: t.courseUi['What is it for?'], exact: true })).toBeVisible()
     await expect(area).toContainText(t.courses['active-recall'].purpose)
     await expect(area.locator('label[for="course-stage"]')).toHaveText(t.stageUi.label)
