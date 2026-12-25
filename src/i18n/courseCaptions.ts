@@ -3,6 +3,7 @@ import { courseNewCaptions } from './courseNewCaptions.ts'
 import { courseLibraryMedia } from './courseLibraryMedia.ts'
 import type { CourseId } from '../core/courses/progress.ts'
 import type { CourseLanguage } from './courseUi.ts'
+import type { SpokenLanguage } from '../core/courses/media.ts'
 
 // The three authored versions share cue sections, but mnemonic examples differ.
 // Translate the spoken example; never substitute another language's exercise.
@@ -39,7 +40,7 @@ const recallPrompts = {
  },
 } as const
 
-export function libraryCaptions(id:Exclude<CourseId,'story-method'>,spoken:CourseLanguage,target:string):string[]|undefined {
+export function libraryCaptions(id:Exclude<CourseId,'story-method'>,spoken:SpokenLanguage,target:string):string[]|undefined {
  // Neue Kurse (30.11.2026): Untertitel übersetzen genau das Gesprochene – sprachabhängige Cues je gesprochener Sprache.
  const fresh=courseNewCaptions[id]
  if(fresh) {
